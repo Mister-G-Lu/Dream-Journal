@@ -106,7 +106,7 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
         raise SystemExit(f'{template} is missing the <!-- DATA_SCRIPT --> placeholder')
     html = re.sub(
         r'<!--\s*DATA_SCRIPT\s*-->',
-        f'<script src="data/{info["digest"]}/entries.js"></script>',
+        f'<script src="data/{info["digest"]}/entries.js" defer></script>',
         html,
     )
     data_dir = output / 'data'
@@ -128,12 +128,18 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
 
 
 def is_stale(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE) -> bool:
-    _, info = build_payload(dataset_path)
-    index = output / 'index.html'
-    data = output / 'data' / info['digest'] / 'entries.js'
-    if not index.exists() or not data.exists():
-        return True
-    return f'data/{info["digest"]}/entries.js' not in index.read_text(encoding='utf-8')
+    import tempfile
+
+    # Use the same deterministic build path so HTML, scripts, styles and payload
+    # are all checked, including missing or manually edited output files.
+    with tempfile.TemporaryDirectory() as tmp:
+        expected = Path(tmp) / 'site'
+        build(expected, dataset_path, template)
+        expected_files = {p.relative_to(expected) for p in expected.rglob('*') if p.is_file()}
+        actual_files = {p.relative_to(output) for p in output.rglob('*') if p.is_file()}
+        if expected_files != actual_files:
+            return True
+        return any((expected / p).read_bytes() != (output / p).read_bytes() for p in expected_files)
 
 
 def main(argv: list[str] | None = None) -> int:

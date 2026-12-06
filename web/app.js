@@ -47,6 +47,11 @@
       tone: 'missing',
       note: 'Only the title survives in the backup.',
     },
+    user_supplied_excerpt: {
+      label: 'Recovered excerpt',
+      tone: 'partial',
+      note: 'A recovered snippet supplied by the user, preserved verbatim. It begins partway through the dream and is not the complete entry; the original page was not independently retrieved.',
+    },
     excerpt: {
       label: 'Excerpt',
       tone: 'partial',
@@ -363,9 +368,15 @@
   }
 
   function renderCard(e, terms) {
-    const open = el('button', { type: 'button', class: 'dream-link', 'aria-label': `Open ${recordLabel(e)}` },
+    const params = stateToParams();
+    params.set('dream', e.record_id);
+    const open = el('a', { href: '#' + params.toString(), class: 'dream-link', dataset: { recordId: e.record_id } },
       el('span', { class: 'card-title' }, highlight(recordLabel(e), terms)));
-    open.addEventListener('click', () => openDream(e.record_id));
+    open.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openDream(e.record_id);
+    });
 
     const metaLine = el('p', { class: 'card-meta' },
       el('span', { text: shortDate(e) }),
@@ -402,11 +413,16 @@
       summary.replaceChildren(document.createTextNode('No dreams match '));
       summary.append(el('strong', { text: queryLabel(state.q) }));
       summary.append(document.createTextNode(state.q && state.only.size ? ' with these filters. ' : '. '));
-      summary.append(el('button', { type: 'button', class: 'link-button', text: 'Clear', onclick: clearFilters }));
+      summary.append(document.createTextNode('Try fewer words or clear the search and filters.'));
     } else if (state.q) {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} match “${state.q}”.`;
     } else {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} in this journal.`;
+    }
+
+    $('#clear').hidden = !state.q && !state.only.size && state.sort === 'source';
+    if (list.length) {
+      summary.append(document.createTextNode(` Showing ${(state.page - 1) * PAGE_SIZE + 1}–${Math.min(state.page * PAGE_SIZE, list.length)}.`));
     }
 
     $('#results').replaceChildren(...slice.map((e) => renderCard(e, terms)));
@@ -419,6 +435,7 @@
   }
 
   function openDream(id, mode = 'push') {
+    returnToRecord = state.dream || id;
     state.dream = id;
     syncHash(mode);
     render();
@@ -540,7 +557,9 @@
     back.id = 'back';
 
     if (!entry) {
-      article.replaceChildren(el('p', { text: 'That dream could not be found. It may have been removed from a newer dataset build.' }), el('p', null, el('button', { type: 'button', class: 'primary', text: 'Back to results', onclick: goBack })));
+      article.replaceChildren(el('h2', { tabindex: '-1', text: 'Dream not found' }), el('p', { text: 'That dream could not be found. It may have been removed from a newer dataset build.' }), el('p', null, el('button', { type: 'button', class: 'primary', text: 'Back to results', onclick: goBack })));
+      article.querySelector('h2').focus();
+      document.title = "Dream not found – 9spaceking's Dream Journal";
       return;
     }
 
@@ -619,10 +638,13 @@
 
     document.title = `${recordLabel(entry)} – 9spaceking's Dream Journal`;
     heading.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    // On phones the header and search form can fill the entire viewport.
+    // Scroll to the entry, not the document top, so opening it is apparent.
+    if (heading.scrollIntoView) heading.scrollIntoView({ block: 'start' });
   }
 
   function render() {
+    clearTimeout(debounce);
     renderList();
     if (state.dream) {
       renderDetail();
@@ -633,28 +655,41 @@
     }
   }
 
+  let returnToRecord = null;
+
+  function focusResults() {
+    const link = [...document.querySelectorAll('.dream-link')].find((node) => node.dataset.recordId === returnToRecord);
+    (link || $('#summary')).focus();
+  }
+
   function goBack() {
+    returnToRecord = returnToRecord || state.dream;
     state.dream = null;
     syncHash('replace');
     render();
-    if ($('#summary').scrollIntoView) $('#summary').scrollIntoView({ block: 'nearest' });
+    focusResults();
   }
 
   function randomDream() {
     const { list } = currentResults();
     const pool = (list.length ? list : entries).filter((e) => e.record_id);
     if (!pool.length) return;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const alternatives = pool.filter((e) => e.record_id !== state.dream);
+    const choices = alternatives.length ? alternatives : pool;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
     openDream(pick.record_id);
   }
 
   function clearFilters() {
     state.q = '';
+    $('#query').value = '';
+    state.dream = null;
     state.page = 1;
     state.only = new Set();
     state.sort = 'source';
     syncHash('replace');
     render();
+    $('#query').focus();
   }
 
   /* ----------------------------- wiring ------------------------------ */
@@ -669,42 +704,84 @@
 
   function onHashChange() {
     if (location.hash === lastWritten) return;
+    const previousDream = state.dream;
     readParams();
+    // History is an explicit navigation, not a debounced typing update.
+    // Keep the field consistent even if it still has keyboard focus.
+    $('#query').value = state.q;
     render();
+    if (previousDream && !state.dream) {
+      returnToRecord = previousDream;
+      focusResults();
+    }
+    // A history traversal can emit both popstate and hashchange. Render once
+    // so the second event cannot replace the link we just focused.
+    lastWritten = location.hash;
   }
 
   let debounce;
+  let composing = false;
   function wire() {
     $('#search').addEventListener('submit', (event) => {
       event.preventDefault();
+      if (composing) return;
       clearTimeout(debounce);
       applySearch();
+      $('#summary').focus();
     });
-    $('#query').addEventListener('input', () => {
+    function scheduleSearch() {
       clearTimeout(debounce);
       debounce = setTimeout(applySearch, 300);
+    }
+    $('#query').addEventListener('compositionstart', () => {
+      composing = true;
+      clearTimeout(debounce);
+    });
+    $('#query').addEventListener('compositionend', () => {
+      composing = false;
+      scheduleSearch();
+    });
+    $('#query').addEventListener('input', (event) => {
+      if (!composing && !event.isComposing) scheduleSearch();
     });
     for (const box of document.querySelectorAll('#filters input[type="checkbox"]')) {
       box.addEventListener('change', () => {
+        state.q = $('#query').value.trim().slice(0, 200);
         if (box.checked) state.only.add(box.name);
         else state.only.delete(box.name);
+        state.dream = null;
         state.page = 1;
         syncHash('replace');
         render();
       });
     }
     $('#sort').addEventListener('change', (event) => {
+      state.q = $('#query').value.trim().slice(0, 200);
       state.sort = SORTS.has(event.target.value) ? event.target.value : 'source';
+      state.dream = null;
       state.page = 1;
       syncHash('replace');
       render();
     });
-    $('#prev').addEventListener('click', () => { state.page -= 1; syncHash('replace'); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    $('#next').addEventListener('click', () => { state.page += 1; syncHash('replace'); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('#clear').addEventListener('click', clearFilters);
+    document.querySelector('.skip-link').addEventListener('click', (event) => {
+      event.preventDefault();
+      $('#main').focus();
+    });
+    for (const [selector, delta] of [['#prev', -1], ['#next', 1]]) {
+      $(selector).addEventListener('click', () => {
+        state.page += delta;
+        syncHash('push');
+        render();
+        $('#summary').focus();
+        if ($('#summary').scrollIntoView) $('#summary').scrollIntoView({ block: 'start' });
+      });
+    }
     window.addEventListener('popstate', onHashChange);
     window.addEventListener('hashchange', onHashChange);
     document.addEventListener('keydown', (event) => {
-      if (event.key === '/' && document.activeElement !== $('#query')) {
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey
+          && !event.target.closest('input, textarea, select, [contenteditable]')) {
         event.preventDefault();
         $('#query').focus();
       }
@@ -713,7 +790,10 @@
 
   function init() {
     if (!entries.length) {
-      $('#summary').textContent = 'The dream data did not load. Rebuild the site with “python3 scripts/build_static_site.py” and reload.';
+      for (const control of document.querySelectorAll('#search input, #search select, #search button')) {
+        control.disabled = true;
+      }
+      $('#summary').textContent = 'The dream data could not load. Please reload the page. If it still fails, the site owner may need to rebuild the static site.';
       return;
     }
     renderStats();

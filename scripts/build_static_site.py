@@ -6,8 +6,8 @@ Outputs ``docs/index.html``, ``docs/app.js``, ``docs/style.css`` and
 ``entries.js`` payload is a JSONP script (not JSON) so the site also works
 straight from a ``file://`` URL, where browsers block ``fetch`` of local
 files. No Python (or anything else) is needed to view the result: open
-``site/index.html`` in a browser, or serve the ``site`` folder with any
-static host.
+``docs/index.html`` in a browser, or serve the ``docs`` folder with any
+static host (GitHub Pages uses it as-is).
 
 Usage::
 

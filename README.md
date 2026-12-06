@@ -26,6 +26,8 @@ python3 scripts/build_static_site.py --also /tmp/dream-site   # build an extra c
 python3 -m http.server -d docs 8000                           # optional local server
 ```
 
+Colour tokens in `web/style.css` are named after what they are (`--five-star-gold`, `--full-text-green`, `--search-highlight-yellow`, `--link-and-button-purple`, …), not after generic roles, so edits never require decoding a hex value; the values that have a matching CSS named colour use it (honeydew, wheat, aliceblue, papayawhip), and every other value is a hex on a comment line that describes it in words. `tests/test_build_static_site.py` enforces that every token is both defined and used and that no rule paints a bare hex.
+
 The build emits `docs/` from `web/`: it inlines a reader-facing subset of each entry (heavy provenance blocks stay in the dataset and below), prunes old `data/<digest>/` folders, stamps the payload's content hash into the data path so caches can never serve an old dataset, copies `app.js` / `style.css` next to `index.html`, adds a `.nojekyll` file (GitHub Pages would otherwise skip the `data/<digest>/` folder), and appends an asset-hash `?v=` to the CSS/JS links.
 
 Tests: `python3 -m unittest discover -s tests` covers the build and payload invariants. `tests/static_site_smoke.mjs` drives the real page under jsdom (search, filters, sorting, deep links, drafts, XSS) when jsdom is available: `JSDOM_PATH=/path/to/jsdom node tests/static_site_smoke.mjs`.

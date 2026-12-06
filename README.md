@@ -34,6 +34,21 @@ Entries with `content_status: "machulsky61_full_text_normalized"` have **complet
 
 See `limitations` and `sources.machulsky61` inside the JSON for the machine-readable provenance and caveats.
 
+## Spell check
+
+`scripts/spellcheck_entries.py` applies a conservative proofreading pass over each entry's own prose (`content`, `additional_author_text`, `title`):
+
+- **216 entries** changed: **283** whole-word misspelling corrections (e.g. `recieve` → `receive`, `seperate` → `separate`, `asain` → `asian`, `musuem` → `museum`, `occuring` → `occurring`, `pheonix` → `phoenix`, `availible` → `available`, `buildling` → `building`, `suspence` → `suspense`, `subconsious` → `subconscious`) plus **7** obvious grammar fixes in the readable entries (e.g. "As the get dangerously close" → "As they get dangerously close", "she smile and states" → "she smiles and states", "the two enemies power over me" → "the two enemies overpower me").
+- Matching is case-insensitive and preserves each field's capitalization, so the normalized lowercase bodies stay lowercase.
+- **Deliberately not changed:** proper nouns, fandom terms, and dream-specific character/person names; the documented machulsky61 normalization artefacts (lowercasing, stripped punctuation/apostrophes, removed digits, and words glued by upstream inline-HTML removal such as `thenew laneincredibly`); and the `notes` / `original_excerpt` provenance fields.
+
+```bash
+python3 scripts/spellcheck_entries.py            # apply in place (idempotent)
+python3 scripts/spellcheck_entries.py --report   # dry run: list every change
+```
+
+The run is recorded in the top-level `spellcheck` block of the JSON. Re-running `merge_machulsky61.py` does not revert these edits.
+
 ## Reproducing the merge
 
 `scripts/merge_machulsky61.py` is **idempotent**: re-running it on an already-merged file produces byte-identical output and never overwrites `original_excerpt`.

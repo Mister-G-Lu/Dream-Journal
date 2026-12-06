@@ -59,6 +59,26 @@ class BuildTest(unittest.TestCase):
             site.build(out)
             self.assertEqual(len(list((out / 'data').iterdir())), 1)
 
+    def test_palette_is_named_and_used(self):
+        css = (site.ROOT / 'web' / 'style.css').read_text()
+        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)  # comments may mention var(--example)
+        defined = set(re.findall(r'^\s*--([a-z0-9-]+):', css, re.M))
+        used = set(re.findall(r'var\(--([a-z0-9-]+)\)', css))
+        self.assertEqual(used - defined, set())  # no use of an undefined token
+        self.assertEqual(defined - used, set())  # no dead tokens
+        rules = css.split('* { box-sizing', 1)[1]
+        self.assertEqual(re.findall(r'#[0-9a-fA-F]{3,8}\b', rules), [])  # rules only use var()
+        for name in ('five-star-gold', 'full-text-green', 'normalized-blue', 'draft-plum',
+                     'search-highlight-yellow', 'link-and-button-purple'):
+            self.assertIn(name, defined)
+
+    def test_built_css_is_the_template(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            self.assertEqual((out / 'style.css').read_text(), (site.ROOT / 'web' / 'style.css').read_text())
+            self.assertEqual((out / 'app.js').read_text(), (site.ROOT / 'web' / 'app.js').read_text())
+
     def test_committed_site_is_current(self):
         self.assertFalse(site.is_stale(), 'run python3 scripts/build_static_site.py and commit docs/')
 

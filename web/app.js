@@ -295,6 +295,21 @@
     state.dream = p.get('dream') || null;
   }
 
+  // After `state` is clamped/resolved during render, make the URL agree with the
+  // state (e.g. a pasted #page=9999 becomes the real last page).
+  function alignHash() {
+    const hash = '#' + stateToParams().toString();
+    if (hash === location.hash) return;
+    if (hash === '#') {
+      if (location.hash) {
+        lastWritten = '#';
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { location.hash = ''; }
+      }
+      return;
+    }
+    syncHash('replace');
+  }
+
   function syncHash(mode) {
     const hash = '#' + stateToParams().toString();
     if (hash === '#' && !location.hash) return;
@@ -312,6 +327,10 @@
   /* ---------------------------- rendering ---------------------------- */
 
   const $ = (sel) => document.querySelector(sel);
+
+  function queryLabel(q) {
+    return q ? `“${q}”` : 'these filters';
+  }
 
   function currentResults() {
     const terms = tokenize(state.q);
@@ -371,7 +390,8 @@
 
     $('#detail').hidden = true;
     $('#listing').hidden = false;
-    $('#query').value = state.q;
+    // Don't clobber a query the user is still typing (input is debounced).
+    if (document.activeElement !== $('#query')) $('#query').value = state.q;
     for (const box of document.querySelectorAll('#filters input[type="checkbox"]')) {
       box.checked = state.only.has(box.name);
     }
@@ -380,9 +400,9 @@
     const summary = $('#summary');
     if (list.length === 0) {
       summary.replaceChildren(document.createTextNode('No dreams match '));
-      summary.append(el('strong', { text: state.q ? `“${state.q}”` : 'these filters' }));
-      summary.append(document.createTextNode('. '));
-      summary.append(el('button', { type: 'button', class: 'link-button', text: 'Clear search and filters', onclick: clearFilters }));
+      summary.append(el('strong', { text: queryLabel(state.q) }));
+      summary.append(document.createTextNode(state.q && state.only.size ? ' with these filters. ' : '. '));
+      summary.append(el('button', { type: 'button', class: 'link-button', text: 'Clear', onclick: clearFilters }));
     } else if (state.q) {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} match “${state.q}”.`;
     } else {
@@ -395,6 +415,7 @@
     pageInfo.textContent = `Page ${fmt.format(state.page)} of ${fmt.format(pages)}`;
     $('#prev').disabled = state.page <= 1;
     $('#next').disabled = state.page >= pages;
+    alignHash();
   }
 
   function openDream(id, mode = 'push') {
@@ -407,12 +428,50 @@
     return el('section', { class: 'dream-section' }, el('h3', { text: title }), ...children);
   }
 
-  function fieldList(rows) {
+  // CSS named colours the five-star tracker actually uses (plus the transparent
+  // trick some sheets play). Unknown names fall back to the dotted-circle swatch.
+  const KNOWN_COLORS = new Set(('aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue ' +
+    'blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue ' +
+    'darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid ' +
+    'darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink ' +
+    'deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold ' +
+    'goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush ' +
+    'lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey ' +
+    'lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime ' +
+    'limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen ' +
+    'mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin ' +
+    'navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise ' +
+    'palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue ' +
+    'saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow ' +
+    'springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen').split(' '));
+
+  // A first-word match lets real values like "Sky blue", "Dark red", "Gold" or
+  // "Red (orange)" show a sensible swatch without maintaining a big mapping.
+  function swatchColor(text) {
+    if (typeof text !== 'string') return null;
+    const words = text.toLowerCase().match(/[a-z]+/g) || [];
+    for (const word of words) if (KNOWN_COLORS.has(word)) return word;
+    return words[0] === 'transparent' ? 'transparent' : null;
+  }
+
+  function colorChips(values) {
+    return el('span', { class: 'swatches' }, values.map((raw) => {
+      const name = String(raw);
+      const color = swatchColor(name);
+      return el('span', null,
+        el('i', color ? { style: `background:${color}` } : { class: 'swatch-unknown' }, null),
+        document.createTextNode(name));
+    }));
+  }
+
+  function fieldList(rows, { chips = [] } = {}) {
     const dl = el('dl', { class: 'fields' });
     for (const [label, value] of rows) {
       if (value === null || value === undefined || value === '' || (Array.isArray(value) && !value.length)) continue;
-      const text = Array.isArray(value) ? value.join(', ') : String(value);
-      dl.append(el('dt', { text: label }), el('dd', { text }));
+      let content;
+      if (chips.includes(label) && Array.isArray(value)) content = colorChips(value);
+      else content = document.createTextNode(Array.isArray(value) ? value.join(', ') : String(value));
+      dl.append(el('dt', { text: label }), el('dd', null, content));
     }
     return dl;
   }
@@ -447,7 +506,7 @@
     ];
     return el('section', { class: 'dream-section starred' },
       el('h3', null, el('span', { class: 'star', text: '★' }), document.createTextNode(' Five-star tracker')),
-      fieldList(rows));
+      fieldList(rows, { chips: ['Colours'] }));
   }
 
   function metadataPanel(m) {
@@ -548,6 +607,12 @@
       article.append(el('p', null, el('a', { href: entry.source_url, rel: 'noopener noreferrer', text: 'Original source ↗' })));
     }
 
+    // A stable, shareable link to this entry (the hash state is the app's URL API).
+    alignHash();
+    const share = el('p', { class: 'share' }, el('span', { class: 'fineprint', text: 'Link to this entry: ' }),
+      el('a', { href: location.href, class: 'share-link', text: location.href }));
+    article.append(share);
+
     article.append(el('p', { class: 'detail-actions' },
       el('button', { type: 'button', class: 'primary', text: '← Back to results', onclick: goBack }),
       el('button', { type: 'button', text: '🎲 Another dream', onclick: () => randomDream() })));
@@ -577,7 +642,7 @@
 
   function randomDream() {
     const { list } = currentResults();
-    const pool = list.length ? list : entries;
+    const pool = (list.length ? list : entries).filter((e) => e.record_id);
     if (!pool.length) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     openDream(pick.record_id);

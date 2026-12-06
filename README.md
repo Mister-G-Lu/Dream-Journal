@@ -8,7 +8,7 @@ The repository ships a prebuilt static search page in **`docs/`**. Pick whicheve
 
 - **Press play: open `docs/index.html` in a browser.** Double-click it or drag it onto a browser window — it works straight from `file://`, with no server, install, or network access. (The dream data is packaged as a script rather than JSON precisely so local files load; if a browser ever refuses, run `python3 -m http.server -d docs 8000` and open <http://localhost:8000>.)
 - **Any static host:** upload the contents of `docs/` (`index.html`, `app.js`, `style.css`, `data/<digest>/entries.js`). No build step runs on the host.
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. **Caveat:** this repository is currently **private**, and GitHub Pages is not available for private repositories on free plans. Keep the local open, or make the repository public first.
+- **GitHub Pages (live):** the repo is public and Pages is configured for *Deploy from a branch → `main` / `/docs`*, so once this pull request is merged to `main` the site is live at <https://mister-g-lu.github.io/Dream-Journal/>. Pages only publishes `main`, never a feature branch, so the URL 404s until this is merged (today's build is still from the pre-viewer `main`). To deploy a different branch or folder, change *Settings → Pages* the same way; `docs/` deliberately contains no build step.
 
 What the page does:
 

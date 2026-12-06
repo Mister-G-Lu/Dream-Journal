@@ -4,13 +4,15 @@ Public Dream Journal backup for [`9spaceking`](http://www.dreamjournal.net/journ
 
 ## Data
 
-- **`data/9spaceking-dreams-indexed.json`** — **974 entries** (dataset version 2):
+- **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 3):
   - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **173 are unchanged**.
   - **41 overlapping records** matched by exact `dream_id` against `machulsky61/Dream-Journal`:
     - **34 truncated/incomplete texts replaced** with the complete-length upstream text. The pre-replacement text and status are preserved on each entry in `original_excerpt`, `original_content_status`, and (when present) `original_excerpt_truncated`.
     - **7 already-complete texts kept as-is** (with original capitalization, punctuation, and digits) because the upstream version contained the same words in normalized form. Where available, upstream author comments and ratings were still added (`209698`, `209718`, `211016`, `211130`, `211272`, `211413`, `211466`).
     - **15 of the 41 overlaps** also gained upstream `additional_author_text`.
   - **760 additional records** appended (sorted by `dream_id` ascending), covering the rest of the **801 `9spaceking` dreams** (`dream_id` 197621–213404) found in upstream `Data/limp1.pickle` (678 rows) and `Data/limp2.pickle` (123 rows). Upstream `Data/limp3.pickle`–`Data/limp13.pickle` contain no `9spaceking` rows.
+  - **59 records labelled `rating: "5/5"`** from the author's `Five star dream's` spreadsheet, each with a `five_star_spreadsheet` provenance block.
+  - **54 draft entries** (content_status `spreadsheet_events_draft`) added from that spreadsheet for the five-star dreams that have no surviving text in this dataset — see [Five-star spreadsheet](#five-star-spreadsheet-dataset-version-3). The 54 drafts and the 59 labels together cover **all 113 five-star dreams** the author tracks.
 
 ## Upstream source and provenance
 
@@ -64,6 +66,40 @@ python3 scripts/fix_normalization.py --report   # dry run: list every change
 ```
 
 The run is recorded in the top-level `normalization_fixes` block of the JSON. Re-running `merge_machulsky61.py` does not revert these edits.
+
+## Five-star spreadsheet (dataset version 3)
+
+`scripts/label_five_star_dreams.py` reconciles the dataset with the author's own tracker, the Google Sheet [`Five star dream's`](https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit) (`1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc`). All four worksheets were used:
+
+- **`Events`** — the canonical 5/5 list: 104 dream rows (`R002`–`R114`) with up to eight event beats and a lucidity flag, split into year sections (2013/2014, 2015–2021).
+- **`colors, feels, labels`** — dominant colours, genre, mood, emotions, size of dream, notable feature, powerful moment, "want to redo", inspiration, dream sign, difference from the previous dream, and free-text notes for each dream.
+- **`Overall, Theory`** — star distribution, a one-line plot summary for the top ten dreams (`O2:O12`), rating-trend charts (`A33:H47`), the `Grouping of 5/5 Dreams` buckets (`A49:F63`), monthly dream/LD counts, and the reoccurring-character index. (`A23:I30`, "Theoretical Dreams vs Events", is an explicit wish-list of dreams the author has **not** had; it is excluded.)
+- **`calendar`** — every 5/5 dream placed in its month, plus `Best of year` / `Runner-up` for 2015–2022. It also lists eight post-April-2021 five-star dreams (`True Sight`, `D& D`, `Wuxia World`, `Under the Sea`, `Mischevious Hero`, `Over the rainbow`, `School of Lewd`, `Futurama`) that the `Events` sheet never reached.
+
+### 59 existing records labelled `5/5`
+
+Each matched record gains `rating: "5/5"` and a `five_star_spreadsheet` block (label, inferred title, `events_row`, `colors_feels_labels_row`, year section, calendar slot, lucid flag, events listed, and the evidence used to match it). No dream text is altered.
+
+- **52 matched from `Events`**: 47 `machulsky61` full-text entries (`dream_id_197694`–`211120`) plus 5 January–April 2021 Wayback entries (`dream_id_228202`–`228987`, `Events` rows `R110`–`R114`).
+- **7 matched from `calendar` only** (May 2021 – July 2022, `dream_id_229499`–`233303`): these dataset records are title/date metadata rows, so their `content` is `null`; the spreadsheet block carries what is known about them.
+- The 10 upstream `machulsky61` records whose `dreamjournal_metadata.rating` was already `5` but that never appear as spreadsheet rows are deliberately **not** re-labelled — the spreadsheet is the source of truth here.
+
+### 54 draft entries for the spreadsheet-only dreams
+
+Aug 2017 – Jan 2021 and Sep 2022 fall outside the dataset's coverage window (the `machulsky61` scrape stops around June 2017, Wayback dream-list chunks 2–27 were never transcribed, and the last snapshot is 2022-07-11), so 54 five-star dreams exist **only** in the spreadsheet. As the journal owner asked, those are now part of the dataset as clearly-marked drafts:
+
+- `record_id` is stable (`spreadsheet_5star_<year>_<slug>`), so re-running the script updates rather than duplicates them; they are appended after the existing records in date order.
+- `content_status` is `spreadsheet_events_draft` and `content_provenance.original_dream_text_recovered` is `false` — these entries must never be mistaken for the author's prose.
+- `content` is a short reconstruction built **only** from spreadsheet data: the numbered `Events` outline, the colour/feel notes, the `Overall, Theory` one-line summary and rating trend, cell comments (e.g. ACTION! ROMANCE!'s "step class", E N I G M A's "charisma"/"ice ice"/"true synth" easter eggs, Violin fantasy's "Inside a car"), and the calendar placement. Beats are therefore named by category ("Fight", "Music", "Kiss") instead of being described.
+- `five_star_spreadsheet` keeps every raw field (`events_listed`, `events_count`, colours, genre, mood, emotions, `size_of_dream`, `notable_feature`, `powerful_moment`, `want_to_redo`, `inspiration`, `dream_sign`, `sheet_notes`, `rating_trend`, `spreadsheet_comments`, grouping, calendar slot) plus `why_no_dataset_match`.
+
+Coverage: 5 drafts from 2017, 16 from 2018, 9 from 2019, 22 from 2020, 1 from 2021 (`Sentinel's Abyss`) and 1 from 2022 (`Futurama`, calendar-only). Together with the 59 labels that is **113 five-star dreams**; the `Overall, Theory` distribution still reads 78 five-star dreams "correct as of 5/25/2020", i.e. before the rest of 2020 and 2021–2022 were added.
+
+```bash
+python3 scripts/label_five_star_dreams.py            # apply in place (idempotent)
+```
+
+The run is recorded in `sources.five_star_dreams_spreadsheet` (counts, the draft index, the draft policy, and the per-dream reasons they had no dataset match) and a `spreadsheet_events_draft` caveat is appended to `limitations`. `scripts/spellcheck_entries.py` and `scripts/fix_normalization.py` are no-ops on these drafts, so the three scripts can be run in any order.
 
 ## Reproducing the merge
 

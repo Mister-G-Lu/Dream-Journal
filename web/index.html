@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dream Journal Search</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main><header><p class="eyebrow">9SPACEKING'S JOURNAL</p><h1>Dream Journal</h1><p>Search the public backup, one page at a time.</p></header>
+<form id="search"><label for="query">Search dreams</label><div class="searchbox"><input id="query" type="search" placeholder="Title, words, date, or dream ID" autocomplete="off"><button>Search</button></div><p class="hint">Search is case-insensitive. Separate words to match them all.</p></form>
+<section id="listing" aria-label="Search results"><p id="summary" role="status">Loading dreams…</p><div id="results"></div><nav aria-label="Result pages"><button id="prev" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></nav></section>
+<section id="detail" hidden><button id="back" type="button">← Back to results</button><article id="dream"></article></section>
+<footer>Some entries are incomplete or normalized, and many have no title or date. See the repository README for provenance and limitations.</footer></main></body></html>

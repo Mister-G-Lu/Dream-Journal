@@ -49,3 +49,15 @@ Other options:
 - `--pickle-dir /path/to/dir` — read local `limp1.pickle` / `limp2.pickle` (hashes still verified).
 - `--rows-json /path/to/rows.json` — merge from pre-extracted upstream rows using only the Python standard library.
 - `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
+
+## Search on desktop or mobile
+
+Run the lightweight search app with Python 3 (no dependencies):
+
+```bash
+python3 scripts/search_server.py
+```
+
+Open <http://127.0.0.1:8000> on that computer. To use it from a phone on the same trusted network, run `python3 scripts/search_server.py --host 0.0.0.0` and open `http://<computer-local-IP>:8000` on the phone. The server has no authentication or encryption, so only expose it on a trusted network. Stop it with Ctrl+C. `--port` changes the port and `--dataset` selects another compatible JSON file.
+
+Search matches all space-separated terms, case-insensitively, as substrings across IDs, titles, dates, dream text, author comments, and Dream Journal metadata. Empty search browses all entries in source order. Only 20 summaries and the selected full entry are sent to the browser at a time; the original JSON stays on the server. The server loads the dataset on startup, so restart it after updating the JSON. Untitled, undated, excerpted, and normalized entries retain the limitations described above.

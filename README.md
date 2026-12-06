@@ -49,6 +49,22 @@ python3 scripts/spellcheck_entries.py --report   # dry run: list every change
 
 The run is recorded in the top-level `spellcheck` block of the JSON. Re-running `merge_machulsky61.py` does not revert these edits.
 
+## Normalization repairs (glued words and missing apostrophes)
+
+`scripts/fix_normalization.py` reverses the two mechanical artefacts left by the upstream machulsky61 normalization (lowercasing, stripping all punctuation, and deleting digits) in the normalized dream text (`content` and `additional_author_text` of `machulsky61_full_text_normalized` records):
+
+- **625 entries** changed: **1,926** glued-word splits (e.g. `thati` → `that i`, `thenew` → `the new`, `outthe` → `out the`, `itwith` → `it with`, `dreamand` → `dream and`) plus **1,325** restored apostrophes in contractions and possessives (e.g. `it s` → `it's`, `don t` → `don't`, `i m` → `i'm`, `sister s` → `sister's`).
+- Glue fixes are applied before contraction fixes, so combined cases resolve correctly (e.g. `voicedon t` → `voice don't`, `thati ll` → `that I'll`, `mei m` → `me I'm`).
+- The glue map is curated and lexicon-checked (wordninja + symspellpy + pyspellchecker + wordfreq); matching is case-insensitive and the normalized lowercase bodies stay lowercase.
+- **Deliberately not changed:** proper names and fandom/dream-specific names (e.g. Selcarim, McGonnell, Shiom, noteFlight, SpaceKing, Diora, Lumy, Mairita, Tatjiana, Meleoron); the reversed-passage tokens in `dream_id_203803`; HTML-entity leftovers (`quot`, `mdash`, `hellip`) and non-apostrophe punctuation artefacts (`t shirt`, `m s`, `p m`); ambiguous fragments (music notes `g s` / `c s` / `d d`, test answers `c s`, `a s`, `the s`, `an s`, `rank s`, `sharp s`, `ap s`); misspellings and real words absent from the lexicon (e.g. `nighmare`, `expain`, `undetailed`, `frustratedly`, `ponykind`); and `notes` / `original_excerpt` / `title` / all non-normalized records.
+
+```bash
+python3 scripts/fix_normalization.py            # apply in place (idempotent)
+python3 scripts/fix_normalization.py --report   # dry run: list every change
+```
+
+The run is recorded in the top-level `normalization_fixes` block of the JSON. Re-running `merge_machulsky61.py` does not revert these edits.
+
 ## Reproducing the merge
 
 `scripts/merge_machulsky61.py` is **idempotent**: re-running it on an already-merged file produces byte-identical output and never overwrites `original_excerpt`.

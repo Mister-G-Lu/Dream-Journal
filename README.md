@@ -32,10 +32,59 @@ The build emits `docs/` from `web/`: it inlines a reader-facing subset of each e
 
 Tests: `python3 -m unittest discover -s tests` covers the build and payload invariants. `tests/static_site_smoke.mjs` drives the real page under jsdom (search, filters, sorting, deep links, drafts, XSS) when jsdom is available: `JSDOM_PATH=/path/to/jsdom node tests/static_site_smoke.mjs`.
 
+### Responsive design and accessibility
+
+The viewer keeps its dependency-free static architecture and follows
+[WCAG 2.2 guidance](https://www.w3.org/WAI/WCAG22/quickref/) for keyboard access,
+reflow and focus. In particular, see
+[Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html),
+[Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html), and
+[Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+
+- Layouts wrap down to 320 CSS pixels; controls and entry links have at least
+  44px touch height. Search/select text stays at 16px to avoid iOS input auto-zoom
+  at default text sizing. Users can still zoom the page normally.
+- A keyboard skip link, visible focus indicators, real entry links (including
+  open-in-new-tab), focused entry headings, and restored result-link focus make
+  traversal easier. Previous/Next labels work regardless of sort order.
+- Only the short results summary is announced as a live status, not the entire
+  list. Search instructions describe phrase matching and relevance sorting;
+  active searches/filters have a clear action.
+- Both scripts defer in document order, letting HTML/CSS render before the
+  dataset executes. No external fonts, runtime libraries or network APIs are
+  required. The dataset remains one cacheable payload for offline/file viewing.
+- `--check` verifies every generated file, not just the dataset hash.
+
+Optional real-browser regression checks (requires Node and Chromium):
+
+```bash
+npm install --no-save --package-lock=false jsdom playwright @axe-core/playwright
+npx playwright install chromium
+node tests/static_site_smoke.mjs
+# In another terminal: python3 -m http.server --bind 0.0.0.0 -d docs 8000
+node tests/static_site_browser.mjs
+node tests/static_site_flows.mjs
+```
+
+The browser suite covers 320/375/768/1280px layouts in light/dark mode, 44px
+control heights, keyboard skip navigation, browser history, focus restoration,
+long searches, enlarged text, draft metadata, missing entries and `file://`.
+It also runs axe WCAG A/AA checks on representative list/detail views.
+The separate flow suite covers rapid typing/filter changes, entry-to-list
+transitions, actual mobile scroll position, back/forward/reload, focused-input
+history navigation, independent entry tabs, empty-result recovery, invalid
+bookmarks, IME composition, data-load failure, and nonrepeating random entries.
+Search/filter/sort actions exit the reading view, and opening a dream scrolls
+directly to its heading rather than hiding it below the mobile search form.
+`SITE_URL`, `CHROMIUM_PATH`, `PLAYWRIGHT_PATH`, and `AXE_PATH` can override the
+server URL, browser executable or tooling locations. Automated checks are not a
+full WCAG audit; real-device Safari/Firefox and assistive-technology testing
+remain useful before release.
+
 ## Data
 
 - **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 3):
-  - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **173 are unchanged**.
+  - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **172 have no dream-text replacement or addition**; **AQUARIUS** now has a recovered excerpt (see below).
   - **41 overlapping records** matched by exact `dream_id` against `machulsky61/Dream-Journal`:
     - **34 truncated/incomplete texts replaced** with the complete-length upstream text. The pre-replacement text and status are preserved on each entry in `original_excerpt`, `original_content_status`, and (when present) `original_excerpt_truncated`.
     - **7 already-complete texts kept as-is** (with original capitalization, punctuation, and digits) because the upstream version contained the same words in normalized form. Where available, upstream author comments and ratings were still added (`209698`, `209718`, `211016`, `211130`, `211272`, `211413`, `211466`).
@@ -43,6 +92,19 @@ Tests: `python3 -m unittest discover -s tests` covers the build and payload inva
   - **760 additional records** appended (sorted by `dream_id` ascending), covering the rest of the **801 `9spaceking` dreams** (`dream_id` 197621–213404) found in upstream `Data/limp1.pickle` (678 rows) and `Data/limp2.pickle` (123 rows). Upstream `Data/limp3.pickle`–`Data/limp13.pickle` contain no `9spaceking` rows.
   - **59 records labelled `rating: "5/5"`** from the author's `Five star dream's` spreadsheet, each with a `five_star_spreadsheet` provenance block.
   - **54 draft entries** (content_status `spreadsheet_events_draft`) added from that spreadsheet for the five-star dreams that have no surviving text in this dataset — see [Five-star spreadsheet](#five-star-spreadsheet-dataset-version-3). The 54 drafts and the 59 labels together cover **all 113 five-star dreams** the author tracks.
+
+### Recovered AQUARIUS excerpt
+
+On **2026-12-06**, the user supplied a partial recovered passage for
+**AQUARIUS** (`dream_id_228521`, **2021-02-18**). It is preserved verbatim,
+including the leading ellipsis, paragraph break and piano notes `(F# E D)`.
+The record was previously metadata-only; it now uses
+`content_status: "user_supplied_excerpt"` and is displayed as **Recovered excerpt**,
+not full text or a spreadsheet reconstruction. Its archived title/date/URL,
+5/5 rating and spreadsheet annotations remain unchanged. `content_provenance`
+records the contribution date, partial status and earlier null content.
+No recovery URL was supplied, and the original dream page was not independently
+retrieved. The dataset still has **1,028 entries**, now **881 with dream text**.
 
 ## Upstream source and provenance
 

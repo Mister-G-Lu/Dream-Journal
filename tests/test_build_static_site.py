@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import sys
@@ -26,6 +27,28 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn('machulsky61_source', entry)  # heavy provenance stays in the dataset
         self.assertLess(len(script.encode()), 2_000_000)
 
+    def test_aquarius_recovered_excerpt_is_preserved_in_payload(self):
+        dataset = json.loads(site.DATASET.read_text())
+        entry = next(e for e in dataset['entries'] if e['record_id'] == 'dream_id_228521')
+        self.assertEqual(entry['title'], 'AQUARIUS')
+        self.assertEqual(entry['date'], '2021-02-18')
+        self.assertEqual(entry['rating'], '5/5')
+        self.assertEqual(entry['content_status'], 'user_supplied_excerpt')
+        self.assertTrue(entry['excerpt_truncated'])
+        self.assertEqual(entry['content_provenance']['previous_content_status'], 'metadata_only')
+        self.assertEqual(entry['content_provenance']['completeness'], 'partial')
+        self.assertEqual(entry['content_provenance']['supplied_at'], '2026-12-06')
+        # Lock the exact contributed wording, punctuation and paragraph break.
+        self.assertEqual(hashlib.sha256(entry['content'].encode()).hexdigest(),
+                         '9e2e4f198061d9bcecbc3784d18360c4711bd15a4400bcfc9863b2f603a5a8f9')
+        self.assertIn('(F# E D)', entry['content'])
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
+        self.assertEqual(built['content'], entry['content'])
+        self.assertEqual(built['content_provenance'], entry['content_provenance'])
+        self.assertEqual(info['stats']['with_text'], 881)
+
     def test_records_without_ids_get_stable_ids(self):
         _, _ = site.build_payload()
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,6 +73,33 @@ class BuildTest(unittest.TestCase):
             (out / 'data' / info['digest'] / 'entries.js').unlink()
             self.assertTrue(site.is_stale(out))
             self.assertEqual(site.main(['--output', str(out), '--check']), 1)
+
+    def test_check_detects_any_changed_or_missing_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            for name in ('index.html', 'style.css', 'app.js', '.nojekyll'):
+                with self.subTest(asset=name):
+                    site.build(out)
+                    asset = out / name
+                    asset.write_text(asset.read_text() + '\nmodified')
+                    self.assertTrue(site.is_stale(out))
+                    asset.unlink()
+                    self.assertTrue(site.is_stale(out))
+            site.build(out)
+            payload = next((out / 'data').glob('*/entries.js'))
+            payload.write_text('broken payload')
+            self.assertTrue(site.is_stale(out))
+
+    def test_payload_defers_without_losing_execution_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            html = (out / 'index.html').read_text()
+            scripts = re.findall(r'<script src="([^"]+)"([^>]*)>', html)
+            self.assertEqual(len(scripts), 2)
+            self.assertTrue(scripts[0][0].startswith('data/'))
+            self.assertTrue(scripts[1][0].startswith('app.js'))
+            self.assertTrue(all('defer' in attrs and 'async' not in attrs for _, attrs in scripts))
 
     def test_rebuild_drops_old_digests(self):
         with tempfile.TemporaryDirectory() as tmp:

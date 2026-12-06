@@ -6,12 +6,13 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=88a89543">
-<script src="data/2291fd71e07a/entries.js"></script>
-<script src="app.js?v=88a89543" defer></script>
+<link rel="stylesheet" href="style.css?v=7353056f">
+<script src="data/d904e9d2d623/entries.js" defer></script>
+<script src="app.js?v=7353056f" defer></script>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
   <header>
     <p class="eyebrow">9SPACEKING'S DREAM JOURNAL</p>
     <h1>Dreams</h1>
@@ -22,10 +23,10 @@
   <form id="search" role="search">
     <label for="query">Search dreams</label>
     <div class="searchbox">
-      <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search">
+      <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search" maxlength="200" aria-describedby="search-hint sort-hint">
       <button type="submit">Search</button>
     </div>
-    <p class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, and the 5/5 tracker.</p>
+    <p id="search-hint" class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, and the 5/5 tracker.</p>
     <div class="filters" id="filters">
       <fieldset class="chips">
         <legend>Only</legend>
@@ -42,15 +43,18 @@
         </select>
       </label>
     </div>
+    <p id="sort-hint" class="hint">Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
+    <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
 
-  <section id="listing" aria-label="Search results" aria-live="polite">
-    <p id="summary" role="status">Loading dreams…</p>
+  <section id="listing" aria-labelledby="results-heading">
+    <h2 id="results-heading" class="visually-hidden">Search results</h2>
+    <p id="summary" role="status" aria-atomic="true" tabindex="-1">Loading dreams…</p>
     <ol id="results" class="results"></ol>
     <nav class="pager" aria-label="Result pages">
-      <button id="prev" type="button" disabled>← Newer page</button>
+      <button id="prev" type="button" disabled>← Previous</button>
       <span id="page" class="page"></span>
-      <button id="next" type="button" disabled>Older page →</button>
+      <button id="next" type="button" disabled>Next →</button>
     </nav>
   </section>
 
@@ -61,9 +65,9 @@
 
   <footer>
     <p>Compiled from search-engine snippets, Internet Archive captures, <a href="https://github.com/machulsky61/Dream-Journal" rel="noopener noreferrer">machulsky61/Dream-Journal</a>, and the author's public <a href="https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit" rel="noopener noreferrer">"Five star dream's" spreadsheet</a>. This is a partial, sometimes normalized backup, not the live site.</p>
-    <p class="fineprint" id="provenance"></p>
+    <div class="fineprint" id="provenance"></div>
   </footer>
 </main>
-<noscript><p class="noscript">This page needs JavaScript to search the journal. The raw data lives in <code>data/9spaceking-dreams-indexed.json</code>.</p></noscript>
+<noscript><p class="noscript">This page needs JavaScript to search the journal. You can also <a href="https://github.com/Mister-G-Lu/Dream-Journal/blob/main/data/9spaceking-dreams-indexed.json">read the journal dataset on GitHub</a>.</p></noscript>
 </body>
 </html>

@@ -4,14 +4,14 @@
   "account_username": "9spaceking",
   "profile_url": "http://www.dreamjournal.net/journal/user/9spaceking",
   "retrieved_at": "2026-10-29",
-  "retrieval_method": "Search-engine index snippets, Internet Archive captures, and machulsky61/Dream-Journal public scrape DataFrames (Data/limp1.pickle and Data/limp2.pickle)",
-  "scope": "Version 3 adds 113 five-star annotations from the author's public Google Sheets tracker \"Five star dream's\": 59 existing records labelled 5/5 with structured spreadsheet provenance, plus 54 draft entries (content_status='spreadsheet_events_draft') rebuilt from the tracker's event outlines for the 5/5 dreams that have no surviving dream text in this dataset.",
+  "retrieval_method": "Search-engine index snippets, Internet Archive captures, and machulsky61/Dream-Journal public scrape DataFrames (Data/limp1.pickle and Data/limp2.pickle); user-supplied recovered excerpts (documented per entry)",
+  "scope": "Version 3 adds 113 five-star annotations from the author's public Google Sheets tracker \"Five star dream's\": 59 existing records labelled 5/5 with structured spreadsheet provenance, plus 54 draft entries (content_status='spreadsheet_events_draft') rebuilt from the tracker's event outlines for the 5/5 dreams that have no surviving dream text in this dataset. On 2026-12-06, a user-supplied recovered excerpt was added to the previously metadata-only AQUARIUS record (dream_id_228521); it remains partial, not a full-text recovery.",
   "limitations": [
     "Direct page fetches of dreamjournal.net failed in this environment, so page content below was transcribed from indexed result snippets.",
     "Some records are full-text as represented in the snippet; others are title-only or excerpts. Each record has a content_status field.",
     "Search snippets may omit, truncate, normalize, or stale-cache text and dates. A null date means no reliable full date was exposed.",
     "The site homepage and profile archive snippets gave inconsistent dates or archive counters in places; conflicting observations are retained rather than silently reconciled.",
-    "This file includes only publicly indexed material. No login, private endpoint, or access-control bypass was used.",
+    "This file includes publicly indexed material and user-supplied recovered excerpts documented per entry. No login, private endpoint, or access-control bypass was used.",
     "The Internet Archive preserved public profile/list pages, but tested individual dream-page URLs were not captured; archive excerpts therefore remain incomplete.",
     "An archived 2022 full-dream-list snapshot is available in 28 text chunks. This backup transcribes chunks 0 and 1 (146 metadata rows); the remaining 26 chunks are not transcribed.",
     "An archived May 2023 profile snapshot displayed pagination up to page 201. This suggests a much larger journal than the search engine index exposes, but does not establish an exact entry count.",
@@ -4108,9 +4108,9 @@
       "date_text": "2021-02-18",
       "date_confidence": "date shown in archived full-dream-list table",
       "source_url": "http://dreamjournal.net/journal/228521/9spaceking/AQUARIUS",
-      "source_type": "metadata-only row from Internet Archive full dream list",
-      "content_status": "metadata_only",
-      "content": null,
+      "source_type": "Internet Archive full dream list metadata; user-supplied recovered dream excerpt",
+      "content_status": "user_supplied_excerpt",
+      "content": "...As I clasp his hands together, the yellow magic energy gathers and shoots outwards. The temple gathers itself and reforms into a red fish.\n\nI falsely recall having dreamt this before, and think that if even one is incredible, then many together would be simply astounding. Various fish arrive in separate bubbles, forming a circle around me. Indeed, as I gather more and more fish together, I manage to signal all the friends of the temple. The fish all swim through space as the music gathers towards an incredible sight of red and gold, with blackness of the empty space and stars twinkling in the background. The torrent of waves gather together and rush with an overwhelming amount of incredibility and awesomeness. As the music rises to a climax, I hold the scene like an orchestral conductor, with one fish jumping particularly high. It represents the pinnacle of mankind and the power of progress. I then continue to direct as the fishes now swim away from my point of view, three light notes on piano (F# E D) that drop down and mirror the rise of music. Overall, the dream is astounding and unbelievably solid.",
       "comment_count": 0,
       "archive_profile_url": "https://web.archive.org/web/20220714040904id_/http://dreamjournal.net/journal/dreamlist.cfm?username=9spaceking",
       "source_observed_at": "2026-10-29",
@@ -4132,6 +4132,18 @@
           "Power"
         ],
         "match_evidence": "Exact title and date match: 'AQUARIUS' (2021-02-18), corresponding to Events R112, Overall, Theory E58, and calendar 2021 Best of year."
+      },
+      "excerpt_truncated": true,
+      "notes": "Recovered excerpt supplied by the user on 2026-12-06, preserved verbatim including the leading ellipsis and paragraph break. This is partial dream text, not the complete entry. The title, date, original URL and comment count come from the archived full-dream-list row; the 5/5 rating and tracker annotations are unchanged.",
+      "content_provenance": {
+        "method": "user-supplied recovered excerpt, transcribed verbatim from the conversation",
+        "supplied_at": "2026-12-06",
+        "original_dream_text_recovered": true,
+        "completeness": "partial",
+        "starts_mid_entry": true,
+        "previous_content_status": "metadata_only",
+        "previous_content": null,
+        "note": "The user supplied this as a snippet of AQUARIUS. No additional recovery URL was supplied; the complete original dream page was not independently retrieved."
       }
     },
     {

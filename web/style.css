@@ -1,0 +1,408 @@
+/* Dream Journal search page.
+ *
+ * Colour tokens are named after what they are — NOT brand/generic words like
+ * "accent" or "good", which force every future edit to decode a hex value.
+ * The value side uses CSS named colours wherever one truly matches, so
+ * "yellow" really is a yellow, "maroon" is the 5/5 ink, etc. (The
+ * hue-specific tints like wheat / papayawhip / honeydew are also CSS named
+ * colours.) Everything else is a plain hex on a comment line saying what it
+ * looks like, so both humans and devs can tell what a token means without a
+ * colour picker.
+ *
+ * To restyle: edit only this :root block (light) and the dark block below it.
+ * Every rule below uses var(--name); none paints a bare hex.
+ */
+:root {
+  /* Page + text */
+  --page-background: #f6f4ef;      /* warm off-white, "paper" */
+  --card-background: #fffdf9;      /* near-white cream */
+  --body-text: #262338;            /* near-black plum */
+  --secondary-text: #67627a;       /* muted grey-violet */
+  --tertiary-text: #6f6a7d;        /* grey-violet for fine print; 4.7:1 on the page */
+  --border-line: #e5e0d6;          /* warm light grey */
+
+  /* Interaction */
+  --link-and-button-purple: #5a4794;   /* deep violet: buttons, links, focus */
+  --text-on-purple: #fffdf9;           /* near-white on the violet button */
+  --purple-wash: #ece7f7;              /* pale lilac wash for selected chips */
+
+  /* Five-star tracker */
+  --five-star-gold: #83590b;       /* dark mustard-gold; 5.5:1 on the cream panel */
+  --five-star-cream: #fdf1d3;      /* pale gold panel behind the tracker */
+
+  /* Content-status badges: one ink, one (named) tint per status */
+  --full-text-green: #1f6b4a;      /* deep green ink */
+  --full-text-honeydew: honeydew;  /* pale mint tint */
+  --partial-text-ochre: #7a5a12;   /* brown-gold ink */
+  --partial-text-wheat: wheat;     /* pale sand tint */
+  --normalized-blue: #2f5f86;      /* slate blue ink */
+  --normalized-aliceblue: aliceblue; /* pale blue tint */
+  --missing-text-sienna: #7c4a1d;  /* burnt sienna ink */
+  --missing-papayawhip: papayawhip; /* pale peach tint */
+  --draft-plum: #88345e;           /* plum ink */
+  --draft-pinkwash: #f9e4ee;       /* pale pink tint */
+
+  --search-highlight-yellow: #f7e7a8; /* soft highlighter yellow behind matches */
+  --corner-radius: 14px;
+  --card-shadow: 0 1px 2px rgba(38, 35, 56, .06), 0 6px 24px rgba(38, 35, 56, .05);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-background: #16141f;        /* deep ink-violet */
+    --card-background: #1f1c2b;        /* slightly lifted panel */
+    --body-text: #ece9f4;              /* near-white lavender */
+    --secondary-text: #b3aec4;         /* light grey-violet */
+    --tertiary-text: #8e89a0;          /* mid grey-violet */
+    --border-line: #322e43;            /* dark violet line */
+
+    --link-and-button-purple: #b7a4ef; /* light lilac: links/buttons in dark mode */
+    --text-on-purple: #1b1726;         /* dark ink on the lilac button */
+    --purple-wash: #2c2740;            /* deep violet wash */
+
+    --five-star-gold: #f3c765;         /* bright gold */
+    --five-star-cream: #3a2f16;        /* dark gold-brown panel */
+
+    --full-text-green: #8fe0b4;        /* mint green */
+    --full-text-honeydew: #17352a;     /* dark evergreen tint */
+    --partial-text-ochre: #eed07c;     /* sand gold */
+    --partial-text-wheat: #37301a;     /* dark sand tint */
+    --normalized-blue: #9cc8ea;        /* sky blue */
+    --normalized-aliceblue: #1a2c3c;   /* dark slate blue tint */
+    --missing-text-sienna: #f0b483;    /* apricot */
+    --missing-papayawhip: #3a2a1c;     /* dark cocoa tint */
+    --draft-plum: #f2a7c6;             /* rose pink */
+    --draft-pinkwash: #3a2030;         /* dark rose tint */
+
+    --search-highlight-yellow: #5a4a1c; /* dark amber highlight */
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 24px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  color: var(--body-text);
+  font: 16px/1.58 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+a { color: var(--link-and-button-purple); }
+a:hover { text-decoration-thickness: 2px; }
+
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: .2rem 0 .6rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--link-and-button-purple);
+}
+
+.lede { margin: 0 0 1rem; color: var(--secondary-text); max-width: 62ch; }
+
+.stats {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+.stats li {
+  background: var(--card-background);
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  padding: .18rem .7rem;
+  font-size: .82rem;
+  color: var(--secondary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#search {
+  background: var(--card-background);
+  border: 1px solid var(--border-line);
+  border-radius: var(--corner-radius);
+  box-shadow: var(--card-shadow);
+  padding: 1.1rem 1.15rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+label[for="query"] { display: block; font-weight: 700; margin-bottom: .45rem; }
+
+.searchbox { display: flex; gap: .55rem; }
+
+input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  color: var(--body-text);
+  background: var(--page-background);
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  padding: .72rem .85rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="search"]::placeholder { color: var(--tertiary-text); }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-on-purple);
+  background: var(--link-and-button-purple);
+  border: 0;
+  border-radius: 10px;
+  padding: .65rem 1.05rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--link-and-button-purple); }
+
+:focus-visible {
+  outline: 3px solid var(--link-and-button-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hint { margin: .55rem 0 0; color: var(--secondary-text); font-size: .86rem; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--border-line);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.chips legend {
+  float: left;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tertiary-text);
+  margin-right: .5rem;
+  padding: .32rem 0;
+}
+.chip { position: relative; display: inline-flex; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span {
+  display: inline-block;
+  border: 1px solid var(--border-line);
+  background: var(--page-background);
+  color: var(--secondary-text);
+  border-radius: 999px;
+  padding: .26rem .72rem;
+  font-size: .84rem;
+  font-weight: 600;
+  user-select: none;
+}
+.chip:hover span { border-color: var(--link-and-button-purple); }
+.chip input:checked + span { background: var(--purple-wash); border-color: var(--link-and-button-purple); color: var(--body-text); }
+.chip input:focus-visible + span { outline: 3px solid var(--link-and-button-purple); outline-offset: 2px; }
+
+.sort { display: flex; align-items: center; gap: .45rem; font-size: .86rem; color: var(--secondary-text); font-weight: 600; }
+select {
+  font: inherit;
+  font-size: .86rem;
+  color: var(--body-text);
+  background: var(--page-background);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  padding: .3rem .5rem;
+}
+
+#summary { margin: 0 0 .9rem; color: var(--secondary-text); }
+#summary strong { color: var(--body-text); }
+#summary .link-button { margin-left: .2rem; }
+
+.results { list-style: none; margin: 0; padding: 0; }
+
+.card {
+  background: var(--card-background);
+  border: 1px solid var(--border-line);
+  border-radius: var(--corner-radius);
+  box-shadow: var(--card-shadow);
+  padding: 1rem 1.1rem;
+  margin-bottom: .7rem;
+}
+
+.card-heading { margin: 0; font-size: 1.06rem; line-height: 1.35; }
+
+button.dream-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--body-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  border-radius: 4px;
+}
+button.dream-link:hover { color: var(--link-and-button-purple); text-decoration: underline; text-underline-offset: 3px; }
+
+.card-meta, .detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .5rem;
+  margin: .4rem 0 .45rem;
+  font-size: .82rem;
+  color: var(--secondary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot { width: 3px; height: 3px; border-radius: 50%; background: var(--tertiary-text); }
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: .08rem .55rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  border: 1px solid transparent;
+  cursor: help;
+}
+.badge-star { color: var(--five-star-gold); background: var(--five-star-cream); border-color: var(--five-star-gold); }
+.badge-good { color: var(--full-text-green); background: var(--full-text-honeydew); }
+.badge-partial { color: var(--partial-text-ochre); background: var(--partial-text-wheat); }
+.badge-normalized { color: var(--normalized-blue); background: var(--normalized-aliceblue); }
+.badge-missing { color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
+.badge-draft { color: var(--draft-plum); background: var(--draft-pinkwash); }
+
+.excerpt { margin: 0; color: var(--secondary-text); font-size: .93rem; }
+.muted { color: var(--tertiary-text); font-style: italic; }
+
+mark { background: var(--search-highlight-yellow); color: inherit; border-radius: 3px; padding: 0 .1em; }
+
+.pager { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.2rem 0 0; }
+.page { font-size: .86rem; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
+
+.crumbs { margin: 0 0 .8rem; }
+
+button.link-button {
+  background: none;
+  color: var(--link-and-button-purple);
+  padding: .1rem 0;
+  border: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dream {
+  background: var(--card-background);
+  border: 1px solid var(--border-line);
+  border-radius: var(--corner-radius);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+.dream h2 { margin: 0 0 .3rem; font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.18; letter-spacing: -.01em; }
+.dream h2:focus { outline: none; }
+
+.body { white-space: pre-wrap; margin: .4rem 0 1rem; font-size: 1.02rem; }
+.dream > .body { margin-top: .6rem; }
+
+.dream-section { border-top: 1px solid var(--border-line); margin-top: 1.2rem; padding-top: 1rem; }
+.dream-section h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.dream-section.starred { background: var(--five-star-cream); border: 1px solid var(--five-star-gold); border-radius: 10px; padding: .9rem 1rem; margin-top: 1.3rem; }
+.dream-section.starred h3 { color: var(--five-star-gold); }
+.star { font-size: 1.05em; }
+
+.notice {
+  border-left: 4px solid var(--normalized-blue);
+  background: var(--normalized-aliceblue);
+  border-radius: 0 8px 8px 0;
+  padding: .6rem .8rem;
+  font-size: .9rem;
+  margin: .6rem 0 .9rem;
+}
+.notice-missing { border-color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
+.notice-draft { border-color: var(--draft-plum); background: var(--draft-pinkwash); }
+
+/* Colour swatches shown in the five-star tracker ("Blue", "Gold", ...). */
+.swatches { display: inline-flex; flex-wrap: wrap; gap: .3rem; vertical-align: middle; }
+.swatches > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  padding: .05rem .5rem .05rem .2rem;
+  font-size: .86rem;
+  background: var(--card-background);
+}
+.swatches i {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .18);
+}
+.swatches .swatch-unknown {
+  border-style: dotted;
+  border-color: var(--tertiary-text);
+  background: transparent;
+}
+
+.fields { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: 0; font-size: .92rem; }
+.fields dt { color: var(--tertiary-text); font-weight: 600; }
+.fields dd { margin: 0; }
+
+.fineprint { color: var(--tertiary-text); font-size: .8rem; margin: .3rem 0 .7rem; }
+
+.limits { margin-top: .6rem; }
+.limits summary { cursor: pointer; color: var(--secondary-text); font-size: .84rem; font-weight: 600; }
+.limits ul { padding-left: 1.15rem; margin: .5rem 0 0; }
+.limits li { margin-bottom: .3rem; }
+
+.share { margin: .9rem 0 0; }
+.share-link { font-size: .8rem; overflow-wrap: anywhere; }
+
+.detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.detail-actions button:not(.primary) { background: var(--purple-wash); color: var(--body-text); }
+
+footer { margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid var(--border-line); color: var(--secondary-text); font-size: .84rem; }
+footer p { margin: 0 0 .5rem; }
+
+.noscript { margin: 1rem; padding: 1rem; background: var(--missing-papayawhip); color: var(--missing-text-sienna); border-radius: 8px; }
+
+@media (max-width: 560px) {
+  .filters { align-items: stretch; }
+  .sort { justify-content: space-between; }
+  .fields { grid-template-columns: 1fr; gap: .1rem; }
+  .fields dt { margin-top: .45rem; }
+  .searchbox button { padding-inline: .9rem; }
+}
+
+@media print {
+  #search, .pager, .detail-actions, .crumbs, .limits { display: none; }
+  body { background: white; }
+  .card, .dream { box-shadow: none; }
+}

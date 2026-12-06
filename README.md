@@ -2,6 +2,36 @@
 
 Public Dream Journal backup for [`9spaceking`](http://www.dreamjournal.net/journal/user/9spaceking), combining search-indexed snippets, Internet Archive captures, and full-length normalized dream text scraped by [`machulsky61/Dream-Journal`](https://github.com/machulsky61/Dream-Journal).
 
+## Viewing the journal (search page)
+
+The repository ships a prebuilt static search page in **`docs/`**. Pick whichever way is easiest:
+
+- **Press play: open `docs/index.html` in a browser.** Double-click it or drag it onto a browser window — it works straight from `file://`, with no server, install, or network access. (The dream data is packaged as a script rather than JSON precisely so local files load; if a browser ever refuses, run `python3 -m http.server -d docs 8000` and open <http://localhost:8000>.)
+- **Any static host:** upload the contents of `docs/` (`index.html`, `app.js`, `style.css`, `data/<digest>/entries.js`). No build step runs on the host.
+- **GitHub Pages (live):** the repo is public and Pages is configured for *Deploy from a branch → `main` / `/docs`*, so once this pull request is merged to `main` the site is live at <https://mister-g-lu.github.io/Dream-Journal/>. Pages only publishes `main`, never a feature branch, so the URL 404s until this is merged (today's build is still from the pre-viewer `main`). To deploy a different branch or folder, change *Settings → Pages* the same way; `docs/` deliberately contains no build step.
+
+What the page does:
+
+- **Search** every entry's title, dates, dream text, author comments, Dream Journal tags and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020` and dream IDs all work.
+- **Filter and sort:** only ★ 5/5, only entries with dream text, only spreadsheet drafts; newest / oldest / dream ID / dataset order.
+- **Read** an entry with a badge explaining exactly what it is (full normalized text, metadata only, archive excerpt, spreadsheet draft, …), its five-star tracker block, upstream metadata, backup notes, and the pre-replacement excerpt where one exists.
+- **Shareable links:** search state lives in the hash (`#q=abby`, `#q=lucid&page=2&sort=newest`, `#dream=dream_id_215117`), so any view can be bookmarked or posted. `Back`, the browser back button, `/` (focus search) and light/dark themes all work. 20 results per page; the ~1.8 MB payload is downloaded once and searched in the browser.
+
+Rebuild the page after changing the dataset or `web/` sources:
+
+```bash
+python3 scripts/build_static_site.py                          # regenerate docs/
+python3 scripts/build_static_site.py --check                  # exit 1 if docs/ is stale (for CI)
+python3 scripts/build_static_site.py --also /tmp/dream-site   # build an extra copy
+python3 -m http.server -d docs 8000                           # optional local server
+```
+
+Colour tokens in `web/style.css` are named after what they are (`--five-star-gold`, `--full-text-green`, `--search-highlight-yellow`, `--link-and-button-purple`, …), not after generic roles, so edits never require decoding a hex value; the values that have a matching CSS named colour use it (honeydew, wheat, aliceblue, papayawhip), and every other value is a hex on a comment line that describes it in words. `tests/test_build_static_site.py` enforces that every token is both defined and used and that no rule paints a bare hex.
+
+The build emits `docs/` from `web/`: it inlines a reader-facing subset of each entry (heavy provenance blocks stay in the dataset and below), prunes old `data/<digest>/` folders, stamps the payload's content hash into the data path so caches can never serve an old dataset, copies `app.js` / `style.css` next to `index.html`, adds a `.nojekyll` file (GitHub Pages would otherwise skip the `data/<digest>/` folder), and appends an asset-hash `?v=` to the CSS/JS links.
+
+Tests: `python3 -m unittest discover -s tests` covers the build and payload invariants. `tests/static_site_smoke.mjs` drives the real page under jsdom (search, filters, sorting, deep links, drafts, XSS) when jsdom is available: `JSDOM_PATH=/path/to/jsdom node tests/static_site_smoke.mjs`.
+
 ## Data
 
 - **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 3):
@@ -116,3 +146,8 @@ Other options:
 - `--pickle-dir /path/to/dir` — read local `limp1.pickle` / `limp2.pickle` (hashes still verified).
 - `--rows-json /path/to/rows.json` — merge from pre-extracted upstream rows using only the Python standard library.
 - `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
+- `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
+
+## Earlier one-off search server (not needed)
+
+An earlier change on a side branch added `scripts/search_server.py`, a Python server that paginated `/api/search` and `/api/dream` from the JSON. It was never merged, and the static page above does not need it: the browser searches the same entries client-side, so there is no server to start, and the same `docs/` folder works from `file://`, a local static server (`python3 -m http.server -d docs 8000`), or a hosted static site. The static build is generated from `web/` and checked by the tests in `tests/`.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9spaceking's Dream Journal – Search</title>
+<meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, and clear notes on what is incomplete or normalized.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css?v=88a89543">
+<script src="data/2291fd71e07a/entries.js"></script>
+<script src="app.js?v=88a89543" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">9SPACEKING'S DREAM JOURNAL</p>
+    <h1>Dreams</h1>
+    <p class="lede">A public backup of <a href="http://www.dreamjournal.net/journal/user/9spaceking" rel="noopener noreferrer">9spaceking</a>'s dream journal: searchable full text, the author's 5/5 tracker, and honest notes about what is incomplete or normalized.</p>
+    <ul id="stats" class="stats" aria-label="Dataset summary"></ul>
+  </header>
+
+  <form id="search" role="search">
+    <label for="query">Search dreams</label>
+    <div class="searchbox">
+      <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search">
+      <button type="submit">Search</button>
+    </div>
+    <p class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, and the 5/5 tracker.</p>
+    <div class="filters" id="filters">
+      <fieldset class="chips">
+        <legend>Only</legend>
+        <label class="chip"><input type="checkbox" name="five_star"><span>★ 5/5</span></label>
+        <label class="chip"><input type="checkbox" name="has_text"><span>Has dream text</span></label>
+        <label class="chip"><input type="checkbox" name="drafts"><span>Drafts (spreadsheet only)</span></label>
+      </fieldset>
+      <label class="sort" for="sort">Sort
+        <select id="sort" name="sort">
+          <option value="source">Dataset order</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="dream_id">Dream ID</option>
+        </select>
+      </label>
+    </div>
+  </form>
+
+  <section id="listing" aria-label="Search results" aria-live="polite">
+    <p id="summary" role="status">Loading dreams…</p>
+    <ol id="results" class="results"></ol>
+    <nav class="pager" aria-label="Result pages">
+      <button id="prev" type="button" disabled>← Newer page</button>
+      <span id="page" class="page"></span>
+      <button id="next" type="button" disabled>Older page →</button>
+    </nav>
+  </section>
+
+  <section id="detail" hidden aria-label="Dream entry">
+    <p class="crumbs"><button id="back" type="button" class="link-button">← Back to results</button></p>
+    <article id="dream" class="dream"></article>
+  </section>
+
+  <footer>
+    <p>Compiled from search-engine snippets, Internet Archive captures, <a href="https://github.com/machulsky61/Dream-Journal" rel="noopener noreferrer">machulsky61/Dream-Journal</a>, and the author's public <a href="https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit" rel="noopener noreferrer">"Five star dream's" spreadsheet</a>. This is a partial, sometimes normalized backup, not the live site.</p>
+    <p class="fineprint" id="provenance"></p>
+  </footer>
+</main>
+<noscript><p class="noscript">This page needs JavaScript to search the journal. The raw data lives in <code>data/9spaceking-dreams-indexed.json</code>.</p></noscript>
+</body>
+</html>

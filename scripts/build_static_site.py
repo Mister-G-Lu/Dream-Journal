@@ -117,7 +117,7 @@ def _is_lucid(entry: dict) -> bool:
 def _rewrite_record_refs(obj):
     """Rename nested ``record_id`` keys inside embedded lore/timeline to ``ref``.
 
-    Keeps ``"record_id":"..."`` unique to the 1,028 archive entries inside entries.js
+    Keeps ``"record_id":"..."`` unique to the archive entries inside entries.js
     while standalone files in data/ keep explicit ``record_id`` keys.
     """
     if isinstance(obj, list):

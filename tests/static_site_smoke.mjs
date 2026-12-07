@@ -28,11 +28,11 @@ window.eval(readFileSync(`${root}web/app.js`, 'utf8'));
 const $ = (sel) => window.document.querySelector(sel);
 const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); else console.log('ok -', msg); };
 
-assert(window.DREAM_DATA.entries.length === 1028, 'payload has 1028 entries');
+assert(window.DREAM_DATA.entries.length === 1031, 'payload has 1031 entries');
 
 // initial render
 await new Promise((r) => setTimeout(r, 50));
-assert($('#summary').textContent.includes('1,028'), 'summary shows 1,028 dreams');
+assert($('#summary').textContent.includes('1,031'), 'summary shows 1,031 dreams');
 assert($('#results').children.length === 20, 'first page has 20 cards');
 assert($('#page').textContent === 'Page 1 of 52', 'page counter says 52 pages: ' + $('#page').textContent);
 assert($('#prev').disabled && !$('#next').disabled, 'prev disabled on page 1');
@@ -79,7 +79,7 @@ assert(!$('#clear').hidden, 'active filters expose the clear action');
 $('#clear').click();
 await new Promise((r) => setTimeout(r, 50));
 assert(!window.location.hash || window.location.hash === '#', 'clear resets hash: ' + window.location.hash);
-assert($('#summary').textContent.includes('1,028'), 'clear restores full list');
+assert($('#summary').textContent.includes('1,031'), 'clear restores full list');
 
 // New faceted controls and accessible overview charts.
 assert($('#charts').querySelectorAll('.chart-group').length === 4, 'overview renders four chart groups');
@@ -162,7 +162,7 @@ assert($('#dream .body').textContent.startsWith('...As I clasp his hands togethe
 assert($('#dream .body').textContent.includes('piano (F# E D)'), 'piano notes retain punctuation');
 assert($('#dream .notice').textContent.includes('not the complete entry'), 'detail clearly states that recovery is incomplete');
 assert($('#dream .badge-star'), 'AQUARIUS retains its 5/5 rating');
-assert($('#stats').textContent.includes('881 with dream text'), 'text count includes recovered snippet');
+assert($('#stats').textContent.includes('884 with dream text'), 'text count includes recovered snippet');
 
 // Related entries and single-entry exports.
 window.location.hash = '#dream=dream_id_197633';

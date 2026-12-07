@@ -6,9 +6,9 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=b7972631">
+<link rel="stylesheet" href="style.css?v=6d1c52aa">
 <script src="data/c1eb0cdd3398/entries.js" defer></script>
-<script src="app.js?v=b7972631" defer></script>
+<script src="app.js?v=6d1c52aa" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,6 +23,21 @@
       <div id="charts" class="charts"></div>
     </details>
   </header>
+
+  <details class="insights add-entry">
+    <summary>Add Entry</summary>
+    <p>Write a dream and download it as JSON. Nothing is uploaded or saved by the site. Imported entries and comments become public when published.</p>
+    <form id="add-entry" autocomplete="off">
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Dream date (optional) <input name="date" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <label>Dream text <textarea name="content" rows="7" required></textarea></label>
+      <label>Author comments (optional) <textarea name="additional_author_text" rows="3"></textarea></label>
+      <button type="submit">Download entry JSON</button>
+      <button type="reset">Clear form and start a new entry</button>
+      <p id="add-entry-status" role="status"></p>
+    </form>
+    <p>From the repo root, run <code>python3 scripts/import_entry.py /path/to/dream-entry.json</code> using your downloaded file. Review and commit the changes in <code>data/</code> and <code>docs/</code>, then merge to the publishing branch.</p>
+  </details>
 
   <form id="search" role="search">
     <label for="query">Search dreams</label>

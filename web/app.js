@@ -5,8 +5,41 @@
 (() => {
   'use strict';
 
+  const addEntry = document.getElementById('add-entry');
+  let draftId;
+  addEntry.addEventListener("reset", () => {
+    draftId = undefined;
+    document.getElementById("add-entry-status").textContent = "";
+  });
+  addEntry.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(addEntry);
+    const title = fields.get('title').trim();
+    const content = fields.get('content').trim();
+    const status = document.getElementById('add-entry-status');
+    if (!title || !content) {
+      status.textContent = 'Enter a title and dream text before downloading.';
+      addEntry.elements.namedItem(title ? 'content' : 'title').focus();
+      return;
+    }
+    if (!draftId) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      draftId = 'local_' + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+    const entry = {
+      record_id: draftId,
+      title,
+      date: fields.get('date') || null,
+      content,
+      additional_author_text: fields.get('additional_author_text').trim(),
+    };
+    downloadFile('dream-entry.json', 'application/json', JSON.stringify(entry, null, 2) + '\n');
+    status.textContent = 'Download requested. Import the file using the command below. Clear the form to start a separate entry.';
+  });
+
   const PAGE_SIZE = 20;
   const STATUS = {
+    journal_full_text: { label: "Journal entry", tone: "normalized", note: "Added directly to this journal, not recovered from an archive." },
     machulsky61_full_text_normalized: {
       label: 'Full text (normalized)',
       tone: 'normalized',
@@ -841,7 +874,7 @@
     }
 
     if (entry.additional_author_text) {
-      article.append(section('Additional author text', el('div', { class: 'body' }, entry.additional_author_text)));
+      article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', el('div', { class: 'body' }, entry.additional_author_text)));
     }
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);

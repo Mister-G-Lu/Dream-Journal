@@ -10585,7 +10585,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "high",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "Powers sapped, compelled scantron compliance, betrayal rebounding as 'how does it feel to be betrayed', then near-boiling water to a trapped mother. Matches 198601 (none of my powers work) and 197626 (frustration) on every motif.",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_201077"
+      }
     },
     {
       "record_id": "dream_id_201078",
@@ -17245,7 +17253,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "high",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "Grandmother becomes a Gandalf-shadow and the dreamer states 'I am so scared I wake up' — the only unrated entry with both an authority-crush and a wake-in-terror, the 203783 Granny mechanism.",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_204136"
+      }
     },
     {
       "record_id": "dream_id_204185",
@@ -19978,7 +19994,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "medium",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "A hostile double; table turn does nothing, repeats 'futilely' and ends 'giving up'. Table turn failing without resolution is 1/5 evidence (203783, 200396).",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_205583"
+      }
     },
     {
       "record_id": "dream_id_205599",
@@ -21910,7 +21934,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "low",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "'The powerful judge has dominated me and I had lost control' — strong authority defeat, but ends with the subconscious successfully called for help (a partial win).",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_206802"
+      }
     },
     {
       "record_id": "dream_id_206811",
@@ -22326,7 +22358,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "low",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "Chased through a building by family; grandpa joins the escape ship to keep the dreamer from leaving. No resolution, but the dreamer keeps agency.",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_207072"
+      }
     },
     {
       "record_id": "dream_id_207094",
@@ -24045,7 +24085,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "low",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "Cannot open my eyes; the scene fuzzes into blackness; Jamie vanishes. Body-betrayal motif, but the dream ends with a victorious song blast.",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_208115"
+      }
     },
     {
       "record_id": "dream_id_208131",
@@ -25688,7 +25736,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "low",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "A sentient vine and a capped-power trainer block every attack; fire and water only delay. There is a grin and an escape, so the tone is closer to a hard 3/5.",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_209292"
+      }
     },
     {
       "record_id": "dream_id_209306",
@@ -29512,7 +29568,15 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "inferred_rating": {
+        "value": 1,
+        "confidence": "medium",
+        "by": "agent-review",
+        "date": "2026-12-07",
+        "basis": "Chased by a bully while slowed by enforced mopping — barely escapes — then Abby fails to summon at all ('fizzles out'). Ends on failure, like 203914 (DJ powerless).",
+        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_213295"
+      }
     },
     {
       "record_id": "dream_id_213322",

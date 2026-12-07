@@ -55,6 +55,7 @@ KEEP = (
     'notes',
     'dreamjournal_metadata',
     'rating',
+    'inferred_rating',
     'five_star_spreadsheet',
     'content_provenance',
     'title_provenance',
@@ -154,6 +155,14 @@ def build_payload(
         tl = _compact_dict(raw.get('timeline_source'), TIMELINE_KEEP)
         if tl:
             entry['timeline_source'] = tl
+        # Inferred ratings are the review agent's reading, never a site score.
+        # Only emit the convenience flag where it is true: the payload has a
+        # hard 2 MB budget in tests, and a false on 1,023 entries costs ~2.5 KB.
+        inf = raw.get('inferred_rating') or None
+        if inf:
+            entry['inferred_rating'] = inf
+            if inf.get('value') == 1:
+                entry['inferred_one_star'] = True
         entry['_order'] = index  # source order from the dataset
         entries.append(entry)
     meta = {
@@ -173,6 +182,8 @@ def build_payload(
         'entries': len(entries),
         'with_text': sum(1 for e in entries if e.get('content')),
         'five_star': sum(1 for e in entries if e.get('rating') == '5/5'),
+        'inferred_one_star': sum(1 for e in entries if e.get('inferred_one_star')),
+        'inferred_total': sum(1 for e in entries if e.get('inferred_rating')),
         'drafts': sum(1 for e in entries if e.get('content_status') == 'spreadsheet_events_draft'),
         'lucid_keyword_mentions': sum(1 for e in entries if e.get('lucid_keyword_mentioned')),
         'undated': sum(1 for e in entries if not e.get('date')),

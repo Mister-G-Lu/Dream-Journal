@@ -169,6 +169,12 @@ and argued per dream rather than produced by a formula.
 
 ## 3. The recommendation
 
+> **Applied.** All eight below now carry an `inferred_rating` block in the dataset (see
+> `scripts/tag_inferred_ratings.py`), and the site has a `◆ Inferred 1/5 (to rate)` filter plus a
+> "review queue" sort so they can be worked through. The real `dreamjournal_metadata.rating` field
+> is untouched — these are kept in a separate key so a real score can be added later without any
+> reconciliation.
+
 Eight unrated dreams, ranked by how confident I am that you'd give them 1/5. All eight are inside
 the genuinely unrated range (record_id < 213379, the last id with a captured score) and none is
 lucid.

@@ -18,6 +18,10 @@
     <h1>Dreams</h1>
     <p class="lede">A public backup of <a href="http://www.dreamjournal.net/journal/user/9spaceking" rel="noopener noreferrer">9spaceking</a>'s dream journal: searchable full text, the author's 5/5 tracker, and honest notes about what is incomplete or normalized.</p>
     <ul id="stats" class="stats" aria-label="Dataset summary"></ul>
+    <details class="insights" id="insights">
+      <summary>Dataset overview and charts</summary>
+      <div id="charts" class="charts"></div>
+    </details>
   </header>
 
   <form id="search" role="search">
@@ -29,10 +33,10 @@
     <p id="search-hint" class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, and the 5/5 tracker.</p>
     <div class="filters" id="filters">
       <fieldset class="chips">
-        <legend>Only</legend>
-        <label class="chip"><input type="checkbox" name="five_star"><span>★ 5/5</span></label>
-        <label class="chip"><input type="checkbox" name="has_text"><span>Has dream text</span></label>
-        <label class="chip"><input type="checkbox" name="drafts"><span>Drafts (spreadsheet only)</span></label>
+        <legend>Quick filters</legend>
+        <label class="chip"><input type="checkbox" name="five_star"><span>★ Tracker 5/5</span></label>
+        <label class="chip"><input type="checkbox" name="has_text"><span>Has text (including drafts)</span></label>
+        <label class="chip"><input type="checkbox" name="drafts"><span>Drafts only</span></label>
       </fieldset>
       <label class="sort" for="sort">Sort
         <select id="sort" name="sort">
@@ -43,6 +47,40 @@
         </select>
       </label>
     </div>
+    <details class="facet-panel" id="facet-panel">
+      <summary>More filters</summary>
+      <div class="facet-grid">
+        <label for="status-filter">Text status
+          <select id="status-filter"><option value="">Any status</option></select>
+        </label>
+        <label for="source-filter">Source
+          <select id="source-filter"><option value="">Any source</option></select>
+        </label>
+        <label for="rating-filter">Rating evidence
+          <select id="rating-filter">
+            <option value="">Any rating</option>
+            <option value="tracker5">Tracker says 5/5</option>
+            <option value="score:1">Dream Journal score: 1/5</option>
+            <option value="score:2">Dream Journal score: 2/5</option>
+            <option value="score:3">Dream Journal score: 3/5</option>
+            <option value="score:4">Dream Journal score: 4/5</option>
+            <option value="score:5">Dream Journal score: 5/5</option>
+          </select>
+        </label>
+        <div class="year-range">
+          <label for="year-from">From year<select id="year-from"><option value="">Any</option></select></label>
+          <label for="year-to">To year<select id="year-to"><option value="">Any</option></select></label>
+        </div>
+        <fieldset class="chips evidence-filters">
+          <legend>Lucid and text evidence</legend>
+          <label class="chip"><input type="checkbox" name="lucid_mentioned"><span>“Lucid” mentioned</span></label>
+          <label class="chip"><input type="checkbox" name="lucidity_score"><span>Lucidity score recorded</span></label>
+          <label class="chip"><input type="checkbox" name="tracker_lucid"><span>Tracker marked lucid</span></label>
+          <label class="chip"><input type="checkbox" name="non_draft_text"><span>Text, exclude spreadsheet drafts</span></label>
+        </fieldset>
+      </div>
+      <p class="hint">These are separate evidence sources. A word mention or tracker flag is not by itself proof that the dream was lucid.</p>
+    </details>
     <p id="sort-hint" class="hint">Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
     <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
@@ -50,6 +88,10 @@
   <section id="listing" aria-labelledby="results-heading">
     <h2 id="results-heading" class="visually-hidden">Search results</h2>
     <p id="summary" role="status" aria-atomic="true" tabindex="-1">Loading dreams…</p>
+    <div class="export-actions" aria-label="Export results">
+      <button id="export-json" type="button">Download results JSON</button>
+      <button id="export-csv" type="button">Download results CSV</button>
+    </div>
     <ol id="results" class="results"></ol>
     <nav class="pager" aria-label="Result pages">
       <button id="prev" type="button" disabled>← Previous</button>

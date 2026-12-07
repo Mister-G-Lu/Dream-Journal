@@ -4687,7 +4687,7 @@
     },
     {
       "record_id": "dream_id_197633",
-      "title": null,
+      "title": "My Heroine",
       "author": "9spaceking",
       "date": null,
       "date_text": null,
@@ -4698,7 +4698,7 @@
       "excerpt_truncated": false,
       "content": "i am dragged out of water and i see a blond haired girl i ask her why'd you do it w why'd you save me she hesitates looking at her feet then she responds be because i like youi respond hesitantly as well blushing in response i i like you too",
       "additional_author_text": "this is one of my sweetest dreams yet the girl looked similar to my crush at the time",
-      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
+      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the blond-haired girl saving the dreamer from the water.",
       "dreamjournal_metadata": {
         "rating": 5,
         "cohesion": 5,
@@ -4714,7 +4714,12 @@
       "machulsky61_source": {
         "file": "Data/limp2.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "title_provenance": {
+        "method": "user_confirmed_match_from_supplied_url",
+        "observed_at": "2026-12-06",
+        "note": "The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the blond-haired girl saving the dreamer from the water."
+      }
     },
     {
       "record_id": "dream_id_197634",
@@ -10206,7 +10211,7 @@
     },
     {
       "record_id": "dream_id_201273",
-      "title": null,
+      "title": "Poor Car Stopping",
       "author": "9spaceking",
       "date": null,
       "date_text": null,
@@ -10216,7 +10221,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "i see jamie ice skating with other people i decide to join them i put my feet on the ice but surprisingly i don't slip at all there is friction instantly giving away the dream so i use my sleight of hand magic powers to add on a blade to the bottom of the shoe i start skating and i instantly feel as if i've done it for forever as if i was a master at skating i spin around and start doing tricks jumping gliding forth then spinning faster and faster and faster with the world around me still spinning as i do so beautiful music from death parade's ice skating scene http www youtube com watch v wkgkzz starts to play and i am washed over with a glorious light i continue skating and the music fades i then decide to do impossible skating tricks and i am able to jump onto a fence about my height from the ground then using my skating edges cling onto the fence while leaning backwards my mother is astonished and exclaims in chinese wow let's take some pictures while taking out a camera and snapping some pictures with my response being rolling my eyes at a classic response from mother even in my dreams i think i almost mess up at one point because my motion is not big enough but i realize i can sacrifice grand splendor for small complexity which i do with some twists and turns while hanging onto a bush nearby my mother wonders why my sister cannot do such tricks especially the ones regarding the bush i explain that she doesn't have my skills and she also doesn't have the ability to be immune to physical damage so as to not mind the bush i walk away from there after a while then see a person driving a golf cart i decide to see if i can stop it standing in front and putting one hand up in front i do indeed stop it but the cart driver reveals he only drove it at mph i'm tempted to go to the real cars but instead decide to go with the cart driver who drives the car right up into a house i worry if he can survive the explosion but we both do the dream fades away but i get one chance to ask quickly now why am i here but the cart driver merely snarkly responds why aren't you here to test if you can stop cars i'm kind of frustrated but decide that next time i should not have a particular goal in mind before asking about the reason i got to a certain location",
-      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
+      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the dream text describing stopping a golf cart and the driver asking why the dreamer was not testing whether he could stop cars.",
       "dreamjournal_metadata": {
         "rating": 4,
         "cohesion": 1,
@@ -10232,7 +10237,12 @@
       "machulsky61_source": {
         "file": "Data/limp1.pickle"
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "title_provenance": {
+        "method": "user_confirmed_match_from_supplied_url",
+        "observed_at": "2026-12-06",
+        "note": "The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the dream text describing stopping a golf cart and the driver asking why the dreamer was not testing whether he could stop cars."
+      }
     },
     {
       "record_id": "dream_id_201281",
@@ -18437,7 +18447,7 @@
     },
     {
       "record_id": "dream_id_205388",
-      "title": null,
+      "title": "Fight as a Hero",
       "author": "9spaceking",
       "date": null,
       "date_text": null,
@@ -18448,7 +18458,7 @@
       "excerpt_truncated": false,
       "content": "there is an organization of villains they have captured the furious five and the dragon warrior so the rebellious forces design a plan sending out po's father stating that nobody suspects the goose i then shift to his point of view characters from kung fu panda see him but do nothing he sneaks in i then suddenly shift to po's view it is inferred that they are freed however i am confused once more as po runs past me waving his hand and then i see that i am myself somehow the villian leader appears surprising me i pretend to be killed and then he begins to wrap me up while beginning a very calm cold and cruel dialogue not wanting to be captured i attempt to catch him by surprise bending his arm and then throwing him off an edge however he immediately flips back up surprising me yet again while i furiously try to escape why are you doing this he asks in an extremely calm manner who are you working fori then think in my head i am the hero of ages as he kicks towards me i do a back flip then think finally an opponent i can go all out on then i drag my fingers across indicating a change to my final fighting form i rush at him with everything i had while dramatic heroic music played the stone walls around us fell to my great strength and my speed was fantastic yet he dodged all my blows hitting me just as much although dealing no damage as he continued to pressure forth i added in my fire water ice yet these did not halt him only surprise him after attack and attack defense and counter attack at last i use to end the battle and capture him i admitted that he would have stale mated me had i not used one of my trump cards and acknowledge his battle prowess i then comment on how he had no chance since i had trump cards mind control table turn reverse psychology emergency breath konami code continue reading one of which was secret trump card that i had yet to reveal something called negotiation although i only thought this in my head characters so far in all of my dreams able to match my full fury the subconscious my mother this super calm and collected villain",
       "additional_author_text": "with this dream's result in mind there have been three dream",
-      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. Upstream scraper truncated additional_author_text at a second occurrence of 'characters'; remainder unavailable upstream.",
+      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. Upstream scraper truncated additional_author_text at a second occurrence of 'characters'; remainder unavailable upstream. The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the combat/hero content.",
       "dreamjournal_metadata": {
         "rating": 4,
         "cohesion": 1,
@@ -18468,7 +18478,12 @@
         ],
         "additional_comments_truncated_upstream": true
       },
-      "source_observed_at": "2026-12-06"
+      "source_observed_at": "2026-12-06",
+      "title_provenance": {
+        "method": "user_confirmed_match_from_supplied_url",
+        "observed_at": "2026-12-06",
+        "note": "The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the combat/hero content."
+      }
     },
     {
       "record_id": "dream_id_205403",

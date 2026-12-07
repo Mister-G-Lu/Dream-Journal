@@ -13,7 +13,11 @@ The repository ships a prebuilt static search page in **`docs/`**. Pick whicheve
 What the page does:
 
 - **Search** every entry's title, dates, dream text, author comments, Dream Journal tags and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020` and dream IDs all work.
-- **Filter and sort:** only ★ 5/5, only entries with dream text, only spreadsheet drafts; newest / oldest / dream ID / dataset order.
+- **Lucid mention badge:** marks entries where the exact word `lucid` appears in the title, displayed text, or author comment. This is keyword evidence—not a claim that the dream was lucid. It currently marks 170 entries; 52 are spreadsheet-only drafts, which are reconstructions rather than the author's original prose. Searching `lucid` is broader still: the search also treats a recorded lucidity score as a lucid-related match.
+- **Filter and sort:** filter by text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and whether text exists without a spreadsheet-only reconstruction. Filters combine and are preserved in shareable links. Sort by newest / oldest / dream ID / dataset order.
+- **Dataset overview:** expandable, accessible bar charts summarize known dream years, source/completeness status, rating evidence, and the three distinct lucid-related signals. Unknown dates are not guessed.
+- **Export:** download all current filtered matches as JSON or CSV, or an individual entry as Markdown or JSON. Exports retain source, completeness, rating, and lucid-evidence details; CSV fields are escaped and guarded against spreadsheet formulas.
+- **Related dreams:** detail pages suggest up to five entries using uncommon shared Dream Journal metadata or tracker tags. Suggestions are heuristic navigation aids, not semantic similarity claims.
 - **Read** an entry with a badge explaining exactly what it is (full normalized text, metadata only, archive excerpt, spreadsheet draft, …), its five-star tracker block, upstream metadata, backup notes, and the pre-replacement excerpt where one exists.
 - **Shareable links:** search state lives in the hash (`#q=abby`, `#q=lucid&page=2&sort=newest`, `#dream=dream_id_215117`), so any view can be bookmarked or posted. `Back`, the browser back button, `/` (focus search) and light/dark themes all work. 20 results per page; the ~1.8 MB payload is downloaded once and searched in the browser.
 
@@ -120,7 +124,7 @@ retrieved. The dataset still has **1,028 entries**, now **881 with dream text**.
 Entries with `content_status: "machulsky61_full_text_normalized"` have **complete-length** bodies, **not raw original formatting**:
 
 1. **Lowercased, punctuation stripped, digits removed** by upstream NLP preprocessing. Numbers such as years (`2016`), scores, and quantities are blank; inline HTML removal sometimes glued words together (`thenew laneincredibly`) or left entity fragments (`quot`).
-2. **No titles or dates** were captured upstream, so the 760 appended records have `title: null` and `date: null`. `dream_id` order does not reliably indicate dream date on dreamjournal.net.
+2. **Titles and dates were not captured upstream.** Three titles were later supplied and confirmed by the user for `dream_id_205388` (Fight as a Hero), `dream_id_201273` (Poor Car Stopping), and `dream_id_197633` (My Heroine); most upstream-only records still have `title: null`, and the 760 appended records have `date: null`. `dream_id` order does not reliably indicate dream date on dreamjournal.net.
 3. **Upstream parser splits repaired:** upstream's cleaner split 29 of the 801 rows mid-sentence on the bare words `themes`, `characters`, or `activities` inside prose (26 in the dream body, 3 in `additional_comments`). Each was manually verified and rejoined with the literal split word; repairs are recorded per entry under `machulsky61_source.rejoined_columns`.
    - In `dream_id_205388`, `additional_author_text` was cut at a *second* occurrence of `characters` whose tail is absent upstream (`machulsky61_source.additional_comments_truncated_upstream: true`).
    - Misrouted `activities ... add l` tag soup was separated back into `dreamjournal_metadata.activities`.

@@ -7,6 +7,11 @@
 
   const PAGE_SIZE = 20;
   const STATUS = {
+    journal_full_text: {
+      label: 'Journal entry',
+      tone: 'normalized',
+      note: 'Added directly to this journal, not recovered from an archive.',
+    },
     machulsky61_full_text_normalized: {
       label: 'Full text (normalized)',
       tone: 'normalized',
@@ -59,12 +64,62 @@
     },
   };
   const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id']);
-  const ONLY = new Set(['five_star', 'has_text', 'drafts', 'lucid_mentioned', 'lucidity_score', 'tracker_lucid', 'non_draft_text']);
+  const ONLY = new Set([
+    'five_star', 'has_text', 'drafts',
+    'lucid_mentioned', 'lucidity_score', 'tracker_lucid', 'non_draft_text',
+    'lucid', 'landmark', 'milestone', 'in_arc', 'format_break',
+  ]);
+  const VIEWS = new Set(['search', 'timeline', 'arcs', 'codex', 'insights']);
+  const CODEX_TABS = new Set(['characters', 'powers', 'skills', 'profile']);
+  const TONE_META = {
+    groundbreaking: { label: 'Groundbreaking', cls: 'pill-groundbreaking' },
+    very_good: { label: 'Very good', cls: 'pill-very-good' },
+    neutral: { label: 'Neutral', cls: 'pill-neutral' },
+    nightmare: { label: 'Bad / nightmare', cls: 'pill-bad' },
+  };
+  const POWER_CATS = [
+    ['all', 'All powers'],
+    ['trump_card', 'Trump cards'],
+    ['reliable_passive', '100% passive'],
+    ['reliable_top', '100% top'],
+    ['reliable_other', '100% other'],
+    ['unreliable', 'Unreliable'],
+    ['implied', 'Implied (w/ exceptions)'],
+  ];
+  const POWER_TRIGGERS = [
+    ['all', 'All triggers'],
+    ['left_hand', 'Left hand'],
+    ['right_hand', 'Right hand'],
+    ['verbal', 'Verbal'],
+    ['snap', 'Finger snap'],
+    ['lucid', 'Lucid'],
+    ['passive', 'Passive'],
+    ['mental', 'Mental'],
+    ['gesture', 'Gesture'],
+    ['emergency', 'Emergency'],
+  ];
+  const TRIGGER_LABELS = Object.fromEntries(POWER_TRIGGERS);
+  const POWER_CAT_LABELS = Object.fromEntries(POWER_CATS);
 
   const data = window.DREAM_DATA;
   const entries = (data && Array.isArray(data.entries)) ? data.entries : [];
   const meta = (data && data.meta) || {};
+  const timeline = (data && data.timeline) || null;
+  const lore = (data && data.lore) || null;
   const fmt = new Intl.NumberFormat();
+
+  const entryById = new Map(entries.map((e) => [e.record_id, e]));
+  const periodBySlug = new Map(((timeline && timeline.periods) || []).map((p) => [p.slug, p]));
+  const eventById = new Map(((timeline && timeline.events) || []).map((ev) => [ev.event_id, ev]));
+  const groupNameBySlug = new Map(((timeline && timeline.groups) || []).map((g) => [g.slug, g.name]));
+  const arcBySlug = new Map(((lore && lore.arcs) || []).map((a) => [a.slug, a]));
+
+  function isLucid(e) {
+    const fs = e.five_star_spreadsheet;
+    if (fs && fs.lucid_in_sheet === true) return true;
+    const m = e.dreamjournal_metadata;
+    return Boolean(m && typeof m.lucidity === 'number' && m.lucidity > 0);
+  }
 
   /** Lowercased search text for one entry, cached on first use. */
   function haystack(e) {
@@ -92,6 +147,37 @@
         if (Array.isArray(value)) parts.push(value.join(' '));
         else if (typeof value !== 'object') parts.push(String(value));
       }
+      if (fs.lucid_in_sheet === true) parts.push('lucid');
+    }
+    const jm = e.jimdo_source;
+    if (jm) {
+      parts.push(jm.title, jm.note, jm.milestone_label, jm.format_break, jm.date_listed);
+    }
+    const tl = e.timeline_source;
+    if (tl) {
+      parts.push(tl.title, tl.official_title, tl.group, tl.period_note, tl.date);
+      if (Array.isArray(tl.event_ids)) {
+        for (const eid of tl.event_ids) {
+          const ev = eventById.get(eid);
+          if (ev && ev.description) parts.push(ev.description);
+        }
+      }
+    }
+    const lt = e.lore_tags;
+    if (lt) {
+      if (Array.isArray(lt.eras)) {
+        for (const slug of lt.eras) {
+          const p = periodBySlug.get(slug);
+          if (p) parts.push(p.name);
+        }
+      }
+      if (Array.isArray(lt.arcs)) {
+        for (const slug of lt.arcs) {
+          const a = arcBySlug.get(slug);
+          if (a) parts.push(a.name);
+        }
+      }
+      if (lt.format_break) parts.push('format break');
     }
     e._hay = parts.filter(Boolean).join('\n').toLowerCase();
     return e._hay;
@@ -106,13 +192,15 @@
   }
 
   function matches(e, terms, filters) {
-    if (filters.only.has('five_star') && e.rating !== '5/5') return false;
-    if (filters.only.has('has_text') && !e.content) return false;
-    if (filters.only.has('drafts') && e.content_status !== 'spreadsheet_events_draft') return false;
-    if (filters.only.has('lucid_mentioned') && !e.lucid_keyword_mentioned) return false;
-    if (filters.only.has('lucidity_score') && (e.dreamjournal_metadata?.lucidity == null)) return false;
-    if (filters.only.has('tracker_lucid') && e.five_star_spreadsheet?.lucid_in_sheet !== true) return false;
-    if (filters.only.has('non_draft_text') && (!e.content || e.content_status === 'spreadsheet_events_draft')) return false;
+    const only = filters.only;
+    if (only.has('five_star') && e.rating !== '5/5') return false;
+    if (only.has('has_text') && !e.content) return false;
+    if (only.has('drafts') && e.content_status !== 'spreadsheet_events_draft') return false;
+    if (only.has('lucid_mentioned') && !e.lucid_keyword_mentioned) return false;
+    if (only.has('lucidity_score') && (e.dreamjournal_metadata?.lucidity == null)) return false;
+    if (only.has('tracker_lucid') && e.five_star_spreadsheet?.lucid_in_sheet !== true) return false;
+    if (only.has('non_draft_text') && (!e.content || e.content_status === 'spreadsheet_events_draft')) return false;
+    if (only.has('lucid') && !isLucid(e)) return false;
     if (filters.status && e.content_status !== filters.status) return false;
     if (filters.source && e.source_type !== filters.source) return false;
     if (filters.rating) {
@@ -123,6 +211,12 @@
       const year = Number(String(e.date || '').slice(0, 4));
       if (!year || (filters.yearFrom && year < Number(filters.yearFrom)) || (filters.yearTo && year > Number(filters.yearTo))) return false;
     }
+    const lt = e.lore_tags || {};
+    if (only.has('landmark') && !lt.landmark) return false;
+    if (only.has('milestone') && lt.milestone == null) return false;
+    if (only.has('in_arc') && !(lt.arcs && lt.arcs.length)) return false;
+    if (only.has('format_break') && !lt.format_break) return false;
+    if (filters.era && !(lt.eras && lt.eras.includes(filters.era))) return false;
     if (!terms.length) return true;
     const hay = haystack(e);
     return terms.every((t) => hay.includes(t));
@@ -206,6 +300,58 @@
       node.append(child instanceof Node ? child : document.createTextNode(String(child)));
     }
     return node;
+  }
+
+  function setChildren(node, ...children) {
+    const out = [];
+    for (const child of children.flat(Infinity)) {
+      if (child === null || child === undefined || child === false) continue;
+      out.push(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    node.replaceChildren(...out);
+  }
+
+  function svgEl(tag, props, ...children) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (props) {
+      for (const [key, value] of Object.entries(props)) {
+        if (value === null || value === undefined || value === false) continue;
+        node.setAttribute(key, String(value));
+      }
+    }
+    for (const child of children.flat()) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function safeUrl(url) {
+    return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
+  }
+
+  function tonePill(tone) {
+    const info = TONE_META[tone] || TONE_META.neutral;
+    return el('span', { class: `pill ${info.cls}` },
+      el('span', { class: 'tone-dot', 'aria-hidden': 'true' }),
+      info.label);
+  }
+
+  function searchHash(query, extras = {}) {
+    const p = new URLSearchParams();
+    if (query) p.set('q', query);
+    for (const [k, v] of Object.entries(extras)) {
+      if (v) p.set(k, v);
+    }
+    const s = p.toString();
+    return s ? `#${s}` : '#';
+  }
+
+  const refId = (obj) => (obj && (obj.ref || obj.record_id)) || null;
+
+  function milestoneOrdinal(n) {
+    if (n === 1) return '1st dream';
+    return `${fmt.format(n)}th dream`;
   }
 
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -296,11 +442,31 @@
 
   /* ------------------------------ state ------------------------------ */
 
-  const state = { q: '', page: 1, sort: 'source', only: new Set(), status: '', source: '', rating: '', yearFrom: '', yearTo: '', dream: null };
+  const state = {
+    view: 'search',
+    q: '',
+    page: 1,
+    sort: 'source',
+    only: new Set(),
+    status: '',
+    source: '',
+    rating: '',
+    yearFrom: '',
+    yearTo: '',
+    era: null,
+    dream: null,
+    tab: 'characters',
+    group: 'all',
+    tone: 'all',
+    arcFilter: 'all',
+    charGroup: 'all',
+    cat: 'all',
+    trig: 'all',
+  };
   let lastWritten = null;
+  let lastPanelHash = null;
 
-  function stateToParams() {
-    const p = new URLSearchParams();
+  function appendSearchParams(p) {
     if (state.q) p.set('q', state.q);
     if (state.page > 1) p.set('page', String(state.page));
     if (state.sort !== 'source') p.set('sort', state.sort);
@@ -310,12 +476,43 @@
     if (state.rating) p.set('rating', state.rating);
     if (state.yearFrom) p.set('from', state.yearFrom);
     if (state.yearTo) p.set('to', state.yearTo);
-    if (state.dream) p.set('dream', state.dream);
+    if (state.era) p.set('era', state.era);
+  }
+
+  function stateToParams() {
+    const p = new URLSearchParams();
+    if (state.dream) {
+      appendSearchParams(p);
+      p.set('dream', state.dream);
+      return p;
+    }
+    if (state.view !== 'search') {
+      p.set('view', state.view);
+      if (state.view === 'timeline') {
+        if (state.era) p.set('era', state.era);
+        if (state.group !== 'all') p.set('group', state.group);
+        if (state.tone !== 'all') p.set('tone', state.tone);
+      } else if (state.view === 'arcs') {
+        if (state.arcFilter !== 'all') p.set('arc_filter', state.arcFilter);
+      } else if (state.view === 'codex') {
+        if (state.tab !== 'characters') p.set('tab', state.tab);
+        if (state.tab === 'characters' && state.charGroup !== 'all') p.set('char_group', state.charGroup);
+        if (state.tab === 'powers') {
+          if (state.cat !== 'all') p.set('cat', state.cat);
+          if (state.trig !== 'all') p.set('trig', state.trig);
+        }
+      }
+      return p;
+    }
+    appendSearchParams(p);
     return p;
   }
 
   function readParams() {
     const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const rawView = p.get('view');
+    state.dream = p.get('dream') || null;
+    state.view = (!state.dream && VIEWS.has(rawView)) ? rawView : 'search';
     state.q = (p.get('q') || '').slice(0, 200);
     const page = Number.parseInt(p.get('page') || '1', 10);
     state.page = Number.isFinite(page) && page > 0 ? page : 1;
@@ -329,7 +526,21 @@
     const years = new Set(entries.map((e) => String(e.date || '').slice(0, 4)).filter((year) => /^[0-9]{4}$/.test(year)));
     state.yearFrom = years.has(p.get('from')) ? p.get('from') : '';
     state.yearTo = years.has(p.get('to')) ? p.get('to') : '';
-    state.dream = p.get('dream') || null;
+    const rawEra = p.get('era');
+    state.era = (rawEra && periodBySlug.has(rawEra)) ? rawEra : null;
+    const rawTab = p.get('tab');
+    state.tab = CODEX_TABS.has(rawTab) ? rawTab : 'characters';
+    const rawGroup = p.get('group');
+    state.group = (rawGroup && groupNameBySlug.has(rawGroup)) ? rawGroup : 'all';
+    state.tone = TONE_META[p.get('tone')] ? p.get('tone') : 'all';
+    const af = p.get('arc_filter');
+    state.arcFilter = new Set(['all', 'ongoing', 'concluded', 'main', 'subseries']).has(af) ? af : 'all';
+    const cg = p.get('char_group');
+    state.charGroup = new Set(['all', 'antagonists', 'smartest', 'romance', 'other']).has(cg) ? cg : 'all';
+    const rawCat = p.get('cat');
+    state.cat = POWER_CAT_LABELS[rawCat] ? rawCat : 'all';
+    const rawTrig = p.get('trig');
+    state.trig = TRIGGER_LABELS[rawTrig] ? rawTrig : 'all';
   }
 
   // After `state` is clamped/resolved during render, make the URL agree with the
@@ -377,6 +588,7 @@
 
   function populateFacetControls() {
     const fill = (select, values, emptyLabel) => {
+      if (!select) return;
       select.replaceChildren(el('option', { value: '', text: emptyLabel }));
       for (const value of values) select.append(el('option', { value, text: value }));
     };
@@ -388,8 +600,11 @@
     fill($('#source-filter'), sources, 'Any source');
     fill($('#year-from'), years, 'Any');
     fill($('#year-to'), years, 'Any');
-    for (const option of $('#status-filter').options) {
-      if (option.value) option.textContent = STATUS[option.value]?.label || option.value;
+    const statusSel = $('#status-filter');
+    if (statusSel) {
+      for (const option of statusSel.options) {
+        if (option.value) option.textContent = STATUS[option.value]?.label || option.value;
+      }
     }
   }
 
@@ -406,6 +621,8 @@
   }
 
   function renderCharts() {
+    const target = $('#charts');
+    if (!target) return;
     const byStatus = new Map();
     const byYear = new Map();
     const byScore = new Map();
@@ -435,13 +652,11 @@
       ['Lucidity score recorded', lucidityScores],
       ['Tracker marked lucid', trackerLucid],
     ];
-    const charts = [
+    target.replaceChildren(
       chartGroup('Known dream years', `Only ${entries.length - unknownDate} of ${entries.length} entries have a year recorded; unknown dates are not inferred.`, yearRows),
       chartGroup('Text completeness / source status', 'Categories describe what survives in this backup, not the original site.', statusRows),
       chartGroup('Rating evidence', 'Dream Journal scores and the author’s separate 5/5 tracker are shown independently.', ratingRows),
-      chartGroup('Lucid-related evidence', 'These measures are not interchangeable and do not alone prove a dream was lucid.', evidenceRows),
-    ];
-    $('#charts').replaceChildren(...charts);
+      chartGroup('Lucid-related evidence', 'These measures are not interchangeable and do not alone prove a dream was lucid.', evidenceRows));
   }
 
   function renderStats() {
@@ -488,11 +703,31 @@
       lucidMentionBadge(e),
       statusBadge(e));
 
+    const lorePills = [];
+    const lt = e.lore_tags || {};
+    if (lt.top_ten_rank != null) lorePills.push(el('span', { class: 'pill pill-milestone', text: `Top #${lt.top_ten_rank}` }));
+    if (lt.milestone != null) lorePills.push(el('span', { class: 'pill pill-milestone', text: milestoneOrdinal(lt.milestone) }));
+    if (isLucid(e)) lorePills.push(el('span', { class: 'pill pill-lucid', text: 'Lucid' }));
+    if (lt.format_break) lorePills.push(el('span', { class: 'pill pill-format', text: 'Format break' }));
+    if (Array.isArray(lt.arcs) && lt.arcs.length) {
+      const firstArc = arcBySlug.get(lt.arcs[0]);
+      if (firstArc) {
+        lorePills.push(el('span', {
+          class: 'pill pill-arc',
+          text: lt.arcs.length > 1 ? `${firstArc.name} +${lt.arcs.length - 1}` : firstArc.name,
+        }));
+      }
+    }
+    if (lt.landmark && !lt.milestone && !lt.top_ten_rank) {
+      lorePills.push(el('span', { class: 'pill pill-landmark', text: 'Landmark' }));
+    }
+
     const excerpt = excerptAround(e, terms);
     return el('li', null,
       el('article', { class: 'card' },
         el('h3', { class: 'card-heading' }, open),
         metaLine,
+        lorePills.length ? el('div', { class: 'lore-pills' }, lorePills) : null,
         excerpt ? el('p', { class: 'excerpt' }, highlight(excerpt, terms)) : el('p', { class: 'excerpt muted', text: 'No dream text recovered for this entry.' })));
   }
 
@@ -521,6 +756,7 @@
       rating: state.rating || null,
       year_from: state.yearFrom || null,
       year_to: state.yearTo || null,
+      era: state.era || null,
       only: [...state.only],
     };
   }
@@ -540,7 +776,7 @@
       downloadFile(`dream-journal-results-${stamp}.json`, 'application/json;charset=utf-8', JSON.stringify(payload, null, 2));
       return;
     }
-    const columns = ['record_id', 'title', 'date', 'rating', 'content_status', 'source_type', 'lucid_keyword_mentioned', 'content', 'additional_author_text', 'original_excerpt', 'original_content_status', 'original_excerpt_truncated', 'notes', 'dreamjournal_metadata', 'five_star_spreadsheet', 'content_provenance', 'title_provenance', 'source_url'];
+    const columns = ['record_id', 'title', 'date', 'rating', 'content_status', 'source_type', 'lucid_keyword_mentioned', 'content', 'additional_author_text', 'original_excerpt', 'original_content_status', 'notes', 'dreamjournal_metadata', 'five_star_spreadsheet', 'content_provenance', 'title_provenance', 'source_url'];
     const lines = [columns.join(','), ...list.map((e) => columns.map((key) => csvValue(e[key])).join(','))];
     downloadFile(`dream-journal-results-${stamp}.csv`, 'text/csv;charset=utf-8', `\uFEFF${lines.join('\r\n')}`);
   }
@@ -588,29 +824,53 @@
       box.checked = state.only.has(box.name);
     }
     $('#sort').value = state.sort;
-    $('#status-filter').value = state.status;
-    $('#source-filter').value = state.source;
-    $('#rating-filter').value = state.rating;
-    $('#year-from').value = state.yearFrom;
-    $('#year-to').value = state.yearTo;
+    if ($('#status-filter')) $('#status-filter').value = state.status;
+    if ($('#source-filter')) $('#source-filter').value = state.source;
+    if ($('#rating-filter')) $('#rating-filter').value = state.rating;
+    if ($('#year-from')) $('#year-from').value = state.yearFrom;
+    if ($('#year-to')) $('#year-to').value = state.yearTo;
 
-    const hasFacets = Boolean(state.status || state.source || state.rating || state.yearFrom || state.yearTo);
-    const hasActiveCriteria = Boolean(state.q || state.only.size || hasFacets);
+    const scopeBox = $('#active-scope');
+    if (scopeBox) {
+      const activePeriod = state.era ? periodBySlug.get(state.era) : null;
+      if (activePeriod) {
+        scopeBox.hidden = false;
+        scopeBox.replaceChildren(
+          el('span', null, 'Era filter: ', el('strong', { text: activePeriod.name }),
+            ` (${formatDate(activePeriod.start)} – ${activePeriod.end ? formatDate(activePeriod.end) : 'ongoing'})`),
+          el('button', {
+            type: 'button',
+            text: 'Remove era filter',
+            onclick: () => {
+              state.era = null;
+              state.page = 1;
+              syncHash('replace');
+              render();
+            },
+          }));
+      } else {
+        scopeBox.hidden = true;
+        scopeBox.replaceChildren();
+      }
+    }
+
     const summary = $('#summary');
+    const hasFacets = Boolean(state.status || state.source || state.rating || state.yearFrom || state.yearTo);
+    const hasFilter = state.only.size > 0 || Boolean(state.era) || hasFacets;
     if (list.length === 0) {
       summary.replaceChildren(document.createTextNode('No dreams match '));
       summary.append(el('strong', { text: queryLabel(state.q) }));
-      summary.append(document.createTextNode(state.q && state.only.size ? ' with these filters. ' : '. '));
+      summary.append(document.createTextNode(state.q && hasFilter ? ' with these filters. ' : '. '));
       summary.append(document.createTextNode('Try fewer words or clear the search and filters.'));
     } else if (state.q) {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} match “${state.q}”.`;
-    } else if (hasActiveCriteria) {
+    } else if (hasFilter) {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} match the current filters.`;
     } else {
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} in this journal.`;
     }
 
-    $('#clear').hidden = !state.q && !state.only.size && !hasFacets && state.sort === 'source';
+    $('#clear').hidden = !state.q && !hasFilter && state.sort === 'source';
     if (list.length) {
       summary.append(document.createTextNode(` Showing ${(state.page - 1) * PAGE_SIZE + 1}–${Math.min(state.page * PAGE_SIZE, list.length)}.`));
     }
@@ -625,10 +885,241 @@
   }
 
   function openDream(id, mode = 'push') {
+    if (state.view !== 'search' && !state.dream) {
+      lastPanelHash = location.hash || `#view=${state.view}`;
+    } else if (!state.dream) {
+      lastPanelHash = null;
+    }
     returnToRecord = state.dream || id;
     state.dream = id;
+    state.view = 'search';
     syncHash(mode);
     render();
+  }
+
+  function dreamAnchor(id, label, cls = 'tag-link') {
+    const a = el('a', { href: `#dream=${encodeURIComponent(id)}`, class: cls, text: label });
+    a.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openDream(id);
+    });
+    return a;
+  }
+
+  /* ------------------ Web Audio motif (AQUARIUS) --------------------- */
+
+  let activeAudio = null;
+
+  function stopMotif() {
+    if (!activeAudio) return;
+    if (activeAudio.timer) clearTimeout(activeAudio.timer);
+    if (activeAudio.ctx && activeAudio.ctx.close) {
+      try { activeAudio.ctx.close(); } catch (_) {}
+    }
+    if (activeAudio.onStop) activeAudio.onStop();
+    activeAudio = null;
+  }
+
+  function aquariusMotifBox() {
+    // Verified verbatim from dream_id_228521: "three light notes on piano (F# E D)".
+    const NOTES = [
+      { name: 'F♯4', freq: 369.99, offset: 0.0 },
+      { name: 'E4', freq: 329.63, offset: 0.52 },
+      { name: 'D4', freq: 293.66, offset: 1.04 },
+    ];
+    let looping = false;
+    const status = el('span', { class: 'fineprint', role: 'status', 'aria-live': 'polite', text: '' });
+    const btn = el('button', { type: 'button', class: 'motif-btn', 'aria-pressed': 'false', text: '♪ Play AQUARIUS motif (F♯4 → E4 → D4)' });
+    const loopInput = el('input', { type: 'checkbox' });
+    loopInput.addEventListener('change', () => { looping = loopInput.checked; });
+
+    function schedulePhrase(ctx) {
+      const now = ctx.currentTime + 0.04;
+      for (const note of NOTES) {
+        const t = now + note.offset;
+        const fund = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const overGain = ctx.createGain();
+        fund.type = 'sine';
+        fund.frequency.setValueAtTime(note.freq, t);
+        over.type = 'triangle';
+        over.frequency.setValueAtTime(note.freq * 2, t);
+        overGain.gain.setValueAtTime(0.08, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 1.15);
+        fund.connect(gain);
+        over.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(ctx.destination);
+        fund.start(t);
+        over.start(t);
+        fund.stop(t + 1.2);
+        over.stop(t + 1.2);
+      }
+      const phraseMs = 2350;
+      activeAudio.timer = setTimeout(() => {
+        if (!activeAudio || activeAudio.ctx !== ctx) return;
+        if (looping) schedulePhrase(ctx);
+        else stopMotif();
+      }, phraseMs);
+    }
+
+    btn.addEventListener('click', () => {
+      if (activeAudio) {
+        stopMotif();
+        status.textContent = 'Stopped.';
+        return;
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        status.textContent = 'Web Audio is not available in this browser.';
+        return;
+      }
+      try {
+        const ctx = new AudioCtx();
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = '■ Stop motif';
+        status.textContent = 'Playing F♯4 → E4 → D4 (soft synthesised piano tone).';
+        activeAudio = {
+          ctx,
+          timer: null,
+          onStop: () => {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.textContent = '♪ Play AQUARIUS motif (F♯4 → E4 → D4)';
+            status.textContent = '';
+          },
+        };
+        schedulePhrase(ctx);
+      } catch (_) {
+        status.textContent = 'Could not start audio playback.';
+      }
+    });
+
+    return el('aside', { class: 'motif-box', 'aria-label': 'AQUARIUS piano motif preview' },
+      el('div', { class: 'motif-meta' },
+        el('strong', { text: 'Verified motif from entry text: ' }),
+        '“three light notes on piano (F# E D) that drop down and mirror the rise of music.” Synthesised locally via Web Audio API.'),
+      el('div', { class: 'motif-controls' },
+        btn,
+        el('label', { class: 'motif-loop' }, loopInput, 'Loop'),
+        status));
+  }
+
+  function detailLoreStrip(entry) {
+    const lt = entry.lore_tags || {};
+    const jm = entry.jimdo_source || null;
+    const tl = entry.timeline_source || null;
+    const lucid = isLucid(entry);
+    const hasStrip = lucid || jm || tl || lt.eras || lt.arcs || lt.milestone != null || lt.top_ten_rank != null || lt.format_break;
+    if (!hasStrip) return null;
+
+    const pills = [];
+    if (lt.top_ten_rank != null) pills.push(el('span', { class: 'pill pill-milestone', text: `#${lt.top_ten_rank} Personal Favorite` }));
+    if (lt.milestone != null) pills.push(el('span', { class: 'pill pill-milestone', text: (jm && jm.milestone_label) || milestoneOrdinal(lt.milestone) }));
+    if (lucid) pills.push(el('span', { class: 'pill pill-lucid', text: 'Lucid' }));
+    if (lt.format_break) pills.push(el('span', { class: 'pill pill-format', text: (jm && jm.format_break) || 'Format break' }));
+    if (tl && tl.tone) pills.push(tonePill(tl.tone));
+    if (tl && tl.date_precision && tl.date_precision !== 'exact') {
+      pills.push(el('span', { class: 'pill pill-warn', text: tl.date_precision === 'guessed' ? 'Timeline date guessed' : 'Timeline date noted wrong' }));
+    }
+
+    const links = [];
+    if (Array.isArray(lt.eras)) {
+      for (const slug of lt.eras) {
+        const p = periodBySlug.get(slug);
+        if (p) links.push(el('a', { href: `#view=timeline&era=${encodeURIComponent(slug)}`, class: 'tag-link', text: `Era: ${p.name}` }));
+      }
+    }
+    if (Array.isArray(lt.arcs)) {
+      for (const slug of lt.arcs) {
+        const a = arcBySlug.get(slug);
+        if (a) links.push(el('a', { href: '#view=arcs', class: 'tag-link', text: `Arc: ${a.name}` }));
+      }
+    }
+    if (jm && safeUrl(jm.upstream_url) && jm.upstream_url !== entry.source_url) {
+      links.push(el('a', { href: jm.upstream_url, rel: 'noopener noreferrer', class: 'tag-link', text: `Upstream dream_id #${jm.upstream_dream_id || ''} ↗` }));
+    }
+    if (jm && safeUrl(jm.image_url)) {
+      links.push(el('a', { href: jm.image_url, rel: 'noopener noreferrer', class: 'tag-link', text: 'Archival screenshot ref ↗' }));
+    }
+
+    const notes = [];
+    if (tl && Array.isArray(tl.event_ids)) {
+      for (const eid of tl.event_ids) {
+        const ev = eventById.get(eid);
+        if (ev) {
+          notes.push(el('p', null,
+            el('strong', { text: `Timeline (${formatDate(ev.date)}${ev.group && ev.group !== 'standalone' ? ` · ${groupNameBySlug.get(ev.group) || ev.group}` : ''}): ` }),
+            ev.description));
+        }
+      }
+    } else if (tl && tl.period_note) {
+      notes.push(el('p', null, el('strong', { text: 'Timeline note: ' }), tl.period_note));
+    }
+    if (jm && jm.note) {
+      notes.push(el('p', null, el('strong', { text: 'Jimdo website note: ' }), jm.note));
+    }
+    if (jm && jm.title_applied) {
+      notes.push(el('p', { class: 'fineprint', text: 'Title supplied from 9skdream.jimdofree.com (original scrape was untitled).' }));
+    } else if (tl && tl.title_applied) {
+      notes.push(el('p', { class: 'fineprint', text: 'Title supplied from Time.Graphics timeline #135467 (original scrape was untitled).' }));
+    }
+    if (jm && jm.date_applied && jm.previous_date) {
+      notes.push(el('p', { class: 'fineprint', text: `Exact day upgraded from spreadsheet month ${jm.previous_date} using 9skdream.jimdofree.com.` }));
+    } else if (tl && tl.date_applied && tl.previous_date) {
+      notes.push(el('p', { class: 'fineprint', text: `Exact day upgraded from spreadsheet month ${tl.previous_date} using Time.Graphics #135467.` }));
+    }
+
+    return el('section', { class: 'lore-strip', 'aria-label': 'Timeline and lore context' },
+      el('p', { class: 'lore-strip-heading', text: 'Timeline & lore context' }),
+      pills.length ? el('div', { class: 'lore-pills' }, pills) : null,
+      notes,
+      links.length ? el('div', { class: 'lore-strip-links' }, links) : null);
+  }
+
+  function detailDiscrepancies(entry) {
+    const msgs = [];
+    if (entry.jimdo_source && entry.jimdo_source.date_discrepancy_note) {
+      msgs.push(entry.jimdo_source.date_discrepancy_note);
+    }
+    if (entry.timeline_source && entry.timeline_source.date_discrepancy_note
+        && !msgs.includes(entry.timeline_source.date_discrepancy_note)) {
+      msgs.push(entry.timeline_source.date_discrepancy_note);
+    }
+    if (!msgs.length) return null;
+    return el('aside', { class: 'discrepancy-box', 'aria-label': 'Date discrepancy note' },
+      el('strong', { text: 'Cross-source date note (original dataset date preserved)' }),
+      msgs.map((m) => el('div', { text: m })));
+  }
+
+  function detailArcNav(entry) {
+    const slugs = (entry.lore_tags && entry.lore_tags.arcs) || [];
+    if (!slugs.length) return null;
+    const rows = [];
+    for (const slug of slugs) {
+      const arc = arcBySlug.get(slug);
+      if (!arc || !Array.isArray(arc.steps)) continue;
+      const idx = arc.steps.findIndex((s) => refId(s) === entry.record_id);
+      if (idx < 0) continue;
+      let prev = null;
+      for (let i = idx - 1; i >= 0; i -= 1) {
+        if (refId(arc.steps[i])) { prev = arc.steps[i]; break; }
+      }
+      let next = null;
+      for (let i = idx + 1; i < arc.steps.length; i += 1) {
+        if (refId(arc.steps[i])) { next = arc.steps[i]; break; }
+      }
+      rows.push(el('div', { class: 'arc-nav-row' },
+        el('p', { class: 'arc-nav-title', text: `${arc.name} · step ${idx + 1} of ${arc.steps.length}` }),
+        el('div', { class: 'arc-nav-links' },
+          prev ? dreamAnchor(refId(prev), `← Prev: ${prev.title}`) : el('span', { class: 'fineprint', text: 'Start of recovered steps' }),
+          el('a', { href: '#view=arcs', class: 'tag-link', text: 'All steps' }),
+          next ? dreamAnchor(refId(next), `Next: ${next.title} →`) : el('span', { class: 'fineprint', text: 'End of recovered steps' }))));
+    }
+    return rows.length ? el('nav', { class: 'arc-nav', 'aria-label': 'Story arc reading order' }, rows) : null;
   }
 
   function section(title, ...children) {
@@ -796,7 +1287,7 @@
     $('#listing').hidden = true;
     $('#detail').hidden = false;
     const article = $('#dream');
-    const back = el('button', { type: 'button', class: 'link-button', text: '← Back to results', onclick: goBack });
+    const back = el('button', { type: 'button', class: 'link-button', text: lastPanelHash ? '← Back' : '← Back to results', onclick: goBack });
     $('#back').replaceWith(back);
     back.id = 'back';
 
@@ -828,6 +1319,20 @@
       article.append(el('p', { class: 'fineprint', text: entry.date_text }));
     }
 
+    if (entry.also_known_as) {
+      article.append(el('p', { class: 'fineprint', text: `Also known as: ${entry.also_known_as}` }));
+    }
+
+    const loreStrip = detailLoreStrip(entry);
+    if (loreStrip) article.append(loreStrip);
+
+    const discBox = detailDiscrepancies(entry);
+    if (discBox) article.append(discBox);
+
+    if (entry.record_id === 'dream_id_228521') {
+      article.append(aquariusMotifBox());
+    }
+
     if (info.note) {
       const tone = entry.content_status === 'spreadsheet_events_draft' ? 'notice-draft'
         : (entry.content_status === 'metadata_only' || entry.content_status === 'title_only') ? 'notice-missing' : 'notice';
@@ -841,7 +1346,7 @@
     }
 
     if (entry.additional_author_text) {
-      article.append(section('Additional author text', el('div', { class: 'body' }, entry.additional_author_text)));
+      article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', el('div', { class: 'body' }, entry.additional_author_text)));
     }
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);
@@ -873,6 +1378,9 @@
       article.append(el('p', null, el('a', { href: entry.source_url, rel: 'noopener noreferrer', text: 'Original source ↗' })));
     }
 
+    const arcNav = detailArcNav(entry);
+    if (arcNav) article.append(arcNav);
+
     // A stable, shareable link to this entry (the hash state is the app's URL API).
     alignHash();
     const share = el('p', { class: 'share' }, el('span', { class: 'fineprint', text: 'Link to this entry: ' }),
@@ -880,7 +1388,7 @@
     article.append(share);
 
     article.append(el('p', { class: 'detail-actions' },
-      el('button', { type: 'button', class: 'primary', text: '← Back to results', onclick: goBack }),
+      el('button', { type: 'button', class: 'primary', text: lastPanelHash ? '← Back' : '← Back to results', onclick: goBack }),
       el('button', { type: 'button', text: '🎲 Another dream', onclick: () => randomDream() }),
       el('button', { type: 'button', text: 'Download Markdown', onclick: () => exportEntryMarkdown(entry) }),
       el('button', { type: 'button', text: 'Download JSON', onclick: () => downloadFile(`${(entry.record_id || 'dream').replace(/[^a-z0-9_-]/gi, '-')}.json`, 'application/json;charset=utf-8', JSON.stringify(safeExportEntry(entry), null, 2)) })));
@@ -892,8 +1400,1404 @@
     if (heading.scrollIntoView) heading.scrollIntoView({ block: 'start' });
   }
 
+  /* ------------------ Archive Explorer Panels ------------------------ */
+
+  function setPanelState(patch, mode = 'replace') {
+    Object.assign(state, patch);
+    syncHash(mode);
+    render();
+  }
+
+  let visLoaderPromise = null;
+  let activeVisTimeline = null;
+  let timelineRenderToken = 0;
+  const tlUi = {
+    layout: 'swimlanes',      // 'swimlanes' | 'compact'
+    showMilestones: true,
+    selectedId: null,         // 'ev-123' | 'era-slug' | 'ms-100'
+  };
+
+  function destroyVisTimeline() {
+    timelineRenderToken += 1;
+    if (activeVisTimeline) {
+      try { activeVisTimeline.destroy(); } catch { /* ignore teardown errors */ }
+      activeVisTimeline = null;
+    }
+  }
+
+  function loadVisTimeline() {
+    if (window.vis && typeof window.vis.Timeline === 'function' && typeof window.vis.DataSet === 'function') {
+      return Promise.resolve(window.vis);
+    }
+    if (visLoaderPromise) return visLoaderPromise;
+    visLoaderPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[data-vis-timeline]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'vendor/vis-timeline-graph2d.min.css';
+        link.dataset.visTimeline = '1';
+        link.addEventListener('load', () => {
+          if (activeVisTimeline && typeof activeVisTimeline.redraw === 'function') {
+            activeVisTimeline.redraw();
+          }
+        }, { once: true });
+        const firstSheet = document.querySelector('link[rel="stylesheet"]');
+        if (firstSheet && firstSheet.parentNode) {
+          // Insert BEFORE style.css so our named-token overrides win cleanly.
+          firstSheet.parentNode.insertBefore(link, firstSheet);
+        } else {
+          document.head.appendChild(link);
+        }
+      }
+      const existing = document.querySelector('script[data-vis-timeline]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(window.vis), { once: true });
+        existing.addEventListener('error', () => {
+          visLoaderPromise = null;
+          reject(new Error('Could not load vendored vis-timeline script.'));
+        }, { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'vendor/vis-timeline-graph2d.min.js';
+      script.defer = true;
+      script.dataset.visTimeline = '1';
+      script.onload = () => {
+        if (window.vis && typeof window.vis.Timeline === 'function') {
+          resolve(window.vis);
+        } else {
+          visLoaderPromise = null;
+          reject(new Error('vis-timeline loaded without exporting window.vis.Timeline.'));
+        }
+      };
+      script.onerror = () => {
+        visLoaderPromise = null;
+        reject(new Error('Could not load vendor/vis-timeline-graph2d.min.js.'));
+      };
+      document.head.appendChild(script);
+    });
+    return visLoaderPromise;
+  }
+
+  function parseIsoDate(iso) {
+    if (!iso) return new Date(2021, 5, 2);
+    const parts = String(iso).split('-').map(Number);
+    if (parts.length >= 3 && parts.every(Number.isFinite)) {
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? new Date(ms) : new Date(2021, 5, 2);
+  }
+
+  function addDays(dateObj, days) {
+    const d = new Date(dateObj.getTime());
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+
+  function renderTimeline(panel) {
+    destroyVisTimeline();
+    const myToken = timelineRenderToken;
+    if (!timeline) {
+      panel.replaceChildren(el('p', { text: 'Timeline data is not loaded in this build.' }));
+      return;
+    }
+    const periods = timeline.periods || [];
+    const events = timeline.events || [];
+    const groups = timeline.groups || [];
+    const milestones = timeline.milestones || [];
+    const sortedPeriods = periods.slice().sort((a, b) => a.start.localeCompare(b.start));
+
+    const datedCountByEra = new Map();
+    for (const p of periods) {
+      datedCountByEra.set(
+        p.slug,
+        entries.filter((e) => e.lore_tags && Array.isArray(e.lore_tags.eras) && e.lore_tags.eras.includes(p.slug)).length,
+      );
+    }
+
+    const intro = el('div', { class: 'panel-intro' },
+      el('h2', { text: 'Timeline & Eras (1999–2021)' }),
+      el('p', null,
+        'Interactive offline backup of ',
+        el('a', { href: timeline.source.url, rel: 'noopener noreferrer', text: 'Time.Graphics #135467' }),
+        ` (last updated ${formatDate(timeline.source.updated_at)}): `,
+        `${periods.length} named eras, ${events.length} timeline events, and ${milestones.length} milestone dreams from 9skdream.jimdofree.com.`),
+      timeline.source.description ? el('p', { class: 'fineprint', text: timeline.source.description }) : null);
+
+    // Filter controls
+    const eraSelect = el('select', {
+      id: 'tl-era',
+      onchange: (e) => {
+        tlUi.selectedId = e.target.value ? `era-${e.target.value}` : null;
+        setPanelState({ era: e.target.value || null });
+      },
+    },
+      el('option', { value: '', text: `All ${periods.length} eras + inter-era events` }),
+      sortedPeriods.map((p) => el('option', {
+        value: p.slug,
+        selected: state.era === p.slug ? 'selected' : null,
+        text: `${p.name} (${p.start.slice(0, 4)}${p.end ? '–' + p.end.slice(0, 4) : '–present'})`,
+      })));
+
+    const groupOpts = [{ slug: 'all', name: 'All groups' }, ...groups.map((g) => ({ slug: g.slug, name: `${g.name} (${g.count})` }))];
+    const toneOpts = [
+      ['all', 'All tones'],
+      ['groundbreaking', 'Groundbreaking'],
+      ['very_good', 'Very good'],
+      ['neutral', 'Neutral'],
+      ['nightmare', 'Bad / nightmare'],
+    ];
+
+    const controls = el('div', { class: 'panel-controls' },
+      el('div', { class: 'control-row' },
+        el('label', { class: 'control-label', for: 'tl-era', text: 'Era' }),
+        eraSelect,
+        (state.era || state.group !== 'all' || state.tone !== 'all')
+          ? el('button', {
+            type: 'button',
+            class: 'filter-btn',
+            text: 'Reset filters',
+            onclick: () => {
+              tlUi.selectedId = null;
+              setPanelState({ era: null, group: 'all', tone: 'all' });
+            },
+          })
+          : null),
+      el('div', { class: 'control-row', role: 'group', 'aria-label': 'Filter by timeline group' },
+        el('span', { class: 'control-label', text: 'Group' }),
+        groupOpts.map((g) => el('button', {
+          type: 'button',
+          class: 'filter-btn',
+          'aria-pressed': state.group === g.slug ? 'true' : 'false',
+          text: g.name,
+          onclick: () => setPanelState({ group: g.slug }),
+        }))),
+      el('div', { class: 'control-row', role: 'group', 'aria-label': 'Filter by tone' },
+        el('span', { class: 'control-label', text: 'Tone' }),
+        toneOpts.map(([slug, label]) => el('button', {
+          type: 'button',
+          class: 'filter-btn',
+          'aria-pressed': state.tone === slug ? 'true' : 'false',
+          text: label,
+          onclick: () => setPanelState({ tone: slug }),
+        }))));
+
+    const filteredEvents = events
+      .filter((ev) => {
+        if (state.group !== 'all' && ev.group !== state.group) return false;
+        if (state.tone !== 'all' && ev.tone !== state.tone) return false;
+        return true;
+      })
+      .slice()
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.event_id - b.event_id));
+
+    const activeEra = state.era ? periodBySlug.get(state.era) : null;
+    const canvasEvents = activeEra
+      ? filteredEvents.filter((ev) => ev.date >= activeEra.start && ev.date <= (activeEra.end || activeEra.ongoing_as_of || '2021-06-02'))
+      : filteredEvents;
+
+    // Selection Inspector panel (populated when clicking any vis-timeline item or era)
+    const inspector = el('section', {
+      id: 'tl-inspector',
+      class: 'tl-inspector',
+      'aria-live': 'polite',
+      'aria-label': 'Selected timeline item details',
+    });
+
+    const metaLookup = new Map();
+    for (const p of sortedPeriods) metaLookup.set(`era-${p.slug}`, { kind: 'era', data: p });
+    for (const ev of events) metaLookup.set(`ev-${ev.event_id}`, { kind: 'event', data: ev });
+    for (const ms of milestones) {
+      if (ms.date) metaLookup.set(`ms-${ms.number}`, { kind: 'milestone', data: ms });
+    }
+
+    function computeDefaultWindow() {
+      if (activeEra) {
+        const s = parseIsoDate(activeEra.start);
+        const e = parseIsoDate(activeEra.end || activeEra.ongoing_as_of || '2021-06-02');
+        const spanDays = Math.max(30, Math.round((e - s) / 86400000));
+        const pad = Math.max(18, Math.round(spanDays * 0.14));
+        return [addDays(s, -pad), addDays(e, pad)];
+      }
+      if (canvasEvents.length && (state.group !== 'all' || state.tone !== 'all')) {
+        const s = parseIsoDate(canvasEvents[0].date);
+        const e = parseIsoDate(canvasEvents[canvasEvents.length - 1].date);
+        const spanDays = Math.max(45, Math.round((e - s) / 86400000));
+        const pad = Math.max(30, Math.round(spanDays * 0.12));
+        return [addDays(s, -pad), addDays(e, pad)];
+      }
+      // Default view opens on the dense active archive years so labels read cleanly right away.
+      return [new Date(2014, 0, 1), new Date(2021, 7, 15)];
+    }
+
+    function renderInspector(itemId) {
+      tlUi.selectedId = itemId || null;
+      const rec = itemId ? metaLookup.get(itemId) : null;
+      if (!rec) {
+        setChildren(inspector,
+          el('div', { class: 'tl-inspector-empty' },
+            el('strong', { text: 'Click any era bar, event card, or milestone pin above to inspect it.' }),
+            el('span', { class: 'fineprint', text: 'Tip: drag sideways to pan · Ctrl + scroll (or use + / −) to zoom · double-click an era bar to zoom into its span.' })));
+        return;
+      }
+
+      if (rec.kind === 'era') {
+        const p = rec.data;
+        const pEnd = p.end || p.ongoing_as_of || '2021-06-02';
+        const inEraCount = filteredEvents.filter((ev) => ev.date >= p.start && ev.date <= pEnd).length;
+        const datedCount = datedCountByEra.get(p.slug) || 0;
+        const isFilteredToEra = state.era === p.slug;
+        setChildren(inspector,
+          el('div', { class: 'tl-inspector-head' },
+            el('div', { class: 'tl-inspector-title-row' },
+              el('span', { class: 'pill pill-arc', text: 'Named era' }),
+              el('h3', { text: p.name }),
+              tonePill(p.tone || 'neutral'),
+              el('span', { class: 'pill', text: `${inEraCount} shown ${inEraCount === 1 ? 'event' : 'events'}` })),
+            el('span', { class: 'era-dates', text: `${formatDate(p.start)} – ${p.end ? formatDate(p.end) : `ongoing (${formatDate(p.ongoing_as_of)})`}` })),
+          p.description ? el('p', { class: 'tl-inspector-body', text: p.description }) : null,
+          el('div', { class: 'tl-inspector-actions' },
+            el('button', {
+              type: 'button',
+              class: 'filter-btn',
+              text: isFilteredToEra ? 'Show all eras' : 'Filter list to this era',
+              onclick: () => setPanelState({ era: isFilteredToEra ? null : p.slug }),
+            }),
+            activeVisTimeline ? el('button', {
+              type: 'button',
+              class: 'filter-btn',
+              text: 'Zoom canvas to era',
+              onclick: () => {
+                const s = parseIsoDate(p.start);
+                const e = parseIsoDate(pEnd);
+                const pad = Math.max(18, Math.round(((e - s) / 86400000) * 0.12));
+                activeVisTimeline.setWindow(addDays(s, -pad), addDays(e, pad), { animation: true });
+              },
+            }) : null,
+            datedCount > 0 ? el('a', { href: `#era=${encodeURIComponent(p.slug)}`, class: 'tag-link', text: `Browse ${datedCount} dated ${datedCount === 1 ? 'entry' : 'entries'} in Search →` }) : null,
+            p.opener_record_id ? dreamAnchor(p.opener_record_id, `Opener: ${recordLabel(entryById.get(p.opener_record_id) || { record_id: p.opener_record_id })}`) : null,
+            p.closer_record_id ? dreamAnchor(p.closer_record_id, `Closer: ${recordLabel(entryById.get(p.closer_record_id) || { record_id: p.closer_record_id })}`) : null,
+            safeUrl(p.url) ? el('a', { href: p.url, rel: 'noopener noreferrer', class: 'fineprint', text: `Time.Graphics period #${p.period_id} ↗` }) : null));
+        return;
+      }
+
+      if (rec.kind === 'milestone') {
+        const ms = rec.data;
+        const rid = refId(ms);
+        setChildren(inspector,
+          el('div', { class: 'tl-inspector-head' },
+            el('div', { class: 'tl-inspector-title-row' },
+              el('span', { class: 'pill pill-milestone', text: `Milestone · ${ms.label}` }),
+              el('h3', { text: ms.title })),
+            el('span', { class: 'era-dates', text: ms.date ? formatDate(ms.date) : 'Date unknown' })),
+          ms.note ? el('p', { class: 'tl-inspector-body', text: ms.note }) : null,
+          el('div', { class: 'tl-inspector-actions' },
+            rid ? dreamAnchor(rid, 'Open dream in archive →') : el('span', { class: 'fineprint', text: 'Original dream not recovered in backup' }),
+            ms.secondary_record_id ? dreamAnchor(ms.secondary_record_id, recordLabel(entryById.get(ms.secondary_record_id) || { record_id: ms.secondary_record_id })) : null));
+        return;
+      }
+
+      const ev = rec.data;
+      const matched = refId(ev) ? entryById.get(refId(ev)) : null;
+      const gLabel = ev.group && ev.group !== 'standalone' ? (groupNameBySlug.get(ev.group) || ev.group) : 'Standalone landmark';
+      setChildren(inspector,
+        el('div', { class: 'tl-inspector-head' },
+          el('div', { class: 'tl-inspector-title-row' },
+            el('h3', { text: ev.title }),
+            tonePill(ev.tone),
+            el('span', { class: 'pill pill-arc', text: gLabel }),
+            ev.date_precision === 'guessed' ? el('span', { class: 'pill pill-warn', text: 'Date guessed' }) : null,
+            ev.date_precision === 'wrong_date' ? el('span', { class: 'pill pill-warn', text: 'Wrong date noted' }) : null),
+          el('span', { class: 'era-dates', text: formatDate(ev.date) })),
+        ev.description ? el('p', { class: 'tl-inspector-body', text: ev.description }) : null,
+        ev.date_discrepancy_note ? el('p', { class: 'fineprint', text: `Date note: ${ev.date_discrepancy_note}` }) : null,
+        el('div', { class: 'tl-inspector-actions' },
+          matched ? dreamAnchor(matched.record_id, 'Open dream in archive →') : el('span', { class: 'fineprint', text: 'Original dream not recovered in backup' }),
+          safeUrl(ev.url) ? el('a', { href: ev.url, rel: 'noopener noreferrer', class: 'fineprint', text: `Time.Graphics #${ev.event_id} ↗` }) : null));
+    }
+
+    function focusTimelineItem(itemId, isoDate) {
+      renderInspector(itemId);
+      const shell = document.getElementById('tl-shell');
+      if (shell && typeof shell.scrollIntoView === 'function') {
+        shell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (activeVisTimeline) {
+        try {
+          activeVisTimeline.setSelection(itemId, { focus: false });
+          if (itemId.startsWith('era-')) {
+            const p = periodBySlug.get(itemId.slice(4));
+            if (p) {
+              const s = parseIsoDate(p.start);
+              const e = parseIsoDate(p.end || p.ongoing_as_of || '2021-06-02');
+              const pad = Math.max(18, Math.round(((e - s) / 86400000) * 0.14));
+              activeVisTimeline.setWindow(addDays(s, -pad), addDays(e, pad), { animation: true });
+              return;
+            }
+          }
+          if (isoDate) {
+            const d = parseIsoDate(isoDate);
+            activeVisTimeline.setWindow(addDays(d, -160), addDays(d, 160), { animation: true });
+          } else {
+            activeVisTimeline.focus(itemId, { animation: true });
+          }
+        } catch { /* ignore if item filtered out */ }
+      }
+    }
+
+    function panCanvas(fraction) {
+      if (!activeVisTimeline) return;
+      const win = activeVisTimeline.getWindow();
+      const delta = (win.end.getTime() - win.start.getTime()) * fraction;
+      activeVisTimeline.setWindow(new Date(win.start.getTime() + delta), new Date(win.end.getTime() + delta), { animation: true });
+    }
+
+    function zoomCanvas(percentage) {
+      if (!activeVisTimeline) return;
+      if (percentage < 0) activeVisTimeline.zoomIn(Math.abs(percentage));
+      else activeVisTimeline.zoomOut(percentage);
+    }
+
+    const canvasHost = el('div', {
+      id: 'vis-timeline-host',
+      class: 'tl-canvas',
+      role: 'region',
+      'aria-label': 'Interactive horizontal dream timeline powered by vis-timeline',
+    }, el('div', { class: 'tl-loading', text: 'Loading interactive timeline…' }));
+
+    const toolbar = el('div', { class: 'tl-toolbar', role: 'toolbar', 'aria-label': 'Timeline navigation and layout' },
+      el('div', { class: 'tl-toolbar-group' },
+        el('button', { type: 'button', class: 'filter-btn tl-btn', 'aria-label': 'Pan earlier', text: '◀ Earlier', onclick: () => panCanvas(-0.35) }),
+        el('button', { type: 'button', class: 'filter-btn tl-btn', 'aria-label': 'Pan later', text: 'Later ▶', onclick: () => panCanvas(0.35) }),
+        el('button', { type: 'button', class: 'filter-btn tl-btn', 'aria-label': 'Zoom in', text: '+ Zoom in', onclick: () => zoomCanvas(-0.42) }),
+        el('button', { type: 'button', class: 'filter-btn tl-btn', 'aria-label': 'Zoom out', text: '− Zoom out', onclick: () => zoomCanvas(0.6) })),
+      el('div', { class: 'tl-toolbar-group' },
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          text: '2014–2021',
+          title: 'Focus on the peak journal years (2014–2021)',
+          onclick: () => activeVisTimeline && activeVisTimeline.setWindow(new Date(2014, 0, 1), new Date(2021, 7, 15), { animation: true }),
+        }),
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          text: '2007–2021 eras',
+          title: 'Fit all 15 named eras (2007–2021)',
+          onclick: () => activeVisTimeline && activeVisTimeline.setWindow(new Date(2006, 9, 1), new Date(2021, 8, 1), { animation: true }),
+        }),
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          text: 'All (1999–2021)',
+          title: 'Zoom all the way out including 1999 birth event',
+          onclick: () => activeVisTimeline && activeVisTimeline.setWindow(new Date(1998, 9, 1), new Date(2021, 10, 1), { animation: true }),
+        })),
+      el('div', { class: 'tl-toolbar-group' },
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          'aria-pressed': tlUi.layout === 'swimlanes' ? 'true' : 'false',
+          text: 'Swimlanes',
+          onclick: () => { if (tlUi.layout !== 'swimlanes') { tlUi.layout = 'swimlanes'; renderTimeline(panel); } },
+        }),
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          'aria-pressed': tlUi.layout === 'compact' ? 'true' : 'false',
+          text: 'Compact',
+          onclick: () => { if (tlUi.layout !== 'compact') { tlUi.layout = 'compact'; renderTimeline(panel); } },
+        }),
+        el('button', {
+          type: 'button',
+          class: 'filter-btn tl-btn',
+          'aria-pressed': tlUi.showMilestones ? 'true' : 'false',
+          text: 'Milestones track',
+          onclick: () => { tlUi.showMilestones = !tlUi.showMilestones; renderTimeline(panel); },
+        })));
+
+    const tlShell = el('div', { id: 'tl-shell', class: 'tl-shell' },
+      toolbar,
+      canvasHost,
+      el('div', { class: 'tl-footer-bar' },
+        el('span', { class: 'fineprint', text: 'Drag to pan · Ctrl + scroll or +/− to zoom · Powered offline by vis-timeline (MIT)' }),
+        el('div', { class: 'legend-items' },
+          tonePill('groundbreaking'),
+          tonePill('very_good'),
+          tonePill('neutral'),
+          tonePill('nightmare'))),
+      inspector);
+
+    const legend = el('p', {
+      class: 'fineprint tl-caveat',
+      text: timeline.source.tone_caveat || 'Original Time.Graphics legend: solid green = ground-breaking, lime = very good, yellow = neutral, red = bad/nightmare.',
+    });
+
+    function renderEventList(evItems) {
+      return el('ol', { class: 'event-list' }, evItems.map((ev) => {
+        const matched = refId(ev) ? entryById.get(refId(ev)) : null;
+        const gLabel = ev.group && ev.group !== 'standalone' ? (groupNameBySlug.get(ev.group) || ev.group) : null;
+        return el('li', { class: 'event-item' },
+          el('div', { class: 'event-top' },
+            el('span', { class: 'event-title', text: ev.title }),
+            el('span', { class: 'event-date', text: formatDate(ev.date) }),
+            tonePill(ev.tone),
+            gLabel ? el('span', { class: 'pill pill-arc', text: gLabel }) : null,
+            ev.date_precision === 'guessed' ? el('span', { class: 'pill pill-warn', text: 'Date guessed' }) : null,
+            ev.date_precision === 'wrong_date' ? el('span', { class: 'pill pill-warn', text: 'Wrong date noted' }) : null),
+          ev.description ? el('p', { class: 'event-desc', text: ev.description }) : null,
+          ev.date_discrepancy_note ? el('p', { class: 'fineprint', text: `Note: ${ev.date_discrepancy_note}` }) : null,
+          el('div', { class: 'event-link-row' },
+            matched ? dreamAnchor(matched.record_id, 'Open in archive →') : el('span', { class: 'fineprint', text: 'Original dream not recovered in backup' }),
+            el('button', {
+              type: 'button',
+              class: 'tl-locate-btn',
+              text: 'Locate on timeline ↑',
+              onclick: () => focusTimelineItem(`ev-${ev.event_id}`, ev.date),
+            }),
+            safeUrl(ev.url) ? el('a', { href: ev.url, rel: 'noopener noreferrer', class: 'fineprint', text: `Time.Graphics #${ev.event_id} ↗` }) : null));
+      }));
+    }
+
+    const hasSubFilter = state.group !== 'all' || state.tone !== 'all';
+    const eraNodes = [];
+    let shownEvents = 0;
+    let shownEras = 0;
+
+    function buildEraCard(p, pEvents) {
+      const datedCount = datedCountByEra.get(p.slug) || 0;
+      const actions = [
+        el('button', {
+          type: 'button',
+          class: 'tl-locate-btn',
+          text: 'Zoom on timeline ↑',
+          onclick: () => focusTimelineItem(`era-${p.slug}`, p.start),
+        }),
+        datedCount > 0 ? el('a', { href: `#era=${encodeURIComponent(p.slug)}`, class: 'tag-link', text: `Browse ${datedCount} dated ${datedCount === 1 ? 'entry' : 'entries'} in Search →` }) : null,
+        p.opener_record_id ? dreamAnchor(p.opener_record_id, `Opener: ${recordLabel(entryById.get(p.opener_record_id) || { record_id: p.opener_record_id })}`) : null,
+        p.closer_record_id ? dreamAnchor(p.closer_record_id, `Closer: ${recordLabel(entryById.get(p.closer_record_id) || { record_id: p.closer_record_id })}`) : null,
+      ].filter(Boolean);
+      return el('article', { class: `era-card tone-accent-${p.tone || 'neutral'}` },
+        el('div', { class: 'era-header' },
+          el('h3', { text: p.name }),
+          el('span', { class: 'era-dates', text: `${formatDate(p.start)} – ${p.end ? formatDate(p.end) : `ongoing (as of ${formatDate(p.ongoing_as_of)})`}` })),
+        el('div', { class: 'lore-pills' },
+          tonePill(p.tone || 'neutral'),
+          el('span', { class: 'pill', text: `${pEvents.length} shown ${pEvents.length === 1 ? 'event' : 'events'}` })),
+        el('p', { class: 'era-desc', text: p.description }),
+        actions.length ? el('div', { class: 'era-actions' }, actions) : null,
+        pEvents.length ? renderEventList(pEvents) : el('p', { class: 'fineprint', text: 'No events match the active filters in this era.' }));
+    }
+
+    if (activeEra) {
+      shownEvents += canvasEvents.length;
+      shownEras = 1;
+      eraNodes.push(buildEraCard(activeEra, canvasEvents));
+    } else {
+      const assigned = new Set();
+      let prevEnd = '';
+      let prevName = null;
+      for (const p of sortedPeriods) {
+        const gapEvents = filteredEvents.filter((ev) => !assigned.has(ev.event_id) && ev.date < p.start && (!prevEnd || ev.date > prevEnd));
+        if (gapEvents.length) {
+          for (const ev of gapEvents) assigned.add(ev.event_id);
+          shownEvents += gapEvents.length;
+          const gapTitle = prevName ? `Inter-era · ${prevName} → ${p.name}` : `Before ${p.name}`;
+          const gapSpan = gapEvents.length > 1
+            ? `${formatDate(gapEvents[0].date)} – ${formatDate(gapEvents[gapEvents.length - 1].date)}`
+            : formatDate(gapEvents[0].date);
+          eraNodes.push(el('section', { class: 'era-interlude' },
+            el('div', { class: 'era-interlude-head' },
+              el('h3', { text: gapTitle }),
+              el('span', { class: 'era-dates', text: gapSpan })),
+            renderEventList(gapEvents)));
+        }
+        const pEnd = p.end || p.ongoing_as_of || '2021-06-02';
+        const pEvents = filteredEvents.filter((ev) => !assigned.has(ev.event_id) && ev.date >= p.start && ev.date <= pEnd);
+        for (const ev of pEvents) assigned.add(ev.event_id);
+        prevEnd = pEnd;
+        prevName = p.name;
+        if (hasSubFilter && !pEvents.length) continue;
+        shownEvents += pEvents.length;
+        shownEras += 1;
+        eraNodes.push(buildEraCard(p, pEvents));
+      }
+      const trailing = filteredEvents.filter((ev) => !assigned.has(ev.event_id));
+      if (trailing.length) {
+        shownEvents += trailing.length;
+        eraNodes.push(el('section', { class: 'era-interlude' },
+          el('div', { class: 'era-interlude-head' }, el('h3', { text: 'Later timeline events' })),
+          renderEventList(trailing)));
+      }
+    }
+
+    // Milestones Ladder (1st, 100th–1800th)
+    const msRows = milestones.map((ms) => {
+      const linkCell = [];
+      const rid = refId(ms);
+      if (rid) linkCell.push(dreamAnchor(rid, recordLabel(entryById.get(rid) || { record_id: rid })));
+      if (ms.secondary_record_id) linkCell.push(dreamAnchor(ms.secondary_record_id, recordLabel(entryById.get(ms.secondary_record_id) || { record_id: ms.secondary_record_id })));
+      if (ms.date && tlUi.showMilestones) {
+        linkCell.push(el('button', {
+          type: 'button',
+          class: 'tl-locate-btn',
+          text: 'Locate ↑',
+          onclick: () => focusTimelineItem(`ms-${ms.number}`, ms.date),
+        }));
+      }
+      return el('tr', null,
+        el('th', { scope: 'row', text: ms.label }),
+        el('td', { text: ms.date ? formatDate(ms.date) : 'Date unknown' }),
+        el('td', null,
+          el('strong', { text: ms.title }),
+          ms.note ? el('div', { class: 'fineprint', text: ms.note }) : null),
+        el('td', null, linkCell.length ? el('div', { class: 'lore-strip-links' }, linkCell) : el('span', { class: 'fineprint', text: 'Not in backup' })));
+    });
+
+    const summaryLine = el('p', {
+      class: 'section-sub',
+      role: 'status',
+      text: `Showing ${shownEvents} of ${events.length} timeline ${shownEvents === 1 ? 'event' : 'events'} across ${shownEras} named ${shownEras === 1 ? 'era' : 'eras'}${eraNodes.length > shownEras ? ` (+ ${eraNodes.length - shownEras} inter-era intervals)` : ''}.`,
+    });
+
+    const initialSelection = tlUi.selectedId && metaLookup.has(tlUi.selectedId)
+      ? tlUi.selectedId
+      : (activeEra ? `era-${activeEra.slug}` : null);
+    renderInspector(initialSelection);
+
+    const indexSection = el('details', { class: 'tl-index-details', open: 'open' },
+      el('summary', { class: 'tl-index-summary' },
+        el('span', { text: 'Chronological Era & Event Index' }),
+        el('span', { class: 'fineprint', text: `${shownEvents} ${shownEvents === 1 ? 'event' : 'events'} · accessible keyboard & print list` })),
+      eraNodes.length ? el('div', { class: 'tl-index-body' }, eraNodes) : el('div', { class: 'panel-card' }, el('p', { text: 'No timeline events match that combination of era, group, and tone.' })));
+
+    setChildren(panel,
+      intro,
+      controls,
+      tlShell,
+      legend,
+      summaryLine,
+      indexSection,
+      el('h2', { class: 'section-heading', text: 'Milestone Dreams Ladder (1st – 1,800th)' }),
+      el('p', { class: 'section-sub', text: 'Every 100th recorded dream tracked on 9skdream.jimdofree.com/important-and-favorite-dreams/.' }),
+      el('div', { class: 'table-wrap' },
+        el('table', { class: 'data-table' },
+          el('thead', null, el('tr', null,
+            el('th', { scope: 'col', text: 'Milestone' }),
+            el('th', { scope: 'col', text: 'Date' }),
+            el('th', { scope: 'col', text: 'Title & note' }),
+            el('th', { scope: 'col', text: 'Archive record' }))),
+          el('tbody', null, msRows))));
+    document.title = "Timeline & Eras – 9spaceking's Dream Journal";
+
+    // Mount official vis-timeline instance lazily (offline vendored script in docs/vendor/).
+    loadVisTimeline().then((vis) => {
+      if (myToken !== timelineRenderToken || !document.body.contains(canvasHost)) return;
+      canvasHost.replaceChildren();
+
+      const visGroups = new vis.DataSet();
+      visGroups.add({ id: 'eras', content: 'Named eras', order: 0, className: 'vis-grp-eras' });
+
+      if (tlUi.layout === 'swimlanes') {
+        const presentGroups = new Set(canvasEvents.map((ev) => ev.group || 'standalone'));
+        let order = 1;
+        for (const g of groups) {
+          if (!presentGroups.has(g.slug)) continue;
+          const cnt = canvasEvents.filter((ev) => (ev.group || 'standalone') === g.slug).length;
+          visGroups.add({
+            id: `grp-${g.slug}`,
+            content: `${g.name} (${cnt})`,
+            order: order++,
+            className: `vis-grp-track vis-grp-${g.slug}`,
+          });
+        }
+      } else {
+        visGroups.add({
+          id: 'grp-all',
+          content: `Events (${canvasEvents.length})`,
+          order: 1,
+          className: 'vis-grp-track',
+        });
+      }
+
+      if (tlUi.showMilestones) {
+        const datedMsCount = milestones.filter((m) => m.date).length;
+        visGroups.add({
+          id: 'milestones',
+          content: `Milestones (${datedMsCount})`,
+          order: 99,
+          className: 'vis-grp-milestones',
+        });
+      }
+
+      const visItems = [];
+      // 1. Subtle full-height background era bands
+      for (const p of sortedPeriods) {
+        if (activeEra && activeEra.slug !== p.slug) continue;
+        const tone = p.tone || 'neutral';
+        visItems.push({
+          id: `bg-${p.slug}`,
+          type: 'background',
+          start: parseIsoDate(p.start),
+          end: parseIsoDate(p.end || p.ongoing_as_of || '2021-06-02'),
+          className: `vis-bg-tone-${tone}`,
+          content: '',
+        });
+        // 2. Clickable range bar inside the top "Named eras" track
+        visItems.push({
+          id: `era-${p.slug}`,
+          group: 'eras',
+          type: 'range',
+          start: parseIsoDate(p.start),
+          end: parseIsoDate(p.end || p.ongoing_as_of || '2021-06-02'),
+          className: `vis-era-bar vis-tone-${tone}`,
+          title: `${p.name} (${formatDate(p.start)} – ${p.end ? formatDate(p.end) : 'ongoing'})`,
+          _label: p.name,
+          _kind: 'era',
+          _tone: tone,
+        });
+      }
+
+      // 3. Filtered Time.Graphics events
+      for (const ev of canvasEvents) {
+        const tone = ev.tone || 'neutral';
+        const uncertain = ev.date_precision === 'guessed' || ev.date_precision === 'wrong_date';
+        visItems.push({
+          id: `ev-${ev.event_id}`,
+          group: tlUi.layout === 'swimlanes' ? `grp-${ev.group || 'standalone'}` : 'grp-all',
+          type: 'box',
+          start: parseIsoDate(ev.date),
+          className: `vis-ev-item vis-tone-${tone}${uncertain ? ' vis-ev-uncertain' : ''}`,
+          title: `${ev.title} · ${formatDate(ev.date)}${uncertain ? ` (${ev.date_precision.replace('_', ' ')})` : ''}`,
+          _label: ev.title,
+          _kind: 'event',
+          _tone: tone,
+        });
+      }
+
+      // 4. Optional milestone dream pins (100th – 1800th)
+      if (tlUi.showMilestones) {
+        for (const ms of milestones) {
+          if (!ms.date) continue;
+          if (activeEra) {
+            const pEnd = activeEra.end || activeEra.ongoing_as_of || '2021-06-02';
+            if (ms.date < activeEra.start || ms.date > pEnd) continue;
+          }
+          visItems.push({
+            id: `ms-${ms.number}`,
+            group: 'milestones',
+            type: 'point',
+            start: parseIsoDate(ms.date),
+            className: 'vis-ms-item',
+            title: `${ms.label}: ${ms.title} (${formatDate(ms.date)})`,
+            _label: `${ms.label} · ${ms.title}`,
+            _kind: 'milestone',
+          });
+        }
+      }
+
+      const [winStart, winEnd] = computeDefaultWindow();
+      const options = {
+        start: winStart,
+        end: winEnd,
+        min: new Date(1998, 0, 1),
+        max: new Date(2022, 6, 1),
+        zoomMin: 1000 * 60 * 60 * 24 * 21,           // ~3 weeks max zoom-in
+        zoomMax: 1000 * 60 * 60 * 24 * 365 * 26,     // full 26-year span
+        zoomKey: 'ctrlKey',                           // never hijack normal vertical page scroll
+        stack: true,
+        stackSubgroups: true,
+        selectable: true,
+        multiselect: false,
+        showCurrentTime: false,
+        showTooltips: true,
+        tooltip: { followMouse: false, overflowMethod: 'cap' },
+        orientation: { axis: 'both' },
+        verticalScroll: true,
+        minHeight: '300px',
+        maxHeight: tlUi.layout === 'swimlanes' ? '560px' : '440px',
+        margin: { item: { horizontal: 8, vertical: 6 }, axis: 12 },
+        groupOrder: 'order',
+        // Return real DOM nodes so vis-timeline renders safely with zero HTML strings.
+        template: (item) => {
+          if (!item || item.type === 'background') return document.createTextNode('');
+          if (item._kind === 'era') {
+            return el('span', { class: 'vis-chip-era', text: item._label });
+          }
+          if (item._kind === 'milestone') {
+            return el('span', { class: 'vis-chip-ms', text: item._label });
+          }
+          return el('span', { class: 'vis-chip-ev' },
+            el('span', { class: `tone-dot tone-dot-${item._tone || 'neutral'}`, 'aria-hidden': 'true' }),
+            el('span', { class: 'vis-chip-label', text: item._label }));
+        },
+        groupTemplate: (group) => el('span', { class: 'vis-grp-label', text: group ? group.content : '' }),
+      };
+
+      const ds = new vis.DataSet(visItems);
+      const tlInstance = new vis.Timeline(canvasHost, ds, visGroups, options);
+      activeVisTimeline = tlInstance;
+
+      if (initialSelection && ds.get(initialSelection)) {
+        tlInstance.setSelection(initialSelection);
+      }
+
+      tlInstance.on('select', (props) => {
+        const picked = props && Array.isArray(props.items) && props.items.length ? props.items[0] : null;
+        if (picked) renderInspector(picked);
+      });
+
+      tlInstance.on('doubleClick', (props) => {
+        if (props && typeof props.item === 'string' && props.item.startsWith('era-')) {
+          const slug = props.item.slice(4);
+          const p = periodBySlug.get(slug);
+          if (p) {
+            const s = parseIsoDate(p.start);
+            const e = parseIsoDate(p.end || p.ongoing_as_of || '2021-06-02');
+            const pad = Math.max(18, Math.round(((e - s) / 86400000) * 0.12));
+            tlInstance.setWindow(addDays(s, -pad), addDays(e, pad), { animation: true });
+          }
+        }
+      });
+    }).catch(() => {
+      if (myToken !== timelineRenderToken || !document.body.contains(canvasHost)) return;
+      setChildren(canvasHost,
+        el('div', { class: 'tl-fallback-note' },
+          el('strong', { text: 'Interactive timeline canvas unavailable in this environment.' }),
+          el('span', { class: 'fineprint', text: 'Browse every era, event, and milestone in the synchronized chronological index below.' })));
+    });
+  }
+
+  function renderArcs(panel) {
+    if (!lore) {
+      panel.replaceChildren(el('p', { text: 'Lore data is not loaded in this build.' }));
+      return;
+    }
+    const allArcs = lore.arcs || [];
+    const filterOpts = [
+      ['all', `All (${allArcs.length})`],
+      ['main', `Main arcs (${allArcs.filter((a) => a.kind === 'main').length})`],
+      ['subseries', `Sub-series & streaks (${allArcs.filter((a) => a.kind === 'subseries').length})`],
+      ['ongoing', `Ongoing (${allArcs.filter((a) => a.status === 'ongoing').length})`],
+      ['concluded', `Concluded (${allArcs.filter((a) => a.status === 'concluded').length})`],
+    ];
+    const shown = allArcs.filter((a) => {
+      if (state.arcFilter === 'main') return a.kind === 'main';
+      if (state.arcFilter === 'subseries') return a.kind === 'subseries';
+      if (state.arcFilter === 'ongoing') return a.status === 'ongoing';
+      if (state.arcFilter === 'concluded') return a.status === 'concluded';
+      return true;
+    });
+
+    const controls = el('div', { class: 'subnav', role: 'group', 'aria-label': 'Filter story arcs' },
+      filterOpts.map(([slug, label]) => el('button', {
+        type: 'button',
+        class: 'filter-btn',
+        'aria-pressed': state.arcFilter === slug ? 'true' : 'false',
+        text: label,
+        onclick: () => setPanelState({ arcFilter: slug }),
+      })));
+
+    const cards = shown.map((arc) => {
+      const isStreak = arc.slug === 'three-dream-streak';
+      const linkedCount = (arc.steps || []).filter((s) => refId(s)).length;
+      const stepsEl = arc.steps && arc.steps.length
+        ? el('ol', { class: 'arc-steps' }, arc.steps.map((s) => el('li', { class: 'arc-step' },
+          refId(s)
+            ? dreamAnchor(refId(s), s.title, '')
+            : el('strong', { text: s.title }),
+          s.date ? el('span', { class: 'arc-step-meta', text: ` (${formatDate(s.date)})` }) : null,
+          !refId(s) ? el('span', { class: 'arc-step-meta', text: ' · not in backup yet' }) : null,
+          s.note ? el('div', { class: 'arc-step-meta', text: s.note }) : null)))
+        : el('p', { class: 'fineprint', text: 'Individual dreams in this arc are scattered across the journal rather than pinned to a fixed playlist.' });
+
+      const links = [
+        arc.search_query ? el('a', { href: searchHash(arc.search_query), class: 'tag-link', text: `Search “${arc.search_query}” →` }) : null,
+        ...((arc.external_links || []).map((ext) => safeUrl(ext.url)
+          ? el('a', { href: ext.url, rel: 'noopener noreferrer', class: 'tag-link', text: `${ext.label} ↗` })
+          : null)),
+      ].filter(Boolean);
+
+      return el('article', { class: `arc-card${isStreak ? ' streak-highlight' : ''}` },
+        el('div', { class: 'era-header' },
+          el('h3', { text: arc.name }),
+          el('span', { class: 'era-dates', text: arc.genre })),
+        el('div', { class: 'lore-pills' },
+          el('span', { class: `pill ${arc.status === 'ongoing' ? 'pill-landmark' : 'pill-neutral'}`, text: arc.status === 'ongoing' ? 'Ongoing' : 'Concluded' }),
+          arc.lucid_assisted ? el('span', { class: 'pill pill-lucid', text: '[L-A] Lucid-assisted' }) : null,
+          arc.kind === 'subseries' ? el('span', { class: 'pill pill-milestone', text: isStreak ? '3 consecutive dreams' : 'Sub-series' }) : null,
+          arc.steps && arc.steps.length ? el('span', { class: 'pill', text: `${linkedCount}/${arc.steps.length} steps in archive` }) : null),
+        el('p', { class: 'era-desc', text: arc.summary }),
+        stepsEl,
+        links.length ? el('div', { class: 'lore-strip-links' }, links) : null);
+    });
+
+    const mysteries = lore.unanswered_problems && lore.unanswered_problems.length
+      ? el('section', { class: 'panel-intro' },
+        el('h2', { text: 'Three Unanswered Plot Mysteries' }),
+        el('p', { text: 'Open questions highlighted by the author alongside Theory 1 on the Jimdo homepage:' }),
+        el('ol', { class: 'mystery-list' }, lore.unanswered_problems.map((q) => el('li', { text: q }))))
+      : null;
+
+    setChildren(panel,
+      el('div', { class: 'panel-intro' },
+        el('h2', { text: 'Story Arc Reader' }),
+        el('p', { text: 'The 11 recurring storylines catalogued on 9skdream.jimdofree.com (7 ongoing, 4 concluded), plus the First 3-Dream Streak and Time.Graphics sub-series. Open any linked step for Prev / Next in Arc navigation.' })),
+      controls,
+      cards,
+      mysteries);
+    document.title = "Story Arc Reader – 9spaceking's Dream Journal";
+  }
+
+  function renderSparkline(series, months) {
+    const max = Math.max(1, ...series.counts);
+    const width = 320;
+    const height = 68;
+    const padX = 6;
+    const padTop = 8;
+    const padBot = 6;
+    const barGap = 2;
+    const n = series.counts.length;
+    const barW = (width - padX * 2 - barGap * (n - 1)) / n;
+    const plotH = height - padTop - padBot;
+    const barClass = series.slug === 'jamie' ? 'spark-bar-jamie'
+      : series.slug === 'abby' ? 'spark-bar-abby' : 'spark-bar';
+
+    const rects = series.counts.map((count, i) => {
+      const h = count ? Math.max(3, (count / max) * plotH) : 1;
+      const x = padX + i * (barW + barGap);
+      const y = height - padBot - h;
+      const r = svgEl('rect', {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        width: barW.toFixed(1),
+        height: h.toFixed(1),
+        rx: 1.5,
+        class: barClass,
+        opacity: count ? '1' : '0.18',
+      });
+      r.append(svgEl('title', null, `${months[i]}: ${count} ${count === 1 ? 'appearance' : 'appearances'}`));
+      return r;
+    });
+
+    const peakVal = Math.max(...series.counts);
+    const peakMonth = months[series.counts.indexOf(peakVal)];
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${width} ${height}`,
+      class: 'spark-svg',
+      role: 'img',
+      'aria-label': `${series.name} monthly appearances from ${months[0]} to ${months[months.length - 1]}: ${series.total_logged} total, peak ${peakVal} in ${peakMonth}.`,
+    }, rects);
+
+    return el('div', { class: 'spark-card' },
+      el('div', { class: 'spark-head' },
+        el('h4', { text: series.name }),
+        el('span', { class: 'spark-total', text: `${series.total_logged} logged${series.pre_2015 ? ` (incl. 1 in 2013)` : ''}` })),
+      svg,
+      el('div', { class: 'spark-axis' },
+        el('span', { text: 'Jan 2015' }),
+        el('span', { text: `Peak: ${peakVal} (${peakMonth})` }),
+        el('span', { text: 'Aug 2017' })),
+      el('div', { class: 'lore-strip-links' },
+        el('a', { href: searchHash(series.query), class: 'tag-link', text: `Search “${series.name}” →` })));
+  }
+
+  function renderCodex(panel) {
+    if (!lore) {
+      panel.replaceChildren(el('p', { text: 'Lore data is not loaded in this build.' }));
+      return;
+    }
+    const tabs = [
+      ['characters', 'Characters'],
+      ['powers', `Powers (${(lore.powers || []).length})`],
+      ['skills', 'Skills & Weaknesses'],
+      ['profile', 'Dream-Self Sheet'],
+    ];
+    const subnav = el('nav', { class: 'subnav', 'aria-label': 'Codex sections' },
+      tabs.map(([slug, label]) => el('a', {
+        href: slug === 'characters' ? '#view=codex' : `#view=codex&tab=${slug}`,
+        class: 'subtab',
+        'aria-current': state.tab === slug ? 'true' : null,
+        text: label,
+      })));
+
+    const bodyNodes = [];
+    if (state.tab === 'characters') {
+      const ch = lore.characters;
+      // Defeat scoreboard
+      bodyNodes.push(
+        el('h3', { class: 'section-heading', text: 'Antagonist Defeat & Rematch Scoreboard' }),
+        el('p', { class: 'section-sub', text: 'The six dream defeats catalogued on /dream-characters/antagonists/.' }),
+        el('div', { class: 'table-wrap' },
+          el('table', { class: 'data-table' },
+            el('thead', null, el('tr', null,
+              el('th', { scope: 'col', text: 'Opponent' }),
+              el('th', { scope: 'col', text: 'Cause' }),
+              el('th', { scope: 'col', text: 'Planned?' }),
+              el('th', { scope: 'col', text: 'Rematch status' }))),
+            el('tbody', null, ch.defeat_scoreboard.map((row) => el('tr', null,
+              el('th', { scope: 'row' },
+                refId(row) ? dreamAnchor(refId(row), row.opponent, '') : row.opponent),
+              el('td', { text: row.cause }),
+              el('td', { text: row.planned ? 'Yes' : 'No' }),
+              el('td', null, el('span', {
+                class: `pill ${row.rematch.startsWith('Defeated') ? 'pill-landmark' : 'pill-bad'}`,
+                text: row.rematch,
+              }))))))));
+
+      // Monthly sparklines
+      const ma = ch.monthly_appearances;
+      const numericRows = ma.months.map((m, i) => {
+        const vals = ma.series.map((s) => s.counts[i]);
+        if (vals.every((v) => v === 0)) return null;
+        return el('tr', null,
+          el('th', { scope: 'row', text: m }),
+          vals.map((v) => el('td', { text: String(v) })));
+      }).filter(Boolean);
+
+      bodyNodes.push(
+        el('h3', { class: 'section-heading', text: 'Monthly Appearance Sparklines (2015 – Aug 2017)' }),
+        el('p', { class: 'section-sub', text: ma.note }),
+        el('div', { class: 'grid-3' }, ma.series.map((s) => renderSparkline(s, ma.months))),
+        el('details', { class: 'limits' },
+          el('summary', { text: 'View exact monthly counts table (screen-reader accessible)' }),
+          el('div', { class: 'table-wrap' },
+            el('table', { class: 'data-table' },
+              el('thead', null, el('tr', null,
+                el('th', { scope: 'col', text: 'Month' }),
+                ma.series.map((s) => el('th', { scope: 'col', text: s.name })))),
+              el('tbody', null, numericRows)))));
+
+      // Dossiers
+      const groupButtons = [
+        ['all', 'All dossiers'],
+        ['antagonists', `Antagonists (${ch.antagonists.length})`],
+        ['smartest', `Smartest (${ch.smartest.length})`],
+        ['romance', `Romance (${ch.romance.length})`],
+        ['other', `Other important (${ch.other_important.length})`],
+      ];
+      const dossierCard = (item, kindLabel) => el('article', { class: 'panel-card' },
+        el('h4', { text: item.name }),
+        el('div', { class: 'lore-pills' },
+          el('span', { class: 'pill', text: item.role || kindLabel }),
+          item.recurring ? el('span', { class: 'pill pill-arc', text: '(R) Recurring' }) : null,
+          item.five_star ? el('span', { class: 'pill pill-milestone', text: '(5) 5-star' }) : null),
+        el('p', { class: 'card-body-ink', text: item.summary }),
+        el('div', { class: 'card-footer' },
+          item.query ? el('a', { href: searchHash(item.query), class: 'tag-link', text: `Search journal →` }) : null,
+          ...((item.cite_record_ids || []).map((rid) => dreamAnchor(rid, `#${rid.replace(/^dream_id_/, '')}`)))));
+
+      const dossierList = [];
+      if (state.charGroup === 'all' || state.charGroup === 'antagonists') {
+        for (const x of ch.antagonists) dossierList.push(dossierCard(x, 'Antagonist'));
+      }
+      if (state.charGroup === 'all' || state.charGroup === 'smartest') {
+        for (const x of ch.smartest) dossierList.push(dossierCard(x, 'Smartest'));
+      }
+      if (state.charGroup === 'all' || state.charGroup === 'romance') {
+        for (const x of ch.romance) dossierList.push(dossierCard(x, 'Romance'));
+      }
+      if (state.charGroup === 'all' || state.charGroup === 'other') {
+        for (const x of ch.other_important) dossierList.push(dossierCard(x, 'Notable'));
+      }
+
+      bodyNodes.push(
+        el('h3', { class: 'section-heading', text: 'Character Dossiers' }),
+        el('div', { class: 'subnav', role: 'group', 'aria-label': 'Filter character dossiers' },
+          groupButtons.map(([slug, label]) => el('button', {
+            type: 'button',
+            class: 'filter-btn',
+            'aria-pressed': state.charGroup === slug ? 'true' : 'false',
+            text: label,
+            onclick: () => setPanelState({ charGroup: slug }),
+          }))),
+        el('div', { class: 'grid-2' }, dossierList));
+
+      // Quick directory index
+      const byGroup = new Map();
+      for (const item of ch.important_index) {
+        if (!byGroup.has(item.group)) byGroup.set(item.group, []);
+        byGroup.get(item.group).push(item);
+      }
+      const dirGroups = [...byGroup.entries()].map(([gName, items]) => el('div', { class: 'directory-group' },
+        el('h4', { text: gName }),
+        el('div', { class: 'directory-chips' }, items.map((it) => {
+          const flags = [it.recurring ? 'R' : '', it.five_star ? '5★' : ''].filter(Boolean).join(' · ');
+          return el('a', {
+            href: searchHash(it.query),
+            class: 'tag-link',
+            text: flags ? `${it.name} (${flags})` : it.name,
+          });
+        }))));
+
+      bodyNodes.push(
+        el('h3', { class: 'section-heading', text: 'Quick Character Directory' }),
+        el('p', { class: 'section-sub', text: 'R = recurring dream character · 5★ = appears in a 5-star dream. Select any name to search the archive.' }),
+        el('div', { class: 'panel-card' }, dirGroups),
+        el('p', { class: 'fineprint', text: `Privacy note: ${lore.source.privacy_policy}` }));
+    } else if (state.tab === 'powers') {
+      const powers = lore.powers || [];
+      const filtered = powers.filter((p) => {
+        if (state.cat !== 'all' && p.category !== state.cat) return false;
+        if (state.trig !== 'all' && !(p.triggers && p.triggers.includes(state.trig))) return false;
+        return true;
+      });
+      bodyNodes.push(
+        el('div', { class: 'panel-controls' },
+          el('div', { class: 'control-row', role: 'group', 'aria-label': 'Filter by power tier' },
+            el('span', { class: 'control-label', text: 'Tier' }),
+            POWER_CATS.map(([slug, label]) => el('button', {
+              type: 'button',
+              class: 'filter-btn',
+              'aria-pressed': state.cat === slug ? 'true' : 'false',
+              text: label,
+              onclick: () => setPanelState({ cat: slug }),
+            }))),
+          el('div', { class: 'control-row', role: 'group', 'aria-label': 'Filter by activation trigger or hand' },
+            el('span', { class: 'control-label', text: 'Trigger' }),
+            POWER_TRIGGERS.map(([slug, label]) => el('button', {
+              type: 'button',
+              class: 'filter-btn',
+              'aria-pressed': state.trig === slug ? 'true' : 'false',
+              text: label,
+              onclick: () => setPanelState({ trig: slug }),
+            })))),
+        el('p', { class: 'section-sub', role: 'status', text: `Showing ${filtered.length} of ${powers.length} documented dream powers.` }),
+        filtered.length
+          ? el('div', { class: 'grid-2' }, filtered.map((p) => el('article', { class: 'panel-card' },
+            el('h4', { text: p.name }),
+            el('div', { class: 'lore-pills' },
+              el('span', {
+                class: `pill ${p.category === 'trump_card' ? 'pill-milestone' : p.category.startsWith('reliable') ? 'pill-landmark' : p.category === 'unreliable' ? 'pill-warn' : 'pill-arc'}`,
+                text: p.reliability,
+              }),
+              ...((p.triggers || []).map((t) => el('span', { class: 'pill', text: TRIGGER_LABELS[t] || t })))),
+            el('p', { class: 'card-body-ink', text: p.summary }),
+            p.exception ? el('div', { class: 'exception-note' }, el('strong', { text: 'EXCEPTION: ' }), p.exception) : null,
+            el('div', { class: 'card-footer' },
+              p.search_query ? el('a', { href: searchHash(p.search_query), class: 'tag-link', text: `Search journal →` }) : null,
+              safeUrl(p.external_url) ? el('a', { href: p.external_url, rel: 'noopener noreferrer', class: 'tag-link', text: p.external_label || 'External link ↗' }) : null,
+              ...((p.cite_record_ids || []).map((rid) => dreamAnchor(rid, `#${rid.replace(/^dream_id_/, '')}`)))))))
+          : el('div', { class: 'panel-card' }, el('p', { text: 'No powers match both that tier and trigger.' })));
+    } else if (state.tab === 'skills') {
+      bodyNodes.push(
+        el('h3', { class: 'section-heading', text: 'Natural Skills' }),
+        el('div', { class: 'grid-2' }, (lore.skills.natural || []).map((s) => el('article', { class: 'panel-card' },
+          el('h4', { text: s.name }),
+          el('p', { class: 'card-body-ink', text: s.summary }),
+          s.examples ? el('ul', { class: 'mystery-list' }, s.examples.map((ex) => el('li', { text: ex }))) : null))),
+        el('h3', { class: 'section-heading', text: 'Other Skills' }),
+        el('div', { class: 'grid-2' }, (lore.skills.other || []).map((s) => el('article', { class: 'panel-card' },
+          el('h4', { text: s.name }),
+          el('p', { class: 'card-body-ink', text: s.summary })))),
+        el('h3', { class: 'section-heading', text: `Weaknesses (${(lore.weaknesses || []).length})` }),
+        el('div', { class: 'grid-2' }, (lore.weaknesses || []).map((w) => el('article', { class: 'panel-card' },
+          el('h4', { text: w.name }),
+          el('p', { class: 'card-body-ink', text: w.summary }),
+          w.fears ? el('div', { class: 'lore-pills' }, w.fears.map((f) => el('span', { class: 'pill pill-bad', text: f }))) : null))));
+    } else {
+      const prof = lore.profile;
+      bodyNodes.push(
+        el('div', { class: 'grid-2' },
+          el('article', { class: 'panel-card' },
+            el('h3', { text: 'About Real Self' }),
+            el('p', { class: 'card-body-ink', text: prof.about_real_self })),
+          el('article', { class: 'panel-card' },
+            el('h3', { text: 'About Dream Self' }),
+            el('p', { class: 'card-body-ink', text: prof.about_dream_self }))),
+        el('h3', { class: 'section-heading', text: 'Short Analysis (6-Stat Dream-Self Sheet)' }),
+        el('div', { class: 'grid-2' }, (prof.short_analysis || []).map((st) => el('article', { class: 'panel-card' },
+          el('div', { class: 'era-header' },
+            el('h4', { text: st.stat }),
+            st.hand_note ? el('span', { class: 'pill pill-arc', text: st.hand_note }) : null),
+          el('p', { class: 'card-body-ink', text: st.summary })))));
+    }
+
+    setChildren(panel,
+      el('div', { class: 'panel-intro' },
+        el('h2', { text: 'Dream Lore Codex' }),
+        el('p', { text: 'Characters, antagonist scoreboard, monthly appearance trends, 3-tier power codex, skills (including the 5 recorded lies), weaknesses, and dream-self profile — archived from 9skdream.jimdofree.com.' })),
+      subnav,
+      bodyNodes);
+    document.title = "Lore Codex – 9spaceking's Dream Journal";
+  }
+
+  function computeLiveAnalytics() {
+    const fiveStars = entries.filter((e) => e.rating === '5/5');
+    let sheetLucid = 0;
+    let sheetNonLucid = 0;
+    let sheetUnknown = 0;
+    const colorCounts = new Map();
+    const eventCounts = new Map();
+    const groupingCounts = new Map();
+    let genreFantasy = 0;
+    let genreRealistic = 0;
+    let genreMixed = 0;
+
+    for (const e of fiveStars) {
+      const fs = e.five_star_spreadsheet || {};
+      if (fs.lucid_in_sheet === true) sheetLucid += 1;
+      else if (fs.lucid_in_sheet === false) sheetNonLucid += 1;
+      else sheetUnknown += 1;
+
+      if (Array.isArray(fs.colors)) {
+        for (const raw of fs.colors) {
+          const k = String(raw).trim().toLowerCase();
+          if (k) colorCounts.set(k, (colorCounts.get(k) || 0) + 1);
+        }
+      }
+      if (Array.isArray(fs.events_listed)) {
+        for (const raw of fs.events_listed) {
+          const clean = String(raw).trim();
+          if (!clean) continue;
+          const key = clean.toLowerCase().replace(/^powers$/, 'power');
+          const cur = eventCounts.get(key) || { label: clean, count: 0 };
+          cur.count += 1;
+          eventCounts.set(key, cur);
+        }
+      }
+      if (fs.genre) {
+        const g = String(fs.genre).toLowerCase();
+        if (g.includes('mix')) genreMixed += 1;
+        else if (g.includes('fantasy')) genreFantasy += 1;
+        else if (g.includes('realistic')) genreRealistic += 1;
+      }
+      if (fs.grouping_of_5_of_5_dreams) {
+        const grp = String(fs.grouping_of_5_of_5_dreams).trim();
+        groupingCounts.set(grp, (groupingCounts.get(grp) || 0) + 1);
+      }
+    }
+
+    const djScale = new Map([[1.25, 0], [2.5, 0], [3.75, 0], [5, 0]]);
+    let djTotal = 0;
+    for (const e of entries) {
+      const luc = e.dreamjournal_metadata && e.dreamjournal_metadata.lucidity;
+      if (typeof luc === 'number' && luc > 0) {
+        djTotal += 1;
+        djScale.set(luc, (djScale.get(luc) || 0) + 1);
+      }
+    }
+
+    const topColors = [...colorCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const topEvents = [...eventCounts.values()].sort((a, b) => b.count - a.count).slice(0, 12);
+    const groupings = [...groupingCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+    return {
+      fiveStarTotal: fiveStars.length,
+      sheetLucid,
+      sheetNonLucid,
+      sheetUnknown,
+      djScale: [...djScale.entries()],
+      djTotal,
+      topColors,
+      topEvents,
+      genreFantasy,
+      genreRealistic,
+      genreMixed,
+      genreTotal: genreFantasy + genreRealistic + genreMixed,
+      groupings,
+    };
+  }
+
+  function renderInsights(panel) {
+    if (!lore) {
+      panel.replaceChildren(el('p', { text: 'Lore data is not loaded in this build.' }));
+      return;
+    }
+    const stats = computeLiveAnalytics();
+    const labeledLucid = stats.sheetLucid + stats.sheetNonLucid;
+    const lucidPct = labeledLucid ? ((stats.sheetLucid / labeledLucid) * 100).toFixed(1) : '0.0';
+
+    // Top 10 Favorites
+    const topTenCards = (lore.top_ten || []).map((item) => el('article', { class: 'panel-card' },
+      el('div', { class: 'top-card-row' },
+        el('span', { class: 'rank-badge', text: `#${item.rank}` }),
+        el('div', null,
+          el('h4', { text: item.title }),
+          el('p', { text: item.note }))),
+      refId(item) ? el('div', { class: 'card-footer' }, dreamAnchor(refId(item), 'Open entry →')) : null));
+
+    // Format-break showcase
+    const fbCards = (lore.format_breaks || []).map((fb) => el('article', { class: 'panel-card' },
+      el('div', { class: 'lore-pills' }, el('span', { class: 'pill pill-format', text: fb.kind })),
+      el('h4', { text: fb.title }),
+      el('p', { class: 'fineprint', text: fb.date }),
+      el('p', { class: 'card-body-ink', text: fb.note }),
+      el('div', { class: 'card-footer' },
+        refId(fb) ? dreamAnchor(refId(fb), 'Open entry →') : el('span', { class: 'fineprint', text: 'Original entry not recovered in backup' }))));
+
+    // Live Analytics Cards
+    const maxColor = stats.topColors.length ? stats.topColors[0][1] : 1;
+    const maxEvent = stats.topEvents.length ? stats.topEvents[0].count : 1;
+    const maxDj = Math.max(1, ...stats.djScale.map(([, c]) => c));
+    const maxGrp = stats.groupings.length ? stats.groupings[0][1] : 1;
+
+    const lucidCard = el('article', { class: 'panel-card' },
+      el('h4', { text: 'Lucidity in 5-Star Dreams vs. 2019 Essay' }),
+      el('p', { text: 'Computed live from five_star_spreadsheet.lucid_in_sheet (excluding 8 unlabeled entries).' }),
+      el('div', { class: 'metric-pair' },
+        el('div', { class: 'metric-tile' },
+          el('span', { class: 'metric-big', text: `${lucidPct}%` }),
+          el('span', { class: 'metric-cap', text: `Live archive (${stats.sheetLucid} of ${labeledLucid})` })),
+        el('div', { class: 'metric-tile' },
+          el('span', { class: 'metric-big', text: '~51%' }),
+          el('span', { class: 'metric-cap', text: 'Jimdo essay (Apr 2019)' }))),
+      el('ul', { class: 'bar-list' },
+        el('li', { class: 'bar-row' },
+          el('div', { class: 'bar-label-row' }, el('span', { text: 'Lucid 5/5' }), el('strong', { text: String(stats.sheetLucid) })),
+          el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-blue', style: `width:${(stats.sheetLucid / stats.fiveStarTotal) * 100}%` }))),
+        el('li', { class: 'bar-row' },
+          el('div', { class: 'bar-label-row' }, el('span', { text: 'Non-lucid 5/5' }), el('strong', { text: String(stats.sheetNonLucid) })),
+          el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-gold', style: `width:${(stats.sheetNonLucid / stats.fiveStarTotal) * 100}%` }))),
+        el('li', { class: 'bar-row' },
+          el('div', { class: 'bar-label-row' }, el('span', { text: 'Not marked in sheet' }), el('strong', { text: String(stats.sheetUnknown) })),
+          el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill', style: `width:${(stats.sheetUnknown / stats.fiveStarTotal) * 100}%` })))),
+      el('div', { class: 'card-footer' },
+        el('a', { href: '#only=five_star,lucid', class: 'tag-link', text: 'Filter lucid 5/5 in Search →' })));
+
+    const djCard = el('article', { class: 'panel-card' },
+      el('h4', { text: `DreamJournal.net Lucidity Scale (${stats.djTotal} entries)` }),
+      el('p', { text: 'Across the full 1,028-entry archive, upstream metadata marks lucid dreams on a 4-step scale (1.25 to 5).' }),
+      el('ul', { class: 'bar-list' }, stats.djScale.map(([val, count]) => el('li', { class: 'bar-row' },
+        el('div', { class: 'bar-label-row' },
+          el('span', { text: `Level ${val} / 5` }),
+          el('strong', { text: String(count) })),
+        el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-blue', style: `width:${(count / maxDj) * 100}%` }))))),
+      el('div', { class: 'card-footer' },
+        el('a', { href: '#only=lucid', class: 'tag-link', text: `Browse all ${fmt.format((meta.counts && meta.counts.lucid) || 0)} lucid entries →` })));
+
+    const genreCard = el('article', { class: 'panel-card' },
+      el('h4', { text: `5/5 Genre Breakdown (${stats.genreTotal} tagged)` }),
+      el('p', { text: 'Confirms the author’s note that 5-star dreams lean heavily fantastical (grouped case-insensitively).' }),
+      el('div', { class: 'stacked-bar', role: 'img', 'aria-label': `Fantasy ${stats.genreFantasy}, Realistic ${stats.genreRealistic}, Mixed ${stats.genreMixed}` },
+        el('div', { class: 'bar-fill', style: `width:${(stats.genreFantasy / Math.max(1, stats.genreTotal)) * 100}%`, title: `Fantasy: ${stats.genreFantasy}` }),
+        el('div', { class: 'bar-fill bar-fill-green', style: `width:${(stats.genreRealistic / Math.max(1, stats.genreTotal)) * 100}%`, title: `Realistic: ${stats.genreRealistic}` }),
+        el('div', { class: 'bar-fill bar-fill-gold', style: `width:${(stats.genreMixed / Math.max(1, stats.genreTotal)) * 100}%`, title: `Mixed: ${stats.genreMixed}` })),
+      el('ul', { class: 'bar-list' },
+        el('li', { class: 'bar-row' }, el('div', { class: 'bar-label-row' }, el('span', { text: 'Fantasy / Fantasy (ish)' }), el('strong', { text: `${stats.genreFantasy} (${Math.round((stats.genreFantasy / Math.max(1, stats.genreTotal)) * 100)}%)` }))),
+        el('li', { class: 'bar-row' }, el('div', { class: 'bar-label-row' }, el('span', { text: 'Realistic / Realistic (ish)' }), el('strong', { text: `${stats.genreRealistic} (${Math.round((stats.genreRealistic / Math.max(1, stats.genreTotal)) * 100)}%)` }))),
+        el('li', { class: 'bar-row' }, el('div', { class: 'bar-label-row' }, el('span', { text: 'Mixed' }), el('strong', { text: `${stats.genreMixed} (${Math.round((stats.genreMixed / Math.max(1, stats.genreTotal)) * 100)}%)` })))));
+
+    const colorsCard = el('article', { class: 'panel-card' },
+      el('h4', { text: 'Top Colours in 5/5 Dreams' }),
+      el('p', { text: 'Click any colour to search matching dreams (from 36 colour-tagged 5-star entries).' }),
+      el('ul', { class: 'bar-list' }, stats.topColors.map(([name, count]) => {
+        const sw = swatchColor(name);
+        return el('li', { class: 'bar-row' },
+          el('div', { class: 'bar-label-row' },
+            el('a', { href: searchHash(name, { only: 'five_star' }) },
+              sw ? el('span', { class: 'tone-dot', style: `background:${sw};border:1px solid currentColor;margin-right:.35rem`, 'aria-hidden': 'true' }) : null,
+              name),
+            el('strong', { text: String(count) })),
+          el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-gold', style: `width:${(count / maxColor) * 100}%` })));
+      })));
+
+    const eventsCard = el('article', { class: 'panel-card' },
+      el('h4', { text: 'Top Structural Event Beats (5/5)' }),
+      el('p', { text: 'Aggregated case-insensitively across 104 spreadsheet-tracked 5/5 entries.' }),
+      el('ul', { class: 'bar-list' }, stats.topEvents.map((ev) => el('li', { class: 'bar-row' },
+        el('div', { class: 'bar-label-row' },
+          el('a', { href: searchHash(`"${ev.label}"`, { only: 'five_star' }), text: ev.label }),
+          el('strong', { text: String(ev.count) })),
+        el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-green', style: `width:${(ev.count / maxEvent) * 100}%` }))))));
+
+    const groupsCard = el('article', { class: 'panel-card' },
+      el('h4', { text: 'Curated 5/5 Groupings' }),
+      el('p', { text: 'Author’s thematic clusters in the 5-star tracker spreadsheet.' }),
+      el('ul', { class: 'bar-list' }, stats.groupings.map(([grp, count]) => el('li', { class: 'bar-row' },
+        el('div', { class: 'bar-label-row' },
+          el('a', { href: searchHash(`"${grp}"`, { only: 'five_star' }), text: grp }),
+          el('strong', { text: String(count) })),
+        el('div', { class: 'bar-track' }, el('div', { class: 'bar-fill bar-fill-plum', style: `width:${(count / maxGrp) * 100}%` }))))));
+
+    // Discrepancies & archived media refs
+    const discCards = (lore.discrepancies || []).map((d) => el('article', { class: 'panel-card' },
+      el('h4', { text: d.title }),
+      el('p', { class: 'card-body-ink', text: d.summary }),
+      refId(d) ? el('div', { class: 'card-footer' }, dreamAnchor(refId(d), 'Inspect record →')) : null));
+
+    const mediaItems = ((lore.source && lore.source.archived_media_refs) || []).map((m) => el('li', null,
+      safeUrl(m.url) ? el('a', { href: m.url, rel: 'noopener noreferrer', text: `${m.label} ↗` }) : el('strong', { text: m.label }),
+      el('span', { class: 'fineprint', text: ` — ${m.note}` })));
+
+    setChildren(panel,
+      el('div', { class: 'panel-intro' },
+        el('h2', { text: 'Theories, Top 10 & Live 5-Star Insights' }),
+        el('p', { text: 'Comparing the author’s qualitative essays from 9skdream.jimdofree.com against live distributions computed directly from the 1,028-entry archive.' })),
+      el('h3', { class: 'section-heading', text: 'Personal Top 10 Favorite Dreams' }),
+      el('div', { class: 'grid-2' }, topTenCards),
+      el('h3', { class: 'section-heading', text: 'Format-Break Showcase' }),
+      el('p', { class: 'section-sub', text: 'Entries where 9spaceking broke standard dream-journal prose (pseudo-code, SCP log, lipogram).' }),
+      el('div', { class: 'grid-2' }, fbCards),
+      el('h3', { class: 'section-heading', text: 'Four Big Dream Theories' }),
+      el('div', { class: 'grid-2' }, (lore.theories || []).map((th) => el('article', { class: 'panel-card' },
+        el('span', { class: 'pill pill-arc', text: `Theory ${th.number}` }),
+        el('h4', { text: th.title }),
+        el('p', { class: 'card-body-ink', text: th.summary }),
+        el('div', { class: 'card-footer' },
+          th.related_query ? el('a', { href: searchHash(th.related_query), class: 'tag-link', text: 'Search clues →' }) : null,
+          ...((th.related_record_ids || []).map((rid) => dreamAnchor(rid, `#${rid.replace(/^dream_id_/, '')}`))))))),
+      el('h3', { class: 'section-heading', text: 'Live 5-Star Analytics' }),
+      el('div', { class: 'grid-2' }, lucidCard, djCard, genreCard, colorsCard, eventsCard, groupsCard),
+      el('h3', { class: 'section-heading', text: '11 Five-Star Dream Similarities (Author’s Essay)' }),
+      el('div', { class: 'grid-2' }, (lore.five_star_similarities || []).map((s, i) => el('article', { class: 'panel-card' },
+        el('h4', { text: `${i + 1}. ${s.factor}` }),
+        el('p', { class: 'card-body-ink', text: s.author_note })))),
+      el('h3', { class: 'section-heading', text: 'Documented Cross-Source Discrepancies' }),
+      el('p', { class: 'section-sub', text: 'Where Jimdo, Time.Graphics, or the spreadsheet disagree with an indexed record, the original date is preserved rather than overwritten silently.' }),
+      el('div', { class: 'grid-2' }, discCards),
+      mediaItems.length ? el('details', { class: 'limits' },
+        el('summary', { text: `External archival media references (${mediaItems.length}, not hotlinked offline)` }),
+        el('ul', null, mediaItems)) : null);
+    document.title = "Insights & Top 10 – 9spaceking's Dream Journal";
+  }
+
+  function updateNav() {
+    const active = state.dream ? 'search' : state.view;
+    for (const tab of document.querySelectorAll('#view-nav .view-tab')) {
+      if (tab.dataset.view === active) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+
   function render() {
     clearTimeout(debounce);
+    stopMotif();
+    updateNav();
+    const panel = $('#panel-view');
+    const main = $('#main');
+    const inPanel = !state.dream && state.view !== 'search';
+
+    if (main) {
+      main.classList.toggle('wide-panel', inPanel);
+      main.classList.toggle('timeline-panel', inPanel && state.view === 'timeline');
+    }
+
+    const insightsEl = $('#insights');
+    const addEntryEl = $('#add-entry-panel');
+    if (insightsEl) insightsEl.hidden = inPanel;
+    if (addEntryEl) addEntryEl.hidden = inPanel;
+
+    if (inPanel && panel) {
+      $('#search').hidden = true;
+      $('#listing').hidden = true;
+      $('#detail').hidden = true;
+      panel.hidden = false;
+      if (state.view === 'timeline') renderTimeline(panel);
+      else {
+        destroyVisTimeline();
+        if (state.view === 'arcs') renderArcs(panel);
+        else if (state.view === 'codex') renderCodex(panel);
+        else if (state.view === 'insights') renderInsights(panel);
+      }
+      alignHash();
+      return;
+    }
+
+    destroyVisTimeline();
+    if (panel) panel.hidden = true;
+    $('#search').hidden = false;
     renderList();
     if (state.dream) {
       renderDetail();
@@ -912,6 +2816,14 @@
   }
 
   function goBack() {
+    if (lastPanelHash) {
+      const target = lastPanelHash;
+      lastPanelHash = null;
+      state.dream = null;
+      lastWritten = null;
+      location.hash = target;
+      return;
+    }
     returnToRecord = returnToRecord || state.dream;
     state.dream = null;
     syncHash('replace');
@@ -933,6 +2845,8 @@
     state.q = '';
     $('#query').value = '';
     state.dream = null;
+    state.view = 'search';
+    state.era = null;
     state.page = 1;
     state.only = new Set();
     state.status = '';
@@ -964,13 +2878,26 @@
     // Keep the field consistent even if it still has keyboard focus.
     $('#query').value = state.q;
     render();
-    if (previousDream && !state.dream) {
+    if (previousDream && !state.dream && state.view === 'search') {
       returnToRecord = previousDream;
       focusResults();
     }
     // A history traversal can emit both popstate and hashchange. Render once
     // so the second event cannot replace the link we just focused.
     lastWritten = location.hash;
+  }
+
+  const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  let konamiPos = 0;
+
+  function showKonami(show) {
+    const banner = $('#konami-banner');
+    if (!banner) return;
+    banner.hidden = !show;
+    if (show) {
+      const closeBtn = $('#konami-close');
+      if (closeBtn) closeBtn.focus();
+    }
   }
 
   let debounce;
@@ -998,6 +2925,40 @@
     $('#query').addEventListener('input', (event) => {
       if (!composing && !event.isComposing) scheduleSearch();
     });
+    const addEntry = $('#add-entry');
+    if (addEntry) {
+      let draftId;
+      addEntry.addEventListener('reset', () => {
+        draftId = undefined;
+        const status = $('#add-entry-status');
+        if (status) status.textContent = '';
+      });
+      addEntry.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fields = new FormData(addEntry);
+        const title = String(fields.get('title') || '').trim();
+        const content = String(fields.get('content') || '').trim();
+        const status = $('#add-entry-status');
+        if (!title || !content) {
+          if (status) status.textContent = 'Enter a title and dream text before downloading.';
+          addEntry.elements.namedItem(title ? 'content' : 'title').focus();
+          return;
+        }
+        if (!draftId) {
+          const bytes = crypto.getRandomValues(new Uint8Array(16));
+          draftId = 'local_' + Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+        }
+        const entry = {
+          record_id: draftId,
+          title,
+          date: fields.get('date') || null,
+          content,
+          additional_author_text: String(fields.get('additional_author_text') || '').trim(),
+        };
+        downloadFile('dream-entry.json', 'application/json', JSON.stringify(entry, null, 2) + '\n');
+        if (status) status.textContent = 'Download requested. Import the file using the command below. Clear the form to start a separate entry.';
+      });
+    }
     for (const box of document.querySelectorAll('#search input[type="checkbox"]')) {
       box.addEventListener('change', () => {
         state.q = $('#query').value.trim().slice(0, 200);
@@ -1018,7 +2979,9 @@
       render();
     });
     for (const [selector, key] of [['#status-filter', 'status'], ['#source-filter', 'source'], ['#rating-filter', 'rating'], ['#year-from', 'yearFrom'], ['#year-to', 'yearTo']]) {
-      $(selector).addEventListener('change', (event) => {
+      const ctrl = $(selector);
+      if (!ctrl) continue;
+      ctrl.addEventListener('change', (event) => {
         state.q = $('#query').value.trim().slice(0, 200);
         state[key] = event.target.value;
         state.dream = null;
@@ -1027,8 +2990,8 @@
         render();
       });
     }
-    $('#export-json').addEventListener('click', () => exportResults('json'));
-    $('#export-csv').addEventListener('click', () => exportResults('csv'));
+    if ($('#export-json')) $('#export-json').addEventListener('click', () => exportResults('json'));
+    if ($('#export-csv')) $('#export-csv').addEventListener('click', () => exportResults('csv'));
     $('#clear').addEventListener('click', clearFilters);
     document.querySelector('.skip-link').addEventListener('click', (event) => {
       event.preventDefault();
@@ -1045,11 +3008,51 @@
     }
     window.addEventListener('popstate', onHashChange);
     window.addEventListener('hashchange', onHashChange);
+    const nav = $('#view-nav');
+    if (nav) {
+      nav.addEventListener('click', (event) => {
+        const tab = event.target && event.target.closest && event.target.closest('.view-tab');
+        if (!tab) return;
+        lastPanelHash = null;
+      });
+    }
+    const konamiClose = $('#konami-close');
+    if (konamiClose) konamiClose.addEventListener('click', () => showKonami(false));
     document.addEventListener('keydown', (event) => {
-      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey
-          && !event.target.closest('input, textarea, select, [contenteditable]')) {
+      const inField = event.target && event.target.closest && event.target.closest('input, textarea, select, [contenteditable]');
+      if (event.key === 'Escape') {
+        const banner = $('#konami-banner');
+        if (banner && !banner.hidden) {
+          showKonami(false);
+          return;
+        }
+      }
+      if (inField) {
+        konamiPos = 0;
+        return;
+      }
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
         event.preventDefault();
+        if (state.view !== 'search' || state.dream) {
+          state.view = 'search';
+          state.dream = null;
+          syncHash('push');
+          render();
+        }
         $('#query').focus();
+        return;
+      }
+      if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key) {
+        const k = event.key.toLowerCase();
+        if (k === KONAMI[konamiPos]) {
+          konamiPos += 1;
+          if (konamiPos === KONAMI.length) {
+            konamiPos = 0;
+            showKonami(true);
+          }
+        } else {
+          konamiPos = k === KONAMI[0] ? 1 : 0;
+        }
       }
     });
   }

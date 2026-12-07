@@ -70,6 +70,10 @@ class ConservativeProofreadTest(unittest.TestCase):
         result, _ = proofreader.format_title("my heroine", "dream_id_test")
         self.assertEqual(result, "My heroine")
 
+    def test_all_uppercase_source_titles_keep_their_casing(self):
+        result, _ = proofreader.format_title("OZ&SHIOM", "dream_id_test")
+        self.assertEqual(result, "OZ&SHIOM")
+
     def test_formatting_is_idempotent_after_source_marks(self):
         excerpt = "I felt very tired.... and then I went inside the quiet room."
         source = "i felt very tired and then i went inside the quiet room before sleeping"

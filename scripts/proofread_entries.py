@@ -291,8 +291,16 @@ def format_prose(text: str, excerpt: str | None, record_id: str, field: str) -> 
 
 
 def format_title(text: str, record_id: str) -> tuple[str, dict[str, int]]:
-    # Titles come from intact indexed sources; capitalize only their first word,
-    # first-person pronouns, and known proper names. Do not add a terminal mark.
+    # Preserve intentionally all-uppercase source titles (for example, OZ&SHIOM).
+    # Other titles get only the conservative first-word/known-name formatting below;
+    # no terminal mark is added.
+    if text.isupper():
+        return text, {
+            "spacing_repairs": 0,
+            "source_punctuation_marks": 0,
+            "initial_caps": 0,
+            "terminal_periods": 0,
+        }
     return _format_text(text, record_id=record_id, field="title")
 
 

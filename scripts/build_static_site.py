@@ -57,6 +57,7 @@ KEEP = (
     'rating',
     'five_star_spreadsheet',
     'content_provenance',
+    'title_provenance',
     'views',
     'lore_tags',
 )
@@ -144,6 +145,9 @@ def build_payload(
             rid = f'homepage_{slug}'
         entry = {key: raw[key] for key in KEEP if raw.get(key) is not None}
         entry['record_id'] = rid
+        lucid_text = ' '.join(str(raw.get(key) or '') for key in ('title', 'content', 'additional_author_text'))
+        # Separate literal keyword marker from lucidity score and spreadsheet flags.
+        entry['lucid_keyword_mentioned'] = bool(re.search(r'\blucid\b', lucid_text, re.IGNORECASE))
         jm = _compact_dict(raw.get('jimdo_source'), JIMDO_KEEP)
         if jm:
             entry['jimdo_source'] = jm
@@ -170,6 +174,7 @@ def build_payload(
         'with_text': sum(1 for e in entries if e.get('content')),
         'five_star': sum(1 for e in entries if e.get('rating') == '5/5'),
         'drafts': sum(1 for e in entries if e.get('content_status') == 'spreadsheet_events_draft'),
+        'lucid_keyword_mentions': sum(1 for e in entries if e.get('lucid_keyword_mentioned')),
         'undated': sum(1 for e in entries if not e.get('date')),
         'lucid': sum(1 for e in entries if _is_lucid(e)),
         'landmarks': sum(1 for e in entries if (e.get('lore_tags') or {}).get('landmark')),

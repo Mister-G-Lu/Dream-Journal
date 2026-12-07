@@ -13,8 +13,10 @@ The repository ships a prebuilt static search page in **`docs/`**. Pick whicheve
 What the page does:
 
 - **Search** every entry's title (including aliases such as `PERFECTION` / `Sportsfection` / `SPORTSFECT`), dates, dream text, author comments, Dream Journal tags, timeline notes, and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020`, and dream IDs all work.
-- **Filter and sort:** only ★ 5/5, only entries with dream text, only spreadsheet drafts, plus `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`, and era scoping (`#era=<slug>`); newest / oldest / dream ID / dataset order.
-- **Explore companion archive views** (all offline and `file://`-safe inside the single ~1.93 MB payload):
+- **Lucid mention badge:** marks entries where the exact word `lucid` appears in the title, displayed text, or author comment. This is keyword evidence—not a claim that the dream was lucid. It currently marks 170 entries; 52 are spreadsheet-only drafts, which are reconstructions rather than the author's original prose. Searching `lucid` is broader still: the search also treats a recorded lucidity score as a lucid-related match.
+- **Filter and sort:** quick filters (`★ Tracker 5/5`, `Has text (including drafts)`, `Drafts only`, `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`), era scoping (`#era=<slug>`), plus **More filters** for text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and non-draft text. Sort by newest / oldest / dream ID / dataset order.
+- **Dataset overview, export, & related dreams:** expandable, accessible bar charts summarize known dream years, source/completeness status, rating evidence, and the three distinct lucid-related signals. Download filtered matches as JSON or CSV (formula-guarded), or an individual entry as Markdown or JSON. Detail pages suggest up to five related entries using uncommon shared metadata or tracker tags.
+- **Explore companion archive views** (all offline and `file://`-safe inside the single ~1.96 MB payload):
   - **Timeline (`#view=timeline`):** interactive, zoomable/pannable horizontal timeline powered offline by vendored **`vis-timeline` 8.6.0** (MIT/Apache-2.0, lazy-loaded from `docs/vendor/` only when opened), showing 15 named era background bands & clickable range bars, 7 collapsible group swimlanes (plus a Compact toggle), 68 tone-styled Time.Graphics `#135467` events, an optional 18-pin Milestones track, a click-to-inspect detail bar, a synchronized collapsible chronological index for keyboard/print access, honest tone/date-precision caveats, and the 19-entry Milestones Ladder (`1st` and `100th`–`1,800th`).
   - **Story Arcs (`#view=arcs`):** the 11 main recurring storylines (7 ongoing, 4 concluded), 5 sub-series (highlighting the First 3-Dream Streak, Mar 29 – Apr 1, 2017), ordered playlists with `Prev / Next in Arc` navigation on detail pages, and the 3 unanswered plot mysteries.
   - **Lore Codex (`#view=codex`):** Character directory & dossiers, 6-entry Antagonist Defeat & Rematch Scoreboard, responsive inline SVG monthly appearance sparklines (`Mastermind`, `Jamie`, `Abby`, 2015 – Aug 2017) with an accessible numeric table, 68 documented powers filterable by tier and activation trigger/hand (including `EXCEPTION:` callouts on all 13 implied powers and the `"The Suspense"` OnlineSequencer link), skills (with the 5 recorded lies), 9 weakness categories, and the 6-stat Dream-Self sheet.
@@ -127,7 +129,7 @@ retrieved. The dataset still has **1,028 entries**, now **881 with dream text**.
 Entries with `content_status: "machulsky61_full_text_normalized"` have **complete-length** bodies, **not raw original formatting**:
 
 1. **Lowercased, punctuation stripped, digits removed** by upstream NLP preprocessing. Numbers such as years (`2016`), scores, and quantities are blank; inline HTML removal sometimes glued words together (`thenew laneincredibly`) or left entity fragments (`quot`).
-2. **No titles or dates** were captured upstream, so the 760 appended records have `title: null` and `date: null`. `dream_id` order does not reliably indicate dream date on dreamjournal.net.
+2. **Titles and dates were not captured upstream.** Three titles were later supplied and confirmed by the user for `dream_id_205388` (Fight as a Hero), `dream_id_201273` (Poor Car Stopping), and `dream_id_197633` (My Heroine); most upstream-only records still have `title: null`, and the 760 appended records have `date: null`. `dream_id` order does not reliably indicate dream date on dreamjournal.net.
 3. **Upstream parser splits repaired:** upstream's cleaner split 29 of the 801 rows mid-sentence on the bare words `themes`, `characters`, or `activities` inside prose (26 in the dream body, 3 in `additional_comments`). Each was manually verified and rejoined with the literal split word; repairs are recorded per entry under `machulsky61_source.rejoined_columns`.
    - In `dream_id_205388`, `additional_author_text` was cut at a *second* occurrence of `characters` whose tail is absent upstream (`machulsky61_source.additional_comments_truncated_upstream: true`).
    - Misrouted `activities ... add l` tag soup was separated back into `dreamjournal_metadata.activities`.
@@ -213,7 +215,7 @@ python3 scripts/import_jimdo_and_timeline.py --report   # dry-run change list
 python3 scripts/import_jimdo_and_timeline.py --check    # exit 1 if out of sync
 ```
 
-- **Titles & dates filled conservatively:** 44 previously untitled entries gained verified titles (`untitled` 810 → 766), 34 undated entries gained exact non-conflicting dates (`undated` 764 → 730), and 13 month-only 5/5 spreadsheet drafts were upgraded to exact day-level dates (`month-only` 54 → 41, with `previous_date` preserved in provenance).
+- **Titles & dates filled conservatively:** 43 previously untitled entries gained verified titles (`untitled` 807 → 764, alongside the 3 user-confirmed titles on `main`), 34 undated entries gained exact non-conflicting dates (`undated` 764 → 730), and 13 month-only 5/5 spreadsheet drafts were upgraded to exact day-level dates (`month-only` 54 → 41, with `previous_date` preserved in provenance).
 - **Guessed, wrong, and conflicting dates preserved:** Early timeline entries flagged `guessed` or `wrong_date` (`dream_id_197621`, `dream_id_197656`, `dream_id_197686`) stay undated in `entry.date`. Cross-source conflicts (`dream_id_217674`: indexed `2025-05-27` vs. Jimdo `2018`; `dream_id_228521` *AQUARIUS*: locked `2021-02-18` vs. timeline `2021-02-28`; `dream_id_197694`: `2013-06-30` vs. July 2013; `dream_id_202465`: `2015-09-10` vs. Oct 2015; *Incredible Hotel*: `2017-12-31` vs. Feb 2019 draft) are preserved rather than silently overwritten, and surfaced on both entry detail pages and `#view=insights`.
 - **Privacy & offline media:** Real-life classmates' surnames from `/dream-characters/other-characters/` are shortened to first names only, and the footer contact email address is omitted. Third-party images (`image.jimcdn.com` avatar, `s18.postimg.org` screenshot for `dream_id_200522`) and `"The Suspense"` (`onlinesequencer.net/1736967`) are recorded as external provenance references rather than hotlinked so the offline static build issues zero network requests.
 
@@ -232,8 +234,29 @@ Other options:
 - `--pickle-dir /path/to/dir` — read local `limp1.pickle` / `limp2.pickle` (hashes still verified).
 - `--rows-json /path/to/rows.json` — merge from pre-extracted upstream rows using only the Python standard library.
 - `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
-- `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
 
 ## Earlier one-off search server (not needed)
 
 An earlier change on a side branch added `scripts/search_server.py`, a Python server that paginated `/api/search` and `/api/dream` from the JSON. It was never merged, and the static page above does not need it: the browser searches the same entries client-side, so there is no server to start, and the same `docs/` folder works from `file://`, a local static server (`python3 -m http.server -d docs 8000`), or a hosted static site. The static build is generated from `web/` and checked by the tests in `tests/`.
+
+### Add and publish a dream
+
+1. Open the site (or `docs/index.html` locally) and expand **Add Entry**.
+   Enter a title and dream text, optionally add a dream date and **Author comments**,
+   and click **Download entry JSON**. Nothing is uploaded. Comments are part of
+   your entry, not a public visitor comment thread.
+2. From the repo root, run:
+
+   ```sh
+   python3 scripts/import_entry.py ~/Downloads/dream-entry.json
+   python3 scripts/build_static_site.py --check
+   git add data/9spaceking-dreams-indexed.json docs/
+   git diff --cached --stat
+   ```
+
+   The importer validates the file, rejects repeat imports by entry ID, appends
+   to the source dataset, and rebuilds `docs/`. Comments are stored in
+   `additional_author_text` and become searchable and visible in the entry.
+3. Review the staged text before committing. Once the commit lands on `main`,
+   GitHub Pages publishes it. Keep private drafts and downloads out of Git.
+   To add another dream, clear the form first so it gets a new entry ID.

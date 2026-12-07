@@ -20,7 +20,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(data['entries']), 1031)
         self.assertEqual(data['meta']['counts']['entries'], 1031)
         self.assertEqual(data['meta']['counts']['five_star'], 113)
-        self.assertEqual(data['meta']['counts']['drafts'], 53)
+        self.assertEqual(data['meta']['counts']['drafts'], 52)
         self.assertEqual(data['meta']['counts']['lucid_keyword_mentions'], 169)
         lucid = next(e for e in data['entries'] if e['record_id'] == 'dream_id_218712')
         self.assertTrue(lucid['lucid_keyword_mentioned'])  # literal keyword, no numeric score
@@ -78,7 +78,24 @@ class BuildTest(unittest.TestCase):
         built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
         self.assertEqual(built['content'], entry['content'])
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
-        self.assertEqual(info['stats']['drafts'], 53)
+        self.assertEqual(info['stats']['drafts'], 52)
+
+    def test_enigma_restored_text_is_preserved_in_payload(self):
+        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        entry = next(e for e in dataset['entries'] if e['record_id'] == 'spreadsheet_5star_2020_e_n_i_g_m_a')
+        self.assertEqual(entry['content_status'], 'user_supplied_restored_text')
+        self.assertEqual(entry['date'], '2020-02-28')
+        self.assertEqual(entry['rating'], '5/5')
+        self.assertEqual(entry['original_content_status'], 'spreadsheet_events_draft')
+        self.assertIn('Draft reconstruction', entry['original_excerpt'])
+        self.assertTrue(entry['content'].startswith('ENIGMA: THE HIDDEN.'))
+        self.assertTrue(entry['content'].endswith('It is very satisfying.'))
+        self.assertIn('TRANSITION:A TRINKET.', entry['content'])
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
+        self.assertEqual(built['content'], entry['content'])
+        self.assertEqual(built['content_provenance'], entry['content_provenance'])
 
     def test_no_candles_direct_entry_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))

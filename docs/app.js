@@ -52,6 +52,11 @@
       tone: 'missing',
       note: 'Only the title survives in the backup.',
     },
+    user_supplied_restored_text: {
+      label: 'User-restored text',
+      tone: 'good',
+      note: 'Restored text supplied by the user, preserved verbatim. The original dream page was not independently retrieved.',
+    },
     user_supplied_excerpt: {
       label: 'Recovered excerpt',
       tone: 'partial',

@@ -43,10 +43,11 @@ SCOPE_V3 = (
 )
 DRAFT_LIMITATION = (
     "Entries with content_status='spreadsheet_events_draft' are NOT the author's original dream text. "
-    "They are draft reconstructions of the 54 five-star dreams listed in the author's spreadsheet that "
-    "have no counterpart in this dataset. Their `content` synthesises only the spreadsheet's Events "
-    "outline, colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and "
-    "cell comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') "
+    "They are draft reconstructions of the spreadsheet's five-star dreams that have no counterpart in "
+    "this dataset (54 were added; one, Demonstration, has since gained a user-supplied recovered excerpt "
+    "and is no longer a draft). Their `content` synthesises only the spreadsheet's Events outline, "
+    "colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and cell "
+    "comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') "
     "rather than quotes or full narratives."
 )
 
@@ -3186,13 +3187,21 @@ def main() -> None:
         (_build_draft_entry(item) for item in SPREADSHEET_DRAFT_DREAMS),
         key=lambda e: (e["date"], e["title"].lower()),
     )
+    # A draft that has since gained a user-supplied recovered excerpt is never
+    # rebuilt as a spreadsheet draft; the recovery and its preserved draft win.
+    recovered = {
+        entry["record_id"]: entry
+        for entry in entries
+        if entry.get("content_status") == "user_supplied_excerpt"
+    }
+    drafts = [recovered.get(draft["record_id"], draft) for draft in drafts]
     draft_ids = {entry["record_id"] for entry in drafts}
     if len(draft_ids) != len(drafts):
         raise RuntimeError("Duplicate draft record_ids in SPREADSHEET_DRAFT_DREAMS")
     kept = [e for e in entries if e.get("record_id") not in draft_ids]
     dataset["entries"] = kept + drafts
 
-    dataset["dataset_version"] = 3
+    dataset["dataset_version"] = 4
     dataset["scope"] = SCOPE_V3 if "five-star annotations" in dataset.get("scope", "") else (
         dataset.get("scope", "").rstrip() + " " + SCOPE_V3
     )
@@ -3215,6 +3224,9 @@ def main() -> None:
         "matched_from_events_sheet": events_matched,
         "matched_from_calendar_sheet_post_april_2021": calendar_only_matched,
         "draft_entries_added_from_spreadsheet_events": len(drafts),
+        "drafts_with_recovered_excerpts": sum(
+            1 for entry in drafts if entry.get("content_status") == "user_supplied_excerpt"
+        ),
         "total_5_of_5_dreams_tracked": len(MATCHED_DREAMS) + len(drafts),
         "draft_entries": [
             {
@@ -3228,10 +3240,13 @@ def main() -> None:
             for entry in drafts
         ],
         "draft_content_policy": (
-            "The 54 spreadsheet 5/5 dreams with no counterpart in the dataset are stored as draft entries "
+            "The 54 spreadsheet 5/5 dreams with no counterpart in the dataset were added as draft entries "
             "(content_status='spreadsheet_events_draft'). Their `content` is synthesised only from the "
             "spreadsheet: the Events outline, the colors/feels/labels notes, the Overall, Theory one-line "
-            "summaries and rating-trend chart, and cell comments. No prose is invented beyond that."
+            "summaries and rating-trend chart, and cell comments. No prose is invented beyond that. A "
+            "draft that has since gained a user-supplied recovered excerpt keeps that excerpt "
+            "(content_status='user_supplied_excerpt') and preserves the draft reconstruction in "
+            "original_excerpt; it is not rebuilt as a draft."
         ),
         "unmatched_spreadsheet_dreams": len(drafts),
         "unmatched_reason_summary": (

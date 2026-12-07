@@ -19,7 +19,7 @@
     "The machulsky61 scrape captured neither dream titles nor dream dates; the 760 appended records therefore have null title/date. dream_id order does not reliably indicate date on dreamjournal.net.",
     "Upstream's HTML parser split 29 of the 801 rows mid-sentence on the bare words 'themes', 'characters', or 'activities'. Those fragments were rejoined with the literal split word (recorded in machulsky61_source.rejoined_columns). In dream_id 205388, additional_author_text was also cut at a second 'characters' whose remainder is absent upstream. Misrouted 'activities ... add l' tag soup was separated back into activities.",
     "In upstream metadata, -1 sentinels were normalized to null. Upstream 'cohesion' is 1 on 724 of 801 rows (likely an upstream scraping artifact) and should be treated cautiously.",
-    "Entries with content_status='spreadsheet_events_draft' are NOT the author's original dream text. They are draft reconstructions of the 54 five-star dreams listed in the author's spreadsheet that have no counterpart in this dataset. Their `content` synthesises only the spreadsheet's Events outline, colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and cell comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') rather than quotes or full narratives.",
+    "Entries with content_status='spreadsheet_events_draft' are NOT the author's original dream text. They are draft reconstructions of the spreadsheet's five-star dreams that have no counterpart in this dataset (54 were added; one, Demonstration, has since gained a user-supplied recovered excerpt and is no longer a draft). Their `content` synthesises only the spreadsheet's Events outline, colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and cell comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') rather than quotes or full narratives.",
     "Dataset version 4 adds verified titles, exact non-conflicting dates, and lore/timeline provenance from 9skdream.jimdofree.com and the embedded Time.Graphics timeline (#135467, updated 2021-06-02). Guessed or explicitly wrong early timeline dates are preserved in timeline_source / data/dream-timeline.json without overwriting entry.date; cross-source date conflicts (such as dream_id_217674: 2018 vs. indexed 2025-05-27, and dream_id_228521: 2021-02-18 vs. timeline 2021-02-28) are left untouched and documented in data/jimdo-lore.json."
   ],
   "entries": [
@@ -33008,28 +33008,24 @@
       "date_text": "May 2020 (month only)",
       "date_confidence": "high",
       "source_url": "https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit",
-      "source_type": "Author's Google Sheets \"Five star dream's\" 5/5 tracker (draft reconstruction of the event outline)",
+      "source_type": "Author's Google Sheets \"Five star dream's\" 5/5 tracker (draft reconstruction); user-supplied recovered dream excerpt",
       "source_observed_at": "2026-12-06",
-      "content_status": "spreadsheet_events_draft",
-      "content": "Draft reconstruction of a 5/5 dream (May 2020). The original dream text was not recovered, so this entry records only what the author's \"Five star dream's\" spreadsheet says happened: the event outline, the color/feel notes, and any one-line summary or comment he added.\n\nAn indoor interlude becomes a problem and then a solution. Orange and black dominate, and the dream 'tells how nightmares formed'; showing nightmares is listed as its related downside.\n\nEvent outline (3 beats, non-lucid): 1) opening scene - Interlude indoors; 2) following scene - Problem; 3) further development - Solution.\n\nAuthor's notes: dominant colors Orange and Black; genre realistic; mood \"smooth and cool\"; emotions relaxing, fear and relaxing; size of dream \"building\"; notable feature \"tells how nightmares formed\"; powerful moment \"end scene\"; would redo: \"no\".\n\nRating trend charted in \"Overall, Theory\" (stars accumulated as the events play out): 3 -> 2 -> 1 -> 5.\n\nSpreadsheet comments: A comment on the rating-trend row reads 'problem occurs'.\n\nGrouped with the \"Coolio\" 5/5 dreams in \"Overall, Theory\".",
+      "content_status": "user_supplied_excerpt",
+      "content": "The subconscious shows the same scene without light and suffocating darkness can feel nightmarish while relaxing with candles and the kitchen staff there.",
       "content_provenance": {
-        "method": "synthesised by scripts/label_five_star_dreams.py from the spreadsheet only",
-        "original_dream_text_recovered": false,
-        "spreadsheet_id": "1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc",
-        "sheets_used": [
-          "Events",
-          "colors, feels, labels",
-          "Overall, Theory",
-          "calendar"
-        ],
-        "events_row": 94,
-        "colors_feels_labels_row": 86,
-        "note": "Not the author's original prose. The summary is limited to what the tracker records, so beats are named by category (e.g. 'Fight', 'Music', 'Kiss') rather than described."
+        "method": "user-supplied recovered excerpt, transcribed from the conversation",
+        "supplied_at": "2026-12-07",
+        "original_dream_text_recovered": true,
+        "completeness": "partial",
+        "starts_mid_entry": true,
+        "previous_content_status": "spreadsheet_events_draft",
+        "previous_content": null,
+        "note": "The user supplied this partial passage in conversation on 2026-12-07, introduced as 'In demonstration, …'. The pre-recovery spreadsheet draft reconstruction is preserved verbatim in original_excerpt (original_content_status='spreadsheet_events_draft'); its synthesis provenance remains in five_star_spreadsheet. The original dream page was not independently retrieved."
       },
       "rating": "5/5",
       "five_star_spreadsheet": {
         "rating": "5/5",
-        "content_source": "spreadsheet_events_draft",
+        "content_source": "user_supplied_excerpt",
         "spreadsheet_label": "Demonstration",
         "inferred_title": "Demonstration",
         "also_known_as": "The Demo",
@@ -33079,6 +33075,11 @@
         ],
         "why_no_dataset_match": "Falls in the Aug 2017 - Jan 2021 coverage gap: the machulsky61 scrape ends around June 2017 and Wayback dream-list chunks 2-27 (Sept 2017 - Jan 2021) were never transcribed."
       },
+      "original_excerpt": "Draft reconstruction of a 5/5 dream (May 2020). The original dream text was not recovered, so this entry records only what the author's \"Five star dream's\" spreadsheet says happened: the event outline, the color/feel notes, and any one-line summary or comment he added.\n\nAn indoor interlude becomes a problem and then a solution. Orange and black dominate, and the dream 'tells how nightmares formed'; showing nightmares is listed as its related downside.\n\nEvent outline (3 beats, non-lucid): 1) opening scene - Interlude indoors; 2) following scene - Problem; 3) further development - Solution.\n\nAuthor's notes: dominant colors Orange and Black; genre realistic; mood \"smooth and cool\"; emotions relaxing, fear and relaxing; size of dream \"building\"; notable feature \"tells how nightmares formed\"; powerful moment \"end scene\"; would redo: \"no\".\n\nRating trend charted in \"Overall, Theory\" (stars accumulated as the events play out): 3 -> 2 -> 1 -> 5.\n\nSpreadsheet comments: A comment on the rating-trend row reads 'problem occurs'.\n\nGrouped with the \"Coolio\" 5/5 dreams in \"Overall, Theory\".",
+      "original_content_status": "spreadsheet_events_draft",
+      "original_excerpt_truncated": false,
+      "excerpt_truncated": true,
+      "notes": "Recovered excerpt supplied by the user on 2026-12-07 and preserved verbatim (the user's framing 'In demonstration, …' is omitted from the dream text). Partial dream text, not the complete entry. The pre-recovery spreadsheet draft reconstruction is preserved in original_excerpt.",
       "timeline_source": {
         "timeline_url": "https://time.graphics/line/135467",
         "event_ids": [
@@ -34837,7 +34838,7 @@
           "colors_feels_labels_row": null
         }
       ],
-      "draft_content_policy": "The 54 spreadsheet 5/5 dreams with no counterpart in the dataset are stored as draft entries (content_status='spreadsheet_events_draft'). Their `content` is synthesised only from the spreadsheet: the Events outline, the colors/feels/labels notes, the Overall, Theory one-line summaries and rating-trend chart, and cell comments. No prose is invented beyond that.",
+      "draft_content_policy": "The 54 spreadsheet 5/5 dreams with no counterpart in the dataset were added as draft entries (content_status='spreadsheet_events_draft'). Their `content` is synthesised only from the spreadsheet: the Events outline, the colors/feels/labels notes, the Overall, Theory one-line summaries and rating-trend chart, and cell comments. No prose is invented beyond that. One of them (Demonstration, 2020-05-06) has since gained a user-supplied recovered excerpt and now uses content_status='user_supplied_excerpt', with the draft reconstruction preserved in its original_excerpt.",
       "unmatched_spreadsheet_dreams": 54,
       "unmatched_reason_summary": "The dataset covers dream_id 197621-213404 (2013 to ~June 2017 via machulsky61), 10 Sept 2017 profile excerpts, 2021-01-22 to 2022-07-11 metadata rows (Wayback chunks 0-1), and 10 Mar-May 2023 profile excerpts. Dreams from Aug 2017 through Jan 21, 2021 (including 'L' in July 2020) and after July 11, 2022 ('Futurama' in Sept 2022) fall outside that coverage window, so the spreadsheet is the only surviving record of them.",
       "unmatched_rows": [
@@ -35165,7 +35166,8 @@
           "date": "2022-09",
           "reason": "Post-dates the 2022-07-11 Wayback dream-list snapshot, so no record of this dream exists in the dataset."
         }
-      ]
+      ],
+      "drafts_with_recovered_excerpts": 1
     },
     "jimdo_website": {
       "title": "9SPACEKING'S DREAM WEBSITE",

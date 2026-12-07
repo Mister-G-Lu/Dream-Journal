@@ -122,6 +122,38 @@ records the contribution date, partial status and earlier null content.
 No recovery URL was supplied, and the original dream page was not independently
 retrieved. At the time, the dataset had **1,028 entries**, with **881 containing dream text**.
 
+## Rating analysis: which dreams are the 1/5s
+
+`reports/worst-dreams-one-star-candidates.md` profiles the author's **1/5 tier** — the 16
+entries carrying `dreamjournal_metadata.rating == 1` out of 514 scored records (3.1%) — and
+proposes eight unrated dreams to rate. Headlines:
+
+- The tier is **not** "the scariest dreams": it is **blocked agency**. No 1/5 is lucid
+  (0/16, against 41% of 5/5s), 8/16 fail to use powers or signature moves, and the tier's
+  own author annotations call it *frustrating* (`197626`, `197656`, `205493`).
+- The author had already written the theory himself: the **eleven five-star factors** in
+  `data/jimdo-lore.json` (`five_star_similarities`) name *"feeling of accomplishment"*,
+  *"light / dark balance"*, *"softened ending"*, conversation and lucidity as the dividers.
+- The captured score **stops at `dream_id` 213379**; 283 unrated entries sit inside the
+  comparable range, and 172 more (plus all 2021–2026 material) have *unknown* ratings. None of
+  the 16 one-stars is above `dream_id` 207950, so "no 1/5s in 2017+" is a sampling artefact.
+- **The rating is not recoverable from the text.** Leave-one-out naive Bayes scores 0.455 with
+  0/16 one-star recall. `scripts/one_star_profile.py` therefore emits a measured motif
+  prevalence table and a per-entry checklist, not a score. The only motifs with real lift over
+  the 2/5 baseline are *fear stated outright*, *insects/vermin*, *body won't obey* and
+  *chased/trapped* — "woke up" and "task failure" are worse than useless.
+
+```bash
+python3 scripts/one_star_profile.py                                     # profile + motif table
+python3 scripts/one_star_profile.py --scan dream_id_201077 dream_id_204136   # checklist per entry
+```
+
+**Top candidate: `dream_id_201077`** (powers sapped → scantron dictator → escalator into
+boiling water toward a trapped mother → lunchbox ignored with *"how does it feel to be
+betrayed"*), followed by `204136` (grandmother-as-Gandalf, *"I am so scared I wake up"*),
+`205583`, and `213295`. Note that `201077` is **not** the *Power Loss* nightmare dated 2015-02-25:
+the id axis interpolates `201077` to ≈ August 2015, so *Power Loss* is still a missing record.
+
 ## Upstream source and provenance
 
 - Repository: [`machulsky61/Dream-Journal`](https://github.com/machulsky61/Dream-Journal) (MIT License, Copyright (c) 2024 Joaquin Machulsky)

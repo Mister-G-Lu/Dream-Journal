@@ -21,6 +21,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(data['meta']['counts']['entries'], 1028)
         self.assertEqual(data['meta']['counts']['five_star'], 113)
         self.assertEqual(data['meta']['counts']['drafts'], 54)
+        self.assertEqual(data['meta']['counts']['lucid_keyword_mentions'], 170)
+        lucid = next(e for e in data['entries'] if e['record_id'] == 'dream_id_218712')
+        self.assertTrue(lucid['lucid_keyword_mentioned'])  # literal keyword, no numeric score
+        score_only = next(e for e in data['entries'] if e['record_id'] == 'dream_id_197632')
+        self.assertFalse(score_only['lucid_keyword_mentioned'])  # score alone is not a keyword mention
         self.assertNotIn('</', payload)  # escaped so the script tag cannot close early
         entry = next(e for e in data['entries'] if e['record_id'] == 'dream_id_215117')
         self.assertIn('Jimmy Neutron', entry['content'])

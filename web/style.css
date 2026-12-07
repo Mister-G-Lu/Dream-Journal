@@ -42,6 +42,8 @@
   --missing-papayawhip: papayawhip; /* pale peach tint */
   --draft-plum: #88345e;           /* plum ink */
   --draft-pinkwash: #f9e4ee;       /* pale pink tint */
+  --lucid-mention-ink: #5a4794;    /* violet keyword-evidence badge */
+  --lucid-mention-wash: #ece7f7;  /* pale violet badge background */
 
   --search-highlight-yellow: #f7e7a8; /* soft highlighter yellow behind matches */
   --corner-radius: 14px;
@@ -76,6 +78,8 @@
     --missing-papayawhip: #3a2a1c;     /* dark cocoa tint */
     --draft-plum: #f2a7c6;             /* rose pink */
     --draft-pinkwash: #3a2030;         /* dark rose tint */
+    --lucid-mention-ink: #c5b6f4;      /* light lilac keyword-evidence badge */
+    --lucid-mention-wash: #2c2740;     /* dark violet badge background */
 
     --search-highlight-yellow: #5a4a1c; /* dark amber highlight */
     --card-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 24px rgba(0, 0, 0, .25);
@@ -162,6 +166,23 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.insights, .facet-panel {
+  margin: .4rem 0 1rem;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  background: var(--card-background);
+}
+.insights summary, .facet-panel summary { color: var(--link-and-button-purple); font-weight: 700; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; padding: .2rem 0 .6rem; }
+.chart-group { min-width: 0; }
+.chart-group h3 { margin: .4rem 0 0; font-size: .98rem; }
+.bar-list { list-style: none; padding: 0; margin: .45rem 0; }
+.bar-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(3rem, 1.4fr) auto; gap: .45rem; align-items: center; margin: .28rem 0; font-size: .82rem; }
+.bar-label { overflow-wrap: anywhere; }
+.bar-list progress { width: 100%; height: .72rem; accent-color: var(--link-and-button-purple); }
+.bar-count { min-width: 2.2rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--secondary-text); }
+
 #search {
   background: var(--card-background);
   border: 1px solid var(--border-line);
@@ -223,6 +244,13 @@ button.primary { background: var(--link-and-button-purple); }
   border-top: 1px dashed var(--border-line);
 }
 
+.facet-panel { margin-top: .8rem; }
+.facet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .75rem; padding: .4rem 0; }
+.facet-grid > label, .year-range label { display: grid; gap: .28rem; color: var(--secondary-text); font-size: .84rem; font-weight: 600; }
+.year-range { display: flex; flex-wrap: wrap; gap: .5rem; }
+.year-range label { flex: 1 1 7rem; }
+.evidence-filters { grid-column: 1 / -1; }
+
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
 .chips legend {
   float: left;
@@ -269,6 +297,8 @@ select {
 
 #summary { margin: 0 0 .9rem; color: var(--secondary-text); }
 #summary strong { color: var(--body-text); }
+.export-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .7rem; }
+.export-actions button { min-height: 38px; padding: .38rem .7rem; font-size: .84rem; background: var(--purple-wash); color: var(--body-text); }
 #summary .link-button { margin-left: .2rem; }
 
 .results { list-style: none; margin: 0; padding: 0; }
@@ -330,6 +360,7 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
 .badge-normalized { color: var(--normalized-blue); background: var(--normalized-aliceblue); }
 .badge-missing { color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .badge-draft { color: var(--draft-plum); background: var(--draft-pinkwash); }
+.badge-lucid { color: var(--lucid-mention-ink); background: var(--lucid-mention-wash); border-color: currentColor; }
 
 .excerpt { margin: 0; color: var(--secondary-text); font-size: .93rem; }
 .muted { color: var(--tertiary-text); font-style: italic; }
@@ -418,6 +449,10 @@ summary { min-height: 44px; cursor: pointer; }
 .limits summary { cursor: pointer; color: var(--secondary-text); font-size: .84rem; font-weight: 600; }
 .limits ul { padding-left: 1.15rem; margin: .5rem 0 0; }
 .limits li { margin-bottom: .3rem; }
+
+.related-list { margin: .2rem 0; padding-left: 1.2rem; }
+.related-list li { margin: .35rem 0; }
+.related-list a { font-weight: 650; }
 
 .share { margin: .9rem 0 0; }
 .share-link { font-size: .8rem; overflow-wrap: anywhere; }

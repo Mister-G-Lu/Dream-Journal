@@ -55,6 +55,7 @@ KEEP = (
     'rating',
     'five_star_spreadsheet',
     'content_provenance',
+    'title_provenance',
     'views',
 )
 
@@ -68,7 +69,11 @@ def build_payload(dataset_path: Path = DATASET) -> tuple[str, dict]:
         if not entry.get('record_id'):
             slug = re.sub(r'[^a-z0-9]+', '-', (entry.get('title') or 'homepage').casefold()).strip('-')
             entry = dict(entry, record_id=f'homepage_{slug}')
+        lucid_text = ' '.join(str(entry.get(key) or '') for key in ('title', 'content', 'additional_author_text'))
         entry = {key: entry[key] for key in KEEP if key in entry}
+        # A literal keyword marker is intentionally separate from the lucidity score
+        # and spreadsheet flags: it records visible text evidence, not a classification.
+        entry['lucid_keyword_mentioned'] = bool(re.search(r'\blucid\b', lucid_text, re.IGNORECASE))
         entry['_order'] = index  # source order from the dataset
         entries.append(entry)
     meta = {
@@ -89,6 +94,7 @@ def build_payload(dataset_path: Path = DATASET) -> tuple[str, dict]:
         'with_text': sum(1 for e in entries if e.get('content')),
         'five_star': sum(1 for e in entries if e.get('rating') == '5/5'),
         'drafts': sum(1 for e in entries if e.get('content_status') == 'spreadsheet_events_draft'),
+        'lucid_keyword_mentions': sum(1 for e in entries if e.get('lucid_keyword_mentioned')),
         'undated': sum(1 for e in entries if not e.get('date')),
     }
     payload = json.dumps({'meta': meta, 'entries': entries}, ensure_ascii=False, separators=(',', ':'), sort_keys=False)

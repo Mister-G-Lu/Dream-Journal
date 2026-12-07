@@ -81,6 +81,51 @@ await new Promise((r) => setTimeout(r, 50));
 assert(!window.location.hash || window.location.hash === '#', 'clear resets hash: ' + window.location.hash);
 assert($('#summary').textContent.includes('1,028'), 'clear restores full list');
 
+// New faceted controls and accessible overview charts.
+assert($('#charts').querySelectorAll('.chart-group').length === 4, 'overview renders four chart groups');
+assert($('#charts').textContent.includes('Known dream years'), 'overview documents partial date coverage');
+$('#status-filter').value = 'metadata_only';
+$('#status-filter').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#summary').textContent.includes('145 dreams match'), 'text-status facet filters metadata-only entries');
+assert(window.location.hash.includes('status=metadata_only'), 'status facet is shareable in the URL');
+$('#clear').click();
+await new Promise((r) => setTimeout(r, 50));
+const sourceFilter = $('#source-filter');
+const sourceChoice = [...sourceFilter.options].find((option) => option.value);
+const sourceMatches = window.DREAM_DATA.entries.filter((entry) => entry.source_type === sourceChoice.value).length;
+sourceFilter.value = sourceChoice.value;
+sourceFilter.dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#summary').textContent.includes(`${sourceMatches} dreams match`), 'source facet filters provenance source');
+assert(window.location.hash.includes('source='), 'source facet is shareable in the URL');
+$('#clear').click();
+await new Promise((r) => setTimeout(r, 50));
+$('#rating-filter').value = 'score:4';
+$('#rating-filter').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#summary').textContent.includes('81 dreams match'), 'rating facet uses Dream Journal score, separate from tracker rating');
+$('#clear').click();
+await new Promise((r) => setTimeout(r, 50));
+$('#year-from').value = '2021';
+$('#year-from').dispatchEvent(new window.Event('change'));
+$('#year-to').value = '2021';
+$('#year-to').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#summary').textContent.includes('97 dreams match'), 'known-year range filters dated entries');
+$('#clear').click();
+await new Promise((r) => setTimeout(r, 50));
+for (const [name, expected, label] of [['lucid_mentioned', '170', 'literal lucid mentions'], ['lucidity_score', '101', 'recorded lucidity scores'], ['tracker_lucid', '57', 'tracker lucid flags'], ['non_draft_text', '827', 'non-draft text']]) {
+  const box = $(`#search input[name="${name}"]`);
+  box.checked = true;
+  box.dispatchEvent(new window.Event('change'));
+  await new Promise((r) => setTimeout(r, 50));
+  assert($('#summary').textContent.includes(`${expected} dreams match`), `${label} filter has separate evidence count`);
+  $('#clear').click();
+  await new Promise((r) => setTimeout(r, 50));
+}
+assert($('#export-json') && $('#export-csv'), 'results JSON and CSV exports are available');
+
 // sort newest
 $('#sort').value = 'newest';
 $('#sort').dispatchEvent(new window.Event('change'));
@@ -118,5 +163,13 @@ assert($('#dream .body').textContent.includes('piano (F# E D)'), 'piano notes re
 assert($('#dream .notice').textContent.includes('not the complete entry'), 'detail clearly states that recovery is incomplete');
 assert($('#dream .badge-star'), 'AQUARIUS retains its 5/5 rating');
 assert($('#stats').textContent.includes('881 with dream text'), 'text count includes recovered snippet');
+
+// Related entries and single-entry exports.
+window.location.hash = '#dream=dream_id_197633';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#dream .related-list')?.children.length > 0, 'related dreams use shared metadata and tracker tags');
+assert([...$('#dream .detail-actions').querySelectorAll('button')].some((b) => b.textContent === 'Download Markdown'), 'single-entry Markdown export is available');
+assert([...$('#dream .detail-actions').querySelectorAll('button')].some((b) => b.textContent === 'Download JSON'), 'single-entry JSON export is available');
 
 console.log('\nAll static-site smoke tests passed.');

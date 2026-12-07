@@ -6,9 +6,9 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, Time.Graphics timeline, story arcs, lore codex, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=9f3564bd">
-<script src="data/2c396d479d35/entries.js" defer></script>
-<script src="app.js?v=9f3564bd" defer></script>
+<link rel="stylesheet" href="style.css?v=d220e483">
+<script src="data/5cb0891f72a2/entries.js" defer></script>
+<script src="app.js?v=d220e483" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -72,6 +72,7 @@
         <label class="chip"><input type="checkbox" name="milestone"><span>Milestone</span></label>
         <label class="chip"><input type="checkbox" name="in_arc"><span>In an arc</span></label>
         <label class="chip"><input type="checkbox" name="format_break"><span>Format break</span></label>
+        <label class="chip"><input type="checkbox" name="inferred_one_star"><span>◆ Inferred 1/5 (to rate)</span></label>
       </fieldset>
       <label class="sort" for="sort">Sort
         <select id="sort" name="sort">
@@ -79,6 +80,7 @@
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
           <option value="dream_id">Dream ID</option>
+          <option value="review">Review queue (inferred 1/5 first)</option>
         </select>
       </label>
     </div>
@@ -100,6 +102,7 @@
             <option value="score:3">Dream Journal score: 3/5</option>
             <option value="score:4">Dream Journal score: 4/5</option>
             <option value="score:5">Dream Journal score: 5/5</option>
+            <option value="inferred:1">Agent-inferred 1/5 (to rate)</option>
           </select>
         </label>
         <div class="year-range">

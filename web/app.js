@@ -63,9 +63,9 @@
       note: 'An excerpt of the dream, not necessarily its full length.',
     },
   };
-  const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id']);
+  const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id', 'review']);
   const ONLY = new Set([
-    'five_star', 'has_text', 'drafts',
+    'five_star', 'has_text', 'drafts', 'inferred_one_star',
     'lucid_mentioned', 'lucidity_score', 'tracker_lucid', 'non_draft_text',
     'lucid', 'landmark', 'milestone', 'in_arc', 'format_break',
   ]);
@@ -139,6 +139,10 @@
       if (m.lucidity != null) parts.push('lucid');
       if (m.rating != null) parts.push(`${m.rating}/5`);
     }
+    // Inferred ratings are reader-facing, but they are not dream text: index only
+    // a tight flag phrase so the word "Dream Journal" in a note can't leak into
+    // text filters such as "non-draft text".
+    if (e.inferred_rating) parts.push('inferred 1/5 to rate');
     const fs = e.five_star_spreadsheet;
     if (fs) {
       parts.push('5/5 five star');
@@ -194,6 +198,7 @@
   function matches(e, terms, filters) {
     const only = filters.only;
     if (only.has('five_star') && e.rating !== '5/5') return false;
+    if (only.has('inferred_one_star') && !e.inferred_one_star) return false;
     if (only.has('has_text') && !e.content) return false;
     if (only.has('drafts') && e.content_status !== 'spreadsheet_events_draft') return false;
     if (only.has('lucid_mentioned') && !e.lucid_keyword_mentioned) return false;
@@ -205,6 +210,7 @@
     if (filters.source && e.source_type !== filters.source) return false;
     if (filters.rating) {
       if (filters.rating === 'tracker5' && e.rating !== '5/5') return false;
+      if (filters.rating === 'inferred:1' && !e.inferred_one_star) return false;
       if (filters.rating.startsWith('score:') && Number(e.dreamjournal_metadata?.rating) !== Number(filters.rating.slice(6))) return false;
     }
     if (filters.yearFrom || filters.yearTo) {
@@ -254,6 +260,16 @@
       return copy;
     }
     if (sort === 'source') return copy; // dataset order is already source order
+    if (sort === 'review') {
+      // Review queue: inferred 1/5 dreams first (high confidence first), then everything else.
+      const rank = (e) => {
+        const inf = e.inferred_rating;
+        if (!inf) return 9;
+        return { high: 0, medium: 1, low: 2 }[inf.confidence] ?? 3;
+      };
+      copy.sort((a, b) => (rank(a) - rank(b)) || (a._order - b._order));
+      return copy;
+    }
     if (sort === 'newest' || sort === 'oldest') {
       const sign = sort === 'newest' ? -1 : 1;
       copy.sort((a, b) => {
@@ -404,6 +420,17 @@
     return e.rating === '5/5' ? el('span', { class: 'badge badge-star', text: '★ 5/5', title: 'Labelled 5/5 in the author’s own spreadsheet tracker' }) : null;
   }
 
+  function inferredRatingBadge(e) {
+    const inf = e.inferred_rating;
+    if (!inf) return null;
+    const confidence = inf.confidence ? ` (${inf.confidence} confidence)` : '';
+    return el('span', {
+      class: 'badge badge-inferred',
+      text: `Inferred ${inf.value}/5`,
+      title: `The review agent's guess, NOT a Dream Journal score${confidence}. ${inf.basis || ''}`.trim(),
+    });
+  }
+
   function lucidMentionBadge(e) {
     return e.lucid_keyword_mentioned
       ? el('span', { class: 'badge badge-lucid', text: 'Lucid mentioned', title: 'The exact word “lucid” appears in the title, text, or author comment. This keyword marker does not verify that the dream itself was lucid; spreadsheet drafts are reconstructions, not original prose.' })
@@ -522,7 +549,7 @@
     state.status = STATUS[p.get('status')] ? p.get('status') : '';
     state.source = entries.some((e) => e.source_type === p.get('source')) ? p.get('source') : '';
     const rating = p.get('rating') || '';
-    state.rating = ['tracker5', 'score:1', 'score:2', 'score:3', 'score:4', 'score:5'].includes(rating) ? rating : '';
+    state.rating = ['tracker5', 'score:1', 'score:2', 'score:3', 'score:4', 'score:5', 'inferred:1'].includes(rating) ? rating : '';
     const years = new Set(entries.map((e) => String(e.date || '').slice(0, 4)).filter((year) => /^[0-9]{4}$/.test(year)));
     state.yearFrom = years.has(p.get('from')) ? p.get('from') : '';
     state.yearTo = years.has(p.get('to')) ? p.get('to') : '';
@@ -700,6 +727,7 @@
       el('span', { class: 'dot', 'aria-hidden': 'true' }),
       e.record_id ? el('span', { text: e.record_id.replace(/^dream_id_/, '#') }) : null,
       ratingBadge(e),
+      inferredRatingBadge(e),
       lucidMentionBadge(e),
       statusBadge(e));
 
@@ -799,6 +827,14 @@
       '',
       e.content || '_No dream text was recovered._',
     ];
+    if (e.inferred_rating) {
+      const inf = e.inferred_rating;
+      lines.push('', '## Agent-inferred rating (not a Dream Journal score)',
+        '', `- Inferred: ${inf.value}/5`,
+        `- Confidence: ${inf.confidence || 'n/a'}`,
+        `- Assessed: ${inf.date || 'n/a'} by ${inf.by || 'n/a'}`,
+        `- Why: ${inf.basis || 'n/a'}`);
+    }
     if (e.additional_author_text) lines.push('', '## Additional author text', '', e.additional_author_text);
     if (e.original_excerpt) lines.push('', '## Original pre-replacement text', '', e.original_excerpt);
     if (e.notes) lines.push('', '## Backup notes', '', e.notes);
@@ -1207,6 +1243,23 @@
       fieldList(rows, { chips: ['Colours'] }));
   }
 
+  function inferredRatingPanel(e) {
+    const inf = e.inferred_rating;
+    if (!inf) return null;
+    const rows = [
+      ['Rating', `${inf.value}/5`],
+      ['Confidence', inf.confidence],
+      ['Assessed by', inf.by],
+      ['Assessed on', inf.date],
+      ['Why', inf.basis],
+      ['Re-check with', inf.evidence],
+    ];
+    return el('section', { class: 'dream-section inferred' },
+      el('h3', { text: 'Agent-inferred rating' }),
+      el('p', { class: 'inferred-note', text: 'This is the review agent\u2019s guess, not a Dream Journal score. It is deliberately kept out of the Dream Journal metadata block so the two can never be confused.' }),
+      fieldList(rows.filter(([, v]) => v !== null && v !== undefined && v !== '')));
+  }
+
   function metadataPanel(m) {
     if (!m) return null;
     const rows = [
@@ -1307,6 +1360,7 @@
       el('span', { class: 'dot', 'aria-hidden': 'true' }),
       el('span', { text: entry.record_id ? entry.record_id.replace(/^dream_id_/, '#') : 'No dream ID' }),
       ratingBadge(entry),
+      inferredRatingBadge(entry),
       lucidMentionBadge(entry),
       statusBadge(entry));
     article.append(metaLine);
@@ -1351,6 +1405,9 @@
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);
     if (starred) article.append(starred);
+
+    const inferredPanel = inferredRatingPanel(entry);
+    if (inferredPanel) article.append(inferredPanel);
 
     const metaPanel = metadataPanel(entry.dreamjournal_metadata);
     if (metaPanel) article.append(metaPanel);

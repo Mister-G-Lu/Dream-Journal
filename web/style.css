@@ -44,6 +44,9 @@
   --draft-pinkwash: #f9e4ee;       /* pale pink tint */
   --lucid-mention-ink: #5a4794;    /* violet keyword-evidence badge */
   --lucid-mention-wash: #ece7f7;   /* pale violet badge background */
+  /* Agent-inferred ratings: teal, deliberately unlike gold (5/5) and blue (metadata) */
+  --inferred-ink: #145f5c;         /* deep teal ink; 6.0:1 on the cream panel */
+  --inferred-wash: #dcf1ef;        /* pale aqua tint */
   --nightmare-crimson: #9a2434;    /* deep crimson ink for nightmare/bad events */
   --nightmare-rosewash: #fde8eb;   /* pale rose tint for nightmare/bad events */
   --lime-olive: #3d6311;           /* deep olive-lime ink for very good events */
@@ -85,6 +88,8 @@
     --draft-pinkwash: #3a2030;         /* dark rose tint */
     --lucid-mention-ink: #c5b6f4;      /* light lilac keyword-evidence badge */
     --lucid-mention-wash: #2c2740;     /* dark violet badge background */
+    --inferred-ink: #7fdcd6;           /* bright aqua inferred-rating ink */
+    --inferred-wash: #12312f;          /* dark teal wash */
     --nightmare-crimson: #f6a3ae;      /* light rose-crimson ink for nightmare events */
     --nightmare-rosewash: #3b1921;     /* dark wine tint for nightmare events */
     --lime-olive: #b4e07c;             /* bright lime ink for very good events */
@@ -345,6 +350,16 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
 .badge-missing { color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .badge-draft { color: var(--draft-plum); background: var(--draft-pinkwash); }
 .badge-lucid { color: var(--lucid-mention-ink); background: var(--lucid-mention-wash); border-color: currentColor; }
+/* Inferred ratings are the reviewer's reading, not a Dream Journal score:
+   deliberately slated/teal rather than the 5/5 gold or the metadata blues. */
+.badge-inferred {
+  color: var(--inferred-ink);
+  background: var(--inferred-wash);
+  border-color: var(--inferred-ink);
+  border-style: dashed;
+}
+.dream-section.inferred { border-left: 3px dashed var(--inferred-ink); }
+.inferred-note { margin: 0 0 .5rem; color: var(--inferred-ink); font-size: .9em; }
 
 .excerpt { margin: 0; color: var(--secondary-text); font-size: .93rem; }
 .muted { color: var(--tertiary-text); font-style: italic; }

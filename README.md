@@ -14,7 +14,7 @@ What the page does:
 
 - **Search** every entry's title (including aliases such as `PERFECTION` / `Sportsfection` / `SPORTSFECT`), dates, dream text, author comments, Dream Journal tags, timeline notes, and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020`, and dream IDs all work.
 - **Lucid mention badge:** marks entries where the exact word `lucid` appears in the title, displayed text, or author comment. This is keyword evidence—not a claim that the dream was lucid. It currently marks 170 entries; 52 are spreadsheet-only drafts, which are reconstructions rather than the author's original prose. Searching `lucid` is broader still: the search also treats a recorded lucidity score as a lucid-related match.
-- **Filter and sort:** quick filters (`★ Tracker 5/5`, `Has text (including drafts)`, `Drafts only`, `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`), era scoping (`#era=<slug>`), plus **More filters** for text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and non-draft text. Sort by newest / oldest / dream ID / dataset order.
+- **Filter and sort:** quick filters (`★ Tracker 5/5`, `◆ Inferred 1/5 (to rate)`, `Has text (including drafts)`, `Drafts only`, `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`), era scoping (`#era=<slug>`), plus **More filters** for text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and non-draft text. Sort by newest / oldest / dream ID / **review queue** (inferred 1/5s first, high confidence leading) / dataset order.
 - **Dataset overview, export, & related dreams:** expandable, accessible bar charts summarize known dream years, source/completeness status, rating evidence, and the three distinct lucid-related signals. Download filtered matches as JSON or CSV (formula-guarded), or an individual entry as Markdown or JSON. Detail pages suggest up to five related entries using uncommon shared metadata or tracker tags.
 - **Explore companion archive views** (all offline and `file://`-safe inside the single ~1.96 MB payload):
   - **Timeline (`#view=timeline`):** interactive, zoomable/pannable horizontal timeline powered offline by vendored **`vis-timeline` 8.6.0** (MIT/Apache-2.0, lazy-loaded from `docs/vendor/` only when opened), showing 15 named era background bands & clickable range bars, 7 collapsible group swimlanes (plus a Compact toggle), 68 tone-styled Time.Graphics `#135467` events, an optional 18-pin Milestones track, a click-to-inspect detail bar, a synchronized collapsible chronological index for keyboard/print access, honest tone/date-precision caveats, and the 19-entry Milestones Ladder (`1st` and `100th`–`1,800th`).
@@ -121,6 +121,58 @@ not full text or a spreadsheet reconstruction. Its archived title/date/URL,
 records the contribution date, partial status and earlier null content.
 No recovery URL was supplied, and the original dream page was not independently
 retrieved. At the time, the dataset had **1,028 entries**, with **881 containing dream text**.
+
+## Rating analysis: which dreams are the 1/5s
+
+`reports/worst-dreams-one-star-candidates.md` profiles the author's **1/5 tier** — the 16
+entries carrying `dreamjournal_metadata.rating == 1` out of 514 scored records (3.1%) — and
+proposes eight unrated dreams to rate. Headlines:
+
+- The tier is **not** "the scariest dreams": it is **blocked agency**. No 1/5 is lucid
+  (0/16, against 41% of 5/5s), 8/16 fail to use powers or signature moves, and the tier's
+  own author annotations call it *frustrating* (`197626`, `197656`, `205493`).
+- The author had already written the theory himself: the **eleven five-star factors** in
+  `data/jimdo-lore.json` (`five_star_similarities`) name *"feeling of accomplishment"*,
+  *"light / dark balance"*, *"softened ending"*, conversation and lucidity as the dividers.
+- The captured score **stops at `dream_id` 213379**; 283 unrated entries sit inside the
+  comparable range, and 172 more (plus all 2021–2026 material) have *unknown* ratings. None of
+  the 16 one-stars is above `dream_id` 207950, so "no 1/5s in 2017+" is a sampling artefact.
+- **The rating is not recoverable from the text.** Leave-one-out naive Bayes scores 0.455 with
+  0/16 one-star recall. `scripts/one_star_profile.py` therefore emits a measured motif
+  prevalence table and a per-entry checklist, not a score. The only motifs with real lift over
+  the 2/5 baseline are *fear stated outright*, *insects/vermin*, *body won't obey* and
+  *chased/trapped* — "woke up" and "task failure" are worse than useless.
+
+```bash
+python3 scripts/one_star_profile.py                                     # profile + motif table
+python3 scripts/one_star_profile.py --scan dream_id_201077 dream_id_204136   # checklist per entry
+```
+
+### The shortlist is recorded in the data, as inferences
+
+The eight candidates are tagged in `data/9spaceking-dreams-indexed.json` with a **separate
+top-level field**, never `dreamjournal_metadata.rating`:
+
+```json
+"inferred_rating": {
+  "value": 1, "confidence": "high", "by": "agent-review", "date": "2026-12-07",
+  "basis": "powers sapped … matches 198601 and 197626 on every motif",
+  "evidence": "python3 scripts/one_star_profile.py --scan dream_id_201077"
+}
+```
+
+The page renders these as a **dashed teal `Inferred 1/5` badge** (deliberately unlike the gold
+5/5 star and the blue metadata badges), a detail panel that disclaims itself, and the
+`◆ Inferred 1/5 (to rate)` filter. `scripts/tag_inferred_ratings.py` applies them idempotently
+and **refuses to write over a real score**; `--clear` removes them all, and replacing one with
+the author's own score is a one-line edit to the real field. `tests/test_build_static_site.py`
+asserts no entry ever carries both.
+
+**Top candidate: `dream_id_201077`** (powers sapped → scantron dictator → escalator into
+boiling water toward a trapped mother → lunchbox ignored with *"how does it feel to be
+betrayed"*), followed by `204136` (grandmother-as-Gandalf, *"I am so scared I wake up"*),
+`205583`, and `213295`. Note that `201077` is **not** the *Power Loss* nightmare dated 2015-02-25:
+the id axis interpolates `201077` to ≈ August 2015, so *Power Loss* is still a missing record.
 
 ## Upstream source and provenance
 

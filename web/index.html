@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9spaceking's Dream Journal – Search</title>
-<meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, and clear notes on what is incomplete or normalized.">
+<meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, Time.Graphics timeline, story arcs, lore codex, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css?v=1">
 <!-- DATA_SCRIPT -->
@@ -16,15 +16,22 @@
   <header>
     <p class="eyebrow">9SPACEKING'S DREAM JOURNAL</p>
     <h1>Dreams</h1>
-    <p class="lede">A public backup of <a href="http://www.dreamjournal.net/journal/user/9spaceking" rel="noopener noreferrer">9spaceking</a>'s dream journal: searchable full text, the author's 5/5 tracker, and honest notes about what is incomplete or normalized.</p>
+    <p class="lede">A public backup of <a href="http://www.dreamjournal.net/journal/user/9spaceking" rel="noopener noreferrer">9spaceking</a>'s dream journal: searchable full text, the author's 5/5 tracker, timeline eras, story arcs, and lore codex — with honest notes about what is incomplete or normalized.</p>
     <ul id="stats" class="stats" aria-label="Dataset summary"></ul>
+    <nav id="view-nav" class="view-nav" aria-label="Archive sections">
+      <a href="#" class="view-tab" data-view="search" aria-current="page">Search</a>
+      <a href="#view=timeline" class="view-tab" data-view="timeline">Timeline</a>
+      <a href="#view=arcs" class="view-tab" data-view="arcs">Story Arcs</a>
+      <a href="#view=codex" class="view-tab" data-view="codex">Codex</a>
+      <a href="#view=insights" class="view-tab" data-view="insights">Insights</a>
+    </nav>
     <details class="insights" id="insights">
       <summary>Dataset overview and charts</summary>
       <div id="charts" class="charts"></div>
     </details>
   </header>
 
-  <details class="insights add-entry">
+  <details class="insights add-entry" id="add-entry-panel">
     <summary>Add Entry</summary>
     <p>Write a dream and download it as JSON. Nothing is uploaded or saved by the site. Imported entries and comments become public when published.</p>
     <form id="add-entry" autocomplete="off">
@@ -39,19 +46,32 @@
     <p>From the repo root, run <code>python3 scripts/import_entry.py /path/to/dream-entry.json</code> using your downloaded file. Review and commit the changes in <code>data/</code> and <code>docs/</code>, then merge to the publishing branch.</p>
   </details>
 
+  <aside id="konami-banner" class="konami-banner" aria-label="Konami Code defense" hidden>
+    <div class="konami-inner">
+      <p class="konami-title">Konami Code activated</p>
+      <p class="konami-text">Invincible barbed-wire fences &amp; decoy clones deployed (100% reliable power). <a href="#q=konami" id="konami-search">Search journal mentions</a>.</p>
+    </div>
+    <button id="konami-close" type="button" class="secondary-button">Dismiss</button>
+  </aside>
+
   <form id="search" role="search">
     <label for="query">Search dreams</label>
     <div class="searchbox">
       <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search" maxlength="200" aria-describedby="search-hint sort-hint">
       <button type="submit">Search</button>
     </div>
-    <p id="search-hint" class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, and the 5/5 tracker.</p>
+    <p id="search-hint" class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, timeline notes, and the 5/5 tracker.</p>
     <div class="filters" id="filters">
       <fieldset class="chips">
         <legend>Quick filters</legend>
         <label class="chip"><input type="checkbox" name="five_star"><span>★ Tracker 5/5</span></label>
         <label class="chip"><input type="checkbox" name="has_text"><span>Has text (including drafts)</span></label>
         <label class="chip"><input type="checkbox" name="drafts"><span>Drafts only</span></label>
+        <label class="chip"><input type="checkbox" name="lucid"><span>Lucid</span></label>
+        <label class="chip"><input type="checkbox" name="landmark"><span>Landmark</span></label>
+        <label class="chip"><input type="checkbox" name="milestone"><span>Milestone</span></label>
+        <label class="chip"><input type="checkbox" name="in_arc"><span>In an arc</span></label>
+        <label class="chip"><input type="checkbox" name="format_break"><span>Format break</span></label>
       </fieldset>
       <label class="sort" for="sort">Sort
         <select id="sort" name="sort">
@@ -96,6 +116,7 @@
       </div>
       <p class="hint">These are separate evidence sources. A word mention or tracker flag is not by itself proof that the dream was lucid.</p>
     </details>
+    <div id="active-scope" class="active-scope" hidden></div>
     <p id="sort-hint" class="hint">Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
     <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
@@ -120,8 +141,10 @@
     <article id="dream" class="dream"></article>
   </section>
 
+  <section id="panel-view" class="panel-view" hidden tabindex="-1" aria-label="Archive section"></section>
+
   <footer>
-    <p>Compiled from search-engine snippets, Internet Archive captures, <a href="https://github.com/machulsky61/Dream-Journal" rel="noopener noreferrer">machulsky61/Dream-Journal</a>, and the author's public <a href="https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit" rel="noopener noreferrer">"Five star dream's" spreadsheet</a>. This is a partial, sometimes normalized backup, not the live site.</p>
+    <p>Compiled from search-engine snippets, Internet Archive captures, <a href="https://github.com/machulsky61/Dream-Journal" rel="noopener noreferrer">machulsky61/Dream-Journal</a>, the author's public <a href="https://docs.google.com/spreadsheets/d/1-P4MH3KED4iVHzKcUq0r7gmQEi-ryXYChI6OHCvLkjc/edit" rel="noopener noreferrer">"Five star dream's" spreadsheet</a>, <a href="https://9skdream.jimdofree.com/" rel="noopener noreferrer">9spaceking's Dream Website</a>, and its embedded <a href="https://time.graphics/line/135467" rel="noopener noreferrer">Time.Graphics timeline</a>. This is a partial, sometimes normalized backup, not the live site.</p>
     <div class="fineprint" id="provenance"></div>
   </footer>
 </main>

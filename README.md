@@ -12,14 +12,17 @@ The repository ships a prebuilt static search page in **`docs/`**. Pick whicheve
 
 What the page does:
 
-- **Search** every entry's title, dates, dream text, author comments, Dream Journal tags and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020` and dream IDs all work.
+- **Search** every entry's title (including aliases such as `PERFECTION` / `Sportsfection` / `SPORTSFECT`), dates, dream text, author comments, Dream Journal tags, timeline notes, and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020`, and dream IDs all work.
 - **Lucid mention badge:** marks entries where the exact word `lucid` appears in the title, displayed text, or author comment. This is keyword evidence—not a claim that the dream was lucid. It currently marks 170 entries; 52 are spreadsheet-only drafts, which are reconstructions rather than the author's original prose. Searching `lucid` is broader still: the search also treats a recorded lucidity score as a lucid-related match.
-- **Filter and sort:** filter by text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and whether text exists without a spreadsheet-only reconstruction. Filters combine and are preserved in shareable links. Sort by newest / oldest / dream ID / dataset order.
-- **Dataset overview:** expandable, accessible bar charts summarize known dream years, source/completeness status, rating evidence, and the three distinct lucid-related signals. Unknown dates are not guessed.
-- **Export:** download all current filtered matches as JSON or CSV, or an individual entry as Markdown or JSON. Exports retain source, completeness, rating, and lucid-evidence details; CSV fields are escaped and guarded against spreadsheet formulas.
-- **Related dreams:** detail pages suggest up to five entries using uncommon shared Dream Journal metadata or tracker tags. Suggestions are heuristic navigation aids, not semantic similarity claims.
-- **Read** an entry with a badge explaining exactly what it is (full normalized text, metadata only, archive excerpt, spreadsheet draft, …), its five-star tracker block, upstream metadata, backup notes, and the pre-replacement excerpt where one exists.
-- **Shareable links:** search state lives in the hash (`#q=abby`, `#q=lucid&page=2&sort=newest`, `#dream=dream_id_215117`), so any view can be bookmarked or posted. `Back`, the browser back button, `/` (focus search) and light/dark themes all work. 20 results per page; the ~1.8 MB payload is downloaded once and searched in the browser.
+- **Filter and sort:** quick filters (`★ Tracker 5/5`, `Has text (including drafts)`, `Drafts only`, `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`), era scoping (`#era=<slug>`), plus **More filters** for text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and non-draft text. Sort by newest / oldest / dream ID / dataset order.
+- **Dataset overview, export, & related dreams:** expandable, accessible bar charts summarize known dream years, source/completeness status, rating evidence, and the three distinct lucid-related signals. Download filtered matches as JSON or CSV (formula-guarded), or an individual entry as Markdown or JSON. Detail pages suggest up to five related entries using uncommon shared metadata or tracker tags.
+- **Explore companion archive views** (all offline and `file://`-safe inside the single ~1.96 MB payload):
+  - **Timeline (`#view=timeline`):** interactive, zoomable/pannable horizontal timeline powered offline by vendored **`vis-timeline` 8.6.0** (MIT/Apache-2.0, lazy-loaded from `docs/vendor/` only when opened), showing 15 named era background bands & clickable range bars, 7 collapsible group swimlanes (plus a Compact toggle), 68 tone-styled Time.Graphics `#135467` events, an optional 18-pin Milestones track, a click-to-inspect detail bar, a synchronized collapsible chronological index for keyboard/print access, honest tone/date-precision caveats, and the 19-entry Milestones Ladder (`1st` and `100th`–`1,800th`).
+  - **Story Arcs (`#view=arcs`):** the 11 main recurring storylines (7 ongoing, 4 concluded), 5 sub-series (highlighting the First 3-Dream Streak, Mar 29 – Apr 1, 2017), ordered playlists with `Prev / Next in Arc` navigation on detail pages, and the 3 unanswered plot mysteries.
+  - **Lore Codex (`#view=codex`):** Character directory & dossiers, 6-entry Antagonist Defeat & Rematch Scoreboard, responsive inline SVG monthly appearance sparklines (`Mastermind`, `Jamie`, `Abby`, 2015 – Aug 2017) with an accessible numeric table, 68 documented powers filterable by tier and activation trigger/hand (including `EXCEPTION:` callouts on all 13 implied powers and the `"The Suspense"` OnlineSequencer link), skills (with the 5 recorded lies), 9 weakness categories, and the 6-stat Dream-Self sheet.
+  - **Insights (`#view=insights`):** Personal Top 10 Favorites shelf, Format-Break Showcase (`Cool Movie`, `The Program` pseudo-code, `Final SCP-682 Termination Log`, `Lipogram Story`), 4 Big Theories, **live 5-star analytics** computed from the dataset (lucidity rate `54.3%` vs. the author's April 2019 `~51%` estimate, genre, colours, structural beats, and groupings), the 11 five-star similarities essay, and documented cross-source discrepancies.
+- **Read** an entry with its content-status badge, timeline/lore context strip, cross-source date discrepancy callouts where applicable, `Prev / Next in Arc` navigation, five-star tracker block, upstream metadata, backup notes, pre-replacement excerpt, and — on **AQUARIUS** (`dream_id_228521`) — a local Web Audio API preview of its verified descending piano motif (`F♯4 → E4 → D4`).
+- **Shareable links & keyboard shortcuts:** state lives in the hash (`#q=abby`, `#view=timeline&era=great-period`, `#dream=dream_id_215117`), `Back` and browser history restore focus, `/` focuses search from any view, and the Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`, ignored inside text fields) toggles a dismissible defense banner referencing the author's 100%-reliable power. 20 results per page; no external fonts, scripts, or hotlinked images are loaded.
 
 Rebuild the page after changing the dataset or `web/` sources:
 
@@ -34,7 +37,7 @@ Colour tokens in `web/style.css` are named after what they are (`--five-star-gol
 
 The build emits `docs/` from `web/`: it inlines a reader-facing subset of each entry (heavy provenance blocks stay in the dataset and below), prunes old `data/<digest>/` folders, stamps the payload's content hash into the data path so caches can never serve an old dataset, copies `app.js` / `style.css` next to `index.html`, adds a `.nojekyll` file (GitHub Pages would otherwise skip the `data/<digest>/` folder), and appends an asset-hash `?v=` to the CSS/JS links.
 
-Tests: `python3 -m unittest discover -s tests` covers the build and payload invariants. `tests/static_site_smoke.mjs` drives the real page under jsdom (search, filters, sorting, deep links, drafts, XSS) when jsdom is available: `JSDOM_PATH=/path/to/jsdom node tests/static_site_smoke.mjs`.
+Tests: `python3 -m unittest discover -s tests` covers the build, payload invariants, timeline/lore schema, privacy scrubbing, and enrichment idempotence. `tests/static_site_smoke.mjs` and `tests/static_site_lore_smoke.mjs` drive the real page under jsdom when jsdom is available: `JSDOM_PATH=/path/to/jsdom node tests/static_site_smoke.mjs` and `JSDOM_PATH=/path/to/jsdom node tests/static_site_lore_smoke.mjs`.
 
 ### Responsive design and accessibility
 
@@ -87,7 +90,9 @@ remain useful before release.
 
 ## Data
 
-- **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 3):
+- **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 4; 881 with dream text, 113 labelled `5/5`, 54 spreadsheet drafts):
+- **`data/dream-timeline.json`** — standalone archive of the embedded [Time.Graphics timeline `#135467`](https://time.graphics/line/135467) (updated `2021-06-02`): 15 eras, 68 events, 7 groups, 19 milestones (`1st` and `100th`–`1,800th`), and 23 Jimdo landmarks with verified `record_id` links.
+- **`data/jimdo-lore.json`** — structured, privacy-sanitized archive of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/): dream-self profile & 6-stat analysis, 16 arcs/sub-series, 4 theories + 3 unanswered plot mysteries, Top 10 favorites, 11 five-star similarities, 4 format breaks, 68 powers (with `EXCEPTION:` notes on all 13 implied powers), skills (incl. 5 lies), 9 weakness categories, character dossiers, 6-entry antagonist defeat scoreboard, monthly appearance tallies (`Mastermind`: 23, `Jamie`: 72 incl. 2013-01-05, `Abby`: 49), external media provenance refs, and 6 documented cross-source discrepancies.
   - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **172 have no dream-text replacement or addition**; **AQUARIUS** now has a recovered excerpt (see below).
   - **41 overlapping records** matched by exact `dream_id` against `machulsky61/Dream-Journal`:
     - **34 truncated/incomplete texts replaced** with the complete-length upstream text. The pre-replacement text and status are preserved on each entry in `original_excerpt`, `original_content_status`, and (when present) `original_excerpt_truncated`.
@@ -140,9 +145,12 @@ See `limitations` and `sources.machulsky61` inside the JSON for the machine-read
 - Matching is case-insensitive and preserves each field's capitalization, so the normalized lowercase bodies stay lowercase.
 - **Deliberately not changed:** proper nouns, fandom terms, and dream-specific character/person names; the documented machulsky61 normalization artefacts (lowercasing, stripped punctuation/apostrophes, removed digits, and words glued by upstream inline-HTML removal such as `thenew laneincredibly`); and the `notes` / `original_excerpt` provenance fields.
 
+- A follow-up offline pass guided by [`harper-py`](https://github.com/Maksim-Burtsev/harper-py) (Apache-2.0 Rust grammar/spell checker scanned in overlapping 28-word windows over unpunctuated `machulsky61` prose) added **109** more glued-word splits across **88** entries in `scripts/fix_normalization.py` plus **52** spelling/irregular-verb fixes and **37** context-verified grammar/article/repeated-word/currency fixes across **82** entries in `scripts/spellcheck_entries.py` (while explicitly locking `dream_id_228521` *AQUARIUS* verbatim).
+
 ```bash
-python3 scripts/spellcheck_entries.py            # apply in place (idempotent)
-python3 scripts/spellcheck_entries.py --report   # dry run: list every change
+python3 scripts/spellcheck_entries.py                 # apply in place (idempotent)
+python3 scripts/spellcheck_entries.py --report        # dry run: list every change
+python3 scripts/spellcheck_entries.py --harper-audit  # optional offline audit (needs pip install harper-py)
 ```
 
 The run is recorded in the top-level `spellcheck` block of the JSON. Re-running `merge_machulsky61.py` does not revert these edits.
@@ -197,6 +205,20 @@ python3 scripts/label_five_star_dreams.py            # apply in place (idempoten
 
 The run is recorded in `sources.five_star_dreams_spreadsheet` (counts, the draft index, the draft policy, and the per-dream reasons they had no dataset match) and a `spreadsheet_events_draft` caveat is appended to `limitations`. `scripts/spellcheck_entries.py` and `scripts/fix_normalization.py` are no-ops on these drafts, so the three scripts can be run in any order.
 
+## Jimdo website & Time.Graphics timeline (dataset version 4)
+
+`scripts/import_jimdo_and_timeline.py` enriches `data/9spaceking-dreams-indexed.json` from `data/dream-timeline.json` (backup of [`time.graphics/line/135467`](https://time.graphics/line/135467), updated `2021-06-02`) and `data/jimdo-lore.json` (backup of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/)). It is **idempotent** and never modifies dream prose (`content`, `additional_author_text`), ratings, content statuses, or `AQUARIUS` (`dream_id_228521`).
+
+```bash
+python3 scripts/import_jimdo_and_timeline.py            # apply in place (idempotent)
+python3 scripts/import_jimdo_and_timeline.py --report   # dry-run change list
+python3 scripts/import_jimdo_and_timeline.py --check    # exit 1 if out of sync
+```
+
+- **Titles & dates filled conservatively:** 43 previously untitled entries gained verified titles (`untitled` 807 → 764, alongside the 3 user-confirmed titles on `main`), 34 undated entries gained exact non-conflicting dates (`undated` 764 → 730), and 13 month-only 5/5 spreadsheet drafts were upgraded to exact day-level dates (`month-only` 54 → 41, with `previous_date` preserved in provenance).
+- **Guessed, wrong, and conflicting dates preserved:** Early timeline entries flagged `guessed` or `wrong_date` (`dream_id_197621`, `dream_id_197656`, `dream_id_197686`) stay undated in `entry.date`. Cross-source conflicts (`dream_id_217674`: indexed `2025-05-27` vs. Jimdo `2018`; `dream_id_228521` *AQUARIUS*: locked `2021-02-18` vs. timeline `2021-02-28`; `dream_id_197694`: `2013-06-30` vs. July 2013; `dream_id_202465`: `2015-09-10` vs. Oct 2015; *Incredible Hotel*: `2017-12-31` vs. Feb 2019 draft) are preserved rather than silently overwritten, and surfaced on both entry detail pages and `#view=insights`.
+- **Privacy & offline media:** Real-life classmates' surnames from `/dream-characters/other-characters/` are shortened to first names only, and the footer contact email address is omitted. Third-party images (`image.jimcdn.com` avatar, `s18.postimg.org` screenshot for `dream_id_200522`) and `"The Suspense"` (`onlinesequencer.net/1736967`) are recorded as external provenance references rather than hotlinked so the offline static build issues zero network requests.
+
 ## Reproducing the merge
 
 `scripts/merge_machulsky61.py` is **idempotent**: re-running it on an already-merged file produces byte-identical output and never overwrites `original_excerpt`.
@@ -211,7 +233,6 @@ Other options:
 
 - `--pickle-dir /path/to/dir` — read local `limp1.pickle` / `limp2.pickle` (hashes still verified).
 - `--rows-json /path/to/rows.json` — merge from pre-extracted upstream rows using only the Python standard library.
-- `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
 - `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
 
 ## Earlier one-off search server (not needed)

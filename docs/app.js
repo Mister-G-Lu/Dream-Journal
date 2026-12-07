@@ -2658,7 +2658,7 @@
 
     const djCard = el('article', { class: 'panel-card' },
       el('h4', { text: `DreamJournal.net Lucidity Scale (${stats.djTotal} entries)` }),
-      el('p', { text: 'Across the full 1,028-entry archive, upstream metadata marks lucid dreams on a 4-step scale (1.25 to 5).' }),
+      el('p', { text: 'In the archive, available upstream metadata marks lucid dreams on a 4-step scale (1.25 to 5).' }),
       el('ul', { class: 'bar-list' }, stats.djScale.map(([val, count]) => el('li', { class: 'bar-row' },
         el('div', { class: 'bar-label-row' },
           el('span', { text: `Level ${val} / 5` }),
@@ -2724,7 +2724,7 @@
     setChildren(panel,
       el('div', { class: 'panel-intro' },
         el('h2', { text: 'Theories, Top 10 & Live 5-Star Insights' }),
-        el('p', { text: 'Comparing the author’s qualitative essays from 9skdream.jimdofree.com against live distributions computed directly from the 1,028-entry archive.' })),
+        el('p', { text: 'Comparing the author’s qualitative essays from 9skdream.jimdofree.com against live distributions computed directly from the journal archive.' })),
       el('h3', { class: 'section-heading', text: 'Personal Top 10 Favorite Dreams' }),
       el('div', { class: 'grid-2' }, topTenCards),
       el('h3', { class: 'section-heading', text: 'Format-Break Showcase' }),

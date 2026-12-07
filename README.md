@@ -90,7 +90,7 @@ remain useful before release.
 
 ## Data
 
-- **`data/9spaceking-dreams-indexed.json`** — **1,028 entries** (dataset version 4; 881 with dream text, 113 labelled `5/5`, 54 spreadsheet drafts):
+- **`data/9spaceking-dreams-indexed.json`** — **1,031 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 54 spreadsheet drafts):
 - **`data/dream-timeline.json`** — standalone archive of the embedded [Time.Graphics timeline `#135467`](https://time.graphics/line/135467) (updated `2021-06-02`): 15 eras, 68 events, 7 groups, 19 milestones (`1st` and `100th`–`1,800th`), and 23 Jimdo landmarks with verified `record_id` links.
 - **`data/jimdo-lore.json`** — structured, privacy-sanitized archive of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/): dream-self profile & 6-stat analysis, 16 arcs/sub-series, 4 theories + 3 unanswered plot mysteries, Top 10 favorites, 11 five-star similarities, 4 format breaks, 68 powers (with `EXCEPTION:` notes on all 13 implied powers), skills (incl. 5 lies), 9 weakness categories, character dossiers, 6-entry antagonist defeat scoreboard, monthly appearance tallies (`Mastermind`: 23, `Jamie`: 72 incl. 2013-01-05, `Abby`: 49), external media provenance refs, and 6 documented cross-source discrepancies.
   - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **172 have no dream-text replacement or addition**; **AQUARIUS** now has a recovered excerpt (see below).
@@ -101,6 +101,13 @@ remain useful before release.
   - **760 additional records** appended (sorted by `dream_id` ascending), covering the rest of the **801 `9spaceking` dreams** (`dream_id` 197621–213404) found in upstream `Data/limp1.pickle` (678 rows) and `Data/limp2.pickle` (123 rows). Upstream `Data/limp3.pickle`–`Data/limp13.pickle` contain no `9spaceking` rows.
   - **59 records labelled `rating: "5/5"`** from the author's `Five star dream's` spreadsheet, each with a `five_star_spreadsheet` provenance block.
   - **54 draft entries** (content_status `spreadsheet_events_draft`) added from that spreadsheet for the five-star dreams that have no surviving text in this dataset — see [Five-star spreadsheet](#five-star-spreadsheet-dataset-version-3). The 54 drafts and the 59 labels together cover **all 113 five-star dreams** the author tracks.
+
+### Direct entries
+
+**No candles** (2026-11-11), **Powerful and powerless** (2026-11-17), and
+**Not quite utopia** (2026-12-06) were supplied directly by the journal owner on
+2026-12-07. Their titles, dates, and dream content are preserved as submitted;
+no lucidity or rating is inferred. Their local IDs are not DreamJournal.net IDs.
 
 ### Recovered AQUARIUS excerpt
 
@@ -113,7 +120,7 @@ not full text or a spreadsheet reconstruction. Its archived title/date/URL,
 5/5 rating and spreadsheet annotations remain unchanged. `content_provenance`
 records the contribution date, partial status and earlier null content.
 No recovery URL was supplied, and the original dream page was not independently
-retrieved. The dataset still has **1,028 entries**, now **881 with dream text**.
+retrieved. At the time, the dataset had **1,028 entries**, with **881 containing dream text**.
 
 ## Upstream source and provenance
 

@@ -236,13 +236,48 @@ class BuildTest(unittest.TestCase):
             self.assertFalse(real is not None and entry.get('inferred_rating'),
                              f"{entry['record_id']} has both a real score and an inference")
 
-        # the eight shortlisted ids are the ones from the report
+        # the seven still-unrated shortlisted ids are the ones from the report
         self.assertEqual(
             {e['record_id'] for e in tagged},
-            {'dream_id_201077', 'dream_id_204136', 'dream_id_205583', 'dream_id_213295',
+            {'dream_id_204136', 'dream_id_205583', 'dream_id_213295',
              'dream_id_207072', 'dream_id_206802', 'dream_id_209292', 'dream_id_208115'},
         )
-        del by_id
+
+        # 201077 was on that shortlist at 1/5; the author has since confirmed 3/5.
+        # The real score wins and the retired guess survives only as provenance.
+        confirmed = by_id['dream_id_201077']
+        self.assertEqual(confirmed['dreamjournal_metadata']['rating'], 3)
+        self.assertNotIn('inferred_rating', confirmed)
+        provenance = confirmed['rating_provenance']
+        self.assertEqual(provenance['method'], 'author_confirmed_in_conversation')
+        self.assertEqual(provenance['supplied_at'], '2026-12-07')
+        self.assertEqual(provenance['previous_inferred_rating']['value'], 1)
+        self.assertEqual(provenance['previous_inferred_rating']['confidence'], 'high')
+        built = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_201077')
+        self.assertEqual(built['dreamjournal_metadata']['rating'], 3)
+        self.assertEqual(built['rating_provenance'], provenance)
+        self.assertNotIn('inferred_one_star', built)
+        # the reviewed punctuation is stored verbatim, with the spoken line quoted
+        self.assertIn('comments, "How does it feel to be betrayed?" I slide', built['content'])
+        self.assertIn('tease the subconscious to play Jaws music', built['content'])
+        self.assertEqual(confirmed['title'], 'How Does It Feel to Be Betrayed')
+        self.assertEqual(confirmed['title_provenance']['method'], 'agent_chosen_title_at_user_request')
+        # For the record: the stored punctuation adds marks only.
+        self.assertEqual(
+            hashlib.sha256(confirmed['content'].encode()).hexdigest(),
+            'd8b014e3fb8706bbc9c38f4ce3a16dcba2e4c42c598946565219623d6e787549',
+        )
+        self.assertEqual(confirmed['dreamjournal_metadata']['cohesion'], 1)  # upstream value kept as-is
+
+    def test_confirmed_score_is_never_retagged_as_an_inference(self):
+        """Re-running the shortlist tagger must not resurrect a retired guess."""
+        sys.path.insert(0, str(site.ROOT / 'scripts'))
+        import tag_inferred_ratings as tagger
+        self.assertNotIn('dream_id_201077', tagger.INFERRED)
+        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        entry = next(e for e in dataset['entries'] if e['record_id'] == 'dream_id_201077')
+        self.assertEqual(tagger.meta(entry).get('rating'), 3)
+        self.assertFalse(entry['title'].casefold() in {'inferred dream', 'inferred 1/5'})
 
     def test_every_inferred_rating_has_evidence_script(self):
         import subprocess, sys

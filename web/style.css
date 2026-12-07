@@ -344,6 +344,7 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
   cursor: help;
 }
 .badge-star { color: var(--five-star-gold); background: var(--five-star-cream); border-color: var(--five-star-gold); }
+.badge-scored { color: var(--body-text); background: var(--surface-subtle); border-color: var(--tertiary-text); }
 .badge-good { color: var(--full-text-green); background: var(--full-text-honeydew); }
 .badge-partial { color: var(--partial-text-ochre); background: var(--partial-text-wheat); }
 .badge-normalized { color: var(--normalized-blue); background: var(--normalized-aliceblue); }

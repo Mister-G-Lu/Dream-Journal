@@ -10559,7 +10559,7 @@
     },
     {
       "record_id": "dream_id_201077",
-      "title": null,
+      "title": "How Does It Feel to Be Betrayed",
       "author": "9spaceking",
       "date": null,
       "date_text": null,
@@ -10568,10 +10568,10 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I have been told that my powers have been sapped a dictator forces the children and I to take scantron tests I am tempted to turn the tables but fear the consequences should my power fail I decide to get close to the dictator instead and then betray her she calls for my help and reveals that her escalators which transport to different locations need some fixing she gives me some screwdrivers and other tools along with my lunch box and sadistically comments on how one of the escalators lead to where she trapped my mom but the water there is so hot I would surely die I stall for a while before I accidentally lose the tools the woman is furious at being betrayed and I have no choice but to jump down the escalator leading to my mom I throw my lunch box up in hopes that she would catch it but she just ignores it and comments how does it feel to be betrayed I slide across the slippery ground and in slow motion surrounded by a dangerous red land in the water as the ripples begin I can already feel the burning heat in my body my temperature struggles to maintain as I grit my teeth through the intense heat finally I reach land I see a beautiful scenery but a machine begins to chase me but I don't mind it I even invite it to get very close and tease the subconscious to play jaws music as well as increasing the size to increase tension and make it quicker.",
-      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
+      "content": "I have been told that my powers have been sapped. A dictator forces the children and I to take scantron tests. I am tempted to turn the tables but fear the consequences should my power fail. I decide to get close to the dictator instead and then betray her. She calls for my help and reveals that her escalators, which transport to different locations, need some fixing. She gives me some screwdrivers and other tools along with my lunch box and sadistically comments on how one of the escalators lead to where she trapped my mom, but the water there is so hot I would surely die. I stall for a while before I accidentally lose the tools. The woman is furious at being betrayed and I have no choice but to jump down the escalator leading to my mom. I throw my lunch box up in hopes that she would catch it, but she just ignores it and comments, \"How does it feel to be betrayed?\" I slide across the slippery ground and, in slow motion, surrounded by a dangerous red land in the water, as the ripples begin. I can already feel the burning heat in my body. My temperature struggles to maintain as I grit my teeth through the intense heat. Finally, I reach land. I see a beautiful scenery, but a machine begins to chase me, but I don't mind it. I even invite it to get very close and tease the subconscious to play Jaws music as well as increasing the size to increase tension and make it quicker.",
+      "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. The title was chosen by the review agent on 2026-12-07 at the journal owner's request and is not a recovered source title (see title_provenance).",
       "dreamjournal_metadata": {
-        "rating": null,
+        "rating": 3,
         "cohesion": 1,
         "lucidity": null,
         "intent": null,
@@ -10586,13 +10586,24 @@
         "file": "Data/limp1.pickle"
       },
       "source_observed_at": "2026-12-06",
-      "inferred_rating": {
-        "value": 1,
-        "confidence": "high",
-        "by": "agent-review",
-        "date": "2026-12-07",
-        "basis": "Powers sapped, compelled scantron compliance, betrayal rebounding as 'how does it feel to be betrayed', then near-boiling water to a trapped mother. Matches 198601 (none of my powers work) and 197626 (frustration) on every motif.",
-        "evidence": "python3 scripts/one_star_profile.py --scan dream_id_201077"
+      "rating_provenance": {
+        "method": "author_confirmed_in_conversation",
+        "supplied_at": "2026-12-07",
+        "completeness": "author-rated",
+        "note": "The journal owner stated in conversation on 2026-12-07 that this dream is 3/5, which corrects the agent-inferred 1/5 shortlist guess. The score is recorded in dreamjournal_metadata.rating; the retired inference is preserved verbatim below.",
+        "previous_inferred_rating": {
+          "value": 1,
+          "confidence": "high",
+          "by": "agent-review",
+          "date": "2026-12-07",
+          "basis": "Powers sapped, compelled scantron compliance, betrayal rebounding as 'how does it feel to be betrayed', then near-boiling water to a trapped mother. Matches 198601 (none of my powers work) and 197626 (frustration) on every motif.",
+          "evidence": "python3 scripts/one_star_profile.py --scan dream_id_201077"
+        }
+      },
+      "title_provenance": {
+        "method": "agent_chosen_title_at_user_request",
+        "observed_at": "2026-12-07",
+        "note": "No source-page title was captured upstream. The journal owner asked the review agent to name the entry (“Name it whatever you like”) in conversation on 2026-12-07, so the title is the agent's choice, quoted from the dictator's line in the dream. It is not a recovered source title."
       }
     },
     {
@@ -35294,6 +35305,9 @@
       ],
       "dream_id_202803": [
         "content"
+      ],
+      "dream_id_201077": [
+        "content"
       ]
     },
     "restored_spacing_boundaries": [
@@ -35348,7 +35362,15 @@
       ],
       "dream_id_200382": [
         "Corrected feature self to future self. The user supplied ID 2003782; this correction was applied to the matching record dream_id_200382, as no dream_id_2003782 exists."
-      ]
+      ],
+      "dream_id_201077": {
+        "rating": "The author confirmed 3/5 in conversation on 2026-12-07; recorded in dreamjournal_metadata.rating with rating_provenance, and the agent-inferred 1/5 block retired to rating_provenance.previous_inferred_rating.",
+        "content": [
+          "Applied the author's punctuated reading verbatim: straight double quotes for the spoken line and 'Jaws' capitalized as a film title. All 264 word tokens are unchanged from the stored normalized text.",
+          "No wording was added, removed, or reordered."
+        ],
+        "title": "Chosen by the review agent at the journal owner's request ('Name it whatever you like') on 2026-12-07; not a source title, recorded in title_provenance."
+      }
     },
     "merged_main_corrections": {
       "dream_id_206214": "Retained main-branch grammar correction “forgoed” → “forwent” while preserving the manually restored punctuation."

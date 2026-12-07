@@ -10,7 +10,7 @@ Built from `data/9spaceking-dreams-indexed.json` (1031 records), `data/dream-tim
 
 ## 1. The headline
 
-Your 1/5 tier is tiny and extremely consistent: **16 dreams out of 514 scored entries — 3.1%**.
+Your 1/5 tier is tiny and extremely consistent: **16 dreams out of 515 scored entries — 3.1%**.
 It is not "the scariest dreams". It is **"the dreams where I had no way out and was not allowed
 to win"** — the ones where your signature move failed, your body or your powers betrayed you, or
 you woke up mid-fear with nothing resolved.
@@ -160,8 +160,8 @@ I measured each motif against the 2/5 baseline. Several intuitions are wrong:
 | task failure / homework | 25% | 8% | **16%** | weak |
 | table turn | 13% | 6% | 9% | weak |
 
-And a plain bag-of-words classifier is worthless here: leave-one-out naive Bayes over the 514
-scored rows scores **0.455 accuracy with 0/16 one-star recall** — it predicts 3/5 for everything.
+And a plain bag-of-words classifier is worthless here: leave-one-out naive Bayes over the 515
+scored rows scores **0.445 accuracy with 0/16 one-star recall** — it predicts 3/5 for everything.
 **The rating is not recoverable from the text.** That is why the list below is short, read by hand,
 and argued per dream rather than produced by a formula.
 
@@ -169,19 +169,28 @@ and argued per dream rather than produced by a formula.
 
 ## 3. The recommendation
 
-> **Applied.** All eight below now carry an `inferred_rating` block in the dataset (see
-> `scripts/tag_inferred_ratings.py`), and the site has a `◆ Inferred 1/5 (to rate)` filter plus a
-> "review queue" sort so they can be worked through. The real `dreamjournal_metadata.rating` field
-> is untouched — these are kept in a separate key so a real score can be added later without any
-> reconciliation.
+> **Applied, and one is now confirmed.** Seven of the eight below still carry an `inferred_rating`
+> block in the dataset (see `scripts/tag_inferred_ratings.py`), and the site has a
+> `◆ Inferred 1/5 (to rate)` filter plus a "review queue" sort so they can be worked through. The
+> real `dreamjournal_metadata.rating` field is untouched for those seven — inferences are kept in a
+> separate key so a real score can be added later without any reconciliation.
+>
+> **Update 2026-12-07: `201077` is rated.** The author confirmed the dream is **3/5**, not 1/5. The
+> entry now carries a real `dreamjournal_metadata.rating: 3` with `rating_provenance`, the retired
+> inference is preserved verbatim inside that provenance block, and the score counts as a 3/5 in the
+> tables above. That is why the headline says 515 scored entries and the naive-Bayes accuracy moved
+> from 0.455 to 0.445 — the model still gets it wrong, and on the confirmed score rather than a
+> guess. The lesson is the point of §2.5: a 3/5 with one sarcastic moment of agency (inviting the
+> machine closer, playing Jaws) reads like defeat, but the author remembers winning the tone war.
 
-Eight unrated dreams, ranked by how confident I am that you'd give them 1/5. All eight are inside
+Seven still-unrated dreams, ranked by how confident I am that you'd give them 1/5. All are inside
 the genuinely unrated range (record_id < 213379, the last id with a captured score) and none is
 lucid.
 
 ### Tier A — rate these first
 
-**1. `201077`** · 1,367 chars · no captured date (id position ≈ **August 2015**)
+**1. `201077`** · 1,367 chars · no captured date (id position ≈ **August 2015**) · **RATED 3/5 on
+2026-12-07 — the inference below was wrong**
 > Powers sapped → a dictator forces you and the children to take scantron tests → you want to turn
 > the tables but *"fear the consequences should my power fail"* → you befriend her, then betray her →
 > she sends you down an escalator into near-boiling water to reach your trapped mother → you toss
@@ -190,7 +199,11 @@ lucid.
 
 This is the purest match in the corpus for the `198601` + `197626` pattern: powerlessness,
 compelled compliance, a betrayal that rebounds on you, and the only moment of agency being a
-sarcastic one. Cohesion 1. **Confidence: high (~70%).** This is the flagship candidate.
+sarcastic one. Cohesion 1. **Confidence: high (~70%).** This was the flagship candidate — and the
+author scored it **3/5**, which is the clearest calibration data in the report: a dream can read as
+blocked agency and still be an ordinary mid-tier entry, because the sarcastic last beat ("I invite
+it to get very close and tease the subconscious to play Jaws music") is remembered as *winning*, not
+as losing.
 
 **2. `204136`** · 307 chars
 > Grandmother becomes a towering Gandalf-shadow when you say something incorrect —

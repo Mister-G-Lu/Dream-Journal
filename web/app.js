@@ -142,7 +142,7 @@
     // Inferred ratings are reader-facing, but they are not dream text: index only
     // a tight flag phrase so the word "Dream Journal" in a note can't leak into
     // text filters such as "non-draft text".
-    if (e.inferred_rating) parts.push('inferred 1/5 to rate');
+    if (e.inferred_rating && e.dreamjournal_metadata?.rating == null) parts.push(`inferred ${e.inferred_rating.value}/5 to rate`);
     const fs = e.five_star_spreadsheet;
     if (fs) {
       parts.push('5/5 five star');
@@ -417,12 +417,25 @@
   }
 
   function ratingBadge(e) {
-    return e.rating === '5/5' ? el('span', { class: 'badge badge-star', text: '★ 5/5', title: 'Labelled 5/5 in the author’s own spreadsheet tracker' }) : null;
+    if (e.rating === '5/5') return el('span', { class: 'badge badge-star', text: '★ 5/5', title: 'Labelled 5/5 in the author’s own spreadsheet tracker' });
+    // Scraped scores stay in the metadata panel and score filters; only a score
+    // the author confirmed directly gets a badge, so it can replace a retired
+    // inference without changing how the rest of the archive reads.
+    const prov = e.rating_provenance;
+    const score = e.dreamjournal_metadata?.rating;
+    if (!prov || score == null) return null;
+    return el('span', {
+      class: 'badge badge-scored',
+      text: `${score}/5`,
+      title: `${prov.method === 'author_confirmed_in_conversation' ? 'Score confirmed by the author in conversation' : 'Score confirmed by the author'}, recorded in dreamjournal_metadata.rating. Separate from the 5/5 spreadsheet tracker.`,
+    });
   }
 
   function inferredRatingBadge(e) {
+    // A retired inference is provenance, not a current guess: it must never
+    // badge an entry that now carries the author's own score.
     const inf = e.inferred_rating;
-    if (!inf) return null;
+    if (!inf || e.dreamjournal_metadata?.rating != null) return null;
     const confidence = inf.confidence ? ` (${inf.confidence} confidence)` : '';
     return el('span', {
       class: 'badge badge-inferred',
@@ -827,6 +840,14 @@
       '',
       e.content || '_No dream text was recovered._',
     ];
+    if (e.rating_provenance && e.rating_provenance.previous_inferred_rating) {
+      const retired = e.rating_provenance.previous_inferred_rating;
+      lines.push('', '## Rating provenance',
+        '', `- ${e.rating_provenance.method === 'author_confirmed_in_conversation' ? 'Confirmed by the author in conversation' : e.rating_provenance.method} on ${e.rating_provenance.supplied_at || 'n/a'}`,
+        `- Retired inference: ${retired.value}/5 (${retired.confidence} confidence, ${retired.date}, by ${retired.by})`,
+        `- Retired basis: ${retired.basis || 'n/a'}`,
+        `- Note: ${e.rating_provenance.note || 'n/a'}`);
+    }
     if (e.inferred_rating) {
       const inf = e.inferred_rating;
       lines.push('', '## Agent-inferred rating (not a Dream Journal score)',
@@ -1243,9 +1264,26 @@
       fieldList(rows, { chips: ['Colours'] }));
   }
 
+  function ratingProvenancePanel(e) {
+    const prov = e.rating_provenance;
+    if (!prov) return null;
+    const retired = prov.previous_inferred_rating;
+    const rows = [
+      ['Method', prov.method === 'author_confirmed_in_conversation' ? 'Confirmed by the author in conversation' : prov.method],
+      ['Recorded', prov.supplied_at],
+      ['Previous inference', retired ? `${retired.value}/5 · ${retired.confidence} confidence · ${retired.date} by ${retired.by}` : null],
+      ['Previous basis', retired ? retired.basis : null],
+      ['Note', prov.note],
+    ];
+    return el('section', { class: 'dream-section inferred' },
+      el('h3', { text: 'Rating provenance' }),
+      el('p', { class: 'inferred-note', text: 'This score replaces an earlier agent-inferred rating. The retired guess is kept for audit; it is not a Dream Journal score and no longer marks the entry as unreviewed.' }),
+      fieldList(rows.filter(([, v]) => v !== null && v !== undefined && v !== '')));
+  }
+
   function inferredRatingPanel(e) {
     const inf = e.inferred_rating;
-    if (!inf) return null;
+    if (!inf || e.dreamjournal_metadata?.rating != null) return null;
     const rows = [
       ['Rating', `${inf.value}/5`],
       ['Confidence', inf.confidence],
@@ -1408,6 +1446,9 @@
 
     const inferredPanel = inferredRatingPanel(entry);
     if (inferredPanel) article.append(inferredPanel);
+
+    const ratingProvPanel = ratingProvenancePanel(entry);
+    if (ratingProvPanel) article.append(ratingProvPanel);
 
     const metaPanel = metadataPanel(entry.dreamjournal_metadata);
     if (metaPanel) article.append(metaPanel);

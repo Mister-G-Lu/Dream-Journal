@@ -41,14 +41,14 @@ WHEN = "2026-12-07"
 BY = "agent-review"
 
 # record_id -> (value, confidence, basis)
+#
+# dream_id_201077 is deliberately absent: the author confirmed it is 3/5 in
+# conversation on 2026-12-07, so it carries a real dreamjournal_metadata.rating
+# and rating_provenance instead. Re-adding it would be skipped anyway (this
+# script refuses to shadow a real score), but leaving it out keeps the
+# shortlist honest.
 INFERRED: dict[str, tuple[int, str, str]] = {
     # --- Tier A: the shortlist from reports/worst-dreams-one-star-candidates.md ---
-    "dream_id_201077": (
-        1, "high",
-        "Powers sapped, compelled scantron compliance, betrayal rebounding as 'how does it feel "
-        "to be betrayed', then near-boiling water to a trapped mother. Matches 198601 (none of my "
-        "powers work) and 197626 (frustration) on every motif.",
-    ),
     "dream_id_204136": (
         1, "high",
         "Grandmother becomes a Gandalf-shadow and the dreamer states 'I am so scared I wake up' — "

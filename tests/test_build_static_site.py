@@ -20,8 +20,8 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(data['entries']), 1031)
         self.assertEqual(data['meta']['counts']['entries'], 1031)
         self.assertEqual(data['meta']['counts']['five_star'], 113)
-        self.assertEqual(data['meta']['counts']['drafts'], 54)
-        self.assertEqual(data['meta']['counts']['lucid_keyword_mentions'], 170)
+        self.assertEqual(data['meta']['counts']['drafts'], 53)
+        self.assertEqual(data['meta']['counts']['lucid_keyword_mentions'], 169)
         lucid = next(e for e in data['entries'] if e['record_id'] == 'dream_id_218712')
         self.assertTrue(lucid['lucid_keyword_mentioned'])  # literal keyword, no numeric score
         score_only = next(e for e in data['entries'] if e['record_id'] == 'dream_id_197632')
@@ -53,6 +53,32 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(built['content'], entry['content'])
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
         self.assertEqual(info['stats']['with_text'], 884)
+
+    def test_demonstration_recovered_excerpt_is_preserved_in_payload(self):
+        dataset = json.loads(site.DATASET.read_text())
+        entry = next(e for e in dataset['entries'] if e['record_id'] == 'spreadsheet_5star_2020_demonstration')
+        self.assertEqual(entry['title'], 'Demonstration')
+        self.assertEqual(entry['date'], '2020-05-06')
+        self.assertEqual(entry['rating'], '5/5')
+        self.assertEqual(entry['content_status'], 'user_supplied_excerpt')
+        self.assertTrue(entry['excerpt_truncated'])
+        # The pre-recovery spreadsheet draft is preserved, not overwritten.
+        self.assertEqual(entry['original_content_status'], 'spreadsheet_events_draft')
+        self.assertIn('Draft reconstruction of a 5/5 dream', entry['original_excerpt'])
+        self.assertFalse(entry['original_excerpt_truncated'])
+        self.assertEqual(entry['content_provenance']['previous_content_status'], 'spreadsheet_events_draft')
+        self.assertEqual(entry['content_provenance']['completeness'], 'partial')
+        self.assertEqual(entry['content_provenance']['supplied_at'], '2026-12-07')
+        # Lock the exact contributed wording.
+        self.assertEqual(hashlib.sha256(entry['content'].encode()).hexdigest(),
+                         '5cdf3e180aee631c5332e324f6f5b4297a66ba052590cc772b49fec950ba5fcd')
+        self.assertIn('the kitchen staff', entry['content'])
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
+        self.assertEqual(built['content'], entry['content'])
+        self.assertEqual(built['content_provenance'], entry['content_provenance'])
+        self.assertEqual(info['stats']['drafts'], 53)
 
     def test_no_candles_direct_entry_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))

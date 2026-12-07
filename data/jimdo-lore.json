@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "source": {
+    "title": "9SPACEKING'S DREAM WEBSITE",
+    "base_url": "https://9skdream.jimdofree.com/",
+    "retrieved_at": "2026-12-07",
+    "pages": [
+      "https://9skdream.jimdofree.com/",
+      "https://9skdream.jimdofree.com/powers/",
+      "https://9skdream.jimdofree.com/powers/100/",
+      "https://9skdream.jimdofree.com/powers/unreliable/",
+      "https://9skdream.jimdofree.com/powers/implied/",
+      "https://9skdream.jimdofree.com/weaknesses/",
+      "https://9skdream.jimdofree.com/skills/",
+      "https://9skdream.jimdofree.com/dream-characters/",
+      "https://9skdream.jimdofree.com/dream-characters/antagonists/",
+      "https://9skdream.jimdofree.com/dream-characters/other-characters/",
+      "https://9skdream.jimdofree.com/important-and-favorite-dreams/"
+    ],
+    "archived_media_refs": [
+      {
+        "label": "Header self-portrait avatar",
+        "url": "https://image.jimcdn.com/app/cms/image/transf/dimension=110x10000:format=jpg/path/se338a11be18132d5/image/i78c184208f31874e/version/1447761858/image.jpg",
+        "page": "https://9skdream.jimdofree.com/",
+        "bundled_locally": false,
+        "note": "External image reference recorded for archival provenance; not hotlinked so the offline static viewer never makes third-party network requests."
+      },
+      {
+        "label": "Dream capture thumbnail linked to dream_id_200522",
+        "url": "https://s18.postimg.org/lda7ya7x5/Capture.png",
+        "record_id": "dream_id_200522",
+        "page": "https://9skdream.jimdofree.com/important-and-favorite-dreams/",
+        "bundled_locally": false,
+        "note": "Recorded for archival provenance; third-party postimg host not hotlinked offline."
+      },
+      {
+        "label": "\"The Suspense\" sequence (\"22\" power motif)",
+        "url": "https://onlinesequencer.net/1736967",
+        "updated_at": "2020-12-03",
+        "page": "https://9skdream.jimdofree.com/powers/unreliable/",
+        "bundled_locally": false,
+        "note": "External OnlineSequencer link (151 plays, updated 2020-12-03). Raw note list is not downloadable from the markdown view, so the entry links out rather than synthesising an invented melody."
+      }
+    ],
+    "privacy_policy": "Because this repository and GitHub Pages site are public, real-life classmates' surnames from /dream-characters/other-characters/ are shortened to first names only and the footer contact email address is omitted."
+  },
+  "profile": {
+    "about_real_self": "Creative guy who likes to draw, play piano, and play violin. Known as 9spaceking on Dream Journal, with a DeviantArt at 9king.deviantart.com and song reviews at favesongs.wordpress.com.",
+    "about_dream_self": "[S]elf-centered and cocky, sometimes cold and emotionless, easily frightened by nothing yet courageously standing against all odds. Good at running away with evasive movement, and fighting with martial arts and many available powers. Occasionally cautious after being caught by surprise. When lucid, smart and confident and less arrogant than his non-lucid self, though not undefeatable. Displays influence and authority (hints of being 'king' or the 'crowned prince of Darius'), able to earn the trust of smart characters and team up against antagonists.",
+    "short_analysis": [
+      {
+        "stat": "Strength",
+        "summary": "Can smash a brick wall and kick an aluminum can around the world in seconds. Hurt dream-versions of Saitama and Goku with the right hand (the weaker hand in dreams). Highest voiceless feats: kicking hard enough to vaporize an average person, and creating a nuclear explosion with the left hand. Saying 'kill' instantly kills Thanos with the Infinity Gauntlet.",
+        "hand_note": "Left hand stronger physically"
+      },
+      {
+        "stat": "Defense",
+        "summary": "Nigh-impenetrable: immune to bullets, shrugged off a stab to the heart. Sword skills match or surpass Batman's. Unscratched by Goku's planet-destroying Kamehameha. Saying 'Konami Code' creates an invincible distracting defense, alongside the 'table turn' ability.",
+        "hand_note": "Passive + verbal defenses"
+      },
+      {
+        "stat": "Speed",
+        "summary": "Summed up by the quote 'Nobody beats me to the airport!' Short endurance, hard to follow. Easily travels 20–30 MPH; at peak can run ~2 miles in the blink of an eye or teleport an undetermined distance. Claims to 'slice 1,000 raindrops per second' (unsupported).",
+        "hand_note": "Burst speed & teleport"
+      },
+      {
+        "stat": "Intelligence",
+        "summary": "Solved puzzles like the milk-cup problem, though still lacks some common sense in dream-awareness. Outsmarted by Mastermind (faked death) and Sora & Shiro (pinball). Shrewd analyst when focused — notably proved a girl valued effort over money by contrasting an anonymous money gift with a meaningful phoenix coin.",
+        "hand_note": "Analytical when focused"
+      },
+      {
+        "stat": "Power",
+        "summary": "High command over dreams via Trump Cards and reality-warping abilities. Nightmares remain harder to control, and complete manipulation often relies on requesting help from the Subconscious.",
+        "hand_note": "Right hand for top reality-warping"
+      },
+      {
+        "stat": "Weaknesses",
+        "summary": "Must maintain confidence for powers to work. Normally immune to fire and lava, but liquid nitrogen makes skin vulnerable to them (and fire melted into acid can harm him). If his heart is cut off he loses his powers, though he remains formidable powerless.",
+        "hand_note": "Confidence & surprise"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "slug": "masterminds-arc",
+      "name": "Mastermind's Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Superhero mystery thriller",
+      "lucid_assisted": true,
+      "summary": "Explains why a man faked his own death to escape a malicious Organization wanting to use his powers. Several subordinates have been taken down, but the leader (BBQMcChicken / 'chickenscburger') remains at large after electrocuting presumed allies in a classroom.",
+      "search_query": "mastermind",
+      "external_links": [
+        { "label": "Reddit r/Dreams write-up", "url": "https://www.reddit.com/r/Dreams/comments/gdg3kl/masterminds_arc/" },
+        { "label": "Quora overview", "url": "https://www.quora.com/Do-you-have-a-dream-that-never-ends-because-it-continues-right-where-it-left-off-the-last-time-What-is-the-dream/answer/Goodwin-Lu" }
+      ],
+      "steps": [
+        { "title": "Mastermind? (Mysterious Faked Death)", "date": "2015-01-01", "record_id": "dream_id_197640", "note": "First dream in the arc; Mastermind fakes his death ('all part of his plan')." },
+        { "title": "The Dream Guide", "date": "2015-07-10", "record_id": "dream_id_200690", "note": "Summons DJ and asks to be directed to Mastermind." },
+        { "title": "Mastermind's identity", "date": "2015-08-15", "record_id": "dream_id_201339", "note": "Mastermind says he has no true name." },
+        { "title": "OZ&SHIOM", "date": "2015-11-05", "record_id": "dream_id_202803", "note": "Ending reveals Mastermind faked his death to fool an organization trying to steal his powers." },
+        { "title": "Master M.", "date": "2016-01-18", "record_id": "dream_id_203993", "note": "Water-slide persuasion plan with smooth talk." },
+        { "title": "Escape", "date": "2016-06-30", "record_id": "dream_id_207057", "note": "Calls Mastermind in a pinch to escape." },
+        { "title": "Deception", "date": "2017-03-02", "record_id": "dream_id_210844", "note": "Causes chaos in a cruise ship line to slip aboard and go into hiding." },
+        { "title": "Longest Plan", "date": "2017-04-25", "record_id": null, "note": "Takes down Organization subordinates using Mastermind's gadget." },
+        { "title": "Music and a Shocking Turn of Events", "date": "2017-09-02", "record_id": null, "note": "Leader revealed as 'chickenscburger' (BBQMcChicken) electrocuting people at desks." },
+        { "title": "Some Progress", "date": "2018-01-31", "record_id": null, "note": "Mastermind recounts growing up orphaned and discovering his power of distraction." },
+        { "title": "Mastermind and Plaudia", "date": "2018-09-14", "record_id": null, "note": "Explains there will always be another organization, and powers stem from the nature of the soul." }
+      ]
+    },
+    {
+      "slug": "romance-drama-arc",
+      "name": "Romance / Drama Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Romance / Drama",
+      "lucid_assisted": true,
+      "summary": "Runs from Jamie (who did not work out), briefly to Ellen, and then to Abby — plus the Heroine / Soul Mate (Clarity), whose bond grew beyond physical attraction. Because Abby and 9sk declared their love directly after DJ's death, it may tie into Mastermind's plot.",
+      "search_query": "abby",
+      "external_links": [],
+      "steps": [
+        { "title": "My Heroine", "date": "2012-08-01", "record_id": "dream_id_197633", "note": "Saved from floodwater by the blonde Heroine." },
+        { "title": "Good-luck Kiss", "date": "2013-01-05", "record_id": "dream_id_201281", "note": "First dream kiss (with Jamie in concert uniforms)." },
+        { "title": "SERENDIPITY", "date": "2015-07-16", "record_id": "dream_id_200771", "note": "Introduces Ellen and Jamie; kisses both at the end." },
+        { "title": "CHARISMABBY", "date": "2016-11-29", "record_id": "dream_id_209306", "note": "Hangs out with Abby at the Taj Mahal." },
+        { "title": "ACTION! ROMANCE!", "date": "2017-08-01", "record_id": "spreadsheet_5star_2017_action_romance", "note": "Ends Abby's Era drought with a 5-star genre mashup." },
+        { "title": "Bittersweet Love Story", "date": "2018-01-07", "record_id": "spreadsheet_5star_2018_bittersweet", "note": "First birthday 5-star dream." },
+        { "title": "Angry Abby", "date": "2018-02-27", "record_id": null, "note": "Emotionally hardest dream about blaming himself for a failing relationship." },
+        { "title": "Badass Soul Mate", "date": "2018-07-15", "record_id": "spreadsheet_5star_2018_badass_soul_mate", "note": "Highlights Clarity, titular character of the Clarity Epoch." },
+        { "title": "True Path to Victory", "date": "2019-01-02", "record_id": "spreadsheet_5star_2019_true_ptv", "note": "5-star dream with Jamie exemplifying the Romantic Age." }
+      ]
+    },
+    {
+      "slug": "best-dream-arc",
+      "name": "Best Dream Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Various (mostly adventure)",
+      "lucid_assisted": true,
+      "summary": "A series of lucid dreams trying to surpass favorite dream OZ&SHIOM after the Subconscious claimed it was impossible. The Subconscious, DJ, and Mastermind have all offered tips and failed; Future Self remained the one key character left to ask.",
+      "search_query": "shiom",
+      "external_links": [],
+      "steps": [
+        { "title": "SERENDIPITY", "date": "2015-07-16", "record_id": "dream_id_200771", "note": "The original 'perfect' combo dream that sparked the quest." },
+        { "title": "OZ&SHIOM", "date": "2015-11-05", "record_id": "dream_id_202803", "note": "Sets the seemingly unbeatable benchmark (three goals in one dream)." },
+        { "title": "Subconscious's Attempt", "date": "2016-01-11", "record_id": "dream_id_203872", "note": "The Subconscious tries and concludes SHIOM can't be topped." },
+        { "title": "SOAR", "date": "2016-02-17", "record_id": "dream_id_204520", "note": "Best flying dream; best of 2016." },
+        { "title": "PERFECTION (Sportsfection)", "date": "2016-06-11", "record_id": "dream_id_206214", "note": "Closest attempt since SOAR." },
+        { "title": "E N I G M A", "date": "2020-02-28", "record_id": "spreadsheet_5star_2020_e_n_i_g_m_a", "note": "Eventually climbed to #1 on the Personal Favorites list." }
+      ]
+    },
+    {
+      "slug": "family-arc",
+      "name": "Family Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Slice of life / drama",
+      "lucid_assisted": false,
+      "summary": "Everyday activities with family. Mostly realistic, though his mother often underestimates his abilities and sparks overblown fights; gets along closely with his sister. Plot hole noted by the author: his marriage to Abby is never brought up (though Family Arc dreams faded after Abby appeared).",
+      "search_query": "sister",
+      "external_links": [],
+      "steps": [
+        { "title": "Nice Meal With Sister", "date": "2013-06-30", "record_id": "dream_id_197694", "note": "First 5-star dream and #6 all-time favorite." },
+        { "title": "Mother Ruins Darius's Reveal", "date": "2013-07-12", "record_id": "dream_id_197626", "note": "Mother halts the royal reveal." },
+        { "title": "Granny", "date": "2016-01-06", "record_id": "dream_id_203783", "note": "One of the worst nightmares after the Good Period." }
+      ]
+    },
+    {
+      "slug": "sports-and-games-arc",
+      "name": "Sports and Games",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Action adventure",
+      "lucid_assisted": true,
+      "summary": "A loose collection of competitions in which 9sk never loses at sports or games — except notably against Blank (Sora & Shiro) in a pinball-machine game.",
+      "search_query": "basketball",
+      "external_links": [],
+      "steps": [
+        { "title": "PERFECTION (Sportsfection)", "date": "2016-06-11", "record_id": "dream_id_206214", "note": "Baseball & sports landmark; 2016 Runner-up." },
+        { "title": "Master of Sports", "date": null, "record_id": "dream_id_202823", "note": "Five-star sports entry from Nov 2015." }
+      ]
+    },
+    {
+      "slug": "intelligence-arc",
+      "name": "Intelligence Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Suspense thriller / psychological",
+      "lucid_assisted": false,
+      "summary": "Overlaps lightly with Mastermind's Arc: entries where 9sk relies on strategy, trickery, and outsmarting opponents rather than physical brawling (which separates it from Hero of the Ages).",
+      "search_query": "outsmart",
+      "external_links": [],
+      "steps": [
+        { "title": "Out-witting the Robbers", "date": null, "record_id": "dream_id_198162", "note": "First dream where 9sk lied / pretended to be afraid." },
+        { "title": "Detective 9sk", "date": "2015-09-10", "record_id": "dream_id_202465", "note": "First colour-themed dream (black and white)." },
+        { "title": "Incredible Villain and Protagonist", "date": "2016-09-12", "record_id": "dream_id_207884", "note": "Opens the '3 Clevers' run of perceptive characters." }
+      ]
+    },
+    {
+      "slug": "cyberpunk-arc",
+      "name": "Cyberpunk Arc",
+      "kind": "main",
+      "status": "ongoing",
+      "genre": "Science fiction / persistent realm attempt",
+      "lucid_assisted": true,
+      "summary": "An attempt to establish a sci-fi persistent realm. The first dream highlighted rich-vs-poor disparity and systemic oppression; the second showed the system erasing a magical society and forcing it to obey rules of science.",
+      "search_query": "cyberpunk",
+      "external_links": [],
+      "steps": []
+    },
+    {
+      "slug": "djs-arc",
+      "name": "DJ's Arc",
+      "kind": "main",
+      "status": "concluded",
+      "genre": "Slice of life adventure",
+      "lucid_assisted": true,
+      "summary": "A scattered (not strictly chronological) collection of the dream guide DJ helping 9sk have fun and explore dreams. Vaguely connected to Mastermind; it is theorized Mastermind's antagonist caused his death.",
+      "search_query": "\"dream guide\"",
+      "external_links": [],
+      "steps": [
+        { "title": "Dream Guide", "date": "2015-07-10", "record_id": "dream_id_200690", "note": "First introduction of DJ." },
+        { "title": "New DJ", "date": "2017-09-08", "record_id": null, "note": "Death of the dream guide (with a positive ending)." },
+        { "title": "A Piano Battle of Fire and Ice", "date": "2018-02-27", "record_id": "spreadsheet_5star_2018_piano_battle", "note": "1000th dream: epic piano battle against the dream guide." }
+      ]
+    },
+    {
+      "slug": "darius-arc",
+      "name": "Darius Arc",
+      "kind": "main",
+      "status": "concluded",
+      "genre": "Fantasy adventure",
+      "lucid_assisted": false,
+      "summary": "A prince went missing and 9sk discovered his emblem in his backpack, inferring he was the Crowned Prince of Darius. Later dreams showed the kingdom thriving under his rule and a conqueror flashback — before a humorous twist revealed Darius was just a hotel mascot.",
+      "search_query": "darius",
+      "external_links": [],
+      "steps": [
+        { "title": "Mother Ruins Darius's Reveal", "date": "2013-07-12", "record_id": "dream_id_197626", "note": "Discovers the emblem in his backpack; mother stops the reveal." },
+        { "title": "Incredible Hotel", "date": "2017-12-31", "record_id": null, "note": "Redeems 'Mother's Ruin' (becomes owner of a hotel named Darius)." }
+      ]
+    },
+    {
+      "slug": "hero-of-the-ages-arc",
+      "name": "Hero of the Ages Arc",
+      "kind": "main",
+      "status": "concluded",
+      "genre": "Superhero action adventure",
+      "lucid_assisted": true,
+      "summary": "Fighting monsters and villains, saving people, and touching moments (lightly lucid-assisted). Ambiguous ending where an assassin overpowered him and, while dissolving, he spoke the line: 'Death is the greatest journey... as was life.'",
+      "search_query": "assassin",
+      "external_links": [],
+      "steps": []
+    },
+    {
+      "slug": "chased-arc",
+      "name": "Chased Arc",
+      "kind": "main",
+      "status": "concluded",
+      "genre": "Action horror",
+      "lucid_assisted": true,
+      "summary": "Early recurring nightmares about being chased by floods and later two bullies. Saved from the floods by The Heroine, and concluded lucidly by defeating the two bullies.",
+      "search_query": "flood",
+      "external_links": [],
+      "steps": [
+        { "title": "Flood at Hotel", "date": "2010-06-01", "record_id": null, "note": "Estimated timing; first positive framing of recurring flood dreams." },
+        { "title": "My Heroine", "date": "2012-08-01", "record_id": "dream_id_197633", "note": "Saved from drowning by the Heroine." }
+      ]
+    },
+    {
+      "slug": "three-dream-streak",
+      "name": "The First 3-Dream Streak",
+      "kind": "subseries",
+      "status": "concluded",
+      "genre": "Connected consecutive nights",
+      "lucid_assisted": false,
+      "summary": "The first time three consecutive recorded dreams linked together directly into one continuous story (March 29 – April 1, 2017).",
+      "search_query": "building a city",
+      "external_links": [],
+      "steps": [
+        { "title": "Building a City", "date": "2017-03-29", "record_id": "dream_id_211244", "note": "Part 1 of the 3-dream streak." },
+        { "title": "Dedication", "date": "2017-03-31", "record_id": "dream_id_211272", "note": "Part 2 of the 3-dream streak." },
+        { "title": "Hypnotism by Flame", "date": "2017-04-01", "record_id": "dream_id_211290", "note": "Part 3 of the 3-dream streak." }
+      ]
+    },
+    {
+      "slug": "three-stories",
+      "name": "Three Stories (Early Cartoons)",
+      "kind": "subseries",
+      "status": "concluded",
+      "genre": "Timeline group · fable / cartoon",
+      "lucid_assisted": false,
+      "summary": "Three memorable early self-contained story dreams grouped on the Time.Graphics timeline (2008–2011).",
+      "search_query": "cartoon",
+      "external_links": [],
+      "steps": [
+        { "title": "The Scholar's Sword", "date": "2008-06-24", "record_id": null, "note": "Scholar finds a sword with a warrior spirit; dons heavenly armor." },
+        { "title": "One Hop Town", "date": "2009-07-22", "record_id": null, "note": "Town where everyone hops on one foot." },
+        { "title": "Silly Pig", "date": "2011-04-04", "record_id": null, "note": "Outracing an athletic pig fair and square after a super lollipop." }
+      ]
+    },
+    {
+      "slug": "future-self-dreams",
+      "name": "\"Future Self\" Dreams",
+      "kind": "subseries",
+      "status": "ongoing",
+      "genre": "Timeline group · time loop / strategy",
+      "lucid_assisted": false,
+      "summary": "Time.Graphics cluster tracking appearances and master plans orchestrated by 9sk's Future Self.",
+      "search_query": "\"future self\"",
+      "external_links": [],
+      "steps": [
+        { "title": "Predetermined Perfect Plan", "date": "2017-01-09", "record_id": "dream_id_210297", "note": "A perfect time loop." },
+        { "title": "Future Self's Ingenious Plan", "date": "2018-07-08", "record_id": null, "note": "Another intricate plan." },
+        { "title": "True Mastermind", "date": "2018-10-04", "record_id": null, "note": "Future self cluster entry in The DEV period." }
+      ]
+    },
+    {
+      "slug": "triple-death",
+      "name": "Triple Death",
+      "kind": "subseries",
+      "status": "concluded",
+      "genre": "Timeline group · major character deaths",
+      "lucid_assisted": false,
+      "summary": "Three landmark deaths spanning Sept 2017 – May 2018: DJ the Dream Guide, Sakamoto, and Future Self.",
+      "search_query": "poison",
+      "external_links": [],
+      "steps": [
+        { "title": "New DJ", "date": "2017-09-08", "record_id": null, "note": "Death of DJ the Dream Guide (good ending)." },
+        { "title": "Musica Desu Ga", "date": "2018-03-17", "record_id": null, "note": "Death of Sakamoto." },
+        { "title": "Future Death", "date": "2018-05-03", "record_id": null, "note": "Death of Future Self from poison." }
+      ]
+    },
+    {
+      "slug": "terror-musical-ant",
+      "name": "Terror Musical Ant",
+      "kind": "subseries",
+      "status": "concluded",
+      "genre": "Timeline group · May 2020 five-star trio",
+      "lucid_assisted": true,
+      "summary": "A tight three-week run of three five-star dreams in May 2020, grouped on the Time.Graphics timeline.",
+      "search_query": "sanctuary",
+      "external_links": [],
+      "steps": [
+        { "title": "Demo (Demonstration)", "date": "2020-05-06", "record_id": "spreadsheet_5star_2020_demonstration", "note": "Show nightmares." },
+        { "title": "Hypothesis (9sk - Hypothesis)", "date": "2020-05-15", "record_id": "spreadsheet_5star_2020_9sk_hypothesis", "note": "Create music video." },
+        { "title": "Sanctuary", "date": "2020-05-22", "record_id": "spreadsheet_5star_2020_sanctuary", "note": "Conquer fear of bugs." }
+      ]
+    }
+  ],
+  "unanswered_problems": [
+    "Are my romantic interests indirectly related to Mastermind's plot?",
+    "How was DJ killed, and Future Self poisoned, despite their immense power?",
+    "How is 'Fhanz' related to all my plots, being the most powerful dream character?"
+  ],
+  "theories": [
+    {
+      "number": 1,
+      "title": "All the dreams form a coherent storyline",
+      "summary": "Connecting plots appear across 7 ongoing and 4 concluded arcs, though standalone 'random dreams' remain hard to place even as filler episodes. One notable plot hole: the marriage with Abby is never mentioned in Family Arc dreams (though Family Arc dreams dwindled after Abby appeared).",
+      "related_query": "mastermind"
+    },
+    {
+      "number": 2,
+      "title": "DJ is the crowned prince of Darius",
+      "summary": "D J may be initials hiding the missing prince's real name. When 9sk tried to declare himself prince of Darius, his mother stopped him — possibly as an act — and 9sk had already hinted he doubted 'D J' was the dream guide's true name.",
+      "related_query": "darius",
+      "related_record_ids": ["dream_id_197626", "dream_id_200690"]
+    },
+    {
+      "number": 3,
+      "title": "John McGonnell is The Villain",
+      "summary": "John looks strongly like The Villain and survived as one of the last people in the electrocution test by the presumed leader — though BBQMcChicken is suspicious enough that he may not be the true antagonist, and John's lack of disguise and motive remain open questions.",
+      "related_query": "mcgonnell"
+    },
+    {
+      "number": 4,
+      "title": "I am ambidextrous in dreams",
+      "summary": "Repeatedly saying 'I am not right-handed' does not actually mean 'I am left-handed'. The left hand dominates physical punches, art, violin, and sword-wielding — yet the strongest reality-warping feats ('22' putting someone inside 7 nested black holes, turning an abyss into an airship) always use the right hand, while the left hand has exceeded a single black hole.",
+      "related_query": "\"left hand\""
+    }
+  ],
+  "top_ten": [
+    { "rank": 1, "title": "E N I G M A", "record_id": "spreadsheet_5star_2020_e_n_i_g_m_a", "note": "2020-02-28 · Groundbreaking lucid dream" },
+    { "rank": 2, "title": "ACTION! ROMANCE!", "record_id": "spreadsheet_5star_2017_action_romance", "note": "2017-08-01 · Ended Abby's Era drought" },
+    { "rank": 3, "title": "\"L\"", "record_id": "spreadsheet_5star_2020_l", "note": "2020-07-20 · Each clap rewrites a law" },
+    { "rank": 4, "title": "SERENDIPITY", "record_id": "dream_id_200771", "note": "2015-07-16 · 2015 Runner-up" },
+    { "rank": 5, "title": "OZ&SHIOM", "record_id": "dream_id_202803", "note": "2015-11-05 · 2015 Best of year" },
+    { "rank": 6, "title": "Nice Meal With Sister", "record_id": "dream_id_197694", "note": "2013-06-30 · 1st 5-star dream" },
+    { "rank": 7, "title": "Piano Battle of Fire and Ice", "record_id": "spreadsheet_5star_2018_piano_battle", "note": "2018-02-27 · 1000th recorded dream" },
+    { "rank": 8, "title": "Breaker", "record_id": "spreadsheet_5star_2020_breaker", "note": "May 2020 · Spreadsheet draft" },
+    { "rank": 9, "title": "SOAR", "record_id": "dream_id_204520", "note": "2016-02-17 · 2016 Best of year" },
+    { "rank": 10, "title": "Ghost, Santa, Performance (GSP)", "record_id": "spreadsheet_5star_2018_gsp", "note": "Jan 2018 · Spreadsheet draft" }
+  ],
+  "five_star_similarities": [
+    { "factor": "Productivity / learning IRL", "author_note": "The Sixth Sense influenced the Golden Age, a real-life social problem inspired Serendipity, and VA Tech orientation brought ACTION! ROMANCE!. Vacations/cruises yielded no 5-star dreams." },
+    { "factor": "Companionship focus", "author_note": "Only one 5-star dream was spent completely alone (Ice Ice Baby, dream_id 218623). Over ~80% feature more than two characters. Abby is the only person recurring in 3+ 5-star dreams (CHARISMABBY, To The Sun, Action! Romance!)." },
+    { "factor": "Music", "author_note": "Many 5-star entries (ACTION! ROMANCE!, Serendipity, Piano Battle, True Synesthesia, Detective 9sk) feature memorable soundtracks boosting enjoyment." },
+    { "factor": "Fantasy element", "author_note": "While overall dreams are often realistic, most 5-star dreams lean impossible, fantastical, and wacky." },
+    { "factor": "Conflict", "author_note": "Fewer than 1/3 of 5-star dreams have no conflict at all — overcoming problems creates a sense of achievement (exceptions advance relationships or feature fun activities)." },
+    { "factor": "Light / dark balance", "author_note": "Five-star dreams include bright settings to contrast darkness (representing hope and joy), unlike most 1-star dreams which stay gloomy." },
+    { "factor": "Novelty element", "author_note": "Memorable 'firsts' elevate dreams: My Heroine's romance, Out-witting the Robbers' first lie, Sleight of Cards' unpredictability, SOAR's clean flight, OZ&SHIOM's three goals in one dream." },
+    { "factor": "\"Softened ending\"", "author_note": "Only one 5-star dream ended on a cliffhanger; most wrap gently with a warm emotional beat (a kiss or music), except climatic finales like SOAR, ACTION! ROMANCE!, Space Adventure, and SERENDIPITY." },
+    { "factor": "Lucidity relation (as of 2019-04-04)", "author_note": "About 51% of 5-star dreams (38 at the time) were lucid, vs. ~15% overall. Nearly 20% of lucid dreams become 5-stars vs. ~5% overall, with only one lucid nightmare." },
+    { "factor": "Feeling of accomplishment", "author_note": "Many 1–2 star dreams are frustrating because powers fail or tasks are blocked (e.g. Fish & Superheroes netting vs. OZ&SHIOM reaching skyscrapers; Darius reveal vs. owning hotel 'Darius')." },
+    { "factor": "Importance of conversation", "author_note": "Only 9 of 60 five-star dreams were wordless (no key conversations), whereas just over half of 13 nightmares were wordless." }
+  ],
+  "format_breaks": [
+    { "title": "Cool Movie", "date": "2015-03-23", "record_id": "dream_id_199064", "kind": "First format break", "note": "First recorded entry experimenting with non-standard dream journal formatting." },
+    { "title": "The Program", "date": "2015-12-07", "record_id": "dream_id_203219", "kind": "Pseudo-code entry", "note": "Written directly in pseudo-code ('dream begin create objspaceking...')." },
+    { "title": "Final SCP-682 Termination Log", "date": "2018 (indexed as 2025-05-27)", "record_id": "dream_id_217674", "kind": "Formal SCP log", "note": "Structured as a formal SCP Foundation termination log. Note date discrepancy between Jimdo (2018) and indexed snippet (2025-05-27)." },
+    { "title": "Lipogram Story", "date": "2018-08-07", "record_id": null, "kind": "Lipogram (no letter 'E')", "note": "First dream journal entry written while purposefully avoiding the letter 'E'. Original text is not yet recovered in this backup." }
+  ],
+  "powers": [
+    { "name": "Table turning ability", "category": "trump_card", "reliability": "Unreliable (failed once)", "triggers": ["verbal", "snap", "right_hand"], "summary": "Saying 'The Tables have turned (against you/in my favor)' (optional finger snap, no stuttering) flips any threatening scenario — once turning a deadly platformer into an airship he captained, another time granting a god-like form and angelic servant.", "search_query": "\"tables have turned\"", "cite_record_ids": ["dream_id_197631", "dream_id_198916"] },
+    { "name": "The Ultimate Punch", "category": "trump_card", "reliability": "Unreliable", "triggers": ["verbal", "left_hand"], "summary": "Stating 'Ultimate punch' and throwing a left hook creates a giant crater and deals massive non-lethal damage on the first hit (no glow or explosion). Extremely strong dream characters can shrug it off.", "search_query": "\"ultimate punch\"" },
+    { "name": "\"One-punch\" kill", "category": "trump_card", "reliability": "Unreliable", "triggers": ["verbal"], "summary": "Yelling 'ONE PUNCH MAN!!!' defeats targets in at most two punches (only immortals survive the first); hand glows and target explodes. Fails on inanimate objects like glass and on the Subconscious.", "search_query": "\"one punch\"" },
+    { "name": "\"22\" (The Great Game)", "category": "trump_card", "reliability": "Unreliable", "triggers": ["right_hand", "mental"], "summary": "Efficiency / Montage power: singing 'The Suspense' mentally with right hand raised accomplishes seemingly anything within 22 seconds (slowing or freezing time; extendable by replaying the melody). Peak feat: trapping an annoying DC inside 7 nested black holes. Needs visibility and a clear goal; blocked only by the Subconscious and a magical vine.", "search_query": "\"great game\"", "external_url": "https://onlinesequencer.net/1736967", "external_label": "Listen to \"The Suspense\" on OnlineSequencer ↗" },
+
+    { "name": "Toughness", "category": "reliable_passive", "reliability": "100% passive", "triggers": ["passive", "lucid"], "summary": "'99% physically immune to bullets' — survived a point-blank headshot (only his alter-ego's gun hurt him), barely feels severed fingers, immune to plain fire (though fire+acid is deadly). Golden glow signals lucid invincibility. Still vulnerable to surprise or bone-crushing machinery.", "search_query": "bullets" },
+    { "name": "Heat containment", "category": "reliable_passive", "reliability": "100% passive", "triggers": ["passive"], "summary": "Retains body warmth even in freezing penguin-grade wind while unclothed.", "search_query": "penguin" },
+    { "name": "Magical Immunity & Reflection", "category": "reliable_passive", "reliability": "100% passive", "triggers": ["passive"], "summary": "Shrugs off and can reflect lethal spells, including Voldemort's killing curse and his sister's 'kill command'.", "search_query": "voldemort" },
+    { "name": "Infinite breath", "category": "reliable_passive", "reliability": "100% passive", "triggers": ["passive"], "summary": "Can breathe underwater (despite an irrational lingering fear of floods).", "search_query": "underwater" },
+    { "name": "Super Strength", "category": "reliable_passive", "reliability": "100% passive", "triggers": ["passive", "left_hand", "right_hand"], "summary": "Pushed a car across a street, punches through brick walls, kicked an aluminum can around the world in seconds, vaporized the Hulk in one punch, and drew blood from One Punch Man.", "search_query": "\"brick wall\"" },
+
+    { "name": "Breath of destruction", "category": "reliable_top", "reliability": "100% active", "triggers": ["emergency"], "summary": "Activates in terror/danger: breathing in and out deeply shatters the source of fear into a gazillion flying pixel-like pieces.", "search_query": "breath" },
+    { "name": "Miracle", "category": "reliable_top", "reliability": "100% active (100-use cap)", "triggers": ["verbal"], "summary": "Pointing at objects and saying 'I can show you miracles' (or 'miracles') assembles them to solve any situation. Stated limit: 100 uses.", "search_query": "miracles" },
+    { "name": "Reverse-Psychology", "category": "reliable_top", "reliability": "100% active", "triggers": ["verbal", "left_hand"], "summary": "Saying 'X will not happen' followed by 'told you' (without stuttering or double negatives) forces X to happen. With the left hand, 'see, I told you' suffices. Does not cross between dreams.", "search_query": "\"reverse psychology\"", "cite_record_ids": ["dream_id_197627"] },
+    { "name": "Konami Code", "category": "reliable_top", "reliability": "100% active", "triggers": ["verbal"], "summary": "Shouting 'konami code!' spawns shifting invincible barbed-wire fences and unharmable decoy clones that gradually track targets and smash hard enough to crush a mattress.", "search_query": "konami" },
+    { "name": "False Reality", "category": "reliable_top", "reliability": "100% active", "triggers": ["left_hand"], "summary": "Waving the left hand over his face disguises appearance and voice so thoroughly it fools family, himself, and Mastermind — even inducing true-love spells.", "search_query": "disguise" },
+    { "name": "Worldbuilder", "category": "reliable_top", "reliability": "100% active", "triggers": ["verbal"], "summary": "Stating 'history comes from X' rewrites fundamental rules of society and experience; autopilot keeps him alive even under self-destroying rules.", "search_query": "\"history comes from\"" },
+    { "name": "Mind Control", "category": "reliable_top", "reliability": "100% active", "triggers": ["left_hand", "mental"], "summary": "Cupping hand while watching a target commands speech or actions (requires concentration; left hand implants/deletes thoughts silently). Cannot surpass physical limits.", "search_query": "\"mind control\"" },
+
+    { "name": "Holographic Projections", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Holding up finger(s) creates holographic projections.", "search_query": "hologram" },
+    { "name": "Spirit escape (questionable)", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["emergency"], "summary": "After having his head smashed by a table, escaped in a spirit-like form.", "search_query": "spirit" },
+    { "name": "Invisibility", "category": "reliable_other", "reliability": "100% active", "triggers": ["right_hand", "mental"], "summary": "Can turn a body part or his whole body invisible — the only power to consistently slip past his mother (movement remains audible, faint white glow).", "search_query": "invisible" },
+    { "name": "Power Grant", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["mental"], "summary": "Granted powers (including a 'meteor' ability) to another character in one dream.", "search_query": "meteor" },
+    { "name": "Synesthesia", "category": "reliable_other", "reliability": "100% active", "triggers": ["mental"], "summary": "Sees music as color patterns or creates color patterns from music (toggleable, not always on).", "search_query": "synesthesia" },
+    { "name": "Explosion-touch", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["gesture"], "summary": "Swinging two fingers beside the head up-down/left-right then thrusting forward detonates targets on contact.", "search_query": "explode" },
+    { "name": "Allure", "category": "reliable_other", "reliability": "100% active", "triggers": ["mental"], "summary": "Eye contact induces subconscious empathy and favorable bias.", "search_query": "empathize" },
+    { "name": "Beckoning Power", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Summoned Jamie and Ellen with a beckoning hand motion while thinking their names.", "search_query": "beckon" },
+    { "name": "Ramble-death", "category": "reliable_other", "reliability": "100% active", "triggers": ["verbal"], "summary": "Closing eyes and chanting randomly knocks down hostile threats (fails on innocents and if singing pure gibberish).", "search_query": "chant" },
+    { "name": "Midas touch", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Turns inanimate objects into gold on touch (gold becomes shinier).", "search_query": "gold" },
+    { "name": "Weather manipulation", "category": "reliable_other", "reliability": "100% active", "triggers": ["mental"], "summary": "Moves the moon and creates thunderstorms or rainbows at will.", "search_query": "rainbow", "cite_record_ids": ["dream_id_200771"] },
+    { "name": "Sleight of hand / real magic", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Enlarges/multiplies/recolors cards and folds a chosen card in half by throwing another at it — ambiguous whether trick or magic.", "search_query": "card", "cite_record_ids": ["dream_id_200362"] },
+    { "name": "\"Fooling power\"", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["passive"], "summary": "Narrated one-time aura where onlookers 'only saw what was good about him'.", "search_query": "king" },
+    { "name": "Impossible moves", "category": "reliable_other", "reliability": "100% active", "triggers": ["passive"], "summary": "Flips without momentum, changes momentum mid-air, squeezes through tiny gaps with extreme flexibility.", "search_query": "momentum" },
+    { "name": "\"Auto-destroy\"", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["gesture"], "summary": "Collapses huge structures by pinpointing a single weak point.", "search_query": "\"weak point\"" },
+    { "name": "Photographic Eye", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["mental"], "summary": "Captures a photo of someone merely by looking at them, with no camera.", "search_query": "camera" },
+    { "name": "[Toon force]?", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["gesture"], "summary": "Lifted immense weight by tugging a small piece of rope with two fingers.", "search_query": "rope" },
+    { "name": "The Hand of Life", "category": "reliable_other", "reliability": "100% active", "triggers": ["left_hand"], "summary": "Left hand can turn 'death to life' / materialize drawings into reality.", "search_query": "\"left hand\"" },
+    { "name": "Last Save", "category": "reliable_other", "reliability": "100% (1 sighting)", "triggers": ["emergency"], "summary": "After using only ranged attacks, shifts demeanor and draws dual swords against truly formidable foes.", "search_query": "swords" },
+    { "name": "Distraction", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Pointing an index finger draws visible targets' attention immediately (same with left or right hand).", "search_query": "distract" },
+    { "name": "Combustion", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Crunching hand before inanimate objects (cars, roads) causes spontaneous explosion or calls down a meteor within 1 second.", "search_query": "meteor" },
+    { "name": "The Matrix", "category": "reliable_other", "reliability": "100% active", "triggers": ["gesture"], "summary": "Typing on an air keyboard hacks the dream world — quit with Alt+F4, duplicate with Ctrl+C / Ctrl+V.", "search_query": "keyboard" },
+
+    { "name": "Super-speed", "category": "unreliable", "reliability": "Unreliable", "triggers": ["mental"], "summary": "Engine-like humming pitch rises with speed (~20–30 MPH normally; turning slows him down). At peak ignores 'motor' speed and accelerates into teleportation.", "search_query": "\"super speed\"" },
+    { "name": "Time-traveling & Time-slowing", "category": "unreliable", "reliability": "Unreliable", "triggers": ["mental", "verbal"], "summary": "Rewinds time like a tape by concentrating; bullet-time reaction slowing; shouting 'freeze time!' is inconsistent.", "search_query": "\"slow motion\"" },
+    { "name": "Telekinesis", "category": "unreliable", "reliability": "Near-reliable (failed once)", "triggers": ["gesture", "mental"], "summary": "Summons an enormous invisible hand or moves objects precisely by pointing. Also once used a mysterious repulsive stone.", "search_query": "telekinesis" },
+    { "name": "Dream Manipulation", "category": "unreliable", "reliability": "Unreliable", "triggers": ["verbal", "mental"], "summary": "Suggesting changes to a dream scene aloud or mentally (once sped up a collapsing building for suspense).", "search_query": "collapse" },
+    { "name": "Divination-truth-sation", "category": "unreliable", "reliability": "Near-reliable (failed twice)", "triggers": ["verbal"], "summary": "Saying a claim and mumbling 'divination-truth-sation' makes it true.", "search_query": "divination" },
+    { "name": "Snap-command", "category": "unreliable", "reliability": "Unreliable", "triggers": ["snap", "verbal", "lucid"], "summary": "Snapping fingers + a command summons archers, food, people, waves stopped, or 20/20 vision. Failed once on his aunt and once summoning Jamie.", "search_query": "\"snap\"" },
+    { "name": "Reality-warping", "category": "unreliable", "reliability": "Reliable when lucid", "triggers": ["lucid", "snap", "mental"], "summary": "Reshapes scenery or characters by thought; once destroyed the universe with a finger snap.", "search_query": "universe" },
+    { "name": "Flight (+ Double Jump / Glide)", "category": "unreliable", "reliability": "Works ~50% non-lucid; smooth lucid", "triggers": ["lucid"], "summary": "A few stories at a time non-lucid (often falling back to exhausting double/triple air-jumps or gliding); smooth infinite flight when lucid.", "search_query": "flying", "cite_record_ids": ["dream_id_204520"] },
+    { "name": "Clothing \"regeneration\"", "category": "unreliable", "reliability": "Unreliable passive", "triggers": ["passive"], "summary": "Removed clothes tend to reappear automatically (the sole passive power that can fail).", "search_query": "clothes" },
+    { "name": "See-through eyes", "category": "unreliable", "reliability": "Unreliable", "triggers": ["mental"], "summary": "Sometimes able to see right through closed eyelids.", "search_query": "eyelids" },
+    { "name": "The \"6th sense\"", "category": "unreliable", "reliability": "Unreliable", "triggers": ["passive"], "summary": "Detects hidden threats and key positions without vision (dodged a knife behind him; played blindfolded field hockey).", "search_query": "blindfolded" },
+    { "name": "Paralysis-touch", "category": "unreliable", "reliability": "Unreliable", "triggers": ["gesture"], "summary": "Hand-circle index-finger touch freezes even giant targets with a 'ding!' sound. Blocked by his mother and rebounded by the 2:30 Witch.", "search_query": "paralyze" },
+    { "name": "Teleportation", "category": "unreliable", "reliability": "Unreliable", "triggers": ["gesture", "snap", "lucid"], "summary": "Closes eyes (ends with 'ding'), points across a room, accelerates at light speed, or snaps fingers when lucid to summon others (once summoned a 4D creature and a paradoxical rock).", "search_query": "teleport" },
+    { "name": "Force-field", "category": "unreliable", "reliability": "Unreliable (lucid)", "triggers": ["gesture", "lucid"], "summary": "Crossing arms in an 'X' projects a visible green bubble blocking nearly everything except rain.", "search_query": "\"force field\"" },
+    { "name": "Element bending", "category": "unreliable", "reliability": "Unreliable", "triggers": ["verbal", "lucid"], "summary": "Bends sand, water (must see it), and electricity normally; air & fire only when lucid; yells 'FREEZE!' for ice.", "search_query": "electricity", "cite_record_ids": ["dream_id_197639", "dream_id_197657"] },
+    { "name": "Morphing", "category": "unreliable", "reliability": "Lucid (rare non-lucid)", "triggers": ["lucid"], "summary": "Can turn into virtually any animal when lucid; non-lucid transformations include a fox and a female form.", "search_query": "fox" },
+    { "name": "Phasing", "category": "unreliable", "reliability": "Unreliable", "triggers": ["gesture"], "summary": "Passes through solid walls or pushes a finger through his own hand; cannot see through walls until eyes cross.", "search_query": "wall" },
+
+    { "name": "\"Three core powers\"", "category": "implied", "reliability": "Implied", "triggers": ["passive"], "summary": "Intel, Stashed Weapons (pulling guns/swords from thin air), and Armour — given by DJ when stripping other powers, likely unstealable because Armour persisted vs. the Power Sapper.", "exception": "No listed exception — DJ may really have meant 'you can keep those three'.", "search_query": "weapons" },
+    { "name": "Path to Victory", "category": "implied", "reliability": "Implied", "triggers": ["mental"], "summary": "Following intuition never led to harm or defeat in competitions, even via absurd dancing.", "exception": "Dropped a ball balanced on a bridge — estimated limit of ~10 steps ahead; not guaranteed in every situation.", "search_query": "intuition", "cite_record_ids": ["spreadsheet_5star_2019_true_ptv"] },
+    { "name": "\"Deterioration\"", "category": "implied", "reliability": "Implied drawback", "triggers": ["passive"], "summary": "Powers like paralysis-touch or telekinesis may grow less reliable with repeated successful use.", "exception": "Flight is inconsistent either way, and 100% powers have never deteriorated with use.", "search_query": "telekinesis" },
+    { "name": "Confidence-source based", "category": "implied", "reliability": "Implied", "triggers": ["mental", "lucid"], "summary": "All powers except Reverse-Psychology appear fueled by confidence, explaining high lucid efficiency.", "exception": "Some powers require explicitly realizing 'this is a dream' — logic can trump raw confidence.", "search_query": "confident" },
+    { "name": "Air pressure resistant", "category": "implied", "reliability": "Implied", "triggers": ["passive"], "summary": "No pressure limits experienced while flying at extreme altitude/speed.", "exception": "Moot if the dream world has no air pressure.", "search_query": "flying" },
+    { "name": "Precognition", "category": "implied", "reliability": "Implied", "triggers": ["mental"], "summary": "Occasional visions or knowledge of what a choice will trigger.", "exception": "Could simply be the Subconscious feeding hints or prior knowledge.", "search_query": "vision" },
+    { "name": "\"Movie Camera\"", "category": "implied", "reliability": "Implied", "triggers": ["passive"], "summary": "Can observe scenes in third person while outside his body.", "exception": "May just be a facet of spirit powers.", "search_query": "\"third person\"" },
+    { "name": "Infinite energy storage", "category": "implied", "reliability": "Implied", "triggers": ["passive"], "summary": "Inferred from instant reality-flipping table turns against any threat.", "exception": "Could be a vast finite cap rather than true infinity.", "search_query": "energy" },
+    { "name": "Strong bones", "category": "implied", "reliability": "Implied", "triggers": ["passive"], "summary": "Bones resist extreme lifting, breaking only under a giant factory machine.", "exception": "Why do crushing blows to the head still knock him out so easily?", "search_query": "bones" },
+    { "name": "Amnesia", "category": "implied", "reliability": "Implied drawback", "triggers": ["passive"], "summary": "Forgets large portions of dreams and skips boring scenes.", "exception": "Natural universal trait of human sleep — the 'price' for dream powers.", "search_query": "remember" },
+    { "name": "Inability to Read", "category": "implied", "reliability": "Implied drawback", "triggers": ["passive"], "summary": "Printed words are blurred or hard to interpret.", "exception": "Standard neuropsychology of REM sleep rather than a unique weakness.", "search_query": "read" },
+    { "name": "\"CHOOSE\"", "category": "implied", "reliability": "Implied (dubious)", "triggers": ["mental"], "summary": "A voice presented tough timed choices (<5 seconds real time) once.", "exception": "Likely the Subconscious's power rather than 9sk's own; appeared only once.", "search_query": "choice" },
+    { "name": "Instinct Suppression", "category": "implied", "reliability": "Implied", "triggers": ["right_hand", "left_hand"], "summary": "Habitually opens attacks with his non-dominant right hand despite holding a stronger left hand.", "exception": "Saying 'I'm not right-handed' itself might power up the left hand.", "search_query": "\"right handed\"" }
+  ],
+  "skills": {
+    "natural": [
+      { "name": "Amazing singing", "summary": "Can sing any song in auto-tune with background music on demand (or terribly by choice)." },
+      { "name": "(Ice) Skating", "summary": "Jumps, spins, and balancing on metal fences by the edge of a blade — even impressing his mother." },
+      { "name": "Story-telling", "summary": "Beat The Villain's explosive motorcycle cutscene; narrated the spaceship history of the Happiest Man in the Universe." },
+      { "name": "Dancing", "summary": "Chosen as one of four dancers by the Dance Masters; still humbly copies others." },
+      { "name": "\"Sleight of Hand\"", "summary": "Made a coin appear after proving empty hands and pockets — left intentionally ambiguous whether trick or magic." },
+      {
+        "name": "Lying ability (5 recorded instances)",
+        "summary": "Tells partial truths or acts opposite his feelings without dream characters catching on (always used for good).",
+        "examples": [
+          "1. Antagonistic Alter-dimension — Lied to villains who tried to trick him.",
+          "2–3. Perfect Acting in 3 situations — Disguised as a Kool-Aid lookalike, then used a technical truth to mislead the concert manager.",
+          "4. Out-witting the Robbers — First instance: pretended to be scared of robbers before surprising them.",
+          "5. The Lie — First time he didn't even hear his own lies (lied to Pinkie Pie from MLP:FiM)."
+        ]
+      },
+      { "name": "Acting", "summary": "Transforms personality completely (a bearded 40-year-old man, a humble French waiter). True talent invoked by blinking can even swap bodies." }
+    ],
+    "other": [
+      { "name": "(Lucid) Efficiency", "summary": "Quickly ticks through lucid goals — mirrored in his '22' power." },
+      { "name": "Cooking", "summary": "Prepared delicious food in seconds during one lucid dream." },
+      { "name": "Fighting & \"Dance-fighting\"", "summary": "At least black-belt martial arts & Wing Chun; defeated only once hand-to-hand (by The Villain with the alter-ego's gun). Also wields dual golden guns and a superior 'dance-fighting' style." },
+      { "name": "Sword skills", "summary": "Can stab an ant at elbow distance; claims 1,000 raindrops/sec. Never lost a duel using his left hand." },
+      { "name": "Car driving", "summary": "Drives race cars, hover-boards, and even blindfolded without crashing (often alongside mother/coach)." },
+      { "name": "Artistic talent", "summary": "Photorealistic paintings and 3–10 panel color comics produced in moments. Left hand draws without physical materials ('death into life')." },
+      { "name": "Instruments", "summary": "Violin (at least IRL level) and near-professional piano — effortlessly playing Animenz's 'No Game No Life' arrangement." },
+      { "name": "Language skills", "summary": "Fluent English & Chinese (as IRL), plus convincing faux-Spanish gibberish that fools audiences." },
+      { "name": "Playing Sports", "summary": "Scored through an 'impossible' hoop, hit a two-court basketball shot, won blindfolded field hockey, unreturnable badminton wrist flick." },
+      { "name": "Intelligence", "summary": "Outsmarted only by Blank and Mastermind. Sets traps instead of snapping away armies for fun; fooled a girl with a phoenix coin vs. cash." },
+      { "name": "Natural Speed", "summary": "Outruns others even without super-speed ('Nobody beats me to the airport!')." },
+      { "name": "Reaction time", "summary": "Adjusted instantly to the 2:30 Witch; fastest feat: catching a sniper bullet mid-air. Occasionally freezes in shock." },
+      { "name": "Restraint / Control", "summary": "'I am always holding back...' Opens fights right-handed even with trump cards despite saying 'I am not right-handed!'" }
+    ]
+  },
+  "weaknesses": [
+    { "name": "Effect Time", "summary": "Most powers are temporary and cannot permanently carry effects across separate dreams (even Reverse-Psychology cannot trigger lucidity in the next dream)." },
+    { "name": "The Innocent's Protection", "summary": "Defensive powers (Breath of destruction, Ramble-death, Table-turn) do not work on characters who mean no harm." },
+    { "name": "The Element of Surprise", "summary": "Sudden surprises or confusion override defenses (e.g. Woman with the Flamethrower, or waking up when his sister splashed water)." },
+    { "name": "The Weapon of Fear", "summary": "Overwhelming fear causes freezing — unless flipped by Table-turn or Breath of destruction.", "fears": ["Arachnophobia (bugs)", "Lygophobia (darkness)", "Aquaphobia (water / floods)"] },
+    { "name": "Ignorance / Arrogance", "summary": "Overconfidence breeds surprise and makes him forget reliable powers (fleeing floods despite breathing underwater, trying unreliable flight). Only Golden-Bullet exploited this deliberately." },
+    { "name": "Mortality", "summary": "Still eats, drinks, sleeps, and fears death (even though he revives in later dreams)." },
+    { "name": "Reliability of Powers", "summary": "Hard to remember the full roster mid-dream; unreliable powers fail roughly half the time." },
+    { "name": "Crushing Blows (on the head)", "summary": "Gigantic battery, factory machine, and a troll's club severely injured or knocked him out." },
+    { "name": "Kindness / Mercy", "summary": "Holds back against foes, skips '22' when it feels boring, and defaults to his weaker right hand." }
+  ],
+  "characters": {
+    "defeat_scoreboard": [
+      { "opponent": "The Battery", "cause": "Overwhelming fear (crushed)", "planned": false, "rematch": "Defeated in rematch", "record_id": "dream_id_197656" },
+      { "opponent": "The Troll with a Club", "cause": "Allowed himself to be hit", "planned": false, "rematch": "Defeated in rematch" },
+      { "opponent": "Golden-Bullet Man", "cause": "Planned surprise attack (rebounding bullets)", "planned": true, "rematch": "Defeated in rematch" },
+      { "opponent": "Unnamed earth-bending villain", "cause": "Surprise attack", "planned": false, "rematch": "Unavenged" },
+      { "opponent": "The Woman with the Flamethrower", "cause": "Confusion + new weakness (gun melted into acid)", "planned": false, "rematch": "Unavenged" },
+      { "opponent": "\"Mr. Number One\"", "cause": "Technically won in terms of views (method unknown)", "planned": false, "rematch": "Unavenged" }
+    ],
+    "monthly_appearances": {
+      "note": "Tallied manually by the author on /dream-characters/other-characters/ through August 2017. Jamie also has 1 earlier appearance on 2013-01-05 (Good-luck Kiss). Raw text for Jamie in July 2017 reads 'july(x2),july' (counted as 3).",
+      "earlier_notes": { "jamie": ["2013-01-05 (1)"] },
+      "months": [
+        "2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12",
+        "2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12",
+        "2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08"
+      ],
+      "series": [
+        {
+          "name": "Mastermind",
+          "slug": "mastermind",
+          "query": "mastermind",
+          "total_logged": 23,
+          "counts": [1,0,0,0,0,1,2,0,0,2,2,0, 3,0,0,3,1,0,1,1,0,0,0,1, 1,0,1,0,1,0,1,1]
+        },
+        {
+          "name": "Jamie",
+          "slug": "jamie",
+          "query": "jamie",
+          "total_logged": 72,
+          "pre_2015": 1,
+          "counts": [0,0,0,0,0,0,1,1,2,2,2,4, 0,3,5,8,1,0,6,3,1,0,3,0, 4,4,4,6,5,0,3,3]
+        },
+        {
+          "name": "Abby",
+          "slug": "abby",
+          "query": "abby",
+          "total_logged": 49,
+          "counts": [0,0,0,0,0,0,0,0,0,0,0,0, 0,0,1,0,0,0,0,0,1,1,5,2, 1,1,0,8,4,10,7,8]
+        }
+      ]
+    },
+    "important_index": [
+      { "group": "Family", "name": "Mom", "recurring": true, "five_star": true, "query": "mom" },
+      { "group": "Family", "name": "Father", "recurring": false, "five_star": false, "query": "dad" },
+      { "group": "Family", "name": "Grandparents", "recurring": false, "five_star": false, "query": "grandma" },
+      { "group": "Family", "name": "Sister", "recurring": true, "five_star": true, "query": "sister" },
+      { "group": "Family", "name": "Future self", "recurring": true, "five_star": true, "query": "\"future self\"" },
+      { "group": "Dream Characters (DCs)", "name": "DJ the dream guide", "recurring": true, "five_star": true, "query": "\"dream guide\"" },
+      { "group": "Dream Characters (DCs)", "name": "The Subconscious", "recurring": true, "five_star": true, "query": "subconscious" },
+      { "group": "Dream Characters (DCs)", "name": "Fhanz, the most powerful", "recurring": true, "five_star": true, "query": "fhanz" },
+      { "group": "Dream Characters (DCs)", "name": "John McGonnell, alter ego", "recurring": true, "five_star": true, "query": "mcgonnell" },
+      { "group": "Dream Characters (DCs)", "name": "Clarity, soul mate", "recurring": true, "five_star": true, "query": "clarity" },
+      { "group": "Dream Characters (DCs)", "name": "Kiddo", "recurring": true, "five_star": true, "query": "kiddo" },
+      { "group": "Dream Characters (DCs)", "name": "Virsieras, the dream architect", "recurring": true, "five_star": true, "query": "virsieras" },
+      { "group": "Dream Characters (DCs)", "name": "Mastermind", "recurring": true, "five_star": true, "query": "mastermind" },
+      { "group": "Dream Characters (DCs)", "name": "\"The Fish\"", "recurring": true, "five_star": false, "query": "nellie" },
+      { "group": "Dream Characters (DCs)", "name": "Music Maestro", "recurring": false, "five_star": true, "query": "maestro" },
+      { "group": "Dream Characters (DCs)", "name": "Syl", "recurring": true, "five_star": true, "query": "syl" },
+      { "group": "Dream Characters (DCs)", "name": "Poll", "recurring": false, "five_star": true, "query": "poll" },
+      { "group": "Classmates", "name": "Abby", "recurring": true, "five_star": true, "query": "abby" },
+      { "group": "Classmates", "name": "Jamie", "recurring": true, "five_star": true, "query": "jamie" },
+      { "group": "Classmates", "name": "Ellen", "recurring": true, "five_star": true, "query": "ellen" },
+      { "group": "Classmates", "name": "Amber", "recurring": true, "five_star": true, "query": "amber" },
+      { "group": "Classmates", "name": "Kathy", "recurring": true, "five_star": true, "query": "kathy" },
+      { "group": "Classmates", "name": "Ashley", "recurring": false, "five_star": true, "query": "ashley" },
+      { "group": "Classmates", "name": "Dana", "recurring": true, "five_star": false, "query": "dana" },
+      { "group": "Classmates", "name": "Liz", "recurring": true, "five_star": false, "query": "liz" },
+      { "group": "Classmates", "name": "Iulia", "recurring": true, "five_star": false, "query": "iulia" },
+      { "group": "Classmates", "name": "Tambre", "recurring": false, "five_star": false, "query": "tambre" },
+      { "group": "Classmates", "name": "Sagar", "recurring": false, "five_star": false, "query": "sagar" },
+      { "group": "Public Figures / IRL", "name": "Lindsey Stirling", "recurring": true, "five_star": true, "query": "lindsey" },
+      { "group": "Public Figures / IRL", "name": "Ingrid Michaelson", "recurring": true, "five_star": false, "query": "ingrid" },
+      { "group": "Public Figures / IRL", "name": "Carly Rae Jepsen", "recurring": true, "five_star": false, "query": "carly" },
+      { "group": "Public Figures / IRL", "name": "Physics Teacher", "recurring": false, "five_star": true, "query": "physics" },
+      { "group": "Fiction Crossovers", "name": "Rainbow Dash", "recurring": false, "five_star": true, "query": "\"rainbow dash\"" },
+      { "group": "Fiction Crossovers", "name": "Decim (Death Parade)", "recurring": false, "five_star": true, "query": "decim" },
+      { "group": "Fiction Crossovers", "name": "Riley Anderson (Inside Out)", "recurring": false, "five_star": true, "query": "riley" },
+      { "group": "Fiction Crossovers", "name": "Doctor Who", "recurring": false, "five_star": true, "query": "doctor" }
+    ],
+    "antagonists": [
+      { "name": "The Subconscious", "role": "Cosmic / dual-role", "recurring": true, "five_star": true, "summary": "Tall and large; unaffected by the Ultimate Punch or two One-Punch-Man hits, and easily stops '22'. Only weakness: his own 'subconscious', whose appearance blows his head up. Also serves as an ally/guide (e.g. Subconscious's Attempt).", "query": "subconscious" },
+      { "name": "My Mother", "role": "Most formidable recurring antagonist", "recurring": true, "five_star": true, "summary": "Blocks paralysis-touch, parries martial arts, resists time-slowing and snap-time powers, dances nearly as well as 9sk, and survived a lucid beating. Only invisibility consistently gets past her.", "query": "mother" },
+      { "name": "BBQMcChicken", "role": "Main antagonist · Mastermind's Arc", "recurring": false, "five_star": false, "summary": "Also called 'chickenscburger' on the timeline. Electrocuted people in a classroom for fun, offering false hope via 'truthful' answers. Nickname hints at a link to Jamie (unconfirmed).", "query": "electrocut" },
+      { "name": "\"Unkillable\"", "role": "Unscratched tank", "recurring": false, "five_star": false, "summary": "Took every power unleashed without a scratch — likely the same entity as the Subconscious.", "query": "unkillable" },
+      { "name": "The Power Sapper", "role": "Power thief", "recurring": false, "five_star": false, "summary": "Vengeful antagonist who claimed to take all powers away after mutual betrayal and trapped 9sk's mother in extremely hot water.", "query": "\"hot water\"" },
+      { "name": "The Woman with the Flamethrower", "role": "Undefeated rival", "recurring": false, "five_star": false, "summary": "Wielded an overheated flamethrower that partially melted into acid, bypassing fire immunity and defeating 9sk via confusion.", "query": "flamethrower" },
+      { "name": "The Villain", "role": "Contest rival", "recurring": false, "five_star": false, "summary": "First antagonist to beat 9sk in a fair fight (2:1 contest); lost the storytelling round despite a motorcycle/explosion cutscene, and lost a dressing contest.", "query": "storytelling" },
+      { "name": "The Business Man", "role": "Time-loop trapper", "recurring": false, "five_star": false, "summary": "Masked, agile, unaffected by collapsing buildings, wields a gun-knife. Either has a time-rewinding building entrance or time powers.", "query": "mask" },
+      { "name": "My \"Aunt\"", "role": "Ambivalent immune figure", "recurring": false, "five_star": false, "summary": "Physically opposite his real aunt; unaffected by snap-command. Gave guidance before, though suspected during a power-theft mystery.", "query": "aunt" },
+      { "name": "\"Mr. Number One\"", "role": "Views rival", "recurring": false, "five_star": false, "summary": "Fancy suit and tie; beat 9sk in a competition for most views while impressed by a magic trick.", "query": "views" },
+      { "name": "\"Skull Flame\"", "role": "Most prepared villain", "recurring": false, "five_star": false, "summary": "Built floating-platform gauntlets with monsters, sky-high monkey bars, cannons, and soldiers; attacks ruthlessly with mixed-element strategy.", "query": "\"monkey bars\"" },
+      { "name": "Metal Knight", "role": "Armored bruiser", "recurring": false, "five_star": false, "summary": "Dented and downed with a stick, then deceived 9sk by getting back up later.", "query": "knight" },
+      { "name": "Crazy Man", "role": "Bomb thrower", "recurring": false, "five_star": false, "summary": "Threw exclusive bombs from a strange machine; prompted the discovery that shouting 'konami code' spawns a defense system.", "query": "konami" },
+      { "name": "The Petrifying Villain", "role": "Sadistic racer", "recurring": false, "five_star": false, "summary": "Could freeze 9sk permanently if he failed to touch the neighboring empire in time; poker-faced before admitting 9sk crossed by a single toe.", "query": "toe" },
+      { "name": "Edward Scissorhands (Reformed)", "role": "Game-show twist host", "recurring": false, "five_star": false, "summary": "Hosted a razor-sharp escalator game show, disguised in gloves (given away by a sharp ticket corner). Wanted a change from simple gardening.", "query": "scissorhands" },
+      { "name": "The \"Chosen One\"", "role": "Obstacle-course boss", "recurring": false, "five_star": false, "summary": "Arrogant huge-framed final boss in an obstacle race against 9sk's sister; surprisingly fast with deadly chops.", "query": "obstacle" },
+      { "name": "\"Skelly McSword\"", "role": "Skeletal swordsman", "recurring": false, "five_star": false, "summary": "Tanked the Ultimate Punch and overwhelmed 9sk until forced to use '22'.", "query": "skeleton" },
+      { "name": "The Teacher", "role": "Duelist instructor", "recurring": false, "five_star": false, "summary": "Teacher of powered students who dueled 9sk after he dismissed the simple exercises.", "query": "duel" },
+      { "name": "The Men in Black", "role": "Innocent abductors", "recurring": false, "five_star": false, "summary": "Four tall thin men wanting to enroll 9sk at a school to hide talent. First characters to survive Ramble-death and Table-turn, proving powers spare innocents.", "query": "\"men in black\"" },
+      { "name": "My Sister (one-time death battle)", "role": "Rival duel", "recurring": true, "five_star": true, "summary": "Normally friendly; summoned once for a death battle with Snap-kill, bubble force-field, singing, and ice powers. Lost when Snap-kill reflected into One-Punch.", "query": "\"death battle\"", "cite_record_ids": ["dream_id_197634"] },
+      { "name": "Golden-Bullet Man", "role": "Planned ambusher", "recurring": false, "five_star": false, "summary": "Shoots rebounding gold bullets from a golden gun suspiciously resembling 9sk's own.", "query": "\"golden gun\"" },
+      { "name": "The 2:30 Witch", "role": "Horror antagonist", "recurring": false, "five_star": false, "summary": "In a dark room calling random times; heard a reverse-psychology whisper ('never 2:30'), shouted 'it's 2:30', and trapped him in a van. Parries martial arts and rebounds paralysis touch.", "query": "witch", "cite_record_ids": ["dream_id_197627"] },
+      { "name": "The Captain", "role": "Greedy pirate", "recurring": false, "five_star": false, "summary": "Held the Happiest Man in the Universe captive seeking treasure, until learning happiness takes good friends.", "query": "captain" },
+      { "name": "The Toy Guy", "role": "Knife-wielding toy", "recurring": false, "five_star": false, "summary": "Life-sized scary toy with a knife; defeated swiftly by lucid emergency breath.", "query": "toy", "cite_record_ids": ["dream_id_197632"] },
+      { "name": "Arch-nemesis of Hiccup", "role": "Taunting villain", "recurring": false, "five_star": false, "summary": "Accused 9sk of harming Hiccup; carried away by an angelic servant summoned via Table-turn god form.", "query": "hiccup" },
+      { "name": "The Voodoo Man", "role": "Skyscraper trapper", "recurring": false, "five_star": false, "summary": "Masked captor inside a 12,000-story building with one-way impenetrable glass; unmasked voluntarily.", "query": "voodoo" },
+      { "name": "\"The God of Martial Art\"", "role": "Apex fighter", "recurring": false, "five_star": false, "summary": "Nearly killed 9sk through speed, strength, and endurance before being weakened by reverse-psychology and finished with Table-turn.", "query": "\"martial art\"" }
+    ],
+    "smartest": [
+      { "name": "Virsieras, The Architect", "recurring": true, "five_star": true, "summary": "Ingenious, ambitious, open-minded girl who designed her own world with a builder's help. Kind and realistic.", "query": "virsieras" },
+      { "name": "The Subconscious (ally)", "recurring": true, "five_star": true, "summary": "Answers pleas for help, stuns hostile groups, and exists in multiple 'layers' — the 48th Subconscious looks like a child yet subtly steers events and is claimed to be the strongest.", "query": "subconscious" },
+      { "name": "John McGonnell (Alter-Ego)", "recurring": true, "five_star": true, "summary": "White hair, sharp features; his gun can actually hurt 9sk. Tied a grand competition (stronger psychology/prediction; 9sk swam faster). Held a 1.7-billion VR high score until 9sk barely beat it.", "query": "mcgonnell" },
+      { "name": "Mastermind", "arc": true, "recurring": true, "five_star": true, "summary": "Smart, conniving, ambitious arc character who faked his own death to escape the Organization (23 logged appearances, 2015–Aug 2017).", "query": "mastermind" },
+      { "name": "The Doctor (Doctor Who)", "recurring": false, "five_star": true, "summary": "Deduced it was a dream before 9sk even said so; grateful for telekinetic help with birthday presents.", "query": "doctor" },
+      { "name": "D J, The Dream Guide", "arc": true, "recurring": true, "five_star": true, "summary": "Slightly taller than 9sk; kind, patient, shapeshifts, teleports, blasts purple electricity spheres, and strips powers down to the 'three core abilities'. Notably less effective over the phone than in person. First dream character to hug 9sk.", "query": "\"dream guide\"", "cite_record_ids": ["dream_id_200690"] },
+      { "name": "Sora and Shiro (Blank)", "recurring": false, "five_star": false, "summary": "Only duo to beat 9sk in a game (pulled a twist to win at pinball).", "query": "pinball" },
+      { "name": "Voldemort", "recurring": false, "five_star": false, "summary": "Smarter than his book counterpart — trapped Green Lantern, Superman, and the Flash.", "query": "voldemort" },
+      { "name": "Harry Potter", "recurring": false, "five_star": false, "summary": "Outwitted Voldemort by transfiguring a harmless hairpiece into knockout powder.", "query": "\"harry potter\"" },
+      { "name": "Bender", "recurring": false, "five_star": false, "summary": "Sly, manipulative, and fond of booze just like in Futurama.", "query": "bender" }
+    ],
+    "other_important": [
+      { "name": "Fhanz / Fanz", "recurring": true, "five_star": true, "summary": "Claimed to be the most powerful dream character. Fought Future Self to a standstill; force field withstood black-hole impact before cracking to left-hand reality warping.", "query": "fhanz" },
+      { "name": "My Sister", "recurring": true, "five_star": true, "summary": "Second most appearing character overall (after 9sk himself). Warm, friendly ally apart from one death-battle duel.", "query": "sister" },
+      { "name": "Happiest Man in the Universe", "recurring": false, "five_star": true, "summary": "White hair, blue eyes (resembles Decim from Death Parade); taught a greedy captain that friends beat treasure.", "query": "decim" },
+      { "name": "Riley Anderson & Sadness", "recurring": false, "five_star": true, "summary": "Inside Out crossover; 9sk cheered up Riley's mind workers, later ice-skated with her, and shared the same dream psychologist.", "query": "riley" },
+      { "name": "The Psychologist", "recurring": false, "five_star": false, "summary": "Tall man in his 40s serving as psychologist for both 9sk and Riley.", "query": "psychologist" },
+      { "name": "Uther Lightbringer", "recurring": false, "five_star": false, "summary": "Walked to the exclusive upper floor of an inn; 9sk suspected Uther might actually defeat him in a duel.", "query": "uther" },
+      { "name": "The Escaping Woman", "recurring": false, "five_star": false, "summary": "Escaped a high-security prison with supreme wits, tricking a Willy Wonka-like head guard.", "query": "prison" },
+      { "name": "Napoleon Bonaparte & Leonard", "recurring": false, "five_star": false, "summary": "Trapped boys in a maze; Napoleon later exploded ('Napoleon Blown-a-parte') while 9sk's grandparents halted Leonard.", "query": "napoleon" },
+      { "name": "The \"Duo\"", "recurring": false, "five_star": false, "summary": "Taught 9sk there are more important things than recovering his lunchbox.", "query": "lunchbox" },
+      { "name": "Notable cameo list", "recurring": false, "five_star": false, "summary": "Goofy & Mickey, SpongeBob, The Penguin (SERENDIPITY), The King, Victoria, Grandfather, Guy with the Fried Eggs, Zack/Dack/Help, Chris (Total Drama), Anna & Elsa, Raven (Teen Titans Go), Harry/Hermione/Ron, Dumbledore & Fudge.", "query": "spongebob" }
+    ],
+    "romance": [
+      { "name": "Jamie", "arc": true, "recurring": true, "five_star": true, "summary": "Third most appearing character overall (72 appearances logged through Aug 2017, including 1/5/2013). First dream kiss in concert uniforms; kissed with Ellen in SERENDIPITY; watched Of Mice and Men on sleeping bags.", "query": "jamie", "cite_record_ids": ["dream_id_201281", "dream_id_200771", "dream_id_202119"] },
+      { "name": "Abby", "arc": true, "recurring": true, "five_star": true, "summary": "49 appearances logged (Mar 2016 – Aug 2017, peaking at 10 in Jun 2017). Third character to hug 9sk; featured in CHARISMABBY; declared mutual love and later married in dreams before an IRL falling out.", "query": "abby", "cite_record_ids": ["dream_id_209306"] },
+      { "name": "The \"Soul Mate\" / Heroine (Clarity)", "arc": true, "recurring": true, "five_star": true, "summary": "Originally blonde when saving him from a flood (later dark wavy hair). Understands him deeply; titular character of the Clarity Epoch.", "query": "\"soul mate\"", "cite_record_ids": ["dream_id_197633", "spreadsheet_5star_2018_badass_soul_mate"] },
+      { "name": "Ellen", "arc": false, "recurring": true, "five_star": true, "summary": "Real-life crush he was initially nervous to confess to; introduced to Jamie and kissed in SERENDIPITY.", "query": "ellen", "cite_record_ids": ["dream_id_200771"] },
+      { "name": "Iulia", "arc": false, "recurring": true, "five_star": false, "summary": "Kissed on the cheek, bonded over dreams within a dream, joined an omnipotent adventure, and hugged.", "query": "iulia" },
+      { "name": "Other brief mentions (first names only)", "arc": false, "recurring": false, "five_star": false, "summary": "Thi (holding hands), Audrey, Jessica, Rainbow Dash, 'Nellie' the Fish (playful), girl in the Roller Coaster Building, girl with the phoenix-coin gifts, girl who saved the lunchbox, date set up by DJ.", "query": "nellie" }
+    ]
+  },
+  "discrepancies": [
+    {
+      "record_id": "dream_id_217674",
+      "title": "Final SCP-682 Termination Log",
+      "summary": "Dataset snippet records date 2025-05-27 ('page indexed as Tuesday, May 27, 2025'), whereas the Jimdo landmarks page lists it under 2018 (between the 1000th dream in Feb 2018 and Lipogram Story in Aug 2018 — consistent with dream_id 217674 preceding Ice Ice Baby 218623 from Aug 2018). The original dataset date is preserved pending direct verification."
+    },
+    {
+      "record_id": "dream_id_206214",
+      "title": "PERFECTION / Sportsfection",
+      "summary": "Linked on Jimdo as 'PERFECTION' (2016-06-11), on Time.Graphics as 'SPORTSFECT' (2016-06-11), and in the 5/5 spreadsheet as 'Sportsfection' ('SPORTS (LD)'). Stored with both titles via also_known_as so either query finds it."
+    },
+    {
+      "record_id": "dream_id_228521",
+      "title": "AQUARIUS",
+      "summary": "Time.Graphics event #5478789 is dated 2021-02-28, while the archived dream record (dream_id_228521) and the Great Period / Dry Spell boundary on the same timeline are dated 2021-02-18. Dataset record retains 2021-02-18."
+    },
+    {
+      "record_id": "dream_id_197694",
+      "title": "Nice Meal With Sister",
+      "summary": "Time.Graphics event #1684797 dates it 2013-06-30, while the 5/5 spreadsheet calendar lists July 2013 (typical 1-day dream-night vs. wake-up logging offset)."
+    },
+    {
+      "record_id": "dream_id_202465",
+      "title": "Detective 9sk",
+      "summary": "Time.Graphics event #2627616 dates it 2015-09-10, while the 5/5 spreadsheet calendar lists October 2015 ('October R03: detective (ld)'). Dataset date left unset pending verification."
+    },
+    {
+      "record_id": "spreadsheet_5star_2019_incredible_hotel",
+      "title": "Incredible Hotel",
+      "summary": "Time.Graphics event #2711113 ('redeeming Mother's Ruin') is dated 2017-12-31, whereas the 5/5 spreadsheet draft titled 'Incredible Hotel' falls in February 2019 ('Hotel (LD)'). Kept unlinked so two dates over a year apart are not conflated."
+    }
+  ]
+}

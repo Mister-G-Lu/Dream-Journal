@@ -27,13 +27,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / 'data' / '9spaceking-dreams-indexed.json'
+TIMELINE = ROOT / 'data' / 'dream-timeline.json'
+LORE = ROOT / 'data' / 'jimdo-lore.json'
 TEMPLATE = ROOT / 'web' / 'index.html'
 # `docs/` so GitHub Pages' "Deploy from a branch → /docs" works with no extra config.
 STATIC_DIR = ROOT / 'docs'
 
 GLOBAL_NAME = 'window.DREAM_DATA'
 
-# Reader-facing fields only; provenance stays in the dataset and README.
+# Reader-facing fields only; full provenance stays in the dataset and README.
 KEEP = (
     'record_id',
     'title',
@@ -56,19 +58,98 @@ KEEP = (
     'five_star_spreadsheet',
     'content_provenance',
     'views',
+    'lore_tags',
+)
+
+JIMDO_KEEP = (
+    'title',
+    'note',
+    'match_confidence',
+    'upstream_dream_id',
+    'upstream_url',
+    'image_url',
+    'date_listed',
+    'date_discrepancy_note',
+    'milestone_number',
+    'milestone_label',
+    'milestone_date',
+    'format_break',
+    'title_applied',
+    'date_applied',
+    'previous_date',
+)
+
+TIMELINE_KEEP = (
+    'event_ids',
+    'title',
+    'official_title',
+    'date',
+    'date_precision',
+    'group',
+    'tone',
+    'tone_source',
+    'period_note',
+    'date_discrepancy_note',
+    'match_confidence',
+    'title_applied',
+    'date_applied',
+    'previous_date',
 )
 
 
-def build_payload(dataset_path: Path = DATASET) -> tuple[str, dict]:
-    """Return (jsonp_script_source, stats) for the current dataset."""
+def _compact_dict(d: dict | None, keys: tuple[str, ...]) -> dict | None:
+    if not d:
+        return None
+    out = {k: d[k] for k in keys if d.get(k) is not None}
+    return out or None
+
+
+def _is_lucid(entry: dict) -> bool:
+    sheet = entry.get('five_star_spreadsheet') or {}
+    if sheet.get('lucid_in_sheet') is True:
+        return True
+    dj = entry.get('dreamjournal_metadata') or {}
+    luc = dj.get('lucidity')
+    return isinstance(luc, (int, float)) and luc > 0
+
+
+def _rewrite_record_refs(obj):
+    """Rename nested ``record_id`` keys inside embedded lore/timeline to ``ref``.
+
+    Keeps ``"record_id":"..."`` unique to the 1,028 archive entries inside entries.js
+    while standalone files in data/ keep explicit ``record_id`` keys.
+    """
+    if isinstance(obj, list):
+        return [_rewrite_record_refs(item) for item in obj]
+    if isinstance(obj, dict):
+        return {('ref' if k == 'record_id' else k): _rewrite_record_refs(v) for k, v in obj.items() if v is not None}
+    return obj
+
+
+def build_payload(
+    dataset_path: Path = DATASET,
+    timeline_path: Path = TIMELINE,
+    lore_path: Path = LORE,
+) -> tuple[str, dict]:
+    """Return (jsonp_script_source, stats) for the current dataset, timeline, and lore."""
     dataset = json.loads(dataset_path.read_text(encoding='utf-8'))
+    timeline = json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else None
+    lore = json.loads(lore_path.read_text(encoding='utf-8')) if lore_path.exists() else None
     entries = []
-    for index, entry in enumerate(dataset['entries']):
+    for index, raw in enumerate(dataset['entries']):
         # Three homepage records have no dream id; give them a stable slug.
-        if not entry.get('record_id'):
-            slug = re.sub(r'[^a-z0-9]+', '-', (entry.get('title') or 'homepage').casefold()).strip('-')
-            entry = dict(entry, record_id=f'homepage_{slug}')
-        entry = {key: entry[key] for key in KEEP if key in entry}
+        rid = raw.get('record_id')
+        if not rid:
+            slug = re.sub(r'[^a-z0-9]+', '-', (raw.get('title') or 'homepage').casefold()).strip('-')
+            rid = f'homepage_{slug}'
+        entry = {key: raw[key] for key in KEEP if raw.get(key) is not None}
+        entry['record_id'] = rid
+        jm = _compact_dict(raw.get('jimdo_source'), JIMDO_KEEP)
+        if jm:
+            entry['jimdo_source'] = jm
+        tl = _compact_dict(raw.get('timeline_source'), TIMELINE_KEEP)
+        if tl:
+            entry['timeline_source'] = tl
         entry['_order'] = index  # source order from the dataset
         entries.append(entry)
     meta = {
@@ -90,8 +171,18 @@ def build_payload(dataset_path: Path = DATASET) -> tuple[str, dict]:
         'five_star': sum(1 for e in entries if e.get('rating') == '5/5'),
         'drafts': sum(1 for e in entries if e.get('content_status') == 'spreadsheet_events_draft'),
         'undated': sum(1 for e in entries if not e.get('date')),
+        'lucid': sum(1 for e in entries if _is_lucid(e)),
+        'landmarks': sum(1 for e in entries if (e.get('lore_tags') or {}).get('landmark')),
+        'milestones': sum(1 for e in entries if (e.get('lore_tags') or {}).get('milestone') is not None),
+        'in_arc': sum(1 for e in entries if (e.get('lore_tags') or {}).get('arcs')),
+        'format_breaks': sum(1 for e in entries if (e.get('lore_tags') or {}).get('format_break')),
     }
-    payload = json.dumps({'meta': meta, 'entries': entries}, ensure_ascii=False, separators=(',', ':'), sort_keys=False)
+    root_obj: dict = {'meta': meta, 'entries': entries}
+    if timeline is not None:
+        root_obj['timeline'] = _rewrite_record_refs(timeline)
+    if lore is not None:
+        root_obj['lore'] = _rewrite_record_refs(lore)
+    payload = json.dumps(root_obj, ensure_ascii=False, separators=(',', ':'), sort_keys=False)
     # Keep the script inert if a dream ever contains "</script".
     payload = payload.replace('</', '<\\/')
     digest = hashlib.sha256(payload.encode('utf-8')).hexdigest()[:12]
@@ -119,6 +210,12 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
     # page-relative and work for both site roots.
     for asset in ('app.js', 'style.css'):
         (output / asset).write_text((template.parent / asset).read_text(encoding='utf-8'), encoding='utf-8')
+    vendor_src = template.parent / 'vendor'
+    vendor_dst = output / 'vendor'
+    if vendor_dst.exists():
+        shutil.rmtree(vendor_dst)
+    if vendor_src.is_dir():
+        shutil.copytree(vendor_src, vendor_dst)
     # Keep the cache-busting query in sync with the asset contents.
     digest = hashlib.sha256((template.parent / 'app.js').read_bytes() + (template.parent / 'style.css').read_bytes()).hexdigest()[:8]
     html = re.sub(r'((?:app\.js|style\.css))\?v=[^"]+', lambda m: f'{m.group(1)}?v={digest}', html)

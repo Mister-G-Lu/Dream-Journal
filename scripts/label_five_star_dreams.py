@@ -44,7 +44,7 @@ SCOPE_V3 = (
 DRAFT_LIMITATION = (
     "Entries with content_status='spreadsheet_events_draft' are NOT the author's original dream text. "
     "They are draft reconstructions of the spreadsheet's five-star dreams that have no counterpart in "
-    "this dataset (54 were added; one, Demonstration, has since gained a user-supplied recovered excerpt "
+    "this dataset (54 were added; Demonstration and E N I G M A have since gained user-supplied text "
     "and is no longer a draft). Their `content` synthesises only the spreadsheet's Events outline, "
     "colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and cell "
     "comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') "
@@ -3192,7 +3192,7 @@ def main() -> None:
     recovered = {
         entry["record_id"]: entry
         for entry in entries
-        if entry.get("content_status") == "user_supplied_excerpt"
+        if entry.get("content_status") in {"user_supplied_excerpt", "user_supplied_restored_text"}
     }
     drafts = [recovered.get(draft["record_id"], draft) for draft in drafts]
     draft_ids = {entry["record_id"] for entry in drafts}
@@ -3227,6 +3227,9 @@ def main() -> None:
         "drafts_with_recovered_excerpts": sum(
             1 for entry in drafts if entry.get("content_status") == "user_supplied_excerpt"
         ),
+        "drafts_with_recovered_restored_text": sum(
+            1 for entry in drafts if entry.get("content_status") == "user_supplied_restored_text"
+        ),
         "total_5_of_5_dreams_tracked": len(MATCHED_DREAMS) + len(drafts),
         "draft_entries": [
             {
@@ -3244,8 +3247,8 @@ def main() -> None:
             "(content_status='spreadsheet_events_draft'). Their `content` is synthesised only from the "
             "spreadsheet: the Events outline, the colors/feels/labels notes, the Overall, Theory one-line "
             "summaries and rating-trend chart, and cell comments. No prose is invented beyond that. A "
-            "draft that has since gained a user-supplied recovered excerpt keeps that excerpt "
-            "(content_status='user_supplied_excerpt') and preserves the draft reconstruction in "
+            "draft that has since gained user-supplied restored text or an excerpt keeps that text "
+            "and preserves the draft reconstruction in "
             "original_excerpt; it is not rebuilt as a draft."
         ),
         "unmatched_spreadsheet_dreams": len(drafts),
@@ -3254,7 +3257,7 @@ def main() -> None:
             "10 Sept 2017 profile excerpts, 2021-01-22 to 2022-07-11 metadata rows (Wayback chunks 0-1), "
             "and 10 Mar-May 2023 profile excerpts. Dreams from Aug 2017 through Jan 21, 2021 (including "
             "'L' in July 2020) and after July 11, 2022 ('Futurama' in Sept 2022) fall outside that coverage "
-            "window, so the spreadsheet is the only surviving record of them."
+            "window, so these entries originally relied on the spreadsheet; some have since received user-supplied text."
         ),
         "unmatched_rows": [
             {

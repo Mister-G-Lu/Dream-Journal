@@ -205,6 +205,56 @@ class BuildTest(unittest.TestCase):
             self.assertEqual((out / 'style.css').read_text(), (site.ROOT / 'web' / 'style.css').read_text())
             self.assertEqual((out / 'app.js').read_text(), (site.ROOT / 'web' / 'app.js').read_text())
 
+    def test_inferred_ratings_are_separate_from_real_scores(self):
+        """Agent inferences must never be mistaken for a Dream Journal score."""
+        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        script, _ = site.build_payload(site.DATASET)
+        payload = json.loads(script[script.index('=') + 1:].rstrip().rstrip(';'))
+        by_id = {e['record_id']: e for e in dataset['entries']}
+
+        tagged = [e for e in payload['entries'] if e.get('inferred_rating')]
+        self.assertTrue(tagged, 'the shortlist should be tagged')
+        for entry in tagged:
+            inf = entry['inferred_rating']
+            # the real score stays absent, so the two can never disagree
+            self.assertIsNone((entry.get('dreamjournal_metadata') or {}).get('rating'))
+            self.assertIsNone(entry.get('rating'))  # no 5/5 tracker label either
+            self.assertEqual(inf['value'], 1)
+            self.assertIn(inf['confidence'], {'high', 'medium', 'low'})
+            self.assertEqual(inf['by'], 'agent-review')
+            self.assertTrue(inf['basis'])
+            self.assertTrue(inf['evidence'])
+            self.assertIs(entry.get('inferred_one_star'), True)
+
+        # the convenience flag is emitted only where true (payload size budget)
+        untagged = [e for e in payload['entries'] if not e.get('inferred_rating')]
+        self.assertTrue(all('inferred_one_star' not in e for e in untagged))
+
+        # and no entry carries both a real score and an inference
+        for entry in payload['entries']:
+            real = (entry.get('dreamjournal_metadata') or {}).get('rating')
+            self.assertFalse(real is not None and entry.get('inferred_rating'),
+                             f"{entry['record_id']} has both a real score and an inference")
+
+        # the eight shortlisted ids are the ones from the report
+        self.assertEqual(
+            {e['record_id'] for e in tagged},
+            {'dream_id_201077', 'dream_id_204136', 'dream_id_205583', 'dream_id_213295',
+             'dream_id_207072', 'dream_id_206802', 'dream_id_209292', 'dream_id_208115'},
+        )
+        del by_id
+
+    def test_every_inferred_rating_has_evidence_script(self):
+        import subprocess, sys
+        script = site.ROOT / 'scripts' / 'one_star_profile.py'
+        self.assertTrue(script.exists())
+        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        ids = [e['record_id'] for e in dataset['entries'] if e.get('inferred_rating')]
+        out = subprocess.run([sys.executable, str(script), '--scan', *ids],
+                             capture_output=True, text=True, check=True).stdout
+        for rid in ids:
+            self.assertIn(rid, out)
+
     def test_committed_site_is_current(self):
         self.assertFalse(site.is_stale(), 'run python3 scripts/build_static_site.py and commit docs/')
 

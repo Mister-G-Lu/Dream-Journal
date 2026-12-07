@@ -24,6 +24,21 @@
     </details>
   </header>
 
+  <details class="insights add-entry">
+    <summary>Add Entry</summary>
+    <p>Write a dream and download it as JSON. Nothing is uploaded or saved by the site. Imported entries and comments become public when published.</p>
+    <form id="add-entry" autocomplete="off">
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Dream date (optional) <input name="date" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <label>Dream text <textarea name="content" rows="7" required></textarea></label>
+      <label>Author comments (optional) <textarea name="additional_author_text" rows="3"></textarea></label>
+      <button type="submit">Download entry JSON</button>
+      <button type="reset">Clear form and start a new entry</button>
+      <p id="add-entry-status" role="status"></p>
+    </form>
+    <p>From the repo root, run <code>python3 scripts/import_entry.py /path/to/dream-entry.json</code> using your downloaded file. Review and commit the changes in <code>data/</code> and <code>docs/</code>, then merge to the publishing branch.</p>
+  </details>
+
   <form id="search" role="search">
     <label for="query">Search dreams</label>
     <div class="searchbox">

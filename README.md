@@ -217,3 +217,25 @@ Other options:
 ## Earlier one-off search server (not needed)
 
 An earlier change on a side branch added `scripts/search_server.py`, a Python server that paginated `/api/search` and `/api/dream` from the JSON. It was never merged, and the static page above does not need it: the browser searches the same entries client-side, so there is no server to start, and the same `docs/` folder works from `file://`, a local static server (`python3 -m http.server -d docs 8000`), or a hosted static site. The static build is generated from `web/` and checked by the tests in `tests/`.
+
+### Add and publish a dream
+
+1. Open the site (or `docs/index.html` locally) and expand **Add Entry**.
+   Enter a title and dream text, optionally add a dream date and **Author comments**,
+   and click **Download entry JSON**. Nothing is uploaded. Comments are part of
+   your entry, not a public visitor comment thread.
+2. From the repo root, run:
+
+   ```sh
+   python3 scripts/import_entry.py ~/Downloads/dream-entry.json
+   python3 scripts/build_static_site.py --check
+   git add data/9spaceking-dreams-indexed.json docs/
+   git diff --cached --stat
+   ```
+
+   The importer validates the file, rejects repeat imports by entry ID, appends
+   to the source dataset, and rebuilds `docs/`. Comments are stored in
+   `additional_author_text` and become searchable and visible in the entry.
+3. Review the staged text before committing. Once the commit lands on `main`,
+   GitHub Pages publishes it. Keep private drafts and downloads out of Git.
+   To add another dream, clear the form first so it gets a new entry ID.

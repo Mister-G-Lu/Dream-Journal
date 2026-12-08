@@ -1,7 +1,8 @@
 # Handoff: manual punctuation review
 
-**Status:** the two reader-priority tiers are complete; the long tail is not.
-This document is the operating manual for continuing the work.
+**Status:** the two reader-priority tiers are complete; the long tail is
+**in progress, newest dreams first**. This document is the operating manual for
+continuing the work.
 
 ## Where things stand
 
@@ -9,11 +10,12 @@ This document is the operating manual for continuing the work.
 | --- | --- | --- |
 | 5-star tracker dreams | 63 fields | ✅ reviewed |
 | Landmarks / milestones | 59 fields | ✅ reviewed |
-| Everything else | **857 fields, ~620K chars** | ⬜ pending |
+| Everything else | **857 fields, ~620K chars** | 🟨 in progress, newest→oldest |
 
-Totals so far: **122 fields reviewed** (101 punctuated, 21 confirmed already
-correct) across 12 review batches plus 2 no-op batches, with **5** declared
-word-level fixes.
+Totals so far: **~196 fields reviewed** across 16 review batches plus 2 no-op
+batches. Batches `batch-newest-001` … `batch-newest-004` cover dream IDs
+`212148`–`213404` (the newest end), with **20** declared word-level fixes in
+total (glued seams and `quot`/`ldquo` entity fragments only).
 
 Check the live numbers any time:
 
@@ -44,8 +46,9 @@ period, `I`, known names). This work is the **editorial** part.
 
 ```bash
 # 1. pull a batch (~6–14K chars is a comfortable turn; smaller is fine)
-python3 scripts/punctuate_entries.py --queue batch-014 --tier all --max-chars 12000 \
-    > /tmp/batch-014.txt
+#    --order newest walks the backlog from the newest dream to the oldest.
+python3 scripts/punctuate_entries.py --queue batch-014 --tier all --order newest \
+    --max-chars 12000 > /tmp/batch-014.txt
 
 # 2. read it, then write /tmp/review-014.txt in the same format:
 #      @@ <record_id> | <field>
@@ -61,8 +64,15 @@ python3 -m unittest discover -s tests
 git add -A && git commit -m "Punctuate batch 014: …"
 ```
 
-Use `--tier highlights` only if you ever want to revisit those; for the backlog
-`--tier all` returns the remaining 857 fields in source order.
+Use `--tier highlights` only if you ever want to revisit those.
+
+**Ordering.** The backlog is worked **newest dream to oldest**. The 760 appended
+machulsky61 records carry no dates, so the only age signal is `dream_id`: the ids
+grow over time, and the dataset's existing entries are already newest-first
+(`dream_id_203850` down to `dream_id_197621`). `--order newest` therefore sorts by
+descending numeric `dream_id`, then by the record's own field order
+(`content` before `additional_author_text`). The default `--order size` keeps the
+old smallest-field-first behaviour if you ever want the cheap wins.
 
 ## Rules the validator enforces (and why)
 

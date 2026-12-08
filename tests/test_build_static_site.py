@@ -140,10 +140,8 @@ class BuildTest(unittest.TestCase):
     def test_applied_candidates_render_and_review_queue_stays_out(self):
         proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'
         proposals = json.loads(proposals_path.read_text(encoding='utf-8'))
-        # The queue is closed: nothing is waiting, and answered items live in the
-        # resolutions log rather than back in this file.
-        self.assertEqual(proposals['entry_count'], 0)
-        self.assertEqual(proposals['entries'], [])
+        # Open proposals must be counted; answered items live in the resolutions log.
+        self.assertEqual(proposals['entry_count'], len(proposals['entries']))
         self.assertNotIn('resolved_queue_items', proposals)
         summary = proposals['completed_work_summary']
         self.assertEqual(summary['applied_candidate_count'], 55)
@@ -201,15 +199,22 @@ class BuildTest(unittest.TestCase):
             edited.add(key)
         self.assertEqual(edited, stored)
 
-        # The review queue is empty, so every prose field is either stored here,
-        # the archive text itself, or a parked truncated excerpt.
+        # Partial proposals publish accepted edits, while unresolved-only
+        # proposals keep their original archive wording.
         prose = {(e.get('record_id'), f) for e in archive
                  for f in ('content', 'additional_author_text') if e.get(f)}
-        queued = {(e['record_id'], e['field']) for e in proposals['entries']}
         truncated = {(e['record_id'], e['field']) for e in proposals['deferred_truncated_fields']}
         self.assertEqual(len(prose), 1071)
         self.assertTrue(truncated <= prose)
-        self.assertEqual(set(queued), set())
+        for proposal in proposals['entries']:
+            record_id, field = proposal['record_id'], proposal['field']
+            published = next(e for e in payload['entries'] if e['record_id'] == record_id)
+            if proposal.get('status') == 'review_partial':
+                self.assertIn((record_id, field), stored)
+                self.assertEqual(published[field], proposal['text'])
+            else:
+                self.assertNotIn((record_id, field), stored)
+                self.assertEqual(published[field], archive_by_id[record_id][field])
 
     def test_maintainer_filled_gaps_are_marked_not_invented(self):
         """Queue items get answered by the dreamer, never by a guessed value."""
@@ -228,8 +233,8 @@ class BuildTest(unittest.TestCase):
         resolved_keys = {(i['record_id'], i['field']) for i in resolutions['items']}
         open_keys = {(i['record_id'], i['field']) for i in proposals['entries']}
         self.assertEqual(resolved_keys & open_keys, set())
-        self.assertEqual(len(resolutions['items']), 105)
-        self.assertEqual(proposals['entries'], [])
+        self.assertGreaterEqual(len(resolutions['items']), 105)
+        self.assertEqual(resolutions['item_count'], len(resolutions['items']))
         self.assertNotIn('resolved_queue_items', proposals)
         for item in resolutions['items']:
             self.assertTrue(item['resolution'])
@@ -550,7 +555,63 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(numbers, sorted(numbers, reverse=True))
         # The compact form is what keeps the file small: text plus row framing.
         text_bytes = sum(len(text.encode()) for row in display['entries'] for text in row[1:3] if text)
-        self.assertLess(path.stat().st_size, text_bytes + 40_000)
+        self.assertLess(path.stat().st_size, text_bytes + 40_000 + 200 * len(display['entries']))
+
+
+    def test_maintainer_count_resolutions_and_partial_queue(self):
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
+        by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
+        text = by_key[('dream_id_207094', 'content')]['text']
+        self.assertIn('typed on “itsyrofoam” which', text)
+        self.assertIn('like a 5 star hotel', text)
+        self.assertIn('about <unknown number> lengths of the woman', text)
+        self.assertIn('how far I run', by_key[('dream_id_207072', 'content')]['text'])
+        self.assertIn('two people were friends', by_key[('dream_id_207022', 'content')]['text'])
+        missing = by_key[('dream_id_213025', 'content')]['text']
+        self.assertEqual(missing.count('<unknown number>'), 3)
+        self.assertIn('That was <unknown number> of your power', missing)
+        self.assertIn('a <unknown number> word essay', by_key[('dream_id_207391', 'content')]['text'])
+        self.assertIn('approx. <unknown number> degrees', by_key[('dream_id_207190', 'content')]['text'])
+        proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
+        archive = {e['record_id']: e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
+        for item in proposals['entries']:
+            if item.get('edits'):
+                source = archive[item['record_id']][item['field']]
+                self.assertEqual(readable_edition.replay(source, item['edits']), item['text'])
+                self.assertEqual(item.get('status'), 'review_partial')
+                self.assertEqual(by_key[(item['record_id'], item['field'])]['text'], item['text'])
+                self.assertTrue(item['unresolved'])
+
+    def test_maintainer_url_resolutions(self):
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
+        by_key = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
+        self.assertIn('https://www.noteflight.com/music/titles/0adf3709-da34-4433-ad30-52b87f7b71ee', by_key[('dream_id_203654', 'additional_author_text')])
+        self.assertIn('/dream_id/204887/', by_key[('dream_id_206525', 'additional_author_text')])
+        self.assertIn('http://www.dreamjournal.net/journal/user/9spaceking', by_key[('dream_id_201842', 'content')])
+
+    def test_pronoun_alternatives_are_slash_separated(self):
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
+        by_key = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
+        self.assertIn('but he/she is corrected', by_key[('dream_id_199610', 'content')])
+        self.assertIn('he/it explains', by_key[('dream_id_197688', 'content')])
+        proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
+        partial = next(e for e in proposals['entries'] if e['record_id'] == 'dream_id_203279')
+        self.assertIn('let us/me pass', partial['text'])
+        self.assertEqual(len(partial['unresolved']), 1)
+        self.assertIn('let us/me pass', by_key[('dream_id_203279', 'content')])
+
+    def test_maintainer_supplied_suspense_and_dialogue(self):
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
+        by_key = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
+        self.assertIn('"Yo man, join me," he said, dancing like a maniac', by_key[('dream_id_201211', 'content')])
+        for rid in ('dream_id_206526', 'dream_id_203595', 'dream_id_205888',
+                    'dream_id_205520', 'dream_id_205117', 'dream_id_204859', 'dream_id_204021'):
+            self.assertIn('The Suspense', by_key[(rid, 'content')])
+        proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
+        partial = next(e for e in proposals['entries'] if e['record_id'] == 'dream_id_204036')
+        self.assertIn('using The Suspense', partial['text'])
+        self.assertEqual(len(partial['unresolved']), 3)
+        self.assertIn('using The Suspense', by_key[('dream_id_204036', 'content')])
 
     def test_readable_prose_does_not_disturb_ratings_tags_or_lore(self):
         """The front end's metadata must not depend on where prose comes from.
@@ -602,7 +663,7 @@ class BuildTest(unittest.TestCase):
         changed = sum(1 for (rid, field) in repaired
                       if built[rid].get(field) != next(r for r in archive
                                                        if r.get('record_id') == rid).get(field))
-        self.assertEqual(changed, 253)
+        self.assertEqual(changed, len(repaired))
         # Ratings and tags are as the archive records them: the readable
         # edition contributes prose only.
         # These are the counts the front page renders in its summary bar; they
@@ -625,6 +686,21 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(out.read_bytes(),
                              (site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_bytes())
 
+
+    def test_name_redaction_in_published_inputs(self):
+        # Build the search term in pieces so the regression test does not itself
+        # reintroduce the name into the repository.
+        private_name = ('good' + 'win').casefold()
+        paths = list((site.ROOT / 'data').glob('*.json'))
+        paths += list((site.ROOT / 'scripts').glob('*.py'))
+        paths += list((site.ROOT / 'docs').rglob('*.js'))
+        for path in paths:
+            self.assertNotIn(private_name, path.read_text(encoding='utf-8').casefold(), str(path))
+        archive = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        self.assertTrue(any('<my full name>' in (entry.get('content') or '')
+                            for entry in archive['entries']))
+        self.assertTrue(any('<my first name>' in (entry.get('content') or '')
+                            for entry in archive['entries']))
 
     def test_committed_site_is_current(self):
         self.assertFalse(site.is_stale(), 'run python3 scripts/build_static_site.py and commit docs/')

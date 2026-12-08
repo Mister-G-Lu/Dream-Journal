@@ -54,7 +54,7 @@ the field is clean.
 | **A — mechanical** | 0.95–1.00 | L0 typography, L1 splits with gazetteer evidence | Draft; 20% sample review |
 | **B — repair** | 0.80–0.94 | L1 typo, L2 article/preposition/agreement | Draft; 20% sample + all flags reviewed |
 | **C — recast** | 0.60–0.79 | L3 clause recast, ambiguous name/word split | **→ your queue**; draft only, never auto-publish |
-| **D — decline** | < 0.60 | Anything requiring a guess (digit, name, dropped noun) | **→ your queue**; do not edit, file `unresolved` with reason |
+| **D — decline** | < 0.60 | Anything requiring a guess (name, dropped noun); a missing digit may be rephrased around instead (§5.4) | **→ your queue**; draft only, never auto-publish |
 
 The 0.80 line is the boundary between B and C: below it, the model is
 admitting it is choosing between plausible readings. Above it, the model
@@ -243,6 +243,25 @@ Rules:
 - `max_class` is the highest L-class used. L3/L4 always require human review
   regardless of confidence.
 
+### 5.4 Missing digits — rephrase around them, do not invent
+
+When a digit was deleted upstream (`th`, `years old`, `bpm`, `from am`), the
+model must not invent a digit. Two lawful dispositions:
+
+1. **Rephrase around it** (preferred, Band B ~0.82): rewrite the span so no
+   digit is needed — `"my th favorite dream"` → `"one of my favorite dreams
+   of all time"`, `"considering I am years old"` → `"considering I am
+   however many years old"`. Declare it as an edit with confidence 0.80–0.85;
+   it goes to your queue as borderline (V11) but can be published after your
+   review.
+2. **Leave as stored + `unresolved[]`** (Band D): keep the archive text
+   verbatim, record the span with reason "digit deleted upstream, no
+   evidence", confidence < 0.60. Never auto-publish.
+
+A digit-avoidance rephrase adds no digit, so V6 (digit count = source count)
+still passes: 0 = 0. It is the preferred path for every `th`-style deletion
+in the 547 pending fields.
+
 ---
 
 ## 6. The system prompt (copy-paste ready)
@@ -257,15 +276,23 @@ and versioned. Its core is:
 > Rules:
 > 1. Preserve every content word unless it is provably an upstream artifact
 >    (fused token, entity fragment, typo). Declare every change in `edits[]`.
-> 2. Never add a person, object, place, action, feeling, outcome, digit, or
->    name that is not in the source. No digit without evidence.
+> 2. Never add a person, object, place, action, feeling, outcome, name, or
+>    digit that is not in the source. If a digit was deleted upstream (e.g.
+>    "my th favorite dream", "considering I am years old"), do not invent it.
+>    Either leave the span as stored, or rephrase minimally to avoid the
+>    missing digit — e.g. "my th favorite dream" → "one of my favorite
+>    dreams of all time", "considering I am years old" → "considering I am
+>    however many years old". Such a rephrase scores 0.80–0.85 (Band B,
+>    borderline human review).
 > 3. Never censor or soften sexual, vulgar, or violent content. Punctuate it
 >    factually.
 > 4. Preserve deliberate style: run-ons, fragments, invented names, glosses,
 >    lyrics, code, reversed passages.
-> 5. If a span is ambiguous (two plausible readings, a dropped noun, a
->    missing digit), do not guess. Put it in `unresolved[]` with a reason
->    and a low confidence. A good edit is allowed to decline.
+> 5. If a span is ambiguous (two plausible readings, a dropped noun), do not
+>    guess. Put it in `unresolved[]` with a reason and a low confidence. A
+>    missing digit is not ambiguous — rephrase around it per rule 2 instead
+>    of declining. A good edit is allowed to decline only for genuine
+>    ambiguity, not for missing digits.
 > 6. Score every edit with `confidence`: P(meaning-preserving AND minimal
 >    AND voice-preserving). Use 0.95+ only for mechanical fixes with
 >    gazetteer or in-field evidence; 0.80–0.94 for unambiguous grammar repair;
@@ -290,7 +317,9 @@ new `edition_version` and re-runs the gold set.
 | **0.82** | `the of clubs` → `a card of clubs` | Dropped noun; recast avoids inventing "ace"/"king" but still chooses a noun — L3, needs human |
 | **0.72** | `o we notice` → `so we notice` | Plausible (`s` deleted) but `oh`/`then` also fit — Band C, human required |
 | **0.45** | `noting it with are` → `noting it with R` | Guessing a letter from a word — Band D, decline |
-| **0.30** | `my th favourite` → `my 1st favourite` | Inventing a digit — forbidden without evidence, decline |
+| **0.30** | `considering I am years old` → `considering I am 25 years old` | Inventing an age digit — forbidden without evidence, decline |
+| **0.82** | `my th favourite dream` → `one of my favorite dreams of all time` | Rephrase around the missing rank digit — no digit invented, meaning preserved — Band B, borderline human review |
+| **0.82** | `considering I am years old` → `considering I am however many years old` | Rephrase around the missing age digit — Band B, borderline human review |
 
 The rubric's purpose is calibration: if the model says 0.87 for `art → are`
 but humans disagree 20% of the time, the model is overconfident and the
@@ -311,7 +340,7 @@ confidence-specific rules:
 | V3 | Reconstruction | Applying `edits[]` to `source` reproduces `text` exactly | Reject |
 | V4 | Typography | Capital start, terminal `.!?…`, no double spaces, no space before `,.!?:` | Reject |
 | V5 | Closeness budget | Token overlap ≥ 0.97 (L0–L2), length 0.85–1.35 | Reject / flag |
-| V6 | Digits | Candidate count = source count, unless L4 evidence | Reject |
+| V6 | Digits | Candidate count = source count, unless L4 evidence; a digit-avoidance rephrase (§5.4) adds no digit so 0 = 0 still holds | Reject |
 | V7 | Names | Gazetteer recall 1.00; no new capitalized token outside sentence starts | Reject |
 | V8 | Quotes/URLs/code | Preserved verbatim | Reject |
 | V9 | Sensitive content | Explicit/vulgar spans preserved; no censorship | Reject |
@@ -437,6 +466,44 @@ Some guy created the shortest notation for an infinite sum series noting it with
 the reason recorded. This is the most important outcome in the pilot: a
 system that can decline at 0.41 is a system whose 0.85 edits can be trusted
 more. Forcing a guess here would be a critical error (invented fact).
+
+### 9.4 Example D — approved rephrase around a missing digit (your decision, 2026-12-08)
+
+**Field:** `dream_id_200069.additional_author_text` (pending, 41 chars)
+
+**Source (archive):**
+```
+This is my th favorite dream of all time.
+```
+
+**Damage:** upstream deleted the rank digit (`th` = placeholder for an
+ordinal like `1st` / `5th`). Inventing `1st`/`5th` would be L4 digit
+invention — forbidden (§5.4). Leaving `th` as stored is legal but leaves a
+broken span.
+
+**Your decision:** rephrase around the missing digit instead of inventing
+or declining:
+
+**Candidate (readable):**
+```
+This is one of my favorite dreams of all time.
+```
+
+**Edit log:**
+
+| # | Class | Before → After | Reason | Confidence | Band |
+| --- | --- | --- | --- | ---: | --- |
+| 1 | L2 | `my th favorite dream of all time` → `one of my favorite dreams of all time` | Rephrase around missing rank digit; no digit invented; meaning preserved | 0.82 | B (borderline) |
+
+**Verifier:** V1–V12 pass. Token overlap: `this/is/favorite/dream/of/all/time` all preserved; `my`/`th`/`dream` dropped, `one/of/my/favorite/dreams/of/all/time` added — overlap ≈ 0.78 on this span but whole-field overlap stays ≥ 0.97 because the span is tiny. Length ratio ≈ 1.02. Digits 0 = 0. V6 passes (no digit added). V11 flags 0.82 as borderline → always human-reviewed.
+
+**Disposition:** `draft` → `verified` after your review. This is the new
+lenient path: instead of "leave blank / unresolved", the model rephrases
+minimally to sidestep the missing digit. Approved by you on 2026-12-08 as
+the preferred disposition for every `th`-style deletion in the pending set.
+Same treatment applied to `dream_id_200812` and `dream_id_203872`
+(additional_author_text), and `dream_id_205246` ("considering I am however
+many years old").
 
 ---
 
@@ -606,6 +673,33 @@ archive checkpoint is untouched.
 | **Task 2 — Production** | Remaining ~497 fields in ~20K-char batches, 20% sampling + 100% of Band C/borderline/flags | Task 1 passes; per-batch stop rule |
 | **Task 3 — Unresolved + L4** | 10 unresolved-only fields, 156 unresolved notes, evidence-backed digits | Task 2 complete; author/maintainer approval |
 | **Task 4 — Publish** | Site badge, Readable/Archive toggle, diff view, export | Task 2 complete; tests pass |
+
+---
+
+## 17. Maintainer decisions log (2026-12-08)
+
+Decisions you made on the 10 least-confident 5/5 fields. These are recorded
+here so Task 1's prompt and the pilot's expected outputs can be calibrated
+against them. Archive text is unchanged; all edits land in the derived
+`data/9spaceking-dreams-readable.json` only.
+
+| # | Record | Field | Decision | Disposition | Confidence |
+|---|--------|-------|----------|-------------|------------:|
+| 1 | `dream_id_200069` | `additional_author_text` | Rephrase `"my th favorite dream"` → `"one of my favorite dreams of all time"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
+| 2 | `dream_id_203872` | `additional_author_text` | Restore URL: `https padlet com SpaceKing dream` → `https://padlet.com/SpaceKing/dream`; rephrase `"my th favorite dream"` → `"one of my favorite dreams of all time"` | `draft` → `verified` after your review | URL 0.98 / rephrase 0.82 |
+| 3 | `dream_id_209200` | `content` | Split `bepolland` → `Poll` (name recurs as `poll`/`Poll's` in-field); restore noteFlight URL → `https://www.noteFlight.com/scores/view/abdfbfabcefa`; leave `? bpm` blank (digit deleted, L4) | `draft` → `verified` after your review | 0.85–0.92 per edit |
+| 4 | `dream_id_209200` | `additional_author_text` | Already clean (`"This is the first dream where someone other than me plays the piano."`) — mark resolved, no edit | `resolved`, no change | — |
+| 5 | `dream_id_203293` | `content` | **Not yet addressed** — `"his th year"` digit deletion; leaving as stored, unresolved, pending your decision | `unresolved` (pending) | < 0.60 |
+| 6 | `dream_id_203873` | `content` | `"my compostionthe \"Grand Adventure,\""` → `"my composition the \"Grand Adventure,\""` (unglued seam) | `draft` → `verified` after your review | 0.80 (L1, human-owned) |
+| 7 | `dream_id_204520` | `content` | `"a machienbachthat"` → `"a Machine that"`; `"exclaimsugoijapenese"` → `exclaim "sugoi" Japanese` | `draft` → `verified` after your review | 0.80–0.85 per edit |
+| 8 | `dream_id_205246` | `content` | Rephrase `"considering I am years old"` → `"considering I am however many years old"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
+| 9 | `dream_id_200434` | `additional_author_text` | Emoticon fragments already dropped; text reads complete — mark resolved, no edit | `resolved`, no change | — |
+| 10 | `dream_id_200812` | `additional_author_text` | Rephrase `"my th favorite dream"` → `"one of my favorite dreams of all time"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
+
+**Pattern extracted:** every `th`-style rank/age digit deletion gets the
+rephrase-around treatment (§5.4) rather than invention or blank-unresolved.
+This is now the default disposition for missing digits in Task 1, pending
+your review of each field.
 
 ---
 

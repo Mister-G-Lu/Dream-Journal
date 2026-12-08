@@ -85,21 +85,27 @@ class BuildTest(unittest.TestCase):
     def test_applied_candidates_render_and_review_queue_stays_out(self):
         proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'
         proposals = json.loads(proposals_path.read_text(encoding='utf-8'))
-        self.assertGreaterEqual(proposals['entry_count'], 3)
+        self.assertGreater(proposals['entry_count'], 0)
         self.assertTrue(all(e['status'] in ('review_queue', 'review_partial') for e in proposals['entries']))
         self.assertTrue(all(e.get('unresolved') for e in proposals['entries']))
+        self.assertNotIn('resolved_queue_items', proposals)
         summary = proposals['completed_work_summary']
         self.assertEqual(summary['applied_candidate_count'], 55)
         self.assertEqual(summary['l0_l1_screen']['record_count'], 100)
         self.assertEqual(summary['l0_l1_screen']['newest_first_range'], ['dream_id_236177', 'dream_id_211290'])
         self.assertEqual(summary['paragraph_break_screen']['records_screened'], 526)
         self.assertEqual(summary['paragraph_break_screen']['breaks_applied'], 45)
-        self.assertEqual(proposals['resume_note']['next_order'], 'triage the review queue')
+        self.assertEqual(proposals['resume_note']['next_order'], 'dreamer-supplied values')
+        self.assertEqual(proposals['resume_note']['resolutions_file'],
+                         'data/9spaceking-dreams-readable-resolutions.json')
         self.assertEqual(proposals['completed_work_summary']['screening']['unreviewed'], 0)
 
         readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
         readable_by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
-        self.assertNotIn(('dream_id_203293', 'content'), readable_by_key)
+        # A queue item stays out of the readable edition until its gap is filled;
+        # 213322 is still open, while 203293 was answered by the maintainer.
+        self.assertNotIn(('dream_id_213322', 'content'), readable_by_key)
+        self.assertIn(('dream_id_203293', 'content'), readable_by_key)
         paragraph_entry = readable_by_key[('dream_id_211446', 'content')]
         self.assertIn('\n\n', paragraph_entry['text'])
         self.assertTrue(any(e['op'] == 'insert_paragraph_break' for e in paragraph_entry['edits']))
@@ -122,7 +128,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(ledger), len(readable['screening']['fields']))
         self.assertIn(('dream_id_208518', 'content'), ledger)  # screened clean
         self.assertIn(('dream_id_211272', 'content'), ledger)  # screened and edited
-        self.assertNotIn(('dream_id_203293', 'content'), ledger)  # deferred, never applied
+        self.assertNotIn(('dream_id_213322', 'content'), ledger)  # still queued, never applied
         for row in readable['screening']['fields']:
             self.assertEqual(len(row['source_sha256']), 64)
 
@@ -152,6 +158,30 @@ class BuildTest(unittest.TestCase):
                 e['content'] if item['field'] == 'content' else e['additional_author_text']
                 for e in archive if e.get('record_id') == item['record_id']))
             self.assertIn(key, refs)
+
+    def test_maintainer_filled_gaps_are_marked_not_invented(self):
+        """Queue items get answered by the dreamer, never by a guessed value."""
+        readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
+        resolutions_path = site.ROOT / 'data' / '9spaceking-dreams-readable-resolutions.json'
+        resolutions = json.loads(resolutions_path.read_text(encoding='utf-8'))
+        proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
+
+        by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
+        # A dropped power name is resolved to the dreamer's power 22.
+        self.assertIn('The Suspense', by_key[('dream_id_213251', 'content')]['text'])
+        # A figure he cannot recall is an explicit marker, never a number.
+        self.assertIn('[unknown number]', by_key[('dream_id_209988', 'content')]['text'])
+        self.assertNotRegex(by_key[('dream_id_209988', 'content')]['text'], r'approximately \d+ degrees')
+
+        resolved_keys = {(i['record_id'], i['field']) for i in resolutions['items']}
+        open_keys = {(i['record_id'], i['field']) for i in proposals['entries']}
+        self.assertEqual(resolved_keys & open_keys, set())
+        self.assertEqual(len(resolutions['items']), 69)
+        self.assertEqual(len(proposals['entries']), 36)
+        self.assertNotIn('resolved_queue_items', proposals)
+        for item in proposals['entries']:
+            self.assertEqual(item['status'], 'review_queue')
+            self.assertTrue(item.get('unresolved'))
 
     def test_aquarius_recovered_excerpt_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text())

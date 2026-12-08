@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "9spaceking-dreams-indexed.json"
 READABLE = ROOT / "data" / "9spaceking-dreams-readable.json"
 PROPOSALS = ROOT / "data" / "9spaceking-dreams-readable-proposals.json"
+RESOLUTIONS = ROOT / "data" / "9spaceking-dreams-readable-resolutions.json"
 
 PROSE_FIELDS = ("content", "additional_author_text")
 WORD_RE = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*")
@@ -157,6 +158,11 @@ def verify_item(item: dict, archive: dict) -> list[str]:
         if klass not in ("L0", "L1"):
             problems.append(f"{rid}.{field}: edit class must be L0 or L1")
         before, after = str(edit.get("before", "")), str(edit.get("after", ""))
+        # A verified repair may carry bracketed fills: a standard editorial
+        # convention ("if something was [omitted], supply it in brackets").
+        # None of this is a plain punctuation pass, so such edits are L1.
+        if klass == "L0" and re.search(r"\[[^\]]+\]", after) and not re.search(r"\[[^\]]+\]", before):
+            problems.append(f"{rid}.{field}: bracketed fill must be an L1 edit")
         placeholder_ok = (
             klass == "L0"
             and set(after.replace("?", "")) == set(before)
@@ -442,6 +448,7 @@ def stats(archive: dict, readable: dict, proposals: dict) -> dict:
         ],
         "review_queue": len(proposals.get("entries", [])),
         "deferred_truncated": len(proposals.get("deferred_truncated_fields", [])),
+        "queue_resolved": len((load_json(RESOLUTIONS) if RESOLUTIONS.exists() else {}).get("items", [])),
     }
 
 
@@ -625,6 +632,70 @@ def _null_id_record(archive: dict, field: str) -> dict | None:
 
 def archive_entries() -> list[dict]:
     return load_json(ARCHIVE).get("entries", [])
+
+
+def resolve_queue() -> int:
+    """Retire queue rows once a batch has filled the gap they described.
+
+    The maintainer supplies a value (a remembered power name, or an explicit
+    marker for a figure nobody can recall), the field is applied as a repair, and
+    the queue entry becomes a ``resolved_queue_items`` record of what was supplied
+    rather than an open question.
+    """
+    proposals = load_json(PROPOSALS)
+    readable = load_json(READABLE)
+    applied = {(item["record_id"], item["field"]): item for item in readable.get("entries", [])}
+    log = load_json(RESOLUTIONS) if RESOLUTIONS.exists() else {
+        "schema_version": "readable-edition-resolutions-1",
+        "edition_version": "cgmr80-l0-l1-review-002",
+        "scope": (
+            "Queue items that were answered instead of repaired by guesswork. Each one records what was open, "
+            "what the maintainer supplied, and the batch that applied it, so the proposals file can stay a "
+            "short list of work that is genuinely still open."
+        ),
+        "items": [],
+    }
+    resolved = log.setdefault("items", [])
+    keep = []
+    moved = 0
+    for item in proposals.get("entries", []):
+        key = (item.get("record_id"), item.get("field"))
+        entry = applied.get(key)
+        if entry is None:
+            keep.append(item)
+            continue
+        if item.get("status") not in ("review_queue", "review_partial"):
+            keep.append(item)
+            continue
+        resolved.append(
+            {
+                "record_id": item["record_id"],
+                "field": item["field"],
+                "was": item.get("status"),
+                "reason_for_queue": item.get("reason_for_queue"),
+                "unresolved": item.get("unresolved") or [],
+                "resolution": "maintainer-supplied value applied as a readable-edition repair",
+                "resolved_at": _date.today().isoformat(),
+                "batch": (entry.get("review") or {}).get("batch"),
+                "fill_spans": [
+                    {"before": edit["before"], "after": edit["after"]}
+                    for edit in entry.get("edits") or []
+                    if edit.get("after") and "[unknown" in str(edit.get("after")) + str(edit.get("before"))
+                    or edit.get("op") == "restore_deleted_text"
+                ],
+            }
+        )
+        moved += 1
+    if proposals.pop("resolved_queue_items", None) is not None:
+        pass
+    proposals["entries"] = keep
+    proposals["entry_count"] = len(keep)
+    log["item_count"] = len(resolved)
+    log["source_archive_sha256"] = archive_sha()
+    save_json(PROPOSALS, proposals)
+    save_json(RESOLUTIONS, log)
+    print(f"resolved {moved} queue item(s); {len(keep)} still open")
+    return 0
 
 
 def backfill_ledger() -> int:
@@ -846,6 +917,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out", type=Path, default=None, help="write the screened queue as JSON")
     parser.add_argument("--apply", type=Path, default=None, help="apply a reviewed batch file")
     parser.add_argument("--defer", type=Path, default=None, help="move fields into the proposals review queue")
+    parser.add_argument("--resolve-queue", action="store_true",
+                        help="move queued fields whose gap was filled by a batch out of the queue")
     parser.add_argument("--backfill-ledger", action="store_true",
                         help="add ledger rows for applied entries that predate the ledger")
     parser.add_argument("--prune-queue", action="store_true",
@@ -862,6 +935,8 @@ def main(argv: list[str] | None = None) -> int:
         return apply_batch(args.apply)
     if args.defer:
         return defer_items(args.defer)
+    if args.resolve_queue:
+        return resolve_queue()
     if args.backfill_ledger:
         return backfill_ledger()
     if args.prune_queue:

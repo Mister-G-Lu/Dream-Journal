@@ -2,8 +2,8 @@
   "schema_version": "readable-edition-proposals-1",
   "edition_version": "cgmr80-l0-l1-review-001",
   "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
-  "scope": "Review queue for the readable edition. Screening is complete: all 1,071 prose fields in the archive are clean, repaired, or listed here. Each entry names the unresolved span and why no honest repair exists (a deleted name, number, or clause that cannot be recovered). 16 further fields are parked in deferred_truncated_fields because the archived text is an excerpt rather than a whole dream.",
-  "entry_count": 105,
+  "scope": "Open review queue for the readable edition: 36 passages whose words were lost upstream and cannot be rebuilt without inventing text, plus 16 truncated-excerpt records. Answered items are recorded in 9spaceking-dreams-readable-resolutions.json rather than here, so this file only lists work still open.",
+  "entry_count": 36,
   "entries": [
     {
       "record_id": "dream_id_211272",
@@ -23,165 +23,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "Deferred: clause boundaries are unclear beyond the obvious sentence start, so the text stays as written."
-    },
-    {
-      "record_id": "dream_id_203293",
-      "field": "content",
-      "source_sha256": "f18731b24781060890628ca077726a768775317a964a6d3f964866efa93982f5",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "his th year",
-          "reason": "Deleted ordinal digit; no number inferred, per maintainer decision log.",
-          "confidence": 0.41
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Maintainer marked this case pending in §17."
-    },
-    {
-      "record_id": "dream_id_211004",
-      "field": "content",
-      "source_sha256": "01554c5adab9be63b2a24316dcc473f5b3875f1a435a152866e6a9898e9c86dc",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "his crewmate says that of people who tried it have failed",
-          "reason": "An ordinal or fraction digit was deleted upstream between \"that\" and \"of\"; the surviving words cannot be punctuated into a grammatical clause without inventing the number.",
-          "confidence": 0.5
-        },
-        {
-          "span": "Jack Sparrow then answers smugly, \"Make that,\" as he puts the telescope",
-          "reason": "The quoted reply is missing its number (\"Make that N\"); left verbatim rather than guessed.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Two deleted-digit spans; L0 punctuation cannot repair either."
-    },
-    {
-      "record_id": "dream_id_209988",
-      "field": "content",
-      "source_sha256": "03296881e2533f5f3f5b1fca649aab0d30367e81d26557609b9bed0f2173069f",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "stating that the woman faced approximately degrees from his point of view",
-          "reason": "The angle digit was deleted upstream; the clause cannot be punctuated into sense without inventing the number.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing."
-    },
-    {
-      "record_id": "dream_id_209176",
-      "field": "content",
-      "source_sha256": "7168160b2762e57c8d786ccf0e7dd5ff36f0e2b21d95b2a28f2e779bc62d23d4",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I think it was the square root of, as well as for the width",
-          "reason": "The radicand digit was deleted; left as written.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing."
-    },
-    {
-      "record_id": "dream_id_209700",
-      "field": "content",
-      "source_sha256": "443c5ddf6582b5b08f544774087251e04de187a15c3db137ce15d70fed1d791a",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "The final score is to, and I have won",
-          "reason": "The score digits were deleted, leaving \"is to\"; no number is inferred.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing."
-    },
-    {
-      "record_id": "dream_id_209691",
-      "field": "content",
-      "source_sha256": "ae8c77385109e5dcfc6e1d2855ed56dbc10408a136e1b202eacb6122e593cb12",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "and I beat the world record as the watch states seconds. I say that it is meters, but it is most likely meters",
-          "reason": "The time and distance digits were deleted; kept verbatim.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing."
-    },
-    {
-      "record_id": "dream_id_209352",
-      "field": "content",
-      "source_sha256": "5665e83d4962f0d7a009096fb99257780b1d05c45371089329d4fe9c2abf4ebf",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "and I see my paper only has or sentences",
-          "reason": "The sentence count was deleted; left as written.",
-          "confidence": 0.5
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing."
-    },
-    {
-      "record_id": "dream_id_207488",
-      "field": "content",
-      "source_sha256": "0d385628cd1c7802a936a2287526b51b77c7833cb9762ac8886622f6212329da",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "It goes like, \"Which of the following best fills in the sentence: a A, b I e, c E, d None of the above.\"",
-          "reason": "The multiple-choice options lost their numbers (a ?, b ?, c ?, d), so the quoted test item no longer parses.",
-          "confidence": 0.45
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Quoted SAT answer choices lost their numbers upstream; restoring them would mean inventing the options.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r001"
     },
     {
       "record_id": "dream_id_207223",
@@ -205,27 +46,6 @@
       "deferred_from_batch": "l0l1-207000-208999-r001"
     },
     {
-      "record_id": "dream_id_208364",
-      "field": "content",
-      "source_sha256": "6a8a3296d23a14b8de459e4ff808c0d339c5596e2af08e2cb0097dc9726c7c2e",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "although why I didn't use is beyond me",
-          "reason": "Dropped verb; no safe repair without knowing what was used.",
-          "confidence": 0.45
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A verb was dropped after \"use\"; the ability meant is not recoverable.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r001"
-    },
-    {
       "record_id": "dream_id_208219",
       "field": "content",
       "source_sha256": "e39a0e4d12f7989dcfadec1d46a99218f98d0daba81a6b185a9cb8d75855a188",
@@ -245,111 +65,6 @@
       "reason_for_queue": "Unrecoverable quoted catchphrase.",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-207000-208999-r001"
-    },
-    {
-      "record_id": "dream_id_207701",
-      "field": "content",
-      "source_sha256": "50d43af442c61098e4031ed1e9974ba45c7370a016c71c7601d2a960f6078dcc",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I resolve to end the issue by using however",
-          "reason": "The ability name after \"using\" was deleted, leaving a dangling \"however\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Dropped ability name after \"using\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r001"
-    },
-    {
-      "record_id": "dream_id_208142",
-      "field": "content",
-      "source_sha256": "94949049f1769263a1506da4988f77316186618bcb2b7f08a045b403586e6a91",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "young year old and instead of only and she will also have intervals of ten",
-          "reason": "A number is missing before \"year old\" and the \"instead of only ... and ... intervals of ten\" clause has content missing; neither can be reconstructed without inventing the values.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A number is missing before \"year old\" and the \"instead of only ... and ... intervals of ten\" clause has content missing; neither can be reconstructed without inventing the values.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_208823",
-      "field": "content",
-      "source_sha256": "ca2ab3f3bdf255487ca56df3dc069c74a71b1b35184faa6f3406fc7523259ede",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I tell myself to wait at least seconds, and begin counting down",
-          "reason": "A number was deleted after \"at least\"; the countdown length is unrecoverable.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A number was deleted after \"at least\"; the countdown length is unrecoverable.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_208093",
-      "field": "content",
-      "source_sha256": "89b5dcb38aa1b73e119397c1c44e537dac06cccf4e8e20adf747273b8a083ed6",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "After I wake up at am and write down the first dream, then at a party I call my future self, xxxx may have been or, interestingly in washington dc, http www people by name com caller id lookup",
-          "reason": "Times, a caller-ID name and a URL were all stripped upstream. The paragraph cannot be read without inventing the missing values, and the URL is spam residue rather than prose.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Times, a caller-ID name and a URL were all stripped upstream. The paragraph cannot be read without inventing the missing values, and the URL is spam residue rather than prose.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_208115",
-      "field": "content",
-      "source_sha256": "b2eae98d154e787542291ddc465bf613f9c41a69d5b7691a680372d0f78727b6",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I'm tempted to use to get around the gigantic temple in front of me",
-          "reason": "A power name was deleted between \"use\" and \"to get around\"; the sentence no longer says what was used.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name was deleted between \"use\" and \"to get around\"; the sentence no longer says what was used.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
     },
     {
       "record_id": "dream_id_205790",
@@ -390,115 +105,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "The content word after the doubled article was lost (\"a has\"); no reading of the bath scene restores it.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_206585",
-      "field": "content",
-      "source_sha256": "7edfb0c0d5a507d7272c7d56a9ad787baf2f53f77cc18961d6281e1d7dd0b14f",
-      "candidate_text": null,
-      "status": "review_partial",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "at least stories high and at least as dominating as a football field",
-          "reason": "The height figure was deleted before \"stories high\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The height figure was deleted before \"stories high\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002",
-      "note": "The \"relevation\" misspelling is applied in the readable edition; the deleted height figure (\"at least stories high\") remains unrecoverable, so the field stays in review.",
-      "applied_in_readable": [
-        "spelling: relevation -> revelation"
-      ]
-    },
-    {
-      "record_id": "dream_id_206517",
-      "field": "content",
-      "source_sha256": "48500ddebcfc0a1eb21ec376e520ed6a47c76b1e43b0e1fc19ba4b93009ea0e5",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I am fighting some guy and begin using, however I abruptly end it with a shorter end about seconds into the song",
-          "reason": "The action name after \"begin using\" and the duration before \"seconds\" were both deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The action name after \"begin using\" and the duration before \"seconds\" were both deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_206350",
-      "field": "content",
-      "source_sha256": "67acacd8a1881470a31c78f2746a24f87136175b3c37f30ac5e6bcb8cd0eaeb1",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "about as tall as a story skyscraper compared to a normal person ... inferred to be stories tall",
-          "reason": "Two height figures were deleted; the comparison cannot be rebuilt without them.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Two height figures were deleted; the comparison cannot be rebuilt without them.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_206811",
-      "field": "content",
-      "source_sha256": "dbac80bad3d08b7105a25b0229857c3fc69386a7feb7418a83c060ad7593668d",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "He had billion, and I had billion, but I had beaten him by a narrow amount",
-          "reason": "Both final scores were deleted, so the margin that the sentence turns on is gone.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Both final scores were deleted, so the margin that the sentence turns on is gone.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_206740",
-      "field": "content",
-      "source_sha256": "2958b167cd4a737c3cc1fb48a37d2c69ea0d1c74dde28f5d194a2011e2864083",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "We are desperate enough that I think I should my way out.",
-          "reason": "A verb was deleted between \"should\" and \"my way out\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A verb was deleted between \"should\" and \"my way out\".",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-207000-208999-r002"
     },
@@ -545,48 +151,6 @@
       "deferred_from_batch": "l0l1-207000-208999-r002"
     },
     {
-      "record_id": "dream_id_205257",
-      "field": "content",
-      "source_sha256": "94a2f5eb6f76dda0d9fda97f80f3dc026a3a8e3286ba03f886e3e6e722d3884c",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I then wonder if I could use toon force like Bugs Bunny to simply erase the English teacher",
-          "reason": "A power name was deleted between \"use\" and \"toon force\"; this is one of several such gaps in the dream.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name was deleted between \"use\" and \"toon force\"; this is one of several such gaps in the dream.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_205228",
-      "field": "content",
-      "source_sha256": "b33e3583eb45c5c589ce2087d52d783119a84b0f2ec0e6f83bf5e6d500bf550c",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Finally as my last resort I use, which easily teleports him ... as finishes up.",
-          "reason": "The power name after \"use\" was deleted and the closing clause lost its subject.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The power name after \"use\" was deleted and the closing clause lost its subject.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
       "record_id": "dream_id_206925",
       "field": "content",
       "source_sha256": "3cfefba44fa0842563d24325978147601fb58eeb70427a79dec53e1baf616cd1",
@@ -604,48 +168,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "The sentence refers to a lunch scene that the stored text no longer contains, suggesting a deleted passage; it cannot be reconstructed.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_206044",
-      "field": "content",
-      "source_sha256": "493ed90024e991b3686dc777eb28e1f0e1138c3e30461f2f1773e968a9f22e20",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "then stated, \"l o l, nope,\" signifying that I had once again failed",
-          "reason": "The source renders the laugh as spaced letters \"l o l\" while the same dream later quotes it as \"lol\"; the spacing is an upstream transcription artefact whose intent is unclear.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The source renders the laugh as spaced letters \"l o l\" while the same dream later quotes it as \"lol\"; the spacing is an upstream transcription artefact whose intent is unclear.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-207000-208999-r002"
-    },
-    {
-      "record_id": "dream_id_203033",
-      "field": "content",
-      "source_sha256": "1549d3177d808453bf803c897ff13131dfbea41ba6cfa6cd9a1a2607817e8f50",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "special summon a White Eyes Blue Dragon ... trap dinosuar",
-          "reason": "The Yu-Gi-Oh! card is \"Blue-Eyes White Dragon\"; the stored \"White Eyes Blue Dragon\" is a garbled game term, and the same sentence misspells \"dinosaur\". Correcting a game term and a proper name goes beyond mechanical punctuation.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The Yu-Gi-Oh! card is \"Blue-Eyes White Dragon\"; the stored \"White Eyes Blue Dragon\" is a garbled game term, and the same sentence misspells \"dinosaur\". Correcting a game term and a proper name goes beyond mechanical punctuation.",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-207000-208999-r002"
     },
@@ -671,79 +193,6 @@
       "deferred_from_batch": "l0l1-207000-208999-r002"
     },
     {
-      "record_id": "dream_id_203516",
-      "field": "content",
-      "source_sha256": "83754baa5f0a366ccadcc8821e26ef648d5d161992f8d41047b40c382bd69da8",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "only to wake up finding a hand on my stomach, as a because to my nightmare",
-          "reason": "\"as a because to my nightmare\" has no recoverable wording; the intended link to the nightmare is missing.",
-          "confidence": 0.4
-        },
-        {
-          "span": "the title days earlier ... the title changes to days earlier",
-          "reason": "Two deletions sit in this sentence: a number before \"days earlier\" and, most likely, the movie title before it. The duplicated clause also suggests words were lost between the two statements.",
-          "confidence": 0.4
-        },
-        {
-          "span": "as a because to my nightmare",
-          "reason": "Duplicate of the earlier deferral for this field; kept once.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "\"as a because to my nightmare\" has no recoverable wording; the intended link to the nightmare is missing. Two deletions sit in this sentence: a number before \"days earlier\" and, most likely, the movie title before it. The duplicated clause also suggests words were lost between the two statements. Duplicate of the earlier deferral for this field; kept once.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-203000-204999-r001"
-    },
-    {
-      "record_id": "dream_id_203192",
-      "field": "content",
-      "source_sha256": "88ac571cd3e2125e9eb73e5178949bcfb6fbe13db3b53009e6cbd1ef1f61d043",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "the third which is the mane attraction, an episode from MLP FiM",
-          "reason": "The episode title was left lowercase (\"the mane attraction\"), and it is ambiguous whether it is a title at all; capitalizing would decide that for the author.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The episode title was left lowercase (\"the mane attraction\"), and it is ambiguous whether it is a title at all; capitalizing would decide that for the author.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-203000-204999-r001"
-    },
-    {
-      "record_id": "dream_id_203009",
-      "field": "additional_author_text",
-      "source_sha256": "09b208726685ae683093f537d480b1dee859a79a12768d96a72483b82d7bd3db",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "all other dream characters talk could have been lies",
-          "reason": "A verb is missing between \"characters\" and \"talk\" (\"whose talk\"? \"whose words\"?); the intended grammar cannot be recovered.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A verb is missing between \"characters\" and \"talk\" (\"whose talk\"? \"whose words\"?); the intended grammar cannot be recovered.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-203000-204999-r001"
-    },
-    {
       "record_id": "dream_id_203219",
       "field": "content",
       "source_sha256": "f8102b2e2ff0b1ddd7a2b0252eda64cfc7cd5700f348d95ba64d447f7d0c1eb6",
@@ -763,69 +212,6 @@
       "reason_for_queue": "The entry is deliberately written as pseudocode, so the \"&gt\" entities may be part of the convention rather than the archive stripping \">\". Normalizing them would mean deciding what the author meant.",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-203000-204999-r001"
-    },
-    {
-      "record_id": "dream_id_204504",
-      "field": "content",
-      "source_sha256": "753ed815f84361bcf2f1f95dc282e7a703c1df55f3477e191ae6a4a8e5d00db3",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I attempt to use, however it does not work",
-          "reason": "A power name was deleted after \"use\"; the same construction loses its object later in the entry.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name was deleted after \"use\"; the same construction loses its object later in the entry.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-203000-204999-r001"
-    },
-    {
-      "record_id": "dream_id_202823",
-      "field": "content",
-      "source_sha256": "f36e63782525d466328ddc3118765bb47e82b2e2ef7c11e06767f76d6be8d23c",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "A man looking like he is years old interviews me, while I look about years older than him, years old.",
-          "reason": "Three ages were deleted from the first two sentences; nothing in the entry recovers them.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Three ages were deleted from the first two sentences; nothing in the entry recovers them.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-201000-202999-r001"
-    },
-    {
-      "record_id": "dream_id_202426",
-      "field": "content",
-      "source_sha256": "f0c57d7ce2619f214707b7d2496fb6528d5a301a56588b8116b76f0f11b943b6",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "my sister's alarm is right next door and it always beeps at about or so, and I wake up at.",
-          "reason": "The alarm time and the wake-up time were both deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The alarm time and the wake-up time were both deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-201000-202999-r001"
     },
     {
       "record_id": "dream_id_202596",
@@ -849,48 +235,6 @@
       "deferred_from_batch": "l0l1-201000-202999-r001"
     },
     {
-      "record_id": "dream_id_201165",
-      "field": "content",
-      "source_sha256": "b027eb60e70e815a4023ddd484aaf7c810984a86d60642cf4c73b744ea172d93",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I am tempted to have my sister to face him",
-          "reason": "The clause is missing the main verb after \"tempted\"; whether the thought was carried out is unclear from the stored text.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The clause is missing the main verb after \"tempted\"; whether the thought was carried out is unclear from the stored text.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-201000-202999-r001"
-    },
-    {
-      "record_id": "dream_id_202802",
-      "field": "content",
-      "source_sha256": "16ee5ebfcf4007b3da4621ac7c3dae1e824c6cbe4586bea5c064f61beaaf84a5",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "in fact all our songs we play for the audience are improvise",
-          "reason": "The predicate needs a noun (\"improvised\"), which changes the word rather than its punctuation.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The predicate needs a noun (\"improvised\"), which changes the word rather than its punctuation.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-201000-202999-r001"
-    },
-    {
       "record_id": "dream_id_202727",
       "field": "content",
       "source_sha256": "92f081a256e97291dac748edc3eec42741825bf701a810dfe4ca1718728cbe3e",
@@ -910,111 +254,6 @@
       "reason_for_queue": "The reporting verb lost its preposition (\"goes\" for \"goes like\"); ambiguous enough to leave.",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-201000-202999-r001"
-    },
-    {
-      "record_id": "dream_id_200774",
-      "field": "content",
-      "source_sha256": "241b3c249061f438726875b2859e47d5aa2ada0f2727e910da67da0f474ce0ae",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "He takes off his mask revealing his true face and says that the building has floors.",
-          "reason": "A floor count was deleted before \"floors\"; the same deletion recurs in the additional text (\"renamed from the tower to tower of floors\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A floor count was deleted before \"floors\"; the same deletion recurs in the additional text (\"renamed from the tower to tower of floors\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
-    },
-    {
-      "record_id": "dream_id_200774",
-      "field": "additional_author_text",
-      "source_sha256": "07876c5b97745a436680d4ac43ecd6d2070f7147604886debdbf0920f285b548",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Renamed from the tower to tower of floors.",
-          "reason": "Both halves of the old and new titles lost their numbers.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Both halves of the old and new titles lost their numbers.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
-    },
-    {
-      "record_id": "dream_id_200489",
-      "field": "content",
-      "source_sha256": "dd396d8f84924323aad35841688c122993d8b7748cd75ea4bac6dcc501db0a7c",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I seemed to have played this match game on November.",
-          "reason": "The day number was deleted after the month.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The day number was deleted after the month.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
-    },
-    {
-      "record_id": "dream_id_200239",
-      "field": "content",
-      "source_sha256": "78badb62a7ef37b8ff5f00f9d229d908f74402d76a1020079cde6590440834d2",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "the mysterious woman was in fact Hermione except she was over years old",
-          "reason": "The age figure was deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The age figure was deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
-    },
-    {
-      "record_id": "dream_id_199438",
-      "field": "content",
-      "source_sha256": "7cd045507d1b9b3002152b19f734133d9602dd894920b8790335f34def048fba",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "some numbers I think one of them was although I can't be too sure",
-          "reason": "A number was deleted inside the clause, leaving it ungrammatical.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A number was deleted inside the clause, leaving it ungrammatical.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
     },
     {
       "record_id": "dream_id_199589",
@@ -1076,27 +315,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "The note says three characters but lists four, and the text before \"Above\" is cut; which items are meant is ambiguous.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-199000-200999-r001"
-    },
-    {
-      "record_id": "dream_id_200225",
-      "field": "content",
-      "source_sha256": "1ebb86f5f1eaf81fd57148cf34d266e34049eac96441763adb11adb167a9afff",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "the others just didn't see it in their panicking and flounding about",
-          "reason": "\"flounding\" has no recoverable spelling (\"floundering\"?).",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "\"flounding\" has no recoverable spelling (\"floundering\"?).",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-199000-200999-r001"
     },
@@ -1185,27 +403,6 @@
       "deferred_from_batch": "l0l1-197600-198999-r001"
     },
     {
-      "record_id": "dream_id_197728",
-      "field": "content",
-      "source_sha256": "3c68c5a5ec54b550604e2f55720eab1646c18541d68ecdbc81f4fbd28e4d3a53",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I await the because of the danger.",
-          "reason": "The verb's object is missing (\"await the ... because of the danger\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The verb's object is missing (\"await the ... because of the danger\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-197600-198999-r001"
-    },
-    {
       "record_id": "dream_id_197725",
       "field": "content",
       "source_sha256": "544871e303f23ab84cf9bdc15e03438a46e5352a67d4c6c0e93981f8c9eddcbf",
@@ -1290,27 +487,6 @@
       "deferred_from_batch": "l0l1-197600-198999-r001"
     },
     {
-      "record_id": "dream_id_206167",
-      "field": "content",
-      "source_sha256": "9ca7fac75ee32523b45c59174557e053bdad7a01118168a952941d62e697e59a",
-      "candidate_text": null,
-      "status": "review_partial",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I count the rooms and figure out that there are of them.",
-          "reason": "A room count was deleted, and a bare placeholder would read as broken prose here.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A room count was deleted, and a bare placeholder would read as broken prose here.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
       "record_id": "dream_id_213379",
       "field": "content",
       "source_sha256": "a5d7cb615f2fb895526967dda0e1e1f674df465e640fe366737ec1a65acb4223",
@@ -1349,27 +525,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "A run of letters with no recoverable reading.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_213251",
-      "field": "content",
-      "source_sha256": "30d1973ec1e70f1863723c6aaf86d9ecb3dce5cc140071d5a07514bd2a07bd17",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I then try using while playing it",
-          "reason": "A power name is missing after \"using\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"using\".",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-remainder-r001"
     },
@@ -1416,90 +571,6 @@
       "deferred_from_batch": "l0l1-remainder-r001"
     },
     {
-      "record_id": "dream_id_211318",
-      "field": "content",
-      "source_sha256": "e86a1310ac56cd745a0b2c7c0ec7c30c60cbe19ddd51370ae8338d51b08ef310",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I am watching Friday the th but it is not the real movie",
-          "reason": "The film title lost its number (\"Friday the 13th\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The film title lost its number (\"Friday the 13th\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_206061",
-      "field": "content",
-      "source_sha256": "2512ed1d612bbdcfddc9b5b9dca3e0eb8f7adceff4057f2b91c1e64f36095d78",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "And go to lunch in the school many many times.",
-          "reason": "The sentence has no subject; the custom continues from the previous clause.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The sentence has no subject; the custom continues from the previous clause.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_205021",
-      "field": "content",
-      "source_sha256": "72eca2d51fc1ce1d9aef0e9a70a6bd243c3fef9b361e0400c2d65b9e1007f91f",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Ask I ask her questions",
-          "reason": "A fused clause; \"As I ask\" or \"Asked\" both read.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A fused clause; \"As I ask\" or \"Asked\" both read.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_205089",
-      "field": "content",
-      "source_sha256": "7d3538dc5757eb77c269ef49e460cb3c7bb111494759741dee5731e98e47b45f",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "He asks which I one I would like",
-          "reason": "\"which I one\" repeats the pronoun.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "\"which I one\" repeats the pronoun.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
       "record_id": "dream_id_202223",
       "field": "content",
       "source_sha256": "d5aa992a31fcccc6beb7ab8d023818f2966b835e87ab6778fbab05ee6bcf5f03",
@@ -1521,195 +592,6 @@
       "deferred_from_batch": "l0l1-remainder-r001"
     },
     {
-      "record_id": "dream_id_201936",
-      "field": "content",
-      "source_sha256": "ad123d40e7a1ccac08733dac38389a38a1e7fde5ec2af7b100f4a40bd554d835",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "it is year and on my Facebook profile",
-          "reason": "A year was deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A year was deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_205294",
-      "field": "content",
-      "source_sha256": "d45b1b7f2eae599d26e317102a6e7285fc4247e54fe4bd31de90bf3c2538a207",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "so I use, which displays my ability to drive across highways",
-          "reason": "A power name is missing after \"use\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"use\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_205352",
-      "field": "additional_author_text",
-      "source_sha256": "10a77fa143e9ff17250fd44be8e662258628eb26a11a6db488a5cc9120c1a480",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "which means I manage to kick her kilometers, go from km one way to km the other way, based on F ma, average North America person mass is kg",
-          "reason": "Every figure in the physics worked example was deleted; the calculation cannot be followed.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Every figure in the physics worked example was deleted; the calculation cannot be followed.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_203802",
-      "field": "additional_author_text",
-      "source_sha256": "b38bda0be3733328bcd3fc5d64be91a60d632ca12968773141a5692a45c1fd79",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "why if I had less than minutes wouldn't seconds be the perfect solution",
-          "reason": "A duration was deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A duration was deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_205266",
-      "field": "content",
-      "source_sha256": "07d06b5b15aa612cf1d342af381f20c7725fc2953dcf119b892ece71fde0ef2b",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I can resolve it very quickly and efficiently using, however to have fun",
-          "reason": "A power name is missing after \"using\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"using\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_208409",
-      "field": "content",
-      "source_sha256": "78367ca8be3cd8b3e7c12a3522265d8fa0c5fd27ea4992799d26f70d119704ed",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Finally I am forced to use my trump card using",
-          "reason": "A power name is missing after \"using\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"using\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_209273",
-      "field": "content",
-      "source_sha256": "1910d88793331f0e59d72c1b08cc88e72d1eef5b96f8baab68389110968c74a8",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "the th period",
-          "reason": "Ordinal digits deleted; the partial fix already applied in the readable edition leaves the ordinal open.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Ordinal digits deleted; the partial fix already applied in the readable edition leaves the ordinal open.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r001"
-    },
-    {
-      "record_id": "dream_id_213329",
-      "field": "content",
-      "source_sha256": "e80cbf6c2959e2bd8c9250d1d2a8256cb9f61b5a8515830cd0b98a31d358394e",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "with over kills necessary",
-          "reason": "A kill-count figure was deleted.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A kill-count figure was deleted.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r002"
-    },
-    {
-      "record_id": "dream_id_211908",
-      "field": "content",
-      "source_sha256": "5053c325019ec0c96d88958176aea3bda25ac2a3e140ea0d9448aeffae843a21",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I try to convince her to join my because",
-          "reason": "A noun was deleted after \"my\" and before \"because\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A noun was deleted after \"my\" and before \"because\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r002"
-    },
-    {
       "record_id": "dream_id_211781",
       "field": "content",
       "source_sha256": "cdad3dfd4d409e6a57b0903f0b33afe792c67533353ed99cae693b63b28e8393",
@@ -1727,27 +609,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "\"thi\" is the author's alias for \"she\" and \"she\" follows it, so the clause has two subjects and no clean repair.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remainder-r002"
-    },
-    {
-      "record_id": "dream_id_206612",
-      "field": "content",
-      "source_sha256": "1c7bc61039d15fbfaf2be2ca0e972f6a85b3bfb16b834f557ca78efa7e755f88",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "forced to use in order to gain advantage",
-          "reason": "A power name is missing after \"use\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"use\".",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-remainder-r002"
     },
@@ -1857,132 +718,6 @@
       "deferred_from_batch": "l0l1-213900-210932-r001"
     },
     {
-      "record_id": "dream_id_212033",
-      "field": "content",
-      "source_sha256": "13872014bfdd60905124d51b19aa45d0dc3f2da6c9dd8bf0ddedf9d3f0abccd4",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "as to the moon plays in the background",
-          "reason": "The song title was deleted before \"plays\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The song title was deleted before \"plays\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-213900-210932-r001"
-    },
-    {
-      "record_id": "dream_id_212148",
-      "field": "content",
-      "source_sha256": "dc794150b36704fd3e4d45656f045a2c54b29d120676f09cd831afb499344925",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "has returned from its last week hiatus",
-          "reason": "A number is missing before \"week\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A number is missing before \"week\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-213900-210932-r001"
-    },
-    {
-      "record_id": "dream_id_205388",
-      "field": "additional_author_text",
-      "source_sha256": "22edb29fade1f12cf21fa96ee6729bac7ee5b710aad2adc84478fded026c6dea",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "With this dream's result in mind there have been three dream.",
-          "reason": "The sentence is cut off mid-phrase (\"three dream\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The sentence is cut off mid-phrase (\"three dream\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_205814",
-      "field": "content",
-      "source_sha256": "bec7deb35e77ef9857e7dd84baed7c1c1511d33f7e9ebb3f89a6f84fee8d119e",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I estimate in real life anywhere from blocks, just imagine the state Empire State Building",
-          "reason": "Two distances were deleted; no number can be guessed.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Two distances were deleted; no number can be guessed.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_205361",
-      "field": "content",
-      "source_sha256": "142faaea5edfdb666b2d28f119374dc2f01130545248be9b77350b0485d116e0",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "When I reach the food I grab it, but then decide to use just because I can",
-          "reason": "A power name is missing after \"use\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A power name is missing after \"use\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_206093",
-      "field": "content",
-      "source_sha256": "03c607a290d6d8cc4dce948128b50e2022125ad2193fcbd29d27e8d982d8073f",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Grimly, I attempt to, which actually still works",
-          "reason": "A verb phrase was deleted after \"attempt to\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A verb phrase was deleted after \"attempt to\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
       "record_id": "dream_id_206951",
       "field": "content",
       "source_sha256": "e1ecbcc95e101d8b9617616f39643a73b4faad22c6c2abea930969d644b7594c",
@@ -2004,132 +739,6 @@
       "deferred_from_batch": "l0l1-remaining-band-r001"
     },
     {
-      "record_id": "dream_id_205626",
-      "field": "additional_author_text",
-      "source_sha256": "1b792d2037a60d1d5bbc89363bd661ad58506771e51e6489f543dabda75b432e",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "This is my th favorite dream of all time.",
-          "reason": "The ranking ordinal lost its number.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The ranking ordinal lost its number.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_205669",
-      "field": "content",
-      "source_sha256": "d36082db555f42d4468ce02f2569b92f7919a1438368cfb9fad110f7f315c185",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "They all love the number for some reason",
-          "reason": "The number itself is missing from the song and the discussion.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The number itself is missing from the song and the discussion.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_206293",
-      "field": "content",
-      "source_sha256": "87c707dc2642e9104de92d35984127c3bfacb392178142f47a17cbb908edb8bb",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I read this three page rap point font",
-          "reason": "\"rap\" may be a deleted font size or a word of the author's; the figure cannot be recovered.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "\"rap\" may be a deleted font size or a word of the author's; the figure cannot be recovered.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_201849",
-      "field": "content",
-      "source_sha256": "14de7ba051fc1bd82110d7d263138033cfde67014a7166b086a3a098a4d73623",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "there are nearly twice as much people",
-          "reason": "Deleted clause; \"twice as much people\" is missing its comparison.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deleted clause; \"twice as much people\" is missing its comparison.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_201891",
-      "field": "content",
-      "source_sha256": "5aebec2c00e4a50f2282717fd9e74006f083cad7515d21f407c4c74a1c08e3f1",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "he says it is D, J",
-          "reason": "The initials are the author's deliberate oddity.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "The initials are the author's deliberate oddity.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_202342",
-      "field": "content",
-      "source_sha256": "3009d32b6b1e86f98b59f6509f2e9095c0c41722462033c413d6509abede28c1",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "other sounds are only for premium members",
-          "reason": "Unclear whether \"sounds\" is a slip for \"parts\" or \"ones\".",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Unclear whether \"sounds\" is a slip for \"parts\" or \"ones\".",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
       "record_id": "dream_id_205068",
       "field": "content",
       "source_sha256": "bdf2d4e70e3c2260c29fe50094de56f9d65af129bc2c8c85f5dd998a07544151",
@@ -2147,69 +756,6 @@
       ],
       "review_required": true,
       "reason_for_queue": "The \"other's\" may be deliberate.",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_201436",
-      "field": "additional_author_text",
-      "source_sha256": "4b0d6a1e7a10eb2108f6e3f539d3918390d22af26f8cfdda057e7b49e39f4fd2",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Th dream landmark.",
-          "reason": "A leading word is cut off (\"Th\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A leading word is cut off (\"Th\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_206518",
-      "field": "additional_author_text",
-      "source_sha256": "4b0d6a1e7a10eb2108f6e3f539d3918390d22af26f8cfdda057e7b49e39f4fd2",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "Th dream landmark.",
-          "reason": "A leading word is cut off (\"Th\").",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A leading word is cut off (\"Th\").",
-      "deferred_at": "2026-12-08",
-      "deferred_from_batch": "l0l1-remaining-band-r001"
-    },
-    {
-      "record_id": "dream_id_206516",
-      "field": "content",
-      "source_sha256": "a3fcba2d28f2b7e8ff6bef28aab073be18648b755ba4b055f2691ef28d571310",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "two numbers into a third using BF program",
-          "reason": "A \"a\" before \"BF program\" is missing; too minor to spend a guess on with the rest of the clause intact.",
-          "confidence": 0.4
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "A \"a\" before \"BF program\" is missing; too minor to spend a guess on with the rest of the clause intact.",
       "deferred_at": "2026-12-08",
       "deferred_from_batch": "l0l1-remaining-band-r001"
     }
@@ -2297,11 +843,13 @@
     }
   ],
   "resume_note": {
-    "stop_point": "Screening is finished across the whole archive (dream_id_236177 down to the id-less homepage snippet). Nothing is waiting to be read; what remains is deciding the queued fields.",
-    "next_order": "triage the review queue",
+    "stop_point": "Screening is complete. What remains are passages that need a decision only the dreamer can make: a name, a number, or a sentence he alone can recall.",
+    "next_order": "dreamer-supplied values",
     "next_record_before": null,
-    "review_backlog": 105,
-    "truncated_excerpt_fields": 16
+    "open_review_queue": 36,
+    "truncated_excerpt_fields": 16,
+    "resolved_queue_count": 69,
+    "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json"
   },
   "completed_work_summary": {
     "applied_on": "2026-12-08",
@@ -2328,19 +876,34 @@
       "breaks_applied": 45,
       "order": "newest first"
     },
-    "remaining_review_queue_count": 105,
+    "remaining_review_queue_count": 36,
     "screening": {
       "archive_prose_fields": 1071,
       "screened": 1071,
-      "edited": 151,
-      "clean": 799,
-      "queued": 121,
+      "edited": 221,
+      "clean": 798,
+      "queued": 52,
       "unreviewed": 0,
       "newest_first_range": [
         "dream_id_236177",
         "dream_id_197621"
+      ]
+    },
+    "maintainer_resolutions": {
+      "batch_ids": [
+        "resolve-queue-r001",
+        "resolve-queue-r002",
+        "resolve-queue-r003",
+        "resolve-queue-r004"
       ],
-      "note": "The oldest dream ids are sparse; 197621 is the lowest row that exists in the archive."
+      "items_resolved": 69,
+      "rules": [
+        "a dropped power name in a dream about that power is The Suspense (power 22)",
+        "a figure the dreamer cannot recall becomes an explicit [unknown number] marker",
+        "a bracketed word marks a supplied non-numeric gap"
+      ],
+      "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json"
     }
-  }
+  },
+  "resolved_queue_count": 69
 }

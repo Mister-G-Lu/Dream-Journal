@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / 'data' / '9spaceking-dreams-indexed.json'
 READABLE = ROOT / 'data' / '9spaceking-dreams-readable.json'
+RESOLUTIONS = ROOT / 'data' / '9spaceking-dreams-readable-resolutions.json'
 TIMELINE = ROOT / 'data' / 'dream-timeline.json'
 LORE = ROOT / 'data' / 'jimdo-lore.json'
 TEMPLATE = ROOT / 'web' / 'index.html'
@@ -252,6 +253,12 @@ def build_payload(
             'status': readable.get('status'),
             'changed_fields': readable_changed_count,
         }
+        resolutions = (
+            json.loads(RESOLUTIONS.read_text(encoding='utf-8')) if RESOLUTIONS.exists() else None
+        )
+        if resolutions:
+            # A count only: the resolution log itself stays out of the payload.
+            meta['readable_edition']['resolved_queue_items'] = len(resolutions.get('items') or [])
     meta['counts'] = {
         'entries': len(entries),
         'with_text': sum(1 for e in entries if e.get('content')),

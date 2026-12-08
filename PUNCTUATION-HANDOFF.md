@@ -10,14 +10,14 @@ continuing the work.
 | --- | --- | --- |
 | 5-star tracker dreams | 63 fields | ✅ reviewed |
 | Landmarks / milestones | 59 fields | ✅ reviewed |
-| Everything else | 857 fields, ~620K chars | 🟨 719 done newest→oldest; **138 left** |
+| Everything else | 857 fields, ~620K chars | 🟨 735 done newest→oldest; **122 left** |
 | HTML entity names in prose | 6 known fields | ✅ **none left anywhere** |
 
-Totals so far: **841 fields reviewed** across 71 review batches (56 of them
-newest-first): 790 edited, 31 filed `unchanged`, 235 `unresolved`, for 1056
+Totals so far: **857 fields reviewed** across 72 review batches (57 of them
+newest-first): 805 edited, 32 filed `unchanged`, 235 `unresolved`, for 1072
 filings in all — the distinct total is smaller because `batch-entity-render`
-re-opened an already-reviewed field instead of adding a new one. Batches `batch-newest-001` … `batch-newest-056` have cleared dream
-IDs `200225`–`213404` — the newest 719 fields — leaving **138 fields, ~68K chars**
+re-opened an already-reviewed field instead of adding a new one. Batches `batch-newest-001` … `batch-newest-057` have cleared dream
+IDs `199651`–`213404` — the newest 735 fields — leaving **122 fields, ~59K chars**
 pending, all of them older dreams, plus one out-of-order field re-opened to
 finish the entity sweep. The declared word-level fixes are glued seams and
 `quot`/`ldquo`/`mdash` entity fragments only, never rewordings.
@@ -55,22 +55,22 @@ python3 scripts/punctuate_entries.py --check-hash    # exit 1 if it has drifted
 Last updated 2026-12-08:
 
 ```text
-reviewed_fields       841
-edited_fields         790
-filed_unchanged       31
+reviewed_fields       857
+edited_fields         805
+filed_unchanged       32
 filed_unresolved      235
-declared_word_fixes   176
-batches               71
-newest_first_batches  56
-last_batch            batch-newest-056
+declared_word_fixes   180
+batches               72
+newest_first_batches  57
+last_batch            batch-newest-057
 newest_cleared_high   dream_id_213404
-newest_cleared_low    dream_id_200225
-next_queue_id         dream_id_200153
+newest_cleared_low    dream_id_199651
+next_queue_id         dream_id_199589
 oldest_pending_id     dream_id_197622
-pending_fields        138
-pending_chars         68110
-next_batch            batch-newest-057
-reviewed_sha256       738848600afe0ee100ecd72e6c25e94e608918642b049301d8114473770805a2
+pending_fields        122
+pending_chars         59275
+next_batch            batch-newest-058
+reviewed_sha256       d546e9844dc04bf6fd74c20e222bc4feaaa17c5443071cbe32df485b1d7c4714
 ```
 
 `reviewed_sha256` is the SHA-256 of `record_id|field|sha256(text)` for every
@@ -80,13 +80,13 @@ never happen silently. `tests/test_punctuate_entries.py` asserts the stored
 checkpoint equals a freshly computed one, so a stale checkpoint fails the suite
 rather than misleading the next agent.
 
-**To continue:** review `dream_id_200153` downward.
+**To continue:** review `dream_id_199589` downward.
 
 ```bash
-python3 scripts/punctuate_entries.py --queue batch-newest-057 --tier all \
-    --order newest --max-chars 12000 > /tmp/batch-57.txt
-# ... edit into /tmp/review-57.txt ...
-python3 scripts/punctuate_entries.py --apply /tmp/review-57.txt --batch batch-newest-057
+python3 scripts/punctuate_entries.py --queue batch-newest-058 --tier all \
+    --order newest --max-chars 12000 > /tmp/batch-58.txt
+# ... edit into /tmp/review-58.txt ...
+python3 scripts/punctuate_entries.py --apply /tmp/review-58.txt --batch batch-newest-058
 python3 scripts/punctuate_entries.py --hash --write-hash   # after every apply
 python3 scripts/build_static_site.py && python3 -m unittest discover -s tests
 ```
@@ -119,15 +119,15 @@ period, `I`, known names). This work is the **editorial** part.
 # 1. pull a batch (~6–14K chars is a comfortable turn; smaller is fine)
 #    --order newest walks the backlog from the newest dream to the oldest.
 python3 scripts/punctuate_entries.py --queue batch-014 --tier all --order newest \
-    --max-chars 12000 > /tmp/batch-57.txt
+    --max-chars 12000 > /tmp/batch-58.txt
 
-# 2. read it, then write /tmp/review-57.txt in the same format:
+# 2. read it, then write /tmp/review-58.txt in the same format:
 #      @@ <record_id> | <field>
 #      !sha: <keep the sha exactly as queued>
 #      <punctuated text>
 
 # 3. apply (validates, records, writes the dataset)
-python3 scripts/punctuate_entries.py --apply /tmp/review-57.txt --batch batch-014
+python3 scripts/punctuate_entries.py --apply /tmp/review-58.txt --batch batch-014
 
 # 4. rebuild the site and run the suite
 python3 scripts/build_site.py 2>/dev/null || python3 scripts/build_static_site.py

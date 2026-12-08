@@ -280,6 +280,16 @@ as content words), so V5 passes trivially.
 Rule: **never merge, split, reorder, or delete content words to "fix" flow.**
 Add punctuation only. If a run-on is deliberate style (§4 rule 4), leave it.
 
+### 5.6 No editorial change needed — mark resolved at 0.80
+
+If a field needs no edits at all (already correctly punctuated and capitalized,
+like `dream_id_206214` 'PERFECTION': `"This dream is important because it is
+almost as good as Shiom."`), the LLM returns `edits: []`, `unresolved: []`,
+and sets `field_confidence` to **0.80** — exactly on the gate. The field is
+marked `resolved`, no change, and needs no further review. This is not a
+decline (Band D) and not an unresolved span; it is a clean field that meets
+the threshold by default.
+
 ---
 
 ## 6. The system prompt (copy-paste ready)
@@ -321,6 +331,9 @@ and versioned. Its core is:
 >    0.60–0.79 for clause recasts you are unsure about; <0.60 for guesses —
 >    and put guesses in `unresolved[]` instead of editing.
 > 7. Return only JSON matching the schema. No commentary, no tools, no URLs.
+> 8. If a field needs no edits at all — already correctly punctuated and
+>    capitalized — return `edits: []`, `unresolved: []`, `field_confidence:
+>    0.80`, and mark it `resolved`. No change needed; no further review.
 
 The prompt, model name/version, and temperature are recorded in the derived
 file's `engine` block (`REWORD-PROJECT.md` §7.1). Any prompt change starts a
@@ -343,6 +356,7 @@ new `edition_version` and re-runs the gold set.
 | **0.82** | `my th favourite dream` → `one of my favorite dreams of all time` | Rephrase around the missing rank digit — no digit invented, meaning preserved — Band B, borderline human review |
 | **0.82** | `considering I am years old` → `considering I am however many years old` | Rephrase around the missing age digit — Band B, borderline human review |
 | **0.95** | `Tdlr version I ask subconscious` → `Tdlr version: I ask subconscious` | Punctuation smoothing only — colon added, no words changed — L0 |
+| **0.80** | (clean field) → (no change) | Already correctly punctuated and capitalized — `edits: []`, `field_confidence: 0.80`, mark `resolved` (§5.6) |
 
 The rubric's purpose is calibration: if the model says 0.87 for `art → are`
 but humans disagree 20% of the time, the model is overconfident and the
@@ -718,11 +732,15 @@ against them. Archive text is unchanged; all edits land in the derived
 | 8 | `dream_id_205246` | `content` | Rephrase `"considering I am years old"` → `"considering I am however many years old"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
 | 9 | `dream_id_200434` | `additional_author_text` | Emoticon fragments already dropped; text reads complete — mark resolved, no edit | `resolved`, no change | — |
 | 10 | `dream_id_200812` | `additional_author_text` | Rephrase `"my th favorite dream"` → `"one of my favorite dreams of all time"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
+| 11 | `dream_id_206214` | `additional_author_text` | Already clean (`"This dream is important because it is almost as good as Shiom."`) — no editorial change needed | `resolved`, no change | 0.80 (§5.6) |
+| 12 | `dream_id_202005` | `content` | `"outdiesciii love you"` → `"daisuki~"` (Japanese for "love you", per maintainer decision — garbled shout replaced with actual phrase, not left verbatim) | `draft` → `verified` after your review | 0.85 (L1, user-approved) |
+| 13 | `dream_id_203872` | `content` | `"ldquotis is impossible"` → `"'tis is impossible"` (`ldquo` = apostrophe `'` for the contraction, not a quote entity) | `draft` → `verified` after your review | 0.85 (L1 quote restoration) |
 
 **Pattern extracted:** every `th`-style rank/age digit deletion gets the
 rephrase-around treatment (§5.4) rather than invention or blank-unresolved.
-This is now the default disposition for missing digits in Task 1, pending
-your review of each field.
+Clean fields needing no edits resolve at 0.80 (§5.6). Garbled upstream text
+gets replaced with the correct phrase when you know it (`daisuki~`), and
+mangled quote entities resolve to their actual character (`ldquo` → `'`).
 
 ---
 

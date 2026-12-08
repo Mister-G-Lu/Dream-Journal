@@ -6,9 +6,9 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, Time.Graphics timeline, story arcs, lore codex, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=fcecd43c">
-<script src="data/ecea1e925cbf/entries.js" defer></script>
-<script src="app.js?v=fcecd43c" defer></script>
+<link rel="stylesheet" href="style.css?v=5b3c0281">
+<script src="data/995d5301df67/entries.js" defer></script>
+<script src="app.js?v=5b3c0281" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -37,8 +37,10 @@
     <form id="add-entry" autocomplete="off">
       <label>Title <input name="title" required maxlength="200"></label>
       <label>Dream date (optional) <input name="date" type="date" min="0001-01-01" max="9999-12-31"></label>
-      <label>Dream text <textarea name="content" rows="7" required></textarea></label>
-      <label>Author comments (optional) <textarea name="additional_author_text" rows="3"></textarea></label>
+      <label>Dream text <textarea name="content" rows="7" required aria-describedby="content-word-count"></textarea>
+        <span class="word-counter" id="content-word-count" data-word-count-for="content">0 words</span></label>
+      <label>Author comments (optional) <textarea name="additional_author_text" rows="3" aria-describedby="comments-word-count"></textarea>
+        <span class="word-counter" id="comments-word-count" data-word-count-for="additional_author_text">0 words</span></label>
       <button type="submit">Download entry JSON</button>
       <button type="reset">Clear form and start a new entry</button>
       <p id="add-entry-status" role="status"></p>
@@ -78,6 +80,8 @@
         <select id="sort" name="sort">
           <option value="newest">Newest first (default)</option>
           <option value="oldest">Oldest first</option>
+          <option value="longest">Longest first (word count)</option>
+          <option value="shortest">Shortest first (word count)</option>
           <option value="dream_id">Dream ID (lowest first)</option>
           <option value="source">Dataset order</option>
           <option value="review">Review queue (inferred 1/5 first)</option>
@@ -120,7 +124,7 @@
       <p class="hint">These are separate evidence sources. A word mention or tracker flag is not by itself proof that the dream was lucid.</p>
     </details>
     <div id="active-scope" class="active-scope" hidden></div>
-    <p id="sort-hint" class="hint">Default order is by dream date, newest first; lower dream IDs count as earlier and sort below higher IDs. Year markers and the year buttons let you jump between years. Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
+    <p id="sort-hint" class="hint">Default order is by dream date, newest first; lower dream IDs count as earlier and sort below higher IDs. Year markers and the year buttons let you jump between years. Text searches are sorted by relevance. Your chosen sort applies when the search is empty. The word-count sorts use each card’s length, and entries with no recovered dream text always come last.</p>
     <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
 

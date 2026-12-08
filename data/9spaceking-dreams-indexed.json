@@ -25710,7 +25710,7 @@
     },
     {
       "record_id": "dream_id_209200",
-      "title": "Haunting Moonlight Music and Troupe Fight",
+      "title": "Haunting x Moonlight",
       "author": "9spaceking",
       "date": "2016-11-22",
       "date_text": null,
@@ -25761,7 +25761,13 @@
         ],
         "match_evidence": "Dark living room encounter with Poll playing a haunting C# minor piano solo ('Moonlit Dance' on Noteflight) evoking waves/shore, space laser battles, and sunny forest, defeated by a two-finger poke, followed by negligible Phantom Troupe trap (matches Events A1 comment 'Haunting Moonlight')."
       },
-      "also_known_as": "Moonlit",
+      "also_known_as": "Haunting Moonlight Music and Troupe Fight / Moonlit",
+      "title_provenance": {
+        "method": "renamed_at_user_request",
+        "observed_at": "2026-12-08",
+        "previous_title": "Haunting Moonlight Music and Troupe Fight",
+        "note": "The journal owner asked for this dream to be renamed “Haunting x Moonlight” in conversation on 2026-12-08. The previous title was the official title of Time.Graphics timeline event 1719129; that archive still records the dream under the old name, and the old title remains searchable through the timeline fields here."
+      },
       "timeline_source": {
         "timeline_url": "https://time.graphics/line/135467",
         "event_ids": [
@@ -25776,7 +25782,6 @@
         "description": "Shortened version of the real title, \"Haunting Moonlight Music and Troupe Fight\". First 5-star dream that reversed a scene that could have potentially have been a nightmare!",
         "match_confidence": "exact_spreadsheet",
         "official_title": "Haunting Moonlight Music and Troupe Fight",
-        "title_applied": true,
         "previous_date": null,
         "previous_date_confidence": "not captured in machulsky61 scrape",
         "date_applied": true,
@@ -35404,7 +35409,7 @@
       "data_file": "data/jimdo-lore.json",
       "pages_indexed": 11,
       "matched_entries": 28,
-      "titles_set": 43,
+      "titles_set": 42,
       "dates_set_from_null": 34,
       "dates_upgraded_month_to_day": 13,
       "source_urls_set": 0,

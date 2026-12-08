@@ -179,6 +179,44 @@ journey('missing dataset gives an understandable error instead of a broken searc
   assert(await page.locator('#query').isDisabled(), 'nonfunctional search should be disabled');
 });
 
+journey('word-count sort ranks cards by the length each card shows', async (page) => {
+  await page.locator('#sort').selectOption('longest');
+  assert.equal(params(page).get('sort'), 'longest');
+  const counts = await page.locator('#results .badge-words')
+    .evaluateAll((badges) => badges.map((badge) => Number(badge.textContent.replace(/[^0-9]/g, ''))));
+  assert.equal(counts.length, 20, 'a longest-first page is full of counted entries');
+  assert(counts.every((n, i) => i === 0 || counts.at(i - 1) >= n), 'counts never increase: ' + counts.join(','));
+  assert.equal(await page.locator('.dream-link').first().textContent(), 'SERENDIPITY');
+  assert(await page.locator('#year-jump').isHidden(), 'word-count sorts omit the year jump bar');
+});
+
+journey('an entry states its word count next to the text', async (page) => {
+  await page.goto(base + '#dream=dream_id_200771');
+  await page.locator('#dream h2').waitFor();
+  assert.equal(await page.locator('#dream h2').textContent(), 'SERENDIPITY');
+  assert.match(await page.locator('#dream .detail-meta .badge-words').textContent(), /925 words/);
+  assert.match(await page.locator('#dream .word-count-line').textContent(), /925 words in the dream text/);
+});
+
+journey('Insights top ten longest dreams open entries and feed the length sort', async (page) => {
+  await page.goto(base + '#view=insights');
+  await page.locator('#panel-view .rank-badge').first().waitFor();
+  const grid = page.locator('#panel-view > h3', { hasText: 'Top 10 Longest Dreams' })
+    .locator('xpath=following-sibling::div[contains(@class,"grid-2")][1]');
+  assert.equal(await grid.locator('.panel-card').count(), 10);
+  await grid.locator('.panel-card a').first().click();
+  await page.locator('#dream h2').waitFor();
+  assert.equal(params(page).get('dream'), 'dream_id_200771');
+  assert.equal(await page.locator('#dream h2').textContent(), 'SERENDIPITY');
+
+  await page.goto(base + '#view=insights');
+  await page.locator('#panel-view .rank-badge').first().waitFor();
+  await page.getByRole('link', { name: /Sort the whole journal by length/ }).click();
+  await page.locator('#listing').waitFor();
+  assert.equal(params(page).get('sort'), 'longest');
+  assert(await page.locator('#listing').isVisible());
+});
+
 journey('random dream respects active filters and returns to results', async (page) => {
   await page.locator('[name="drafts"]').check({ force: true });
   await page.locator('.dream-link').first().click();

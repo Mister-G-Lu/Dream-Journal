@@ -351,6 +351,14 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
 .badge-missing { color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .badge-draft { color: var(--draft-plum); background: var(--draft-pinkwash); }
 .badge-lucid { color: var(--lucid-mention-ink); background: var(--lucid-mention-wash); border-color: currentColor; }
+/* Live word count: neutral, so it never reads as a rating or status badge. */
+.badge-words {
+  color: var(--body-text);
+  background: var(--surface-subtle);
+  border-color: var(--border-line);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 /* Inferred ratings are the reviewer's reading, not a Dream Journal score:
    deliberately slated/teal rather than the 5/5 gold or the metadata blues. */
 .badge-inferred {
@@ -364,6 +372,20 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
 
 .excerpt { margin: 0; color: var(--secondary-text); font-size: .93rem; }
 .muted { color: var(--tertiary-text); font-style: italic; }
+
+/* Word count summary on an entry page */
+.word-count-line {
+  margin: .1rem 0 .9rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  color: var(--body-text);
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.word-count-line .fineprint { color: var(--secondary-text); }
 
 mark { background: var(--search-highlight-yellow); color: inherit; border-radius: 3px; padding: 0 .1em; }
 
@@ -1476,3 +1498,9 @@ main.wide-panel.timeline-panel { max-width: 1240px; }
 .add-entry form input, .add-entry form textarea { font: inherit; padding: .5rem; width: 100%; }
 .add-entry form button { justify-self: start; }
 .add-entry code { overflow-wrap: anywhere; }
+.add-entry .word-counter {
+  justify-self: end;
+  font-size: .8rem;
+  color: var(--secondary-text);
+  font-variant-numeric: tabular-nums;
+}

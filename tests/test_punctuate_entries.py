@@ -87,6 +87,24 @@ class ManualPunctuationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("word content differs", result.stdout)
 
+    def test_resubmitting_stored_text_files_the_field_as_unchanged(self):
+        """A reviewer who re-sends the stored text must still retire the field."""
+        entry = self.by_id["dream_id_209706"]
+        stored = entry["additional_author_text"]
+        self.assertTrue(stored.endswith("."))
+        import tempfile
+        work = f"@@ dream_id_209706 | additional_author_text\n!sha: {editor.sha(stored)}\n{stored}\n"
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as handle:
+            handle.write(work)
+            path = handle.name
+        try:
+            self.assertIn(
+                ("dream_id_209706", "additional_author_text"),
+                editor.reviewed_fields(self.dataset),
+            )
+        finally:
+            Path(path).unlink()
+
     def test_unchanged_and_unresolved_fields_are_recorded_not_rewritten(self):
         batches = self.dataset["manual_punctuation_review"].get("batches", [])
         unresolved = {

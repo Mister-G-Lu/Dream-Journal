@@ -280,6 +280,9 @@ def cmd_apply(args: argparse.Namespace) -> int:
             problems.append(f"{block['record_id']}.{field}: no terminal punctuation")
             continue
         if after == before:
+            # Reviewer re-submitted the stored text unchanged: file it so the
+            # field is not queued again on the next pass.
+            unchanged.append({"record_id": block["record_id"], "field": field})
             continue
         entry[field] = after
         applied.append(

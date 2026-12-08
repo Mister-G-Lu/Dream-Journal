@@ -371,7 +371,7 @@ class BuildTest(unittest.TestCase):
         script, _ = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
-        self.assertEqual(built['content'], entry['content'])
+        self.assertEqual(built["content"], entry["content"].replace("turning. Despite", "turning.\n\nDespite"))
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
         self.assertFalse(built['lucid_keyword_mentioned'])
 

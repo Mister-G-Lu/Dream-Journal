@@ -50,8 +50,8 @@ class BuildTest(unittest.TestCase):
         prefix = site.GLOBAL_NAME + '='
         payload = script[script.index(prefix) + len(prefix):].strip().rstrip(';')
         data = json.loads(payload)
-        self.assertEqual(len(data['entries']), 1031)
-        self.assertEqual(data['meta']['counts']['entries'], 1031)
+        self.assertEqual(len(data['entries']), 1037)
+        self.assertEqual(data['meta']['counts']['entries'], 1037)
         self.assertEqual(data['meta']['counts']['five_star'], 113)
         self.assertEqual(data['meta']['counts']['drafts'], 52)
         self.assertEqual(data['meta']['counts']['lucid_keyword_mentions'], 169)
@@ -64,6 +64,35 @@ class BuildTest(unittest.TestCase):
         self.assertIn('Jimmy Neutron', entry['content'])
         self.assertNotIn('machulsky61_source', entry)  # heavy provenance stays in the dataset
         self.assertLess(len(script.encode()), 2_100_000)
+
+    def test_user_supplied_4_of_5_metadata_stubs_are_preserved(self):
+        source = json.loads(site.DATASET.read_text(encoding='utf-8'))
+        ids = [
+            'dream_id_224116', 'dream_id_222690', 'dream_id_220504',
+            'dream_id_219423', 'dream_id_218596', 'dream_id_217226',
+        ]
+        by_id = {entry['record_id']: entry for entry in source['entries']}
+        positions = [next(i for i, entry in enumerate(source['entries'])
+                         if entry['record_id'] == rid) for rid in ids]
+        self.assertEqual(positions, sorted(positions))  # descending ID order in archive block
+        for rid in ids:
+            entry = by_id[rid]
+            self.assertIsNone(entry['content'])
+            self.assertEqual(entry['content_status'], 'user_supplied_metadata_only')
+            self.assertEqual(entry['dreamjournal_metadata']['rating'], 4)
+            self.assertEqual(entry['rating_provenance']['method'], 'author_confirmed_in_conversation')
+            self.assertEqual(entry['title_provenance']['method'], 'user_supplied_link')
+            self.assertIn(rid.removeprefix('dream_id_'), entry['source_url'])
+
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        rendered = {entry['record_id']: entry for entry in payload['entries']}
+        for rid in ids:
+            entry = rendered[rid]
+            self.assertEqual(entry['dreamjournal_metadata']['rating'], 4)
+            self.assertEqual(entry['rating_provenance']['method'], 'author_confirmed_in_conversation')
+            self.assertIn('user_supplied_metadata_only', payload['content_statuses'])
+            self.assertNotIn('content', entry)  # null text is omitted from the compact payload
 
     def test_repeated_notes_are_stored_once(self):
         script, info = site.build_payload()
@@ -117,7 +146,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn('revealed to be Poll, and I seem', poll['content'])
         self.assertEqual(poll['readable_fields']['content'], 'v')
         self.assertNotIn('archive_content', poll)  # long repaired field, verified by the ledger
-        self.assertEqual(info['stats']['entries'], 1031)
+        self.assertEqual(info['stats']['entries'], 1037)
 
     def test_applied_candidates_render_and_review_queue_stays_out(self):
         proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'

@@ -28,11 +28,11 @@ window.eval(readFileSync(`${root}web/app.js`, 'utf8'));
 const $ = (sel) => window.document.querySelector(sel);
 const assert = (cond, msg) => { if (!cond) throw new Error('FAIL: ' + msg); else console.log('ok -', msg); };
 
-assert(window.DREAM_DATA.entries.length === 1031, 'payload has 1031 entries');
+assert(window.DREAM_DATA.entries.length === 1037, 'payload has 1037 entries');
 
 // initial render
 await new Promise((r) => setTimeout(r, 50));
-assert($('#summary').textContent.includes('1,031'), 'summary shows 1,031 dreams');
+assert($('#summary').textContent.includes('1,037'), 'summary shows 1,037 dreams');
 assert($('#results').querySelectorAll('article.card').length === 20, 'first page has 20 cards');
 assert(window.document.querySelector('.card-meta').textContent.includes('2026'), 'default sort is date, newest first');
 assert($('#results .year-marker-label'), 'date-sorted listing shows year markers');
@@ -83,7 +83,7 @@ assert(!$('#clear').hidden, 'active filters expose the clear action');
 $('#clear').click();
 await new Promise((r) => setTimeout(r, 50));
 assert(!window.location.hash || window.location.hash === '#', 'clear resets hash: ' + window.location.hash);
-assert($('#summary').textContent.includes('1,031'), 'clear restores full list');
+assert($('#summary').textContent.includes('1,037'), 'clear restores full list');
 
 // New faceted controls and accessible overview charts.
 assert($('#charts').querySelectorAll('.chart-group').length === 4, 'overview renders four chart groups');
@@ -108,7 +108,7 @@ await new Promise((r) => setTimeout(r, 50));
 $('#rating-filter').value = 'score:4';
 $('#rating-filter').dispatchEvent(new window.Event('change'));
 await new Promise((r) => setTimeout(r, 50));
-assert($('#summary').textContent.includes('81 dreams match'), 'rating facet uses Dream Journal score, separate from tracker rating');
+assert($('#summary').textContent.includes('87 dreams match'), 'rating facet uses Dream Journal score, separate from tracker rating');
 $('#clear').click();
 await new Promise((r) => setTimeout(r, 50));
 $('#year-from').value = '2021';

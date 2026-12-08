@@ -2,9 +2,13 @@
 
 **A profile of the 16 confirmed 1/5 dreams, and 8 unrated dreams worth rating.**
 
-Built from `data/9spaceking-dreams-indexed.json` (1031 records), `data/dream-timeline.json`,
-`data/jimdo-lore.json`, and the *Five star dream's* spreadsheet. Reproduce the numbers with
-`python3 scripts/one_star_profile.py`.
+Historical analysis snapshot built from `data/9spaceking-dreams-indexed.json` (1031 records
+as of 2026-12-07), `data/dream-timeline.json`, `data/jimdo-lore.json`, and the *Five star dream's*
+spreadsheet. Reproduce current profile counts with `python3 scripts/one_star_profile.py`.
+
+**Dataset update (2026-12-08):** Six additional user-supplied 4/5 metadata stubs now bring the
+archive to 1,037 entries and 521 rated records. The historical motif analysis below used the
+original 515 scored records; the six stubs have no text and were not used in that analysis.
 
 ---
 

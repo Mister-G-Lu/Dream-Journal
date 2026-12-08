@@ -1,7 +1,7 @@
 {
   "schema_version": "readable-edition-draft-1",
   "edition_version": "cgmr80-l0-l1-review-002",
-  "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
+  "source_archive_sha256": "4d0a4619a7ddecb8ed58073f6b9ffa94aec3efd9a5aadb2f0b48697b32a362d0",
   "status": "derived-draft-only",
   "created_date": "2026-12-08",
   "scope": "Sparse applied readable-edition overlay. All 1,071 prose fields are settled: 802 clean, 253 repaired, 16 truncated excerpts. The review queue is empty; every entry that used to be queued has either been repaired in the overlay or recorded in 9spaceking-dreams-readable-resolutions.json as reviewed-and-kept.",
@@ -2599,7 +2599,7 @@
       "confidence": 0.8
     }
   ],
-  "archive_entry_count": 1031,
+  "archive_entry_count": 1037,
   "imported_fields_added": 0,
   "five_star_review": {
     "record_count": 59,

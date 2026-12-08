@@ -110,7 +110,7 @@ class JimdoAndTimelineTest(unittest.TestCase):
         prefix = f'{site.GLOBAL_NAME}='
         raw = script.split(prefix, 1)[1].rstrip(';\n')
         payload = json.loads(raw.replace('<\\/', '</'))
-        self.assertEqual(len(payload['entries']), 1031)
+        self.assertEqual(len(payload['entries']), 1037)
         self.assertEqual(len(payload['timeline']['periods']), 15)
         self.assertEqual(len(payload['timeline']['events']), 68)
         self.assertEqual(len(payload['lore']['top_ten']), 10)

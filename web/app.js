@@ -22,6 +22,11 @@
       tone: 'missing',
       note: 'Only this dream’s title, date and listing data survive in the backup. The dream text was not recovered.',
     },
+    user_supplied_metadata_only: {
+      label: 'User-supplied metadata only',
+      tone: 'missing',
+      note: 'The user supplied this title, Dream Journal link, and 4/5 rating. No dream text or date was recovered.',
+    },
     spreadsheet_events_draft: {
       label: 'Draft · spreadsheet only',
       tone: 'draft',
@@ -1531,7 +1536,7 @@
 
     if (info.note) {
       const tone = entry.content_status === 'spreadsheet_events_draft' ? 'notice-draft'
-        : (entry.content_status === 'metadata_only' || entry.content_status === 'title_only') ? 'notice-missing' : 'notice';
+        : (entry.content_status === 'metadata_only' || entry.content_status === 'title_only' || entry.content_status === 'user_supplied_metadata_only') ? 'notice-missing' : 'notice';
       article.append(el('p', { class: `notice ${tone}` }, el('strong', { text: 'What this entry is: ' }), info.note));
     }
 

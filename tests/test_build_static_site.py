@@ -144,8 +144,8 @@ class BuildTest(unittest.TestCase):
         dataset = {e.get('record_id'): e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
         self.assertIn('Tdlr version I ask subconscious', dataset['dream_id_202803']['content'])
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
-        self.assertIn('this scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
-        # Both repairs are closed, so the fields are clean verified candidates.
+        self.assertIn('This scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
+        # Accepted repairs are published; any distinct open gaps remain in proposals.
         self.assertEqual(serendipity['readable_fields']['content'], 'v')
         self.assertNotIn('this scene pretty much except', serendipity['content'])
         poll = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_209200')
@@ -163,7 +163,7 @@ class BuildTest(unittest.TestCase):
         summary = proposals['completed_work_summary']
         self.assertEqual(summary['applied_candidate_count'], 55)
         self.assertEqual(summary['screening']['unreviewed'], 0)
-        self.assertEqual(summary['screening']['open_queue'], 0)
+        self.assertEqual(summary['screening']['open_queue'], len(proposals['entries']))
         self.assertEqual(summary['paragraph_break_screen']['records_screened'], 526)
         self.assertEqual(summary['paragraph_break_screen']['breaks_applied'], 45)
         self.assertEqual(proposals['resume_note']['next_order'], 'none')
@@ -199,7 +199,7 @@ class BuildTest(unittest.TestCase):
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
         self.assertEqual(readable_details(serendipity, 'content')['status'], 'verified')
         self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 0)
-        self.assertIn('this scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
+        self.assertIn('This scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
 
         # The file stores one row per dream; every stored text is a real repair.
         archive = json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']
@@ -247,9 +247,13 @@ class BuildTest(unittest.TestCase):
         self.assertIn('[unknown number]', readable_text(by_key[('dream_id_209988', 'content')]))
         self.assertNotRegex(readable_text(by_key[('dream_id_209988', 'content')]), r'approximately \d+ degrees')
 
-        resolved_keys = {(i['record_id'], i['field']) for i in resolutions['items']}
-        open_keys = {(i['record_id'], i['field']) for i in proposals['entries']}
-        self.assertEqual(resolved_keys & open_keys, set())
+        # One question may be answered while another gap on the same field
+        # stays open. Compare questions, not whole field keys.
+        closed_spans = {(i['record_id'], i['field'], readable_edition.letters(u['span']))
+                        for i in resolutions['items'] for u in i.get('unresolved', [])}
+        open_spans = {(i['record_id'], i['field'], readable_edition.letters(u['span']))
+                      for i in proposals['entries'] for u in i['unresolved']}
+        self.assertEqual(closed_spans & open_spans, set())
         self.assertGreaterEqual(len(resolutions['items']), 105)
         self.assertEqual(resolutions['item_count'], len(resolutions['items']))
         self.assertNotIn('resolved_queue_items', proposals)
@@ -611,10 +615,8 @@ class BuildTest(unittest.TestCase):
         by_key = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
         self.assertIn('but he/she is corrected', by_key[('dream_id_199610', 'content')])
         self.assertIn('he/it explains', by_key[('dream_id_197688', 'content')])
-        proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
-        partial = next(e for e in proposals['entries'] if e['record_id'] == 'dream_id_203279')
-        self.assertIn('let us/me pass', partial['text'])
-        self.assertEqual(len(partial['unresolved']), 1)
+        # The separate music-note question is now author-resolved; its earlier
+        # safe pronoun repair must survive without depending on an open row.
         self.assertIn('let us/me pass', by_key[('dream_id_203279', 'content')])
 
     def test_maintainer_supplied_suspense_and_dialogue(self):

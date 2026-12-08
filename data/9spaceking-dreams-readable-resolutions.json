@@ -1,9 +1,9 @@
 {
   "schema_version": "readable-edition-resolutions-1",
-  "edition_version": "cgmr80-l0-l1-review-002",
-  "source_archive_sha256": "f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26bc",
-  "scope": "Queue items that were answered instead of repaired by guesswork. Each one records what was open, what the maintainer supplied, and the batch that applied it, so the proposals file can stay a short list of work that is genuinely still open.",
-  "item_count": 149,
+  "edition_version": "cgmr80-l0-l1-review-004",
+  "source_archive_sha256": "475a3522cae482f97e9f2fda1c48d5391128b7e54fccda998cb1b040e8e1d288",
+  "scope": "Accepted queue resolutions, from explicit maintainer readings or context-verified L0/L1 repairs. Each item records the former question and applied reading. A different unresolved span on the same field stays in the proposals file.",
+  "item_count": 157,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -3122,6 +3122,191 @@
         {
           "before": "A blur of events involve",
           "after": "A blur of events involves"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203060",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "and if all asleep",
+          "reason": "The ending is unclear; the intended words cannot be determined confidently.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer corrected “if all asleep” to “I fall asleep”.",
+      "resolved_at": "2026-12-08",
+      "batch": "maintainer-80-suspense-sleep",
+      "fill_spans": [
+        {
+          "before": "and if all asleep.",
+          "after": "and I fall asleep."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203261",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "I think of the ability, named for its utility",
+          "reason": "The name of the ability may be missing.",
+          "confidence": 0.45
+        },
+        {
+          "span": "I seem to forget about though",
+          "reason": "The object of “forget about” is unclear.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Maintainer confirmed that omitted ability names are The Suspense, regardless of earlier confidence.",
+      "resolved_at": "2026-12-08",
+      "batch": "maintainer-80-suspense-sleep",
+      "fill_spans": [
+        {
+          "before": "think of the ability, named for its utility",
+          "after": "think of the ability The Suspense, named for its utility"
+        },
+        {
+          "before": "I seem to forget about though",
+          "after": "I seem to forget about The Suspense, though"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209292",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "I thought it was,",
+          "reason": "The missing words in the quoted response cannot be confidently reconstructed.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer confirmed that omitted ability names are The Suspense, regardless of earlier confidence.",
+      "resolved_at": "2026-12-08",
+      "batch": "maintainer-80-suspense-sleep",
+      "fill_spans": [
+        {
+          "before": "The Suspense; however; it blocks",
+          "after": "The Suspense; however, it blocks"
+        },
+        {
+          "before": "I thought it was,",
+          "after": "I thought it was The Suspense,"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207431",
+      "field": "additional_author_text",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "looking right, the first time I used r p using my right hand",
+          "reason": "The referenced ability and intended sentence structure are unclear.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer confirmed the missing ability as The Suspense. Existing r p / table turn names are retained; punctuation separates the examples.",
+      "resolved_at": "2026-12-08",
+      "batch": "maintainer-80-suspense-sleep",
+      "fill_spans": [
+        {
+          "before": "looking right, the first time I used r p using",
+          "after": "looking right when using The Suspense, the first time I used r p, using"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197626",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "blah blah blah blahquot...",
+          "reason": "The entity fragment or surrounding punctuation cannot be reconstructed confidently.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "The trailing quot is the recognizable fused quote-entity artifact inside an already quoted line. It is removed; dialogue and its interrupted ending are retained.",
+      "resolved_at": "2026-12-08",
+      "batch": "full-corpus-l0-l1-review",
+      "fill_spans": [
+        {
+          "before": "blah blah blah blahquot...",
+          "after": "blah blah blah blah..."
+        },
+        {
+          "before": "for the lost of the famous crowned prince",
+          "after": "for the loss of the famous crowned prince"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209962",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "Everyone beside me say saw, come on",
+          "reason": "The intended spoken reaction is corrupted and uncertain.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "The surviving letters form “says, Aw”; restore the word seam and quote the spoken reaction. No letters/digits change.",
+      "resolved_at": "2026-12-08",
+      "batch": "full-corpus-l0-l1-review",
+      "fill_spans": [
+        {
+          "before": "Everyone beside me say saw, come on, but",
+          "after": "Everyone beside me says, \"Aw, come on,\" but"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212713",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "the featuring the amazing <my full name>serendipity narrator",
+          "reason": "The apparent title and name have fused together; their exact boundaries are uncertain.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Restore the quotation and title boundary, corroborated by the same narrator description in dream_id_211318 and Serendipity itself. No letters/digits change.",
+      "resolved_at": "2026-12-08",
+      "batch": "full-corpus-l0-l1-review",
+      "fill_spans": [
+        {
+          "before": "the featuring the amazing <my full name>serendipity narrator",
+          "after": "the “Featuring the amazing <my full name>” Serendipity narrator"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203279",
+      "field": "content",
+      "was": "review_partial",
+      "unresolved": [
+        {
+          "span": "Thus it begins with octaves below cathen moves to band finallyc.",
+          "reason": "The music description is corrupted and cannot be reconstructed reliably.",
+          "confidence": 0.3
+        }
+      ],
+      "resolution": "Author clarified “cathen moves to band finallyc” as “C, and then B and finally C” (music notes). Restore the note boundaries and capitals, retain the surviving “moves to”, and do not infer octave numbers, rhythm or tempo.",
+      "resolved_at": "2026-12-08",
+      "batch": "maintainer-music-note-confirmation",
+      "fill_spans": [
+        {
+          "before": "cathen moves to band finallyc.",
+          "after": "C, and then moves to B and finally C."
         }
       ]
     }

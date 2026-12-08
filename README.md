@@ -14,7 +14,7 @@ What the page does:
 
 - **Search** every entry's title (including aliases such as `PERFECTION` / `Sportsfection` / `SPORTSFECT`), dates, dream text, author comments, Dream Journal tags, timeline notes, and the five-star tracker. All words must match (case-insensitive); `"quoted phrases"` stay together. `5/5`, `lucid`, `2020`, and dream IDs all work.
 - **Lucid mention badge:** marks entries where the exact word `lucid` appears in the title, displayed text, or author comment. This is keyword evidence—not a claim that the dream was lucid. It currently marks 169 entries; 51 are spreadsheet-only drafts, which are reconstructions rather than the author's original prose. Searching `lucid` is broader still: the search also treats a recorded lucidity score as a lucid-related match.
-- **Word counts:** every card and entry page shows a live word count for the dream text (e.g. `925 words`), and entry pages break it down further (dream text vs. author comments). Nothing is stored in the dataset: the count is derived from the reader-facing text on every load, so a repaired, re-imported or edited dream can never display a stale number. A word is a run of letters or digits — contractions and hyphenated words count once, standalone punctuation does not — and the count follows the readable edition/archive toggle, so it always matches the text on screen. The **Add Entry** form counts words live as you type, using the same rule, and a filtered search reports the combined word count of its results in the summary.
+- **Word counts:** every card and entry page shows a live word count for the dream text (e.g. `921 words`), and entry pages break it down further (dream text vs. author comments). Nothing is stored in the dataset: the count is derived from the reader-facing text on every load, so a repaired, re-imported or edited dream can never display a stale number. A word is a run of letters or digits — contractions and hyphenated words count once, standalone punctuation does not — and the count follows the readable edition/archive toggle, so it always matches the text on screen. The **Add Entry** form counts words live as you type, using the same rule, and a filtered search reports the combined word count of its results in the summary.
 - **Filter and sort:** quick filters (`★ Tracker 5/5`, `◆ Inferred 1/5 (to rate)`, `Has text (including drafts)`, `Drafts only`, `Lucid`, `Landmark`, `Milestone`, `In an arc`, `Format break`), era scoping (`#era=<slug>`), plus **More filters** for text status, source, rating evidence, known year range, lucid keyword mention, recorded lucidity score, tracker lucid flag, and non-draft text. **Default order is by dream date, newest first**, with lower dream IDs ("Earlier") sorted below higher IDs and year markers plus a year jump bar for jumping between years (undated dreams follow as their own group). Sort by oldest / **longest or shortest word count** / dream ID / **review queue** (inferred 1/5s first, high confidence leading) / dataset order. Length sorts are shareable (`#sort=longest`) and always put entries with no recovered dream text last, since an empty record has no meaningful length.
 - **Dataset overview, export, & related dreams:** expandable, accessible bar charts summarize known dream years, the live word-count distribution (total, average and longest), source/completeness status, rating evidence, and the three distinct lucid-related signals. Download filtered matches as JSON or CSV (formula-guarded, with `word_count` and `comment_word_count` columns), or an individual entry as Markdown or JSON. Detail pages suggest up to five related entries using uncommon shared metadata or tracker tags.
 - **Explore companion archive views** (all offline and `file://`-safe inside the single ~1.96 MB payload):
@@ -94,7 +94,7 @@ remain useful before release.
 ## Data
 
 - **`data/9spaceking-dreams-indexed.json`** — **1,037 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 52 spreadsheet drafts, 2 entries with user-supplied text, and 6 user-supplied metadata-only 4/5 stubs):
-- **`data/9spaceking-dreams-readable.json`** — the readable edition, in the smallest shape the page can render: **253 repaired fields** across the 1,071 prose fields, about **300 KB** instead of 481 KB. One row per dream, `[dream_id, content, additional_author_text, fixes?]`: the `dream_id_` prefix is folded into an integer, empty trailing cells are dropped, and a row appears only when the prose was actually repaired — everything else falls back to the archive text. `fixes` records only where wording moved (a short `after` span plus an index into the file's shared `reasons` table), so a wording repair is still auditable straight from the file. Screening decisions, batch logs and edit classes are **not** stored: the archive is the original copy, git history keeps the rest, and `scripts/readable_edition.py --verify` re-checks every stored text against the archive — L0 repairs must keep the archive's letters and digits, L1 repairs (which moved letters/digits) must declare each such place in `fixes`, and every stored text must end in terminal punctuation with no spacing defects.
+- **`data/9spaceking-dreams-readable.json`** — the readable edition: **467 repaired fields** across the 1,071 prose fields, in a compact **~552 KiB** overlay. One row per dream, `[dream_id, content, additional_author_text, fixes?]`: the `dream_id_` prefix is folded into an integer, empty trailing cells are dropped, and only actually repaired prose is stored — everything else falls back to the archive. `fixes` records each wording repair as a short `after` span and an index into the shared `reasons` table. Per-field screening decisions and batch logs stay out of this display file. `scripts/readable_edition.py --verify` checks every repair against the archive, requires declarations covering **every** changed letter/digit, and checks **all** effective prose, including unchanged fallbacks. The proposals file holds only unanswered questions and preserved-excerpt notes, plus a small digest-bound full-review checkpoint; answered questions live in the separate resolutions log. See [Readable edition review](#readable-edition-review-2026-12-08).
 - **`data/dream-timeline.json`** — standalone archive of the embedded [Time.Graphics timeline `#135467`](https://time.graphics/line/135467) (updated `2021-06-02`): 15 eras, 68 events, 7 groups, 19 milestones (`1st` and `100th`–`1,800th`), and 23 Jimdo landmarks with verified `record_id` links.
 - **`data/jimdo-lore.json`** — structured, privacy-sanitized archive of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/): dream-self profile & 6-stat analysis, 16 arcs/sub-series, 4 theories + 3 unanswered plot mysteries, Top 10 favorites, 11 five-star similarities, 4 format breaks, 68 powers (with `EXCEPTION:` notes on all 13 implied powers), skills (incl. 5 lies), 9 weakness categories, character dossiers, 6-entry antagonist defeat scoreboard, monthly appearance tallies (`Mastermind`: 23, `Jamie`: 72 incl. 2013-01-05, `Abby`: 49), external media provenance refs, and 6 documented cross-source discrepancies.
   - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **172 have no dream-text replacement or addition**; **AQUARIUS** now has a recovered excerpt (see below).
@@ -167,6 +167,87 @@ The existing rating, date, spreadsheet and timeline metadata remain intact.
 The original page was not independently retrieved; the text is attributed to the
 user's restoration, not to a verified source page. The tracker refresh script
 preserves the restoration.
+
+## Readable edition review (2026-12-08)
+
+**L0/L1 is complete**, as confirmed by the maintainer. Remaining uncertain
+source gaps are documented, nonblocking questions—not unreviewed proofreading.
+
+All proposed repairs with **at least 80% confidence** are implemented. The 16
+already-applied edit records that were still attached to partial proposals have
+been removed from the pending queue, without deleting their unrelated open
+questions. The maintainer's missing-ability reading **The Suspense** is restored
+in **23 additional places**, and **“if all asleep” → “I fall asleep”** is applied.
+Existing named abilities such as `r p` and table turn are not replaced. The
+School of Two Trees music passage (`203279`) now reads **“Thus it begins with
+octaves below C, and then moves to B and finally C.”**, using the author’s
+confirmed note names without inventing octave numbers, rhythm or tempo.
+
+The follow-up review screened **all 1,071 nonempty dream-body and author-comment
+fields** across the **884 entries with prose**, not just the repaired overlay:
+
+| Review outcome | Fields |
+| --- | ---: |
+| Pass L0/L1 with no open question | **995** |
+| Specific unresolved proposals recorded | **60** (68 individual questions) |
+| Truncated/recovered excerpts preserved and explicitly noted | **16** |
+| Unreviewed or unnoted mechanical defects | **0** |
+
+The other **153 entries have no dream prose to proofread**; they are not claimed
+as recovered or complete. Remaining questions have **30–55% confidence**, not
+unimplemented 80%+ repairs. They cover missing times/numbers, damaged wording,
+uncertain names/music notation, and URLs whose stripped identifiers cannot be
+safely reconstructed. The review and author follow-up changed **177 readable fields** (52 new repairs
+and 125 refinements), including the long missed punctuation runs in
+**Serendipity**. The archive, ratings, dates, titles, tags, lore, and locked
+**AQUARIUS** excerpt remain unchanged.
+
+The [review report](reports/readable-edition-review.md) lists every remaining
+question. Recheck the result with:
+
+```bash
+python3 scripts/readable_edition.py --stats
+python3 scripts/readable_edition.py --report --lexical       # every effective prose field
+python3 scripts/readable_edition.py --verify
+python3 scripts/build_static_site.py --check
+```
+
+`--report --lexical` includes contextual candidates, not automatic corrections:
+proper names, repeated lyrics, reversed text, dialect variants, and numbered
+outlines must not be “fixed” merely to silence a checker. After reviewing future
+changes, applying safe repairs and noting uncertain spans, use
+`--complete-review` to refresh the checkpoint. A prose/proposal change invalidates
+the previous checkpoint; `--verify` then refuses a stale “all reviewed” claim.
+`--resolve-queue` only retires explicitly accepted rows with no remaining open
+spans, so publishing one safe edit cannot accidentally discard another question
+on that field.
+
+## Next steps after L0/L1
+
+The next recommended phase is **metadata/completeness triage**, not another
+corpus-wide rewrite. In priority order:
+
+1. **Inventory title/date/provenance gaps.** The archive has **763 missing
+   titles**, **736 missing dates**, and **41 month-only dates**. Match verified
+   source or author evidence to stable record IDs; keep conflicting dates
+   visible, and never interpolate a date from dream-ID order. Start with a
+   read-only shortlist before applying any metadata changes.
+2. **Recover original text where copies exist.** Prioritize **52 spreadsheet
+   reconstructions**, **153 records without prose**, and **16 explicitly partial
+   prose fields**. Keep reconstructions and recovered excerpts labelled until a
+   real source or author-supplied original replaces them. The **68 remaining
+   clarification questions** can be answered opportunistically, without
+   reopening the completed L0/L1 screening pass.
+3. **Author-only rating review.** Seven `Inferred 1/5` candidates still await
+   actual ratings; their inferred badges are not confirmed scores.
+4. **Release check and publish when approved.** Re-run browser/accessibility and
+   offline-viewing checks, then review and publish this branch through the
+   normal pull-request process. Real-device and assistive-technology checks
+   remain useful; automated checks are not a full accessibility audit.
+
+A deeper **L2/style pass is optional and not started**. It would need an agreed
+scope and proposal-first review, preserving the author's voice, dream logic and
+unknown facts rather than silently rewriting them.
 
 ## Rating analysis: which dreams are the 1/5s
 

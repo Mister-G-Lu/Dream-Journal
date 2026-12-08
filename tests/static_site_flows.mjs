@@ -194,8 +194,8 @@ journey('an entry states its word count next to the text', async (page) => {
   await page.goto(base + '#dream=dream_id_200771');
   await page.locator('#dream h2').waitFor();
   assert.equal(await page.locator('#dream h2').textContent(), 'SERENDIPITY');
-  assert.match(await page.locator('#dream .detail-meta .badge-words').textContent(), /925 words/);
-  assert.match(await page.locator('#dream .word-count-line').textContent(), /925 words in the dream text/);
+  assert.match(await page.locator('#dream .detail-meta .badge-words').textContent(), /921 words/);
+  assert.match(await page.locator('#dream .word-count-line').textContent(), /921 words in the dream text/);
 });
 
 journey('Insights top ten longest dreams open entries and feed the length sort', async (page) => {

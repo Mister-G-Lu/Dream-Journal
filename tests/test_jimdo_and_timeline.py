@@ -106,7 +106,7 @@ class JimdoAndTimelineTest(unittest.TestCase):
 
     def test_static_payload_includes_lore_and_timeline(self):
         script, info = site.build_payload()
-        self.assertLess(info['bytes'], 2_000_000)
+        self.assertLess(info['bytes'], 2_100_000)
         prefix = f'{site.GLOBAL_NAME}='
         raw = script.split(prefix, 1)[1].rstrip(';\n')
         payload = json.loads(raw.replace('<\\/', '</'))

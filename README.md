@@ -256,11 +256,22 @@ mechanical parts (final period, `I`, known names); the editorial pass — senten
 boundaries, commas, quotation marks, apostrophes, capitalization — is a
 record-by-record review stored in `manual_punctuation_review.batches`.
 
-The review runs in **reader-priority order** and the two highlight tiers are
-complete: **all 5-star tracker entries and every landmark/milestone entry** (122
-fields — 101 punctuated and 21 confirmed already correct) now read as prose. The
-remaining 857 long-tail entries (620K characters) are still raw and are listed by
-`--stats`; the same pipeline can punctuate them in further batches.
+The review ran in **reader-priority order, then newest dream to oldest**, and is
+**complete**: the two highlight tiers (122 fields — 101 punctuated and 21
+confirmed already correct) came first, then the remaining 857 long-tail fields
+(~620K characters) from `dream_id_213404` down to `dream_id_197622`.
+
+Final state, locked by the dataset checkpoint and asserted by the test suite:
+
+| Count | Value |
+| --- | --- |
+| Fields reviewed | **979** |
+| Edited | **918** |
+| Filed unchanged | **41** |
+| Filed unresolved (kept as stored, reason recorded) | **241** |
+| Declared word-level fixes | **196** |
+| Review batches | **79** (64 of them newest-first) |
+| Pending fields / chars | **0 / 0** |
 
 ```bash
 python3 scripts/punctuate_entries.py --stats                     # pending work by tier
@@ -288,9 +299,15 @@ Applying a batch enforces the review rules:
 `tests/test_punctuate_entries.py` locks the comparison rules, the verify pass, the
 tiered queue, and the "recorded, not rewritten" behaviour for unresolved fields.
 
-To continue the remaining long-tail entries, follow `PUNCTUATION-HANDOFF.md`:
-it documents the batch loop, the validation rules, the editorial conventions and
-the known traps in one place.
+Because the pass is finished, `--queue` now reports `0 pending`; `next_batch`
+(`batch-newest-065`) is only the next label that would be used if new records
+were imported. The batch loop, validation rules and editorial conventions above
+are the operating manual for that case. Where upstream deleted digits (ranks,
+ages, tempos, counts, years) or mangled a phrase beyond safe reconstruction, the
+text was left as stored with a recorded `!note:` rather than guessed at; four
+additional glued `quot` entity fragments that the earlier word-bounded sweep
+missed (`202198`, `201891`, `197654`, `197643`) were rendered with declared
+fixes.
 
 ## Spell check
 

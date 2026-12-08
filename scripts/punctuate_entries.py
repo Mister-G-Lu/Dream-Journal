@@ -96,7 +96,18 @@ def reviewed_fields(data: dict) -> set[tuple[str, str]]:
     return done
 
 
-def pending(data: dict, tier_filter: str) -> list[tuple[dict, str, str]]:
+def dream_number(entry: dict) -> int:
+    """Numeric dream_id, used to order the backlog newest first.
+
+    ``dream_id`` order is the only age signal the appended machulsky61 records
+    carry (their dates were not captured), and the ids grow over time, so the
+    highest id is the newest dream.  Records without a numeric id sort last.
+    """
+    match = re.search(r"(\d+)$", str(entry.get("record_id") or ""))
+    return int(match.group(1)) if match else -1
+
+
+def pending(data: dict, tier_filter: str, order: str = "size") -> list[tuple[dict, str, str]]:
     done = reviewed_fields(data)
     rows: list[tuple[tuple, dict, str, str]] = []
     for index, entry in enumerate(data.get("entries", [])):
@@ -111,14 +122,19 @@ def pending(data: dict, tier_filter: str) -> list[tuple[dict, str, str]]:
                 continue
             if (entry.get("record_id"), field) in done:
                 continue
-            rows.append(((rank, len(text), index), entry, field, text))
+            if order == "newest":
+                # newest dream first, then the record's own fields in scope order
+                key = (rank, -dream_number(entry), -index, PROSE_FIELDS.index(field))
+            else:
+                key = (rank, len(text), index)
+            rows.append((key, entry, field, text))
     rows.sort(key=lambda row: row[0])
     return [(entry, field, text) for _, entry, field, text in rows]
 
 
 def cmd_queue(args: argparse.Namespace) -> int:
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
-    rows = pending(data, args.tier)
+    rows = pending(data, args.tier, args.order)
     total = 0
     shown = 0
     for entry, field, text in rows:
@@ -132,7 +148,8 @@ def cmd_queue(args: argparse.Namespace) -> int:
         print(text)
         print()
     print(
-        f"# queued {shown} field(s), {total} chars; {len(rows)} pending in tier {args.tier}",
+        f"# queued {shown} field(s), {total} chars; {len(rows)} pending in tier "
+        f"{args.tier}, order {args.order}",
         file=sys.stderr,
     )
     return 0
@@ -371,6 +388,12 @@ def main() -> int:
     parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--queue", metavar="NAME", help="print pending fields for a review batch")
     parser.add_argument("--tier", choices=("highlights", "all"), default="highlights")
+    parser.add_argument(
+        "--order",
+        choices=("size", "newest"),
+        default="size",
+        help="size: smallest fields first (default); newest: highest dream_id first, i.e. newest dreams to oldest",
+    )
     parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--apply", type=Path, metavar="WORKFILE", help="apply a completed review file")
     parser.add_argument("--batch", default="", help="batch name recorded with --apply")

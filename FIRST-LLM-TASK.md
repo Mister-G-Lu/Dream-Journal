@@ -141,7 +141,8 @@ first LLM task.
   error by 10×. The pilot's job is to falsify 0.80 if it is wrong.
 - **Fields excluded:** the 52 `spreadsheet_events_draft` records (not author
   prose), any field with `original_excerpt` alignment available (handled as
-  evidence, §6), and the 10 unresolved-only fields (Phase 5, not Task 1).
+  evidence per `REWORD-PROJECT.md` option 25), and the 10 unresolved-only
+  fields (Phase 5, not Task 1).
 
 **Exit criteria** (§10): ≥95% of pilot fields publishable after review,
 0 critical errors surviving review, calibration error at 0.80 ≤ 5 points.

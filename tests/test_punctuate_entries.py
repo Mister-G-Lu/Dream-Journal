@@ -117,6 +117,36 @@ class ManualPunctuationTest(unittest.TestCase):
         self.assertIn("th favorite", self.by_id["dream_id_200069"]["additional_author_text"])
         self.assertNotIn("1st", self.by_id["dream_id_200069"]["additional_author_text"])
 
+    def test_no_html_entity_names_survive_in_prose(self):
+        # The sweep must be word-bounded and scoped to prose: a bare search for
+        # "amp" matches "example" and "quot" matches the review notes that quote
+        # the corrupted text on purpose.
+        pattern = editor.ENTITY_RE
+        offenders = [
+            (entry["record_id"], field)
+            for entry in self.dataset["entries"]
+            for field in ("content", "additional_author_text")
+            if isinstance(entry.get(field), str) and pattern.search(entry[field])
+        ]
+        self.assertEqual(offenders, [], "entities must be rendered as real characters")
+
+    def test_checkpoint_matches_the_stored_review_state(self):
+        stored = self.dataset["manual_punctuation_review"].get("checkpoint")
+        self.assertIsNotNone(stored, "run punctuate_entries.py --hash --write-hash")
+        self.assertEqual(stored, editor.checkpoint(self.dataset))
+
+    def test_checkpoint_counts_reconcile(self):
+        stored = self.dataset["manual_punctuation_review"]["checkpoint"]
+        self.assertEqual(
+            stored["edited_fields"] + stored["filed_unchanged"] + stored["filed_unresolved"],
+            568,
+            "filings per batch; distinct reviewed_fields is smaller because the entity "
+            "batch re-opened a field rather than adding one",
+        )
+        self.assertEqual(stored["reviewed_fields"], 432)
+        self.assertEqual(stored["pending_fields"], 547)
+        self.assertEqual(stored["next_batch"], "batch-newest-022")
+
 
 if __name__ == "__main__":
     unittest.main()

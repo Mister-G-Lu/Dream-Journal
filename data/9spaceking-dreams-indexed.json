@@ -39879,6 +39879,24 @@
           }
         ]
       }
-    ]
+    ],
+    "checkpoint": {
+      "reviewed_fields": 432,
+      "edited_fields": 394,
+      "filed_unchanged": 18,
+      "filed_unresolved": 156,
+      "declared_word_fixes": 86,
+      "batches": 36,
+      "newest_first_batches": 21,
+      "last_batch": "batch-entity-render",
+      "newest_cleared_high": "dream_id_213404",
+      "newest_cleared_low": "dream_id_207131",
+      "next_queue_id": "dream_id_207111",
+      "oldest_pending_id": "dream_id_197622",
+      "pending_fields": 547,
+      "pending_chars": 379515,
+      "next_batch": "batch-newest-022",
+      "reviewed_sha256": "d729dece0e8c599f66823cf3f6709bfec387646ed04e2e4e7fd828279438fed9"
+    }
   }
 }

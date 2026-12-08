@@ -13,8 +13,10 @@ continuing the work.
 | Everything else | 857 fields, ~620K chars | 🟨 256 done newest→oldest; **547 left** |
 | HTML entity names in prose | 6 known fields | ✅ **none left anywhere** |
 
-Totals so far: **433 fields reviewed** across 36 review batches (21 of them
-newest-first). Batches `batch-newest-001` … `batch-newest-021` have cleared dream
+Totals so far: **432 fields reviewed** across 36 review batches (21 of them
+newest-first): 394 edited, 18 filed `unchanged`, 156 `unresolved`, for 568
+filings in all — the distinct total is smaller because `batch-entity-render`
+re-opened an already-reviewed field instead of adding a new one. Batches `batch-newest-001` … `batch-newest-021` have cleared dream
 IDs `207131`–`213404` — the newest 256 fields — leaving **547 fields, ~380K chars**
 pending, all of them older dreams, plus one out-of-order field re-opened to
 finish the entity sweep. The declared word-level fixes are glued seams and
@@ -39,6 +41,59 @@ Check the live numbers any time:
 python3 scripts/punctuate_entries.py --stats      # pending by tier
 python3 scripts/punctuate_entries.py --verify     # re-check applied batches
 ```
+
+## Resume here (read this first)
+
+A machine-checkable checkpoint now lives at
+`manual_punctuation_review.checkpoint` in the dataset. Print it any time:
+
+```bash
+python3 scripts/punctuate_entries.py --hash          # show the state
+python3 scripts/punctuate_entries.py --check-hash    # exit 1 if it has drifted
+```
+
+Last updated 2026-12-08:
+
+```text
+reviewed_fields       432
+edited_fields         394
+filed_unchanged       18
+filed_unresolved      156
+declared_word_fixes   86
+batches               36
+newest_first_batches  21
+last_batch            batch-entity-render
+newest_cleared_high   dream_id_213404
+newest_cleared_low    dream_id_207131
+next_queue_id         dream_id_207111
+oldest_pending_id     dream_id_197622
+pending_fields        547
+pending_chars         379515
+next_batch            batch-newest-022
+reviewed_sha256       d729dece0e8c599f66823cf3f6709bfec387646ed04e2e4e7fd828279438fed9
+```
+
+`reviewed_sha256` is the SHA-256 of `record_id|field|sha256(text)` for every
+edited field, in batch order, newline-separated. It therefore changes if anyone
+edits text that has already been reviewed — which is the one thing that should
+never happen silently. `tests/test_punctuate_entries.py` asserts the stored
+checkpoint equals a freshly computed one, so a stale checkpoint fails the suite
+rather than misleading the next agent.
+
+**To continue:** review `dream_id_207111` downward.
+
+```bash
+python3 scripts/punctuate_entries.py --queue batch-newest-022 --tier all \
+    --order newest --max-chars 12000 > /tmp/batch-022.txt
+# ... edit into /tmp/review-022.txt ...
+python3 scripts/punctuate_entries.py --apply /tmp/review-022.txt --batch batch-newest-022
+python3 scripts/punctuate_entries.py --hash --write-hash   # after every apply
+python3 scripts/build_static_site.py && python3 -m unittest discover -s tests
+```
+
+`--hash --write-hash` is the one step worth making a habit: it keeps the
+checkpoint, the handoff table and reality in agreement.
+
 
 ## What the problem actually is
 
@@ -137,7 +192,10 @@ old smallest-field-first behaviour if you ever want the cheap wins.
 
 ## Useful facts
 
-- Dataset: `data/9spaceking-dreams-indexed.json` (2.3 MB, 1,031 entries).
+- Dataset: `data/9spaceking-dreams-indexed.json` (2.3 MB, 1,031 entries), 884
+  with text, 794 of them in the manual-review scope.
+- Prose is entity-clean: `scripts/punctuate_entries.py` exports `ENTITY_RE` and a
+  test sweeps every record for surviving `hellip`/`quot`/`mdash`-style names.
 - Reviewed fields live in `manual_punctuation_review.batches[]` — each has
   `fields` (applied), `unchanged` (no-op) and `unresolved` (held with a reason).
 - `--verify` is the quick regression check before every commit.

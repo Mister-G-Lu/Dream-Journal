@@ -262,6 +262,24 @@ A digit-avoidance rephrase adds no digit, so V6 (digit count = source count)
 still passes: 0 = 0. It is the preferred path for every `th`-style deletion
 in the 547 pending fields.
 
+### 5.5 Punctuation smoothing — commas and sentence breaks (explicitly allowed)
+
+The LLM **may** add commas, periods, and sentence breaks to smooth the flow
+of a field, without changing any words. This is L0 typography / L1 mechanical
+repair, not rewording:
+
+- `"Tdlr version I ask subconscious to show me something hilarious inspire me get me to ocean leagues"` → `"Tdlr version: I ask subconscious to show me something hilarious, inspire me, get me to ocean leagues."`
+- Confidence 0.90–0.98 for unambiguous punctuation adds; lower only where a comma could change meaning.
+
+This is the primary use case for fields like `dream_id_202803` ('OZ&SHIOM') that
+the Python punctuation script left as one giant run-on — 647 words, 6 sentence
+breaks. The LLM smooths it with commas and sentence boundaries; every content
+word stays exactly as stored. Token overlap is 1.00 (punctuation isn't counted
+as content words), so V5 passes trivially.
+
+Rule: **never merge, split, reorder, or delete content words to "fix" flow.**
+Add punctuation only. If a run-on is deliberate style (§4 rule 4), leave it.
+
 ---
 
 ## 6. The system prompt (copy-paste ready)
@@ -275,7 +293,10 @@ and versioned. Its core is:
 >
 > Rules:
 > 1. Preserve every content word unless it is provably an upstream artifact
->    (fused token, entity fragment, typo). Declare every change in `edits[]`.
+>    (fused token, entity fragment, typo). You **may** freely add commas,
+>    periods, and sentence breaks to smooth flow — that is punctuation repair,
+>    not rewording, and never changes a word. Declare every change in
+>    `edits[]`.
 > 2. Never add a person, object, place, action, feeling, outcome, name, or
 >    digit that is not in the source. If a digit was deleted upstream (e.g.
 >    "my th favorite dream", "considering I am years old"), do not invent it.
@@ -287,7 +308,8 @@ and versioned. Its core is:
 > 3. Never censor or soften sexual, vulgar, or violent content. Punctuate it
 >    factually.
 > 4. Preserve deliberate style: run-ons, fragments, invented names, glosses,
->    lyrics, code, reversed passages.
+>    lyrics, code, reversed passages. If a run-on is deliberate style, leave
+>    it — do not split it just to make it "readable."
 > 5. If a span is ambiguous (two plausible readings, a dropped noun), do not
 >    guess. Put it in `unresolved[]` with a reason and a low confidence. A
 >    missing digit is not ambiguous — rephrase around it per rule 2 instead
@@ -320,6 +342,7 @@ new `edition_version` and re-runs the gold set.
 | **0.30** | `considering I am years old` → `considering I am 25 years old` | Inventing an age digit — forbidden without evidence, decline |
 | **0.82** | `my th favourite dream` → `one of my favorite dreams of all time` | Rephrase around the missing rank digit — no digit invented, meaning preserved — Band B, borderline human review |
 | **0.82** | `considering I am years old` → `considering I am however many years old` | Rephrase around the missing age digit — Band B, borderline human review |
+| **0.95** | `Tdlr version I ask subconscious` → `Tdlr version: I ask subconscious` | Punctuation smoothing only — colon added, no words changed — L0 |
 
 The rubric's purpose is calibration: if the model says 0.87 for `art → are`
 but humans disagree 20% of the time, the model is overconfident and the

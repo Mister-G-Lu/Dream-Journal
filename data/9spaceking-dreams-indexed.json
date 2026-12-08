@@ -953,7 +953,7 @@
       "original_content_status": "archive_profile_excerpt_truncated",
       "original_excerpt_truncated": true,
       "notes": "Content replaced with complete-length text from machulsky61/Dream-Journal; pre-replacement text is preserved in original_excerpt. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. additional_author_text from machulsky61 is normalized (lowercased, punctuation and digits stripped).",
-      "additional_author_text": "This is very intriguing apparently building a city represents building a relation.",
+      "additional_author_text": "This is very intriguing; apparently building a city represents building a relation.",
       "dreamjournal_metadata": {
         "rating": null,
         "cohesion": 1,
@@ -4763,7 +4763,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "A cartoon joker looking like a clown crazily dances around rather creepily.",
-      "additional_author_text": "Very short the date may not be correct.",
+      "additional_author_text": "Very short; the date may not be correct.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 2,
@@ -4871,7 +4871,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "After somedeja vu moments where I enter a garage to meet a person I play around in the water with the fish named nellie as I call her in the dream but she looks like a normal person we had lots of fun and I climbed up some stairs to meet some superheroes climbing out of a spa bath and leaping off I climb across a netting and see high sky scrapers everywhere with the grand majestic sun in the background sensing an amazing flight and strive to reach them but I struggle and wake up before I am able to walk across the netting.",
-      "additional_author_text": "One of my most joyous dreams my favorites I can't remember the exact date of my dream though so I just put a random date that looked right the skyscrapers were also incredibly suspiciously similar to the ones from land of oz and Shiom with the only difference being in color and possibly placement perhaps this was foreshadowing both had the sun skyscrapers and the promise of amazing.",
+      "additional_author_text": "One of my most joyous dreams, my favorites. I can't remember the exact date of my dream though, so I just put a random date that looked right. The skyscrapers were also incredibly suspiciously similar to the ones from Land of Oz and Shiom, with the only difference being in color and possibly placement. Perhaps this was foreshadowing: both had the sun, skyscrapers, and the promise of amazing.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -4926,7 +4926,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "I am at a gift giving ceremony where we have to give gifts to the king for the lost of the famous crowned prince of darius as I flip through my backpack I see the emblem of the prince of darius and suddenly I remember that I am the crowned prince of darius worrying that others may find out I hide it back in my backpack and fumble around finding mooncake with a passerby watching me with interest scribbling something down on a notepad I put the emblem as the gift to the king to give everyone hope and as the awards are given my sister comes over and asks what did you give I answer the best gift of all hope but then they announce the winner of the best gift who is not me if I remember correctly the winner was a flat screen tv and I'm shocked I vehemently question the receptionist who calmly answers me you gave moon cakes frustrated I answer no I gave the best gift of all hope too frustrated to hold my secret in I throw my hands up and yell for goodness sake I'm the crothen my mom comes and interrupts me I'm disappointed in you son how could you give mooncake how could you blah blah blah blahquot arghgghgh stop I'm the crowned prthen I was waked up by my alarm clock in real life.",
-      "additional_author_text": "One of my most frustrating dreams ever my mother ruins my revealing of myself as the crowned prince of darius.",
+      "additional_author_text": "One of my most frustrating dreams ever: my mother ruins my revealing of myself as the crowned prince of Darius.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 1,
@@ -4988,7 +4988,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "I enter a restroom a vent is above me and suddenly wind blows quickly from above forcing me down onto the floor as I cower I think this is just like the griffin reference to a real roller coaster in busch gardens then I get up seeing a strange creepy woman in the middle of a dark gloomy room the atmosphere of dread not yet set but with foreshadowing other people beside me watching her and she starts rambling random times it's it's it's it's note obviously I do not remember these exact times exactly as they were in my dreams these are just made up I whisper to the person beside me she ll never get to the witch glances at me and continues on it's it's it's see previous note I arrogantly whisper again see I told ya then she looks at me right in the eye and speaks with a shocking statement it's then the scene transitions to a van where the people are locked in seats I am very cramped and have almost nowhere to go with a person even shutting the door behind me snickering the witch bites off a head spewing blood which I quickly react in disgust and horror ugh turning my head away she advances forward and I react determinedly yet still a little nervously putting up my fists deciding to fight adrenaline pumping in my veins I throw a right hook left punch upper right jab another left punch but the witch easily blocks them all not yet giving up I try pull off my paralysis touches she slyly smiles and manages to bounce them back towards me as I stare at her wide eyed as time slows down my heart beats faster and faster I strain to catch her by surprise by moving quickly but then I strain too hard and I wake up in real life.",
-      "additional_author_text": "One of my most exciting yet anti climatic dreams ever I was pretty much filled with adrenaline when I fought the witch I was so disappointed I even tried to go back and defeat her again in lucid formation see rematch witch is the usual time I get home from school.",
+      "additional_author_text": "One of my most exciting yet anti climatic dreams ever. I was pretty much filled with adrenaline when I fought the witch; I was so disappointed I even tried to go back and defeat her again in lucid formation. See rematch witch. Is the usual time I get home from school.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 2,
@@ -5129,7 +5129,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "I am trying to get across a hellish platform environment with blackness beneath me any step could bring me to the void of death as I jump from platform to platform over spikes and dangerous obstacles I miss and fall at the worst possible moment with it being ambiguous as to what would have happened only to suddenly realize that it was just a dream and with a snap of my fingers I shout out the tables have turned the scene instantly transitions to brightness and I turn the entire environment into an airship where I safely drive around in a helicopter while still inside the airship myself being captain of the airship everything becomes peaceful as I order the people around and my dream ends with a zooming out top down horizontal view of the airship going to the bottom right of my view and the color is white with grey stripes across it.",
-      "additional_author_text": "When I am lucid I seem to be able to turn the tables in my favor especially when things go wrong this is the first instance of table turning and perhaps the most dramatic change renamed from escape from terror.",
+      "additional_author_text": "When I am lucid I seem to be able to turn the tables in my favor, especially when things go wrong. This is the first instance of table turning, and perhaps the most dramatic change. Renamed from \"Escape from Terror.\"",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -5213,8 +5213,8 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am dragged out of water and I see a blond haired girl I ask her why'd you do it w why'd you save me she hesitates looking at her feet then she responds be because I like you I respond hesitantly as well blushing in response I I like you too.",
-      "additional_author_text": "This is one of my sweetest dreams yet the girl looked similar to my crush at the time.",
+      "content": "I am dragged out of water, and I see a blond haired girl. I ask her, \"Why'd you do it? W-why'd you save me?\" She hesitates, looking at her feet, then she responds, \"Be- because I like you.\" I respond hesitantly as well, blushing in response: \"I- I like you too.\"",
+      "additional_author_text": "This is one of my sweetest dreams yet; the girl looked similar to my crush at the time.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits. The title was supplied by the user on 2026-12-06 from their dreamjournal.net link; the user confirmed this match based on the blond-haired girl saving the dreamer from the water.",
       "dreamjournal_metadata": {
         "rating": 5,
@@ -5401,7 +5401,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "A bunch of people and I are trapped in a cushion box after one corner is burst I get out I see a man teaching his students a specific technique that you pull sand up with your right hand then the left then jump around and push it forward I tried it for myself seeing it because massive destruction a great hole in a wall and venture forth to test this new ability.",
+      "content": "A bunch of people and I are trapped in a cushion box; after one corner is burst I get out. I see a man teaching his students a specific technique, that you pull sand up with your right hand, then the left, then jump around and push it forward. I tried it for myself, seeing it because massive destruction, a great hole in a wall, and venture forth to test this new ability.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -5456,7 +5456,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "I see cake and desserts all on some tables and I am presumably in a restaurant I see myself or at least I think myself in third person wearing a black cape and with my face covered walking down the road when I realize I am only dreaming suddenly a wall above me collapses on me and I am left shocked wondering how I died when I was lucid how did I die I was lucid in a different room I view from the perspective of my sister seeing the same figure still yet with his face not revealed and explaining to my sister I faked my own death it was all part of my master plan and I understand how I he died.",
-      "additional_author_text": "In a later dream I tried to meet this man again I called him simply mastermind to respect his master plan he reveals that he has no true name.",
+      "additional_author_text": "In a later dream I tried to meet this man again; I called him simply Mastermind, to respect his master plan. He reveals that he has no true name.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -5682,7 +5682,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am on the first floor of my house below some light switches I attempt to turn them on but the bounce up out of my reach I start crying as I keep on trying to reach the switches but fail a witch old woman's creepy laugh echoes in the background.",
+      "content": "I am on the first floor of my house below some light switches. I attempt to turn them on, but the bounce up out of my reach. I start crying as I keep on trying to reach the switches but fail. A witch old woman's creepy laugh echoes in the background.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 1,
@@ -5915,8 +5915,8 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "A battery with a ratio of size of a d battery is rolling towards me then crushes me out of a farm house out rolls a giant cube made of barbed wire which rolls and then crushes the battery.",
-      "additional_author_text": "One of my worst nightmares to this date this is due to my putting my hand on my heart before I slept dream date is incorrect.",
+      "content": "A battery with a ratio of size of a D battery is rolling towards me, then crushes me; out of a farm house out rolls a giant cube made of barbed wire, which rolls and then crushes the battery.",
+      "additional_author_text": "One of my worst nightmares to this date; this is due to my putting my hand on my heart before I slept. Dream date is incorrect.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 1,
@@ -6278,8 +6278,8 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "Take the challenge of being blind my mother presumably in this dream nearly all I saw was darkness however I was able to feel a car drive around with a few flashes of a bunch of restaurants and buildings everywhere I chatted with my family laughed with my family and by the time we finally reached our destination I was glad to take the challenge of not seeing as mentioned in the beginning of the dream.",
-      "additional_author_text": "This was a very interesting dream one of the only dreams where I had little to none visual aid to help guide the story of my dream.",
+      "content": "Take the challenge of being blind, my mother presumably in this dream. Nearly all I saw was darkness; however I was able to feel a car drive around, with a few flashes of a bunch of restaurants and buildings everywhere. I chatted with my family, laughed with my family, and by the time we finally reached our destination I was glad to take the challenge of not seeing, as mentioned in the beginning of the dream.",
+      "additional_author_text": "This was a very interesting dream, one of the only dreams where I had little to none visual aid to help guide the story of my dream.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 4,
@@ -6416,7 +6416,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am playing on the computer in a very dark room and then a terrifying virus pops out with loads of line shooting all over my grandmother comes into the room and tries to hit them with a ruler and hits me instead I am terrified all over.",
+      "content": "I am playing on the computer in a very dark room, and then a terrifying virus pops out with loads of line shooting all over. My grandmother comes into the room and tries to hit them with a ruler and hits me instead. I am terrified all over.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 1,
@@ -7893,7 +7893,7 @@
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
       "content": "I enter this facility with other people where we are organized into teams and sent to compete against each other I become lucid arrogantly claiming that I would win then trying to demonstrate my power by turning the tables snapping my fingers to form a blue blob but it would fade away as soon as it would appear I later deduced when I awoke that this power did not work because there were notables to turn at the time I give up and continue walking as the competitors discuss which talents to complete I pick up a pen and brush and begin by seemingly randomly scribbling the paper but in reality forming nice wave patterns I quickly work to complete my art using the brush to fill in parts with blue and green and I am surprised by the patterns created not even knowing what I was painting I continue brushing left and right up and down and then with a sweep of my signature in the right hand corner of my painting I view with wide eyes at the photo realism of the trees the beautiful sky the dusty road feeling almost as if I was there in person even so we still competed although much more violent than drawing a painting with chaotic splatters everywhere and my continuous snapping of fingers that lead to lasers shooting out of nowhere even now as I recall my dream I cannot be too sure what had happened.",
-      "additional_author_text": "This is perhaps the first time I've failed to turn the tables but of course there were no tables to turn to start with th dream landmark.",
+      "additional_author_text": "This is perhaps the first time I've failed to turn the tables, but of course there were no tables to turn to start with. Th dream landmark.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -11384,8 +11384,8 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I become lucid by WBTB technique I decide to confront mastermind about his true identity I ask what his real name is he slyly smiles at me arching his eyebrows you really want to know well I have no name I then continue to ask why he faked his death which he replied by telling me an evil society was chasing him down satisfied I end the dream.",
-      "additional_author_text": "Even though some mysteries were solved I still don't know why an evil society was hunting down this man with no name to begin with neither why in that other dream he mysteriously stated magicians don't just perform tricks they help others.",
+      "content": "I become lucid by WBTB technique. I decide to confront Mastermind about his true identity. I ask what his real name is; he slyly smiles at me, arching his eyebrows: \"You really want to know? Well, I have no name.\" I then continue to ask why he faked his death, which he replied by telling me an evil society was chasing him down. Satisfied, I end the dream.",
+      "additional_author_text": "Even though some mysteries were solved, I still don't know why an evil society was hunting down this man with no name to begin with, neither why in that other dream he mysteriously stated, \"Magicians don't just perform tricks, they help others.\"",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -17486,7 +17486,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am with some other person we know there is an invisible person similar to the plot of the anime anohana the flower we saw that day and we try contacting that person.",
+      "content": "I am with some other person; we know there is an invisible person, similar to the plot of the anime Anohana: The Flower We Saw That Day, and we try contacting that person.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": 3,
@@ -21155,7 +21155,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am in a hallway that I can look into at a very cool angle I hear someone saying or maybe it was mecreyendomeaningthinkingin spanish although in the dream I mistakenly thought it was to think I remark that this seems interesting and I might have to jot it down on my real journal but then remember that there is nothing else notable in the dream so I don't do it both in real life and in the dream.",
+      "content": "I am in a hallway that I can look into at a very cool angle. I hear someone saying, or maybe it was me, creyendo, meaning \"thinking\" in Spanish, although in the dream I mistakenly thought it was \"to think.\" I remark that this seems interesting and I might have to jot it down on my real journal, but then remember that there is nothing else notable in the dream, so I don't do it, both in real life and in the dream.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": null,
@@ -36012,6 +36012,174 @@
             "record_id": "dream_id_209200",
             "field": "content",
             "note": "Upstream deletions: the villain's name runs together as \"bepolland\", the tempo is \"? bpm\", and the noteFlight URL lost all punctuation. The name is split at its obvious seam; the tempo and URL punctuation are left as stored."
+          }
+        ]
+      },
+      {
+        "batch": "batch-009",
+        "reviewed_at": "2026-12-08",
+        "method": "llm_editorial_pass",
+        "approach": "Sentence boundaries, commas, quotation marks, apostrophes and capitalization inferred from local syntax, scene transitions and explicit speech cues. Word tokens are unchanged except where a !fix entry records a repaired glued word or dropped word; no new content was composed.",
+        "fields": [
+          {
+            "record_id": "dream_id_197621",
+            "field": "additional_author_text",
+            "chars_before": 39,
+            "chars_after": 40,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_211244",
+            "field": "additional_author_text",
+            "chars_before": 82,
+            "chars_after": 83,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197633",
+            "field": "additional_author_text",
+            "chars_before": 86,
+            "chars_after": 87,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197626",
+            "field": "additional_author_text",
+            "chars_before": 110,
+            "chars_after": 111,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197656",
+            "field": "additional_author_text",
+            "chars_before": 125,
+            "chars_after": 127,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197681",
+            "field": "additional_author_text",
+            "chars_before": 131,
+            "chars_after": 132,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_198916",
+            "field": "additional_author_text",
+            "chars_before": 137,
+            "chars_after": 139,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197640",
+            "field": "additional_author_text",
+            "chars_before": 142,
+            "chars_after": 145,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_204286",
+            "field": "content",
+            "chars_before": 167,
+            "chars_after": 171,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197656",
+            "field": "content",
+            "chars_before": 188,
+            "chars_after": 191,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197631",
+            "field": "additional_author_text",
+            "chars_before": 210,
+            "chars_after": 216,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197686",
+            "field": "content",
+            "chars_before": 237,
+            "chars_after": 240,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_201339",
+            "field": "additional_author_text",
+            "chars_before": 239,
+            "chars_after": 245,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197633",
+            "field": "content",
+            "chars_before": 243,
+            "chars_after": 262,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197649",
+            "field": "content",
+            "chars_before": 246,
+            "chars_after": 250,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197627",
+            "field": "additional_author_text",
+            "chars_before": 264,
+            "chars_after": 268,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_201339",
+            "field": "content",
+            "chars_before": 344,
+            "chars_after": 357,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197639",
+            "field": "content",
+            "chars_before": 364,
+            "chars_after": 373,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197625",
+            "field": "additional_author_text",
+            "chars_before": 385,
+            "chars_after": 394,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_206251",
+            "field": "content",
+            "chars_before": 399,
+            "chars_after": 416,
+            "fixes": []
+          },
+          {
+            "record_id": "dream_id_197681",
+            "field": "content",
+            "chars_before": 404,
+            "chars_after": 412,
+            "fixes": []
+          }
+        ],
+        "unchanged": [],
+        "unresolved": [
+          {
+            "record_id": "dream_id_198916",
+            "field": "additional_author_text",
+            "note": "The trailing \"th dream landmark\" is kept as stored; it reads like a truncated milestone label whose digit was deleted upstream."
+          },
+          {
+            "record_id": "dream_id_206251",
+            "field": "content",
+            "note": "The Spanish gloss is stored as one run (\"mecreyendomeaningthinkingin\"); only spacing punctuation was added around it."
           }
         ]
       }

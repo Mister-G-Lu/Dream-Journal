@@ -248,6 +248,42 @@ Entries with `content_status: "machulsky61_full_text_normalized"` have **complet
 
 See `limitations` and `sources.machulsky61` inside the JSON for the machine-readable provenance and caveats.
 
+## Manual punctuation review
+
+The upstream export removed every punctuation mark and all capitalization, so the
+stored dream prose runs together. `scripts/proofread_entries.py` restores only the
+mechanical parts (final period, `I`, known names); the editorial pass — sentence
+boundaries, commas, quotation marks, apostrophes, capitalization — is a
+record-by-record review recorded in `manual_punctuation_review.batches`.
+
+It runs in **priority order**: the 5-star tracker dreams first, then
+landmarks/milestones, then the remaining arc/timeline entries and the long tail.
+
+```bash
+python3 scripts/punctuate_entries.py --stats                     # pending work by tier
+python3 scripts/punctuate_entries.py --queue batch-002 --tier highlights --max-chars 7000
+python3 scripts/punctuate_entries.py --apply /tmp/review-002.txt --batch batch-002
+python3 scripts/punctuate_entries.py --verify                    # re-check every applied field
+```
+
+Applying a batch enforces the review rules:
+
+- **No new content.** Every batch is checked so that the field's letters and digits
+  are unchanged; only punctuation and capitalization may differ. A repaired glued
+  word or a dropped word must be declared on a `!fix:` line in the work file and is
+  stored with the batch, so the edit is auditable per field.
+- **Stale files cannot overwrite.** Each queued block carries the stored text's
+  SHA-256; an apply whose hash no longer matches is refused.
+- **Readable output.** Applied fields must start with a capital, end with terminal
+  punctuation, and contain no double spaces or space-before-punctuation.
+- **Uncertain text stays.** Where upstream deleted digits or mangled a phrase
+  beyond safe reconstruction, the field is left untouched (or the span is kept
+  verbatim in quotes) and the reason is recorded under `unchanged` / `unresolved`
+  instead of being guessed at.
+
+`tests/test_punctuate_entries.py` locks the comparison rules, the verify pass, the
+tiered queue, and the "recorded, not rewritten" behaviour for unresolved fields.
+
 ## Spell check
 
 `scripts/spellcheck_entries.py` applies a conservative proofreading pass over each entry's own prose (`content`, `additional_author_text`, `title`):

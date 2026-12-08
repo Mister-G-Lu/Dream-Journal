@@ -84,10 +84,10 @@ journey('changing filters while reading returns to the updated list', async (pag
 
 journey('changing sort while reading returns to the updated list', async (page) => {
   await page.locator('.dream-link').first().click();
-  await page.locator('#sort').selectOption('newest');
+  await page.locator('#sort').selectOption('oldest');
   assert(await page.locator('#listing').isVisible(), 'sorted results should be visible');
   assert.equal(params(page).has('dream'), false);
-  assert.match(await page.locator('.card-meta').first().textContent(), /2026/);
+  assert.match(await page.locator('.card-meta').first().textContent(), /2012/);
 });
 
 journey('browser back and forward restore paginated search and entry state', async (page) => {

@@ -69,6 +69,10 @@
     },
   };
   const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id', 'review']);
+  // Default reading order: by dream date, most recent first. Lower dream IDs
+  // were written earlier, so they sort below higher IDs ("Earlier").
+  const DEFAULT_SORT = 'newest';
+  const DATE_SORTS = new Set(['newest', 'oldest']);
   const ONLY = new Set([
     'five_star', 'has_text', 'drafts', 'inferred_one_star',
     'lucid_mentioned', 'lucidity_score', 'tracker_lucid', 'non_draft_text',
@@ -277,13 +281,21 @@
     }
     if (sort === 'newest' || sort === 'oldest') {
       const sign = sort === 'newest' ? -1 : 1;
+      // Lower dream IDs are earlier, so they sort below higher IDs in the
+      // default newest-first order; the oldest-first sort mirrors it.
+      const idThenOrder = (a, b) => {
+        const ia = numericId(a);
+        const ib = numericId(b);
+        if (ia !== null && ib !== null && ia !== ib) return sign * (ia - ib);
+        return a._order - b._order;
+      };
       copy.sort((a, b) => {
         const da = dateKey(a);
         const db = dateKey(b);
-        if (da && db) return sign * da.localeCompare(db) || (a._order - b._order);
+        if (da && db) return sign * da.localeCompare(db) || idThenOrder(a, b);
         if (da) return -1; // dated before undated
         if (db) return 1;
-        return a._order - b._order;
+        return idThenOrder(a, b);
       });
       return copy;
     }
@@ -491,7 +503,7 @@
     view: 'search',
     q: '',
     page: 1,
-    sort: 'source',
+    sort: DEFAULT_SORT,
     only: new Set(),
     status: '',
     source: '',
@@ -514,7 +526,7 @@
   function appendSearchParams(p) {
     if (state.q) p.set('q', state.q);
     if (state.page > 1) p.set('page', String(state.page));
-    if (state.sort !== 'source') p.set('sort', state.sort);
+    if (state.sort !== DEFAULT_SORT) p.set('sort', state.sort);
     if (state.only.size) p.set('only', [...state.only].join(','));
     if (state.status) p.set('status', state.status);
     if (state.source) p.set('source', state.source);
@@ -562,7 +574,7 @@
     const page = Number.parseInt(p.get('page') || '1', 10);
     state.page = Number.isFinite(page) && page > 0 ? page : 1;
     const sort = p.get('sort');
-    state.sort = SORTS.has(sort) ? sort : 'source';
+    state.sort = SORTS.has(sort) ? sort : DEFAULT_SORT;
     state.only = new Set((p.get('only') || '').split(',').filter((x) => ONLY.has(x)));
     state.status = STATUS[p.get('status')] ? p.get('status') : '';
     state.source = entries.some((e) => e.source_type === p.get('source')) ? p.get('source') : '';
@@ -872,6 +884,29 @@
     downloadFile(`${(e.record_id || 'dream').replace(/[^a-z0-9_-]/gi, '-')}.md`, 'text/markdown;charset=utf-8', lines.join('\n'));
   }
 
+  /* Year grouping for date-sorted listings: dated entries group by year and
+   * the undated tail gets its own group. Markers and the year jump bar are
+   * only shown where they make sense (date sorts with no relevance query). */
+  function yearGroupOf(e) {
+    const year = String(e.date || '').slice(0, 4);
+    return /^[0-9]{4}$/.test(year) ? year : 'undated';
+  }
+
+  function yearGroupLabel(group) {
+    return group === 'undated' ? 'Undated' : group;
+  }
+
+  function jumpToYear(group, index) {
+    state.page = Math.floor(index / PAGE_SIZE) + 1;
+    state.dream = null;
+    syncHash('push');
+    render();
+    const marker = document.getElementById(`year-${group}`);
+    if (!marker) return;
+    if (marker.scrollIntoView) marker.scrollIntoView({ block: 'start' });
+    marker.focus();
+  }
+
   function renderList() {
     const { list, terms } = currentResults();
     const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
@@ -932,12 +967,59 @@
       summary.textContent = `${fmt.format(list.length)} ${list.length === 1 ? 'dream' : 'dreams'} in this journal.`;
     }
 
-    $('#clear').hidden = !state.q && !hasFilter && state.sort === 'source';
+    $('#clear').hidden = !state.q && !hasFilter && state.sort === DEFAULT_SORT;
     if (list.length) {
       summary.append(document.createTextNode(` Showing ${(state.page - 1) * PAGE_SIZE + 1}–${Math.min(state.page * PAGE_SIZE, list.length)}.`));
     }
 
-    $('#results').replaceChildren(...slice.map((e) => renderCard(e, terms)));
+    // Year markers and the year jump bar only make sense when the listing is
+    // in date order (relevance, dataset, ID and review sorts stay marker-free).
+    const showYears = !terms.length && DATE_SORTS.has(state.sort);
+    const yearStops = [];
+    if (showYears) {
+      list.forEach((e, i) => {
+        const group = yearGroupOf(e);
+        const last = yearStops[yearStops.length - 1];
+        if (last && last.group === group) last.count += 1;
+        else yearStops.push({ group, index: i, count: 1 });
+      });
+    }
+
+    const items = [];
+    slice.forEach((e, i) => {
+      if (showYears) {
+        const group = yearGroupOf(e);
+        if (i === 0 || group !== yearGroupOf(slice[i - 1])) {
+          const stop = yearStops.find((s) => s.group === group);
+          const firstIndex = (state.page - 1) * PAGE_SIZE + i;
+          const continued = stop && stop.index !== firstIndex;
+          items.push(el('li', { class: 'year-marker', id: `year-${group}`, tabindex: '-1' },
+            el('span', {
+              class: 'year-marker-label',
+              text: `${yearGroupLabel(group)}${continued ? ' (continued)' : ''}`,
+            })));
+        }
+      }
+      items.push(renderCard(e, terms));
+    });
+    $('#results').replaceChildren(...items);
+
+    const jump = $('#year-jump');
+    if (jump) {
+      if (showYears && yearStops.length > 1) {
+        jump.hidden = false;
+        jump.replaceChildren(...yearStops.map((stop) => el('button', {
+          type: 'button',
+          class: 'year-jump-btn',
+          text: yearGroupLabel(stop.group),
+          title: `${fmt.format(stop.count)} ${stop.count === 1 ? 'dream' : 'dreams'} in ${yearGroupLabel(stop.group)}`,
+          onclick: () => jumpToYear(stop.group, stop.index),
+        })));
+      } else {
+        jump.hidden = true;
+        jump.replaceChildren();
+      }
+    }
 
     const pageInfo = $('#page');
     pageInfo.textContent = `Page ${fmt.format(state.page)} of ${fmt.format(pages)}`;
@@ -2957,7 +3039,7 @@
     state.rating = '';
     state.yearFrom = '';
     state.yearTo = '';
-    state.sort = 'source';
+    state.sort = DEFAULT_SORT;
     syncHash('replace');
     render();
     $('#query').focus();
@@ -3075,7 +3157,7 @@
     }
     $('#sort').addEventListener('change', (event) => {
       state.q = $('#query').value.trim().slice(0, 200);
-      state.sort = SORTS.has(event.target.value) ? event.target.value : 'source';
+      state.sort = SORTS.has(event.target.value) ? event.target.value : DEFAULT_SORT;
       state.dream = null;
       state.page = 1;
       syncHash('replace');

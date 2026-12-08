@@ -33,7 +33,11 @@ assert(window.DREAM_DATA.entries.length === 1031, 'payload has 1031 entries');
 // initial render
 await new Promise((r) => setTimeout(r, 50));
 assert($('#summary').textContent.includes('1,031'), 'summary shows 1,031 dreams');
-assert($('#results').children.length === 20, 'first page has 20 cards');
+assert($('#results').querySelectorAll('article.card').length === 20, 'first page has 20 cards');
+assert(window.document.querySelector('.card-meta').textContent.includes('2026'), 'default sort is date, newest first');
+assert($('#results .year-marker-label'), 'date-sorted listing shows year markers');
+assert(!$('#year-jump').hidden, 'year jump bar shows in date order');
+assert($('#year-jump').textContent.includes('2012') && $('#year-jump').textContent.includes('Undated'), 'year jump covers every year group');
 assert($('#page').textContent === 'Page 1 of 52', 'page counter says 52 pages: ' + $('#page').textContent);
 assert($('#prev').disabled && !$('#next').disabled, 'prev disabled on page 1');
 assert($('#listing').getAttribute('aria-live') === null, 'only the summary is a live region');
@@ -133,6 +137,35 @@ await new Promise((r) => setTimeout(r, 50));
 const meta = [...window.document.querySelectorAll('.card-meta')].slice(0, 3).map((m) => m.textContent);
 console.log('newest cards:', meta);
 assert(meta[0].includes('2026'), 'newest sort puts a 2026 entry first');
+assert($('#results .year-marker-label').textContent === '2026', 'newest sort leads with the newest year marker');
+
+// oldest first keeps the year markers, earliest year leading
+$('#sort').value = 'oldest';
+$('#sort').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+assert(window.document.querySelector('.card-meta').textContent.includes('2012'), 'oldest sort starts at the earliest dreams');
+assert($('#results .year-marker-label').textContent === '2012', 'oldest sort leads with the earliest year marker');
+
+// year jump lands on the first entry of that year
+$('#sort').value = 'newest';
+$('#sort').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+const jumpBtn = [...window.document.querySelectorAll('#year-jump .year-jump-btn')].find((b) => b.textContent === '2021');
+assert(jumpBtn, 'year jump offers 2021');
+jumpBtn.click();
+await new Promise((r) => setTimeout(r, 50));
+assert($('#year-2021'), 'year jump lands on the page with the 2021 marker');
+assert($('#year-2021 .year-marker-label').textContent === '2021', 'jumped year starts fresh, not as a continuation');
+assert($('#summary').textContent.includes('Showing'), 'year jump keeps the pagination summary');
+
+// lower dream IDs ("Earlier") sort below higher IDs inside an undated group
+const undatedJump = [...window.document.querySelectorAll('#year-jump .year-jump-btn')].find((b) => b.textContent === 'Undated');
+assert(undatedJump, 'year jump offers the undated group');
+undatedJump.click();
+await new Promise((r) => setTimeout(r, 50));
+assert($('#year-undated'), 'year jump lands on the page with the undated marker');
+const firstUndatedMeta = $('#year-undated').nextElementSibling.querySelector('.card-meta');
+assert(firstUndatedMeta.textContent.includes('#218712'), 'undated group leads with the highest dream ID: ' + firstUndatedMeta.textContent);
 
 // deep link
 window.location.hash = '#dream=dream_id_215117';

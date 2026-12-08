@@ -6,9 +6,9 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, Time.Graphics timeline, story arcs, lore codex, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=741c298e">
+<link rel="stylesheet" href="style.css?v=fe3fa59f">
 <script src="data/2fa9a73bd865/entries.js" defer></script>
-<script src="app.js?v=741c298e" defer></script>
+<script src="app.js?v=fe3fa59f" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -76,10 +76,10 @@
       </fieldset>
       <label class="sort" for="sort">Sort
         <select id="sort" name="sort">
-          <option value="source">Dataset order</option>
-          <option value="newest">Newest first</option>
+          <option value="newest">Newest first (default)</option>
           <option value="oldest">Oldest first</option>
-          <option value="dream_id">Dream ID</option>
+          <option value="dream_id">Dream ID (lowest first)</option>
+          <option value="source">Dataset order</option>
           <option value="review">Review queue (inferred 1/5 first)</option>
         </select>
       </label>
@@ -120,7 +120,7 @@
       <p class="hint">These are separate evidence sources. A word mention or tracker flag is not by itself proof that the dream was lucid.</p>
     </details>
     <div id="active-scope" class="active-scope" hidden></div>
-    <p id="sort-hint" class="hint">Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
+    <p id="sort-hint" class="hint">Default order is by dream date, newest first; lower dream IDs count as earlier and sort below higher IDs. Year markers and the year buttons let you jump between years. Text searches are sorted by relevance. Your chosen sort applies when the search is empty.</p>
     <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
 
@@ -131,6 +131,7 @@
       <button id="export-json" type="button">Download results JSON</button>
       <button id="export-csv" type="button">Download results CSV</button>
     </div>
+    <nav id="year-jump" class="year-jump" aria-label="Jump to year" hidden></nav>
     <ol id="results" class="results"></ol>
     <nav class="pager" aria-label="Result pages">
       <button id="prev" type="button" disabled>← Previous</button>

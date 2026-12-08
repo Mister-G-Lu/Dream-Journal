@@ -331,7 +331,12 @@ and versioned. Its core is:
 >    0.60–0.79 for clause recasts you are unsure about; <0.60 for guesses —
 >    and put guesses in `unresolved[]` instead of editing.
 > 7. Return only JSON matching the schema. No commentary, no tools, no URLs.
-> 8. If a field needs no edits at all — already correctly punctuated and
+> 8. Resolve HTML entity fragments glued to words: `ldquo` (left double
+>    quote entity) glued to a word is an apostrophe `'` — e.g.
+>    `ldquotis` → `'tis`, `ldquohello` → `'hello`. This is L1 mechanical
+>    repair, not rewording. Confidence 0.90+ when the resulting contraction
+>    or quoted word is a real English word/phrase.
+> 9. If a field needs no edits at all — already correctly punctuated and
 >    capitalized — return `edits: []`, `unresolved: []`, `field_confidence:
 >    0.80`, and mark it `resolved`. No change needed; no further review.
 
@@ -357,6 +362,7 @@ new `edition_version` and re-runs the gold set.
 | **0.82** | `considering I am years old` → `considering I am however many years old` | Rephrase around the missing age digit — Band B, borderline human review |
 | **0.95** | `Tdlr version I ask subconscious` → `Tdlr version: I ask subconscious` | Punctuation smoothing only — colon added, no words changed — L0 |
 | **0.80** | (clean field) → (no change) | Already correctly punctuated and capitalized — `edits: []`, `field_confidence: 0.80`, mark `resolved` (§5.6) |
+| **0.92** | `ldquotis` → `'tis` | HTML entity `ldquo` resolved to apostrophe `'` — real English contraction — L1 |
 
 The rubric's purpose is calibration: if the model says 0.87 for `art → are`
 but humans disagree 20% of the time, the model is overconfident and the
@@ -734,13 +740,15 @@ against them. Archive text is unchanged; all edits land in the derived
 | 10 | `dream_id_200812` | `additional_author_text` | Rephrase `"my th favorite dream"` → `"one of my favorite dreams of all time"` (no digit invented) | `draft` → `verified` after your review | 0.82 (borderline, V11) |
 | 11 | `dream_id_206214` | `additional_author_text` | Already clean (`"This dream is important because it is almost as good as Shiom."`) — no editorial change needed | `resolved`, no change | 0.80 (§5.6) |
 | 12 | `dream_id_202005` | `content` | `"outdiesciii love you"` → `"daisuki~"` (Japanese for "love you", per maintainer decision — garbled shout replaced with actual phrase, not left verbatim) | `draft` → `verified` after your review | 0.85 (L1, user-approved) |
-| 13 | `dream_id_203872` | `content` | `"ldquotis is impossible"` → `"'tis is impossible"` (`ldquo` = apostrophe `'` for the contraction, not a quote entity) | `draft` → `verified` after your review | 0.85 (L1 quote restoration) |
+| 13 | `dream_id_203872` | `content` | `"ldquotis is impossible"` → `"'tis is impossible"` (`ldquo` → `'` apostrophe per general rule below) | `draft` → `verified` after your review | 0.85 (L1 quote restoration) |
 
 **Pattern extracted:** every `th`-style rank/age digit deletion gets the
 rephrase-around treatment (§5.4) rather than invention or blank-unresolved.
 Clean fields needing no edits resolve at 0.80 (§5.6). Garbled upstream text
-gets replaced with the correct phrase when you know it (`daisuki~`), and
-mangled quote entities resolve to their actual character (`ldquo` → `'`).
+gets replaced with the correct phrase when you know it (`daisuki~`). **HTML
+entity `ldquo` glued to a word resolves to apostrophe `'`** (rule 8) — e.g.
+`ldquotis` → `'tis`, `ldquohello` → `'hello` — applicable to any field in
+the archive, not just `dream_id_203872`.
 
 ---
 

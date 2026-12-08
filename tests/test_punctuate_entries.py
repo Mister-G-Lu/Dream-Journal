@@ -139,13 +139,13 @@ class ManualPunctuationTest(unittest.TestCase):
         stored = self.dataset["manual_punctuation_review"]["checkpoint"]
         self.assertEqual(
             stored["edited_fields"] + stored["filed_unchanged"] + stored["filed_unresolved"],
-            767,
+            775,
             "filings per batch; distinct reviewed_fields is smaller because the entity "
             "batch re-opened a field rather than adding one",
         )
-        self.assertEqual(stored["reviewed_fields"], 586)
-        self.assertEqual(stored["pending_fields"], 393)
-        self.assertEqual(stored["next_batch"], "batch-newest-035")
+        self.assertEqual(stored["reviewed_fields"], 593)
+        self.assertEqual(stored["pending_fields"], 386)
+        self.assertEqual(stored["next_batch"], "batch-newest-036")
 
 
 if __name__ == "__main__":

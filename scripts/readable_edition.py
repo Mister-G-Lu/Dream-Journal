@@ -3,7 +3,8 @@
 
 The archive (``data/9spaceking-dreams-indexed.json``) is immutable and stays the
 verbatim source.  This script maintains the *derived* readable edition
-(``data/9spaceking-dreams-readable.json``) and the deferred-items queue
+(``data/9spaceking-dreams-readable.json`` plus its audit trail
+``data/9spaceking-dreams-readable-audit.json``) and the deferred-items queue
 (``data/9spaceking-dreams-readable-proposals.json``).
 
 A readable-edition entry is one repaired field, with the repair already applied::
@@ -26,6 +27,18 @@ the file needs is derived:
 * decision, status, source hash, and batch — the field's row in the screening
   ledger, which is also what proves the field was reviewed;
 * the archive text — the archive itself, which the site offers as a toggle.
+
+Two files, one edition
+----------------------
+The site displays only the repaired prose, so that is all
+``9spaceking-dreams-readable.json`` holds: one compact row per dream,
+``[record_id, content, additional_author_text]`` with the ``dream_id_`` prefix
+folded into an integer and unused trailing cells trimmed.  Everything a reader
+never sees — the screening ledger, ``fixes``, ``confidence``, batches, scope —
+is audit provenance and lives in ``9spaceking-dreams-readable-audit.json``.
+:func:`save_readable` writes the pair together and :func:`load_readable`
+recombines them, so every other function here keeps the rich in-memory shape
+shown above.
 
 Edit classes
 ------------
@@ -76,6 +89,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "9spaceking-dreams-indexed.json"
 READABLE = ROOT / "data" / "9spaceking-dreams-readable.json"
+AUDIT = ROOT / "data" / "9spaceking-dreams-readable-audit.json"
 PROPOSALS = ROOT / "data" / "9spaceking-dreams-readable-proposals.json"
 RESOLUTIONS = ROOT / "data" / "9spaceking-dreams-readable-resolutions.json"
 
@@ -99,6 +113,144 @@ def save_json(path: Path, data: dict) -> None:
     # The files are read by scripts and tools, not by eye; two-space indentation
     # doubled the byte count for no reader benefit.
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+# --- the display file and its audit trail ----------------------------------
+# The site renders exactly one repaired string per field, so the display file
+# stores nothing else: a row is ``[dream_id_number, content, extra]``, with the
+# ``dream_id_`` prefix folded into the integer and empty trailing cells trimmed.
+# Provenance a reader never sees -- the screening ledger, fixes, confidence,
+# batches -- goes to the audit file.  Both are written together, and loading
+# rebuilds the rich per-field shape the rest of this module works with.
+DISPLAY_SCHEMA = "readable-edition-display-1"
+AUDIT_SCHEMA = "readable-edition-audit-1"
+AUDIT_KEYS = (
+    "edition_version",
+    "source_archive_sha256",
+    "status",
+    "scope",
+    "created_date",
+    "archive_entry_count",
+    "imported_fields_added",
+    "five_star_review",
+    "screening",
+)
+# Display-row column order; a field's column is its index + 1.
+DISPLAY_FIELDS = ("content", "additional_author_text")
+FIELD_CODES = {"content": "c", "additional_author_text": "a"}
+FIELD_CODES_REVERSE = {code: name for name, code in FIELD_CODES.items()}
+# Audit rows store what the text alone cannot say, positionally.
+AUDIT_ENTRY_KEYS = ("fixes", "confidence", "unresolved", "flags", "review_required")
+
+
+def display_id(record_id: str) -> int | str:
+    """``dream_id_211272`` -> ``211272``; ids without the prefix stay strings."""
+    if record_id.startswith("dream_id_") and record_id[9:].isdigit():
+        return int(record_id[9:])
+    return record_id
+
+
+def record_id(value: int | str) -> str:
+    return f"dream_id_{value}" if isinstance(value, int) else str(value)
+
+
+def save_readable(readable: dict, path: Path | None = None, audit_path: Path | None = None) -> None:
+    """Write the compact display file and the separate audit file.
+
+    ``readable["entries"]`` may hold either shape: display rows as already read
+    from disk (``[id, content, extra]``) or the rich per-field dicts this module
+    builds.  A rich entry contributes an audit row only when it carries more than
+    its text; a clean, verified field is fully described by the display text.
+    """
+    path = path or READABLE
+    audit_path = audit_path or AUDIT
+    fields_by_record: dict[int | str, dict[str, dict | str]] = {}
+    for item in readable.get("entries") or []:
+        if isinstance(item, dict):
+            fields_by_record.setdefault(display_id(item["record_id"]), {})[item["field"]] = item
+        else:
+            fields_by_record[item[0]] = {
+                field: text
+                for field, text in zip(DISPLAY_FIELDS, item[1:])
+                if text is not None
+            }
+
+    rows: list[list] = []
+    audit_entries: list[list] = []
+    for rid, fields in fields_by_record.items():
+        row: list = [rid]
+        for field in DISPLAY_FIELDS:
+            value = fields.get(field)
+            if isinstance(value, str):
+                row.append(value)
+                continue
+            row.append(value["text"] if value else None)
+            extra = [value.get(key) for key in AUDIT_ENTRY_KEYS] if value else []
+            if any(cell not in (None, [], {}, False) for cell in extra):
+                while extra and extra[-1] in (None, [], {}, False):
+                    extra.pop()
+                audit_entries.append([rid, FIELD_CODES[field], *extra])
+        while len(row) > 1 and row[-1] is None:
+            row.pop()
+        rows.append(row)
+    rows.sort(key=lambda row: -dream_number(record_id(row[0])))
+    audit_entries.sort(key=lambda row: (-dream_number(record_id(row[0])), row[1]))
+
+    # The display file is exactly what the page needs: a schema marker and the
+    # repaired prose.  It is written one row per line -- smaller than an indented
+    # dump, and still readable in an editor.
+    display = {"schema_version": DISPLAY_SCHEMA, "entries": rows}
+    path.write_text(
+        json.dumps({key: value for key, value in display.items() if key != "entries"},
+                   ensure_ascii=False, separators=(",", ":"))[:-1]
+        + ',"entries":[\n'
+        + ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
+        + "\n]}\n",
+        encoding="utf-8",
+    )
+    audit = {key: readable.get(key) for key in AUDIT_KEYS if readable.get(key) not in (None, [], {})}
+    audit["schema_version"] = AUDIT_SCHEMA
+    if audit_entries:
+        audit["entries"] = audit_entries
+    save_json(audit_path, audit)
+
+
+def load_readable(path: Path | None = None, audit_path: Path | None = None) -> dict:
+    """Load the display file and fold the audit file back into one dict.
+
+    The result has the rich per-field shape the rest of this module works with.
+    A pre-split single file (entries as dicts, provenance inline) loads unchanged.
+    """
+    path = path or READABLE
+    audit_path = audit_path or AUDIT
+    display = load_json(path)
+    audit = load_json(audit_path) if audit_path.exists() else {}
+    readable = {key: value for key, value in audit.items() if key != "entries"}
+    for key in ("schema_version", "edition_version", "source_archive_sha256", "status"):
+        if display.get(key) is not None:
+            readable[key] = display[key]
+    details = {
+        (row[0], FIELD_CODES_REVERSE[row[1]]): dict(zip(AUDIT_ENTRY_KEYS, row[2:]))
+        for row in audit.get("entries") or []
+        if len(row) > 2
+    }
+    entries: list[dict] = []
+    for row in display.get("entries") or []:
+        if isinstance(row, dict):  # pre-split per-field entry
+            entries.append(row)
+            continue
+        rid = record_id(row[0])
+        for column, text in enumerate(row[1:]):
+            if text is None:
+                continue
+            field = DISPLAY_FIELDS[column]
+            item = {"record_id": rid, "field": field, "text": text}
+            item.update({key: value for key, value in details.get((row[0], field), {}).items()
+                         if value not in (None, [], {})})
+            entries.append(item)
+    entries.sort(key=lambda item: (-dream_number(item["record_id"]), item["field"] != "content", item["field"]))
+    readable["entries"] = entries
+    return readable
 
 
 def archive_sha() -> str:
@@ -263,7 +415,6 @@ def reviewed_fields(readable: dict) -> set[tuple[str, str]]:
 # which costs more than the facts do. Unused trailing columns are trimmed, so an
 # untouched field is five short values.
 LEDGER_KEYS = ("record_id", "field", "source_sha256", "decision", "status", "batch_id", "note")
-FIELD_CODES = {"content": "c", "additional_author_text": "a"}
 
 
 # Decisions repeat on every row, so they are interned to a shared table and a
@@ -704,7 +855,7 @@ def _merge_screening(readable: dict, batch: dict, edited: int) -> None:
 
 def apply_batch(batch_path: Path) -> int:
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
-    readable = load_json(READABLE)
+    readable = load_readable()
     batch = load_json(batch_path)
     if batch.get("archive_sha256") and batch["archive_sha256"] != archive_sha():
         raise SystemExit("archive hash changed; re-run the screen before applying this batch")
@@ -712,7 +863,7 @@ def apply_batch(batch_path: Path) -> int:
     _merge_screening(readable, batch, edited)
     readable["source_archive_sha256"] = archive_sha()
     readable["edition_version"] = batch.get("edition_version") or readable.get("edition_version")
-    save_json(READABLE, readable)
+    save_readable(readable)
     print(f"applied {len(batch.get('fields', []))} field(s) from {batch.get('batch_id')}: {edited} edited")
     return 0
 
@@ -724,7 +875,7 @@ def defer_items(path: Path) -> int:
     repair.  The field's overlay entry (if any) and ledger row (if any) are
     removed so nothing half-applied is left behind.
     """
-    readable = load_json(READABLE)
+    readable = load_readable()
     proposals = load_json(PROPOSALS)
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     payload = load_json(path)
@@ -762,7 +913,7 @@ def defer_items(path: Path) -> int:
         added += 1
     proposals["entry_count"] = len(proposals.get("entries", []))
     proposals["source_archive_sha256"] = archive_sha()
-    save_json(READABLE, readable)
+    save_readable(readable)
     save_json(PROPOSALS, proposals)
     print(f"deferred {added} field(s) to the review queue")
     return 0
@@ -793,7 +944,7 @@ def resolve_queue() -> int:
     rather than an open question.
     """
     proposals = load_json(PROPOSALS)
-    readable = load_json(READABLE)
+    readable = load_readable()
     applied = {(item["record_id"], item["field"]): item for item in readable.get("entries", [])}
     log = load_json(RESOLUTIONS) if RESOLUTIONS.exists() else {
         "schema_version": "readable-edition-resolutions-1",
@@ -882,7 +1033,7 @@ def backfill_ledger() -> int:
     ledger row a field looks unreviewed to ``pending_rows`` readers that trust the
     ledger alone, and the "screened" counts under-report.
     """
-    readable = load_json(READABLE)
+    readable = load_readable()
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     screening = readable.setdefault("screening", {})
     ledger_by_key = {(row["record_id"], row["field"]): row for row in ledger_rows(readable)}
@@ -904,7 +1055,7 @@ def backfill_ledger() -> int:
         )
         added += 1
     screening["fields"] = encode_ledger(ledger_by_key.values(), readable)
-    save_json(READABLE, readable)
+    save_readable(readable)
     print(f"backfilled {added} ledger row(s)")
     return 0
 
@@ -917,7 +1068,7 @@ def prune_queue() -> int:
     Rows are kept only when the field also has a reader-facing repair, which is
     the ``review_partial`` case.
     """
-    readable = load_json(READABLE)
+    readable = load_readable()
     queued = deferred_fields(load_json(PROPOSALS))
     applied = reviewed_fields(readable)
     screening = readable.setdefault("screening", {})
@@ -941,7 +1092,7 @@ def prune_queue() -> int:
             if (item["record_id"], item["field"]) not in noop_keys
         ]
 
-    save_json(READABLE, readable)
+    save_readable(readable)
     print(f"pruned {dropped} ledger row(s) for queued fields and {len(noop)} empty overlay entr(y/ies)")
     return 0
 
@@ -953,7 +1104,7 @@ def screen_unkeyed(path: Path) -> int:
     direct entries cannot carry text there.  Their review still has to be
     recorded, otherwise every progress count under-reports the work.
     """
-    readable = load_json(READABLE)
+    readable = load_readable()
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     payload = load_json(path)
     screening = readable.setdefault("screening", {})
@@ -990,14 +1141,14 @@ def screen_unkeyed(path: Path) -> int:
             "note": payload.get("note"),
         }
     )
-    save_json(READABLE, readable)
+    save_readable(readable)
     print(f"screened {added} unkeyed field(s)")
     return 0
 
 
 def verify_all() -> int:
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
-    readable = load_json(READABLE)
+    readable = load_readable()
     proposals = load_json(PROPOSALS)
     expected = archive_sha()
     problems: list[str] = []
@@ -1104,7 +1255,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.verify:
         return verify_all()
     archive = load_json(ARCHIVE)
-    readable = load_json(READABLE)
+    readable = load_readable()
     proposals = load_json(PROPOSALS)
     if args.stats:
         print(json.dumps(stats(archive, readable, proposals), indent=2))

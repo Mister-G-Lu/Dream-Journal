@@ -190,7 +190,7 @@ def build_payload(
 ) -> tuple[str, dict]:
     """Return (jsonp_script_source, stats) for the archive, readable edition, timeline, and lore."""
     dataset = json.loads(dataset_path.read_text(encoding='utf-8'))
-    readable = json.loads(readable_path.read_text(encoding='utf-8')) if readable_path.exists() else None
+    readable = readable_edition.load_readable(readable_path) if readable_path.exists() else None
     readable_by_field = {
         (item.get('record_id'), item.get('field')): item
         for item in (readable or {}).get('entries', [])

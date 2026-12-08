@@ -138,7 +138,7 @@ class BuildTest(unittest.TestCase):
                          'data/9spaceking-dreams-readable-resolutions.json')
         self.assertEqual(proposals['completed_work_summary']['screening']['unreviewed'], 0)
 
-        readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
         readable_by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
         # A queue item stays out of the readable edition until its gap is filled;
         # Both were answered by the maintainer; nothing is queued any more.
@@ -224,7 +224,7 @@ class BuildTest(unittest.TestCase):
 
     def test_maintainer_filled_gaps_are_marked_not_invented(self):
         """Queue items get answered by the dreamer, never by a guessed value."""
-        readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
+        readable = readable_edition.load_readable(site.ROOT / 'data' / '9spaceking-dreams-readable.json')
         resolutions_path = site.ROOT / 'data' / '9spaceking-dreams-readable-resolutions.json'
         resolutions = json.loads(resolutions_path.read_text(encoding='utf-8'))
         proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
@@ -524,6 +524,80 @@ class BuildTest(unittest.TestCase):
                              capture_output=True, text=True, check=True).stdout
         for rid in ids:
             self.assertIn(rid, out)
+
+    def test_readable_file_is_only_the_reader_facing_prose(self):
+        """readable.json is the smallest shape the page can render.
+
+        The site shows one repaired string per field, so the file holds one row
+        per dream: ``[dream_id_number, content, additional_author_text]``, with
+        the ``dream_id_`` prefix folded into the integer and empty trailing cells
+        dropped.  Anything else (ledger, fixes, confidence) is audit provenance
+        and must live in the separate audit file.
+        """
+        path = site.ROOT / 'data' / '9spaceking-dreams-readable.json'
+        display = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(list(display), ['schema_version', 'entries'])  # nothing else
+        self.assertEqual(display['schema_version'], 'readable-edition-display-1')
+        for row in display['entries']:
+            self.assertIsInstance(row, list)
+            self.assertIn(len(row), (2, 3))
+            self.assertTrue(isinstance(row[0], int) or isinstance(row[0], str))
+            self.assertFalse(str(row[0]).startswith('dream_id_'))  # prefix folded away
+            for text in row[1:]:
+                self.assertTrue(text is None or isinstance(text, str))
+            # A record may carry only an author comment, so the content cell can
+            # be empty; the last stored cell never is.
+            self.assertTrue(row[-1])
+        # Rows are one per dream, newest first; the ledger covers every reviewed
+        # field and loads transparently from the audit file.
+        ids = [row[0] for row in display['entries']]
+        self.assertEqual(len(ids), len(set(ids)))
+        numbers = [i for i in ids if isinstance(i, int)]
+        self.assertEqual(numbers, sorted(numbers, reverse=True))
+        readable = readable_edition.load_readable(path)
+        self.assertEqual(len(readable_edition.ledger_rows(readable)), 1055)
+        self.assertEqual(len(readable['entries']), 253)
+        self.assertEqual(readable['screening']['resume']['next_order'], 'none')
+        # The display text is exactly the text the build ships to the page.
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        built = {e['record_id']: e for e in payload['entries']}
+        dataset_ids = {e.get('record_id') for e in
+                       json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
+        checked = 0
+        for item in readable['entries']:
+            if item['record_id'] in dataset_ids:
+                self.assertEqual(built[item['record_id']][item['field']], item['text'])
+                checked += 1
+        self.assertGreater(checked, 240)
+        # The compact form is what keeps the file small: text plus row framing.
+        text_bytes = sum(len(text.encode()) for row in display['entries'] for text in row[1:] if text)
+        self.assertLess(path.stat().st_size, text_bytes + 20_000)
+
+    def test_audit_file_keeps_the_provenance_out_of_the_display_file(self):
+        audit_path = site.ROOT / 'data' / '9spaceking-dreams-readable-audit.json'
+        audit = json.loads(audit_path.read_text(encoding='utf-8'))
+        self.assertEqual(audit['schema_version'], 'readable-edition-audit-1')
+        for key in ('screening', 'edition_version', 'source_archive_sha256', 'scope'):
+            self.assertIn(key, audit)
+        self.assertEqual(len(audit['screening']['fields']), 1055)
+        self.assertTrue(audit['screening']['fix_reasons'])
+        # Per-field detail is positional: [id, field code, fixes, confidence, ...]
+        # Ids are integers where the dream id allows it; the one spreadsheet slug
+        # has no numeric id and stays a string.
+        for row in audit['entries']:
+            self.assertTrue(isinstance(row[0], (int, str)))
+            self.assertIn(row[1], ('c', 'a'))
+        self.assertEqual(sum(1 for row in audit['entries'] if isinstance(row[0], str)), 1)
+        # A loaded edition round-trips byte-for-byte through save_readable.
+        readable = readable_edition.load_readable()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'readable.json'
+            audit_out = Path(tmp) / 'audit.json'
+            readable_edition.save_readable(readable, out, audit_out)
+            self.assertEqual(out.read_bytes(),
+                             (site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_bytes())
+            self.assertEqual(json.loads(audit_out.read_text())['screening'], audit['screening'])
 
     def test_committed_site_is_current(self):
         self.assertFalse(site.is_stale(), 'run python3 scripts/build_static_site.py and commit docs/')

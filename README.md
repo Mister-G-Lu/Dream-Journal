@@ -542,10 +542,6 @@ Other options:
 - `--rows-json /path/to/rows.json` — merge from pre-extracted upstream rows using only the Python standard library.
 - `--dataset /path/to/input.json --output /path/to/output.json` — read/write alternate paths without modifying files in place.
 
-## Earlier one-off search server (not needed)
-
-An earlier change on a side branch added `scripts/search_server.py`, a Python server that paginated `/api/search` and `/api/dream` from the JSON. It was never merged, and the static page above does not need it: the browser searches the same entries client-side, so there is no server to start, and the same `docs/` folder works from `file://`, a local static server (`python3 -m http.server -d docs 8000`), or a hosted static site. The static build is generated from `web/` and checked by the tests in `tests/`.
-
 ### Add and publish a dream
 
 1. Open the site (or `docs/index.html` locally) and expand **Add Entry**.

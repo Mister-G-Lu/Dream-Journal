@@ -54,6 +54,25 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn('machulsky61_source', entry)  # heavy provenance stays in the dataset
         self.assertLess(len(script.encode()), 2_100_000)
 
+    def test_unknown_markers_and_l2_repair_reach_the_static_payload(self):
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        entries = {e['record_id']: e for e in payload['entries']}
+        potter = entries['dream_id_200239']
+        self.assertIn('a mysterious woman who is never seen — only her voice is heard — gives them two things to guess', potter['content'])
+        self.assertIn('she was over <unknown> years old', potter['content'])
+        self.assertIn('grade <unknown>', entries['dream_id_203260']['content'])
+
+    def test_author_leagues_and_unknown_stubs_reach_static_payload(self):
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        entries = {e['record_id']: e for e in payload['entries']}
+        self.assertIn('Get me to 20,000 leagues under the sea!', entries['dream_id_202803']['content'])
+        self.assertIn('link to article <unknown>', entries['dream_id_202803']['content'])
+        self.assertIn('I have only done it <unknown> times', entries['dream_id_210776']['content'])
+        self.assertIn('[Original formatting: <unknown>]', entries['dream_id_202465']['content'])
+        self.assertIn('...As I clasp his hands together', entries['dream_id_228521']['content'])
+
     def test_user_supplied_4_of_5_metadata_stubs_are_preserved(self):
         source = json.loads(site.DATASET.read_text(encoding='utf-8'))
         ids = [
@@ -341,7 +360,10 @@ class BuildTest(unittest.TestCase):
         script, _ = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
-        self.assertEqual(built['content'], entry['content'])
+        # The source stays verbatim; the derived edition makes only the
+        # reviewed L2 pronoun/particle correction.
+        self.assertEqual(built['content'], entry['content'].replace(
+            'snuffing out them in an aoe', 'snuffing them out in an aoe'))
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
         self.assertFalse(built['lucid_keyword_mentioned'])
 
@@ -371,7 +393,8 @@ class BuildTest(unittest.TestCase):
         script, _ = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
-        self.assertEqual(built["content"], entry["content"].replace("turning. Despite", "turning.\n\nDespite"))
+        self.assertEqual(built["content"], entry["content"].replace(
+            "turning. Despite", "turning.\n\nDespite").replace("one swords", "one sword"))
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
         self.assertFalse(built['lucid_keyword_mentioned'])
 

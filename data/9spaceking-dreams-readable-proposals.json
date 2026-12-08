@@ -3,7 +3,7 @@
   "edition_version": "cgmr80-l0-l1-review-004",
   "source_archive_sha256": "0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8",
   "scope": "Only unanswered questions or uncertain repairs remain here. Accepted edits live in the readable edition; confidence belongs to each unresolved span, not to already-correct prose elsewhere in a field.",
-  "entry_count": 60,
+  "entry_count": 53,
   "entries": [
     {
       "record_id": "dream_id_213362",
@@ -26,7 +26,7 @@
       "record_id": "dream_id_212525",
       "field": "content",
       "source_sha256": "50a218ebd7139779ff002a451c8453dfa1fd7ed516d9408b5283e96c1644efb8",
-      "text": "I am in a war that seems very simple on the surface. Two kingdoms are battling against each other for power and land; however, as the war goes on, and the king on my side deploys his troops, it is heavily implied there are greater purposes. The soldiers are reluctant to fight, and the people are not very happy either. I see some flashes of catapults throwing fiery boulders, even at the citizen's houses. I deduce that either the other king is cruel and ruthless, or the citizens play an important part in this war as well. As I walk around a secret cellar I can't help but wonder if the king's daughter is involved or not.\n\nAs I imagine her, she looks similar to the soul mate, like a worm in my mind she invades my thoughts, but I only feel this, and I also wonder if I am in love with her, who is my love interest. I think while I try to piece together the puzzle, as dramatic music plays. I wait for a revelation, a twist. Indeed, it is revealed that the daughter is the true villain all along; she had teamed up with the opposing side to reject her father's arranged marriage, and her father had no clue about this information, thinking her daughter disappear.\n\nHer daughter also gave off the illusion of a clever opponent king, while it was merely herself. With this revelation I helped her father understand the plans better, and preemptively prevent them. With many bittersweet sacrifices and incredible heroism, we finally captured the opponent king, who is old and frail, completely opposite of what the citizens expected. After a while I am talking to the daughter, and I seem to have forgiven her for her actions, and her father cancel the arranged marriage, as calming music plays. My view shifts upwards towards the sky; it is a little cloudy and dull, but nothing too bad.",
+      "text": "I am in a war that seems very simple on the surface. Two kingdoms are battling against each other for power and land; however, as the war goes on, and the king on my side deploys his troops, it is heavily implied there are greater purposes. The soldiers are reluctant to fight, and the people are not very happy either. I see some flashes of catapults throwing fiery boulders, even at the citizen's houses. I deduce that either the other king is cruel and ruthless, or the citizens play an important part in this war as well. As I walk around a secret cellar I can't help but wonder if the king's daughter is involved or not.\n\nAs I imagine her, she looks similar to the soul mate, like a worm in my mind she invades my thoughts, but I only feel this, and I also wonder if I am in love with her, who is my love interest. I think while I try to piece together the puzzle, as dramatic music plays. I wait for a revelation, a twist. Indeed, it is revealed that the daughter is the true villain all along; she had teamed up with the opposing side to reject her father's arranged marriage, and her father had no clue about this information, thinking her daughter disappear.\n\nHer daughter also gave off the illusion of a clever opponent king, while it was merely herself. With this revelation I helped her father understand the plans better, and preemptively prevent them. With many bittersweet sacrifices and incredible heroism, we finally captured the opponent king, who is old and frail, completely opposite of what the citizens expected. After a while I am talking to the daughter, and I seem to have forgiven her for her actions, and her father cancels the arranged marriage, as calming music plays. My view shifts upwards towards the sky; it is a little cloudy and dull, but nothing too bad.",
       "max_class": "L0",
       "edits": [],
       "unresolved": [
@@ -203,7 +203,7 @@
       "record_id": "dream_id_209472",
       "field": "content",
       "source_sha256": "0abf4d19335921d63b3f540f71b6e3e2f2e61ce67558e142426d256c9d314406",
-      "text": "I am in a party for small children in my basement. As they play around I explore the new room. There are lots of books there and entertaining material. I soon find that there is a secret room inside the room, where I can instill a checkpoint and teleport from there to a set place with inferred accuracy, compared to my usual teleportation ability which does not work of the time. I then look around and see a desk, as well as a chair able to rotate, and one of the kids ask me what is so interesting, in which I respond that I have never been in this room before. He finds this strange, but I say I almost never visit this room. He then exits and I read one of the books.\n\nLater onwards the party has ended and I have put a few checkpoints; however, I am not very careful, and once I used an excuse to keep on studying inside a room with my mom still outside, while in reality I was cozily sleeping in the checkpoint room in the basement. I accidentally teleport to the door, with my mother being very confused, which infers she knows nothing of my teleportation ability, asking how I could get there if I was in my room studying. I frustratedly try to tell her back, noting that I had installed a warning system that has knocks on the doors, which is usually impossible if there is another person there. In addition to this the knocks also are supposed to trigger lucidity, which is a double purpose for them. It is the end of the dream so my lucidity is not very helpful.",
+      "text": "I am in a party for small children in my basement. As they play around I explore the new room. There are lots of books there and entertaining material. I soon find that there is a secret room inside the room, where I can instill a checkpoint and teleport from there to a set place with inferred accuracy, compared to my usual teleportation ability which does not work of the time. I then look around and see a desk, as well as a chair able to rotate, and one of the kids asks me what is so interesting, in which I respond that I have never been in this room before. He finds this strange, but I say I almost never visit this room. He then exits and I read one of the books.\n\nLater onwards the party has ended and I have put a few checkpoints; however, I am not very careful, and once I used an excuse to keep on studying inside a room with my mom still outside, while in reality I was cozily sleeping in the checkpoint room in the basement. I accidentally teleport to the door, with my mother being very confused, which infers she knows nothing of my teleportation ability, asking how I could get there if I was in my room studying. I frustratedly try to tell her back, noting that I had installed a warning system that has knocks on the doors, which is usually impossible if there is another person there. In addition to this the knocks also are supposed to trigger lucidity, which is a double purpose for them. It is the end of the dream so my lucidity is not very helpful.",
       "max_class": "L0",
       "edits": [],
       "unresolved": [
@@ -245,50 +245,6 @@
           "span": "some sn which makes fun of",
           "reason": "The apparent show abbreviation “sn” is uncertain; the source does not establish its expansion.",
           "confidence": 0.45
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_209200",
-      "field": "content",
-      "source_sha256": "3aa2188c6215f63631c1444e24ebcf28fe31de2cd920a06cdfa9df524034a16f",
-      "text": "I am in my living room near the front door stairs, but that's just to put it into context since my back is facing there, but it is very dark and creepy. A man rippling with muscles comes out, and he has a malicious, powerful aura around him. His name is revealed to be Poll, and I seem to recognize him falsely from a wikia page, stating that I had finally found a person who I could have relative skill to, in contrast to other dreams where the toughest people I defeat are street level opponents since I could always check the real wikia page when I woke up and a flashback memory reveals a picture where he is busting continents apart and able to take quite some hits, inferred to be about equal to his attack ability before actually getting harmed.\n\nHe is so powerful I am tempted to just pull out both my swords right then and there, but I worry about him being able to get through my defenses due to his pure strength. As he walks forward I see my piano behind me and then teleport to the left. He ignores me and sits down at the piano. He begins playing a haunting song on the piano, which is in C sharp minor, beginning with the second octave G sharp being played three times, then B, A, G, G, G; all the G's are sharp's, while the left hand accompanies the right hand melody. The beginning sounds a little like Victor's piano solo from Corpse Bride, except quicker.\n\nHis left hand flies across the key board as the Lydian melody plays through the background, the baroque tone elegantly flowing across his fingers seemingly make it sound like Fantasia Impromptu and Into the Unknown at the same time, while still sounding like a new song. Through the crescendo's and decrescendo's the music grows, and I found myself adding in a movie sound in the background with bass amplifying the effect of the piano. I imagine a scene with spaceships fighting against each other, with lasers shooting all around, as well as waves crashing against the shore, and finally a peaceful sunny yet somehow ominous forest scene.\n\nFinally I come back to reality, where Poll still has his fingers flying across the piano. Poll threatens to reach the song's end with tumultuous notes clashing against each other, sounding a bit like the last minute of Chopin's Winter Wind, the sharps and naturals causing disharmonious tones, with my precognition telling me he will attempt to kill me in a very short time, with a pause in the song and then play soft speaking major tones at the very very end, imitating a child's musical box, mocking me with a condescending look and simultaneously giving him another easy victory. However, just as his hands lift off the keyboard signifying the pause, I use my left hand to very quickly poke forward with my index and middle finger, bashing him back with massive force, thoroughly penetrating his body, leaving him unconscious or dead.\n\nI then breathe a sigh of relief and play, beginning with first octave E flat along with G sharp, mirroring the beginning of the song, then transitioning smoothly into many different keys, finishing on either C or D major, then finish with an ascending arpeggio with a theme similar to the musical box in the precognitive vision, being calm and soothing but not as childish as Poll's mocking suggestion. You can listen to the composition \"Moonlit Dance\" and approximation of the original melody here: https www noteFlight com scores view abdfbfabcefa. Note that the original song is even faster as I remember bpm, but sounds too rushed in real life, and that the tumultuous part is far harder to compose, so I simplified it.\n\nThe dream then transitions to two of the Phantom Troupe members; they look like Shizuku and Shalnark, walking alongside a road, before a sudden trap reveals they crash through the ground and are trapped within an hour glass looking object. I and another person go and fight Shizuku and Shalnark, who are relatively surprised by the fact that they did not detect the trap, though the scene freezes in one frame; I interpret it as a win, exclaiming, \"Wow, defeating two Phantom Troupes in one dream, I must write this down.\" I then wake up about one minute early to my alarm in real life, while trying to remember all of these three dreams.",
-      "max_class": "L1",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "https www noteFlight com scores view abdfbfabcefa",
-          "reason": "The normalized URL has lost punctuation and possibly digits in its score identifier; do not guess a working target.",
-          "confidence": 0.35
-        },
-        {
-          "span": "even faster as I remember bpm",
-          "reason": "The tempo number was removed upstream; its value cannot be recovered.",
-          "confidence": 0.35
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_209086",
-      "field": "content",
-      "source_sha256": "033b64eb2cb8fa5fea97d2b27e0c0d75266645b890569c74baefb94a1dc96416",
-      "text": "After a long hike I step up some green hills and see a giant lighthouse type building. There is a store at the very bottom to my right, and as I glance out to my left, I see an astonishing view of fields of green and flowers. The sun is beginning to go down, although it hasn't dipped below the horizon yet. I greet Jamie with a wave and smile, and greets me back with a smile, who is inferred to already have enjoyed the view enough and is going back down the hills.\n\nThe man in the store speaks in an Irish accent while handing me a beer-looking drink. The man states that the view is even more excellent on top of the lighthouse. The dream threatens to fade away as I go outside; however, in the nick of time I summon Abby and sit on the rooftop of the lighthouse with her, although this part is shown in third-person view from behind, as to the moon for river piano plays in the background and the sun sets down the horizon, this except no water.",
-      "max_class": "L0",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "and greets me back with a smile, who is inferred",
-          "reason": "The missing subject and intended clause structure are uncertain.",
-          "confidence": 0.35
-        },
-        {
-          "span": "this except no water",
-          "reason": "The intended comparison is incomplete.",
-          "confidence": 0.35
         }
       ],
       "decision": "pending",
@@ -399,7 +355,7 @@
       "record_id": "dream_id_207526",
       "field": "content",
       "source_sha256": "7099e1a0d7f99c6d53feed1f63ba50cc645e3fe28be89fe5c9bb60d732dcd99f",
-      "text": "I am wandering around when a see a man with messy hair and an unshaven chin. He looks kind of dirty and messy, and also tired. I talk to him; however, he is far more reasonable and knowledgeable than any other normal dream character, rivaling even the subconscious and the dream guide's natural guise and fit to the dream. I then suddenly realize, \"Ah, it's you, isn't it, Sel, my future self,\" to which he nods in reply. I then sing \"Prince Ali\" for him, ending the song with a part of The Suspense, which is unusual, because I never use The Suspense to show off, only for practical uses.\n\nLater it is revealed that he participated a voice part in the actual movie, voicing Ali himself. I go online and see that the movie's ratings have dropped to on rotten tomatoes, in contrast to the it has in reality, and even Roger Ebert has only given a in majority for my performance, while in real life he has given a for the movie. I realize I cannot compare to the true voice actor of Ali, but I'm glad I didn't ruin the movie too much, say pull it into the s, which is pretty bad.\n\nLater I am in Spanish class, but I had forgotten to do my homework. Seeing someone else do theirs I copy suit and try to finish mine; however, the teacher catches me and steals the work away before I can finish it. I still try again, this time writing down the question numbers first, ready to use The Suspense the very first time I get.",
+      "text": "I am wandering around when I see a man with messy hair and an unshaven chin. He looks kind of dirty and messy, and also tired. I talk to him; however, he is far more reasonable and knowledgeable than any other normal dream character, rivaling even the subconscious and the dream guide's natural guise and fit to the dream. I then suddenly realize, \"Ah, it's you, isn't it, Sel, my future self,\" to which he nods in reply. I then sing \"Prince Ali\" for him, ending the song with a part of The Suspense, which is unusual, because I never use The Suspense to show off, only for practical uses.\n\nLater it is revealed that he participated a voice part in the actual movie, voicing Ali himself. I go online and see that the movie's ratings have dropped to on rotten tomatoes, in contrast to the it has in reality, and even Roger Ebert has only given a in majority for my performance, while in real life he has given a for the movie. I realize I cannot compare to the true voice actor of Ali, but I'm glad I didn't ruin the movie too much, say pull it into the s, which is pretty bad.\n\nLater I am in Spanish class, but I had forgotten to do my homework. Seeing someone else do theirs I copy suit and try to finish mine; however, the teacher catches me and steals the work away before I can finish it. I still try again, this time writing down the question numbers first, ready to use The Suspense the very first time I get.",
       "max_class": "L1",
       "edits": [],
       "unresolved": [
@@ -509,7 +465,7 @@
       "record_id": "dream_id_204981",
       "field": "content",
       "source_sha256": "8acc2ad9e5cb7c05d76436f1fc17e085abce89b1d2034f5269596eba2047be5b",
-      "text": "I and a load of other people, including Jamie Clark, enter this store. Most of the people in wonder and awe curiously glancing about, checking out everything. I am rather passive until I see how interesting everything is, including the new stylish suitcases leading through a sifting black mats that you see normally at airports, and fashion style salons that even the males appreciate. Soon enough the store grows and grows with more and more products added, however just as I get into it, running about trying to get products, everyone disappears.\n\nI wonder where everyone is, as I only see the janitor wearing a white outfit carrying around a mop and the portable washer. I decide to get to him as fast as I can. Despite there being an escalator, I swing myself upon the cabinets as if they are a slingshot and gain upper ground. I open up this toothbrush pack which also has toothpaste, mouthwash, floss, among other utilities, which narrowly drop, except I catch them with excellent reflexes. I then sling myself up again, although the janitor has gone away from his original place already.",
+      "text": "I and a load of other people, including Jamie Clark, enter this store. Most of the people in wonder and awe are curiously glancing about, checking out everything. I am rather passive until I see how interesting everything is, including the new stylish suitcases leading through a sifting black mats that you see normally at airports, and fashion style salons that even the males appreciate. Soon enough the store grows and grows with more and more products added, however just as I get into it, running about trying to get products, everyone disappears.\n\nI wonder where everyone is, as I only see the janitor wearing a white outfit carrying around a mop and the portable washer. I decide to get to him as fast as I can. Despite there being an escalator, I swing myself upon the cabinets as if they are a slingshot and gain upper ground. I open up this toothbrush pack which also has toothpaste, mouthwash, floss, among other utilities, which narrowly drop, except I catch them with excellent reflexes. I then sling myself up again, although the janitor has gone away from his original place already.",
       "max_class": "L0",
       "edits": [],
       "unresolved": [
@@ -550,40 +506,6 @@
           "span": "https www noteFlight com scores view acdbabcedefddaccdff",
           "reason": "This normalized Noteflight score link has lost punctuation and possibly digits from its identifier; the exact destination is unknown.",
           "confidence": 0.35
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_204599",
-      "field": "content",
-      "source_sha256": "3ddc297375beaf99ba4b87a81d15ecbacec2dd4f0ca3183994b580a7685b4f3f",
-      "text": "I don't normally write entries like this one, but it was quite interesting, so let me tell you a few things. What we know: I watched a few funny interesting videos before going to bed, Team Fortress videos. The day in general was not very interesting and not different from usual. Before I went to sleep I worried about dreaming the same topic three times in a row, fighting Jamie in a way and then reconciliating with her, due to not being too sure what it symbolized. The ending was pretty good, I even had an epilogue after it, similar to the dream Soar. I wasn't lucid in this dream.\n\nWhat we're unsure of: I did not remember most of the dream so there are many uncertainties. Did the common theme with Jamie repeat again? I don't remember, but I'm certain it didn't. I'm most certain I did not fly, do martial arts, escape from an antagonist, or dance within this dream. The aforementioned being the most common themes within my dreams. I did not dream of red team vs blue team like I usually do when playing or watching Team Fortress before going to bed. I might include more things if I recall any part of this unusual dream, in which I can only recall the great ending, not even why it was great, just that it was great. P.",
-      "max_class": "L0",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "just that it was great. P.",
-          "reason": "The final letter may be a truncated word or marker.",
-          "confidence": 0.4
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_204520",
-      "field": "content",
-      "source_sha256": "52ba9654986891fa4f37f3ffcca3d8eb07ae66c15bd030d4dea6ae4cdc48735d",
-      "text": "In the whole dream I was always a little bit lucid. In the beginning of the dream, a man asks me to do something for him, to which I reply, \"It is easy.\" I look around to be sure that I can use The Suspense, as the lights are a bit dim; despite my doubts, I manage to perform his task using The Suspense.\n\nAfterwards another guy, not sure if same person or not, gives me some easy sheet music. The music consists of many eighth notes with some eighth rests in between, has some flats on some notes but not in the key, and is very simple. This possibly symbolizes my getting of the Revolutionary Etude the day before the dream, which ironically is very difficult but it was easier than I thought it would be. Alternatively, it can also represent a scientific study I found about a Machine that can make learning piano easier; the sheet music could represent Bach level or normal condition, except with some eighth notes put in.\n\nI become fully lucid and begin flying, pushing myself upwards toward a platform. I speed up even more by pushing my feet behind me like a propeller and launch myself into the sky. The blue peaceful field fills my vision as the white fluffy clouds trail by, some big, but most of them long and thin. Gentle music begins playing in the background, a bit like a movie soundtrack but soft enough to be unrecognizable, with the wind blowing in my face. I feel exhilarated. I feel a little bit nervous, with butterflies in my stomach; however, as I tilt left and right, up and down, soon enough the pleasure of flying overcomes that nervousness.\n\nI feel free. I feel liberated. I feel fulfilled. I feel astonished. With the music slowly building upwards, the scene is so impressive I cannot help but exclaim \"sugoi\" Japanese for \"amazing.\" In fact, I had even felt like I beat my favorite dream at last, or at least came close to. In the final moments of the dream I attempt to have an epilogue, as a kind of back cushion to absorb, in the whole dream I talk with another person, difficult to tell if one of the first two people, as the dream fades away.",
-      "max_class": "L1",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "as a kind of back cushion to absorb,",
-          "reason": "The object of “absorb” is missing or the sentence has been clipped internally.",
-          "confidence": 0.4
         }
       ],
       "decision": "pending",
@@ -717,23 +639,6 @@
       "decision": "pending"
     },
     {
-      "record_id": "dream_id_203872",
-      "field": "content",
-      "source_sha256": "63a03b75604ca2bc0a10cbfdfe8b5c8d3b26d272ed8b9a8372dc252e513067e0",
-      "text": "I decided to use WILD to try to beat my favorite dream, feeling well after a very good dream, going back to sleep from am. The dream began with me being surrounded by darkness; thinking of this as some kind of dormancy, I called out, \"Subconscious,\" and my vision lightened until it was entirely white, so I knew he was there. I then called out once more with my request: \"Subconscious, I want you to beat my favorite dream.\" There was silence for some time.\n\nAfter a while he finally stated, 'tis is impossible. Obviously I did not give up; I began pleading, \"Please, subconscious, it does not have to be better than my favorite dreams, only matching up against Serendipity, you can even do Selcarim.\" The subconscious transitioned the scene, although it was still unclear to me if the dream had truly started or not. I considered that my subconscious was trolling myself, since there was a ceiling above me that reminded him of the having to break through infinity walls dream, but of course I dismissed it and tried again. \"How would you achieve the perfect dream?\" I began asking, partially to myself, although mostly to the subconscious.\n\nI then saw in a train a man wearing swim shorts and a woman in bikini. Although I was angered by the seemingly irrelevance of this, so I sucked the woman's top parts with my mouth; however, the subconscious then stated, \"Everyone goes through here.\" So I realized perhaps the man's idea of a perfect dream was with the woman with a bikini. So I took a train onto a great adventure, although mostly through feelings of pleasure, heroism, and victory without any solid substance, except remembering a fall and swinging from a great building to the ground, and if there were any other events I could not remember them.\n\nI was incredibly satisfied by this experience, though the watch in real life had an hourly chime that nearly threatened the end of the great dream; however, through the subconscious's guidance he managed to convince me it was just an OOBE, and with the incredibly realistic rolling over and pressing the watch, but a feeling of my eyelids closed, it was obvious it was a false awakening. I went back to sleep and retained my awakening, heightened sense of reality. After slipping back into a dream I went on a walk with my family, walking toward the right on a small path to avoid the cars on a walk in the road. I met my sister's good friend Kathy; we had some good conversations, and as the dream faded I was glad that Kathy was there and that I had a great dream.",
-      "max_class": "L1",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "going back to sleep from am",
-          "reason": "The time was removed upstream; the actual time is unknown.",
-          "confidence": 0.35
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
       "record_id": "dream_id_203698",
       "field": "additional_author_text",
       "source_sha256": "56bb274524011e7400dd2d511803239ad8debefc8984aa844db861ce156e00ed",
@@ -787,7 +692,7 @@
       "record_id": "dream_id_203436",
       "field": "content",
       "source_sha256": "602d67f0aedc5fbb2fa707a5344202e9c40508a8fa5056787a47b146dfce491c",
-      "text": "I walk across a very long landscape worried that I might miss my bus. It turns out that this bus is flying towards Hogwarts on a long vacation. My precognition ability reveals that the trio, Harry, Ron, and Hermione, go there every single year or another predetermined period, although they do get airsick right afterwards, or at least one of them do. This is not that relevant to me since I am rushing to get on. I make it, remembering my mother telling me to bring along my swimming clothes as an opportunity since it is winter, but we will be going to Florida on day one, which will be very warm.\n\nI worry that mother is wrong but seeing another girl already wearing a pink bikini puts down my suspicions. A team of people try to disprove that I am undefeated. Three people team up together and challenge me and another person to play badminton, with another immediate group beside us playing badminton to confuse us. It works since I begin to doubt the partner whoever chose. He tried hard but he couldn't get everything. Soon enough I was catching the other team's balls and hitting back with difficulty.\n\nEventually I hit the net and we were defeated. My opponents smile and confidently put their hands on their hips at my defeat, but I merely state, \"I meant that I could never be defeated solo, the other partner could have dragged me down,\" and I also thought that it was unfair, but since I accepted the competition I remained silent about that. I enter a very mysterious dark damp cave, with the sound of water dripping down. There are writings on the wall barely legible. Interested I look closer.\n\nJust when I'm about to lose interest though rain starts pouring outside and I don't really want to get wet, so I just stay in. Gradually the fires light up on torches, assisted by my ability. As I edge closer toward a lake I then see that the inscription was actually a drawing by a dragon, confirmed by the roar of a dragon somewhere in the cave. The dragon may have actually appeared but this is vague and I can't remember the rest. Could have to do with people asking me to get rid of the dragon or something of the sort.",
+      "text": "I walk across a very long landscape worried that I might miss my bus. It turns out that this bus is flying towards Hogwarts on a long vacation. My precognition ability reveals that the trio, Harry, Ron, and Hermione, go there every single year or another predetermined period, although they do get airsick right afterwards, or at least one of them does. This is not that relevant to me since I am rushing to get on. I make it, remembering my mother telling me to bring along my swimming clothes as an opportunity since it is winter, but we will be going to Florida on day one, which will be very warm.\n\nI worry that mother is wrong but seeing another girl already wearing a pink bikini puts down my suspicions. A team of people try to disprove that I am undefeated. Three people team up together and challenge me and another person to play badminton, with another immediate group beside us playing badminton to confuse us. It works since I begin to doubt the partner whoever chose. He tried hard but he couldn't get everything. Soon enough I was catching the other team's balls and hitting back with difficulty.\n\nEventually I hit the net and we were defeated. My opponents smile and confidently put their hands on their hips at my defeat, but I merely state, \"I meant that I could never be defeated solo, the other partner could have dragged me down,\" and I also thought that it was unfair, but since I accepted the competition I remained silent about that. I enter a very mysterious dark damp cave, with the sound of water dripping down. There are writings on the wall barely legible. Interested I look closer.\n\nJust when I'm about to lose interest though rain starts pouring outside and I don't really want to get wet, so I just stay in. Gradually the fires light up on torches, assisted by my ability. As I edge closer toward a lake I then see that the inscription was actually a drawing by a dragon, confirmed by the roar of a dragon somewhere in the cave. The dragon may have actually appeared but this is vague and I can't remember the rest. Could have to do with people asking me to get rid of the dragon or something of the sort.",
       "max_class": "L0",
       "edits": [],
       "unresolved": [
@@ -804,7 +709,7 @@
       "record_id": "dream_id_203260",
       "field": "content",
       "source_sha256": "f788539e4851b1088fcd277ddd00ed4a92fe3fddf41f90e2d30c6d33aa91072b",
-      "text": "I am in Mr. Koch's class, my history class in real life, grade <unknown number>. I speak to another person about how the class works, not in real life obviously. Teachers begin at are of a rank and you get promoted up of a rank each week, up to rank, for ranks in total.\n\nNearby I also see a penguin. This sort of contradicts Serendipity, since the penguin in that dream was too warm even covered in ice, yet this place didn't feel cold at all and the penguin doesn't seem to be bothered, despite how illogical this situation is. I never become lucid in this dream.",
+      "text": "I am in Mr. Koch's class, my history class in real life, grade <unknown>. I speak to another person about how the class works, not in real life obviously. Teachers begin at are of a rank and you get promoted up of a rank each week, up to rank, for ranks in total.\n\nNearby I also see a penguin. This sort of contradicts Serendipity, since the penguin in that dream was too warm even covered in ice, yet this place didn't feel cold at all and the penguin doesn't seem to be bothered, despite how illogical this situation is. I never become lucid in this dream.",
       "max_class": "L1",
       "edits": [],
       "unresolved": [
@@ -896,40 +801,6 @@
           "span": "I my presentation remembered this detail",
           "reason": "The relationship between the narrator and the presentation is unclear.",
           "confidence": 0.45
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_201179",
-      "field": "content",
-      "source_sha256": "3e751bb8de3a4b2785af386967b2f9a8e967398cdbf312f1a60153a98b0c5b84",
-      "text": "I used wild technique to try to fulfill one of my dream goals. Ironically, this dream started off is all green flowery place with wooden houses that looked a lot like one of those sceneries from Princess Mononoke, or Spirited Away, or My Neighbor Totoro, or you get the idea. I think I become lucid nearly instantaneously, so I make a lot of snow everywhere, which is kind of hard to grasp onto, because my dream starts fading into nothingness. I therefore shout \"Clarity now,\" and my right hand's index finger goes right through my left hand, forcing my subconscious to make a clearer scene.\n\nThe snow is clearly visible even though the sun is shining right over them. I then shout, \"I summon Riley Anderson from Inside Out,\" and she appears with those ear muffins and a winter coat, surprised at the sudden change in scenery. I decide to try throwing a snowball at her. She gets hit, but she doesn't mind, so we have a mini snowball fight before we transition to the ice skating rink, where we go round and round, although interestingly enough we don't play her crucial favorite sport, ice hockey.\n\nThe dream is still yet fading away, so I quickly fulfill my other dream goal of impossible contrasting emotions: feeling happiness due to the fact that we finally met, but also sadness because I don't know when we will be able to meet again, and also that the dream is fading away quickly. As the dream comes to a close, I return with another surge of happiness, knowing that my dream goals had succeeded.",
-      "max_class": "L0",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "this dream started off is all green flowery place",
-          "reason": "The wording of the setting is corrupted and its precise construction is unclear.",
-          "confidence": 0.5
-        }
-      ],
-      "decision": "pending",
-      "status": "review_partial"
-    },
-    {
-      "record_id": "dream_id_200690",
-      "field": "content",
-      "source_sha256": "e2883362eff756bc19d3ad133ca529262c11584a264ba93fb7d42a21c6ab4d91",
-      "text": "I become slightly lucid in this very vague environment with lots of light, but seemingly void. I then begin my dream goal of looking for my dream guide. A random guy stands there, and I ask him if he is my dream guide, which he responds, \"No.\" I then begin shouting, \"Where is my dream guide? Where?\" And then he suddenly appears. I ask him three times, having seen this three times and just to make sure, and he kindly responds, \"Yep, yep, yep.\" I wonder what to do, so he suggests going to Las Vegas. I think about teleporting there or changing the scenery with my lucid abilities, but nevertheless give him the go-ahead.\n\nThere are lots of people there, and I drink, I play, I gamble, I have some fun. I exit, and I ask for my dream guide yet again. I apologize for asking him so many times, but he says, \"It's okay.\" He asks where I want to go next, which I remember: my dream goal of solving a puzzle made by Mastermind, a man in a previous dream who claimed I faked my own death to reassure the thought that I had been killed in a lucid dream. I thus ask him, the guide, to meet Mastermind, which he responds by teleporting myself into this dining place.\n\nI clearly see Mastermind now, still with his black cape but with a different outfit from last time, and he sits down on his wooden chair. He seems to be in that same restaurant in that previous dream, although this is not confirmed. He invites me to drink tea and eat croissants topped with whipped cream. He puts them down on a table, both of which I gladly consume. I ask if he is myself, which he responds with a \"no.\" I then ask why he claimed to fake my own death. He thinks about it for a moment. I sense the dream is ending, which signifies an unpredictable twist.\n\nI see the dream deceive me yet again—or rather, Mastermind's hand with a strange dark glimpse by the side appearing. I realize I had not seen anyone serve out the cream; it had appeared out of nowhere. As Mastermind speaks mysteriously: \"Ah, I had to lend a hand to you. Remember, magicians do not simply do tricks; they also help others,\" which leaves me in wonder and awe. \"My God, subconscious, why you still didn't solve anything at all?\" Mastermind claims to help me, but I still don't know his exact reason for faking his own death, and I don't even know his name p.",
-      "max_class": "L1",
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I don't even know his name p.",
-          "reason": "The stray final letter may be a truncated word or marker.",
-          "confidence": 0.4
         }
       ],
       "decision": "pending",
@@ -1136,9 +1007,9 @@
     "stop_point": "Every nonempty dream body and author comment passes the L0/L1 review or has a specific proposal / preserved-excerpt note.",
     "next_order": "none",
     "next_record_before": null,
-    "open_review_queue": 60,
+    "open_review_queue": 53,
     "truncated_excerpt_fields": 16,
-    "resolved_queue_count": 157,
+    "resolved_queue_count": 164,
     "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json"
   },
   "completed_work_summary": {
@@ -1166,15 +1037,15 @@
       "breaks_applied": 45,
       "order": "newest first"
     },
-    "remaining_review_queue_count": 60,
+    "remaining_review_queue_count": 53,
     "screening": {
       "archive_prose_fields": 1071,
       "screened": 1071,
-      "passing": 995,
-      "queued": 60,
+      "passing": 1002,
+      "queued": 53,
       "truncated": 16,
       "unreviewed": 0,
-      "open_queue": 60
+      "open_queue": 53
     },
     "maintainer_resolutions": {
       "batch_ids": [
@@ -1192,9 +1063,12 @@
         "promote-proposals-80",
         "maintainer-80-suspense-sleep",
         "full-corpus-l0-l1-review",
-        "maintainer-music-note-confirmation"
+        "maintainer-music-note-confirmation",
+        "author-accepted-existing-wording",
+        "author-unknown-stubs",
+        "author-remove-trailing-p"
       ],
-      "items_resolved": 157,
+      "items_resolved": 164,
       "rules": [
         "a dropped power name in a dream about that power is The Suspense (power 22)",
         "a figure the dreamer cannot recall becomes an explicit [unknown number] marker",
@@ -1202,7 +1076,7 @@
       ],
       "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json",
       "last_updated": "2026-12-08",
-      "open_fields": 60
+      "open_fields": 53
     },
     "proposal_acceptance_review": {
       "reviewed_on": "2026-12-08",
@@ -1232,16 +1106,16 @@
       ]
     }
   },
-  "resolved_queue_count": 157,
+  "resolved_queue_count": 164,
   "review_checkpoint": {
     "reviewed_on": "2026-12-08",
-    "prose_sha256": "c2423ba6a3f326755872b53d8f8dc16a03bbb948cfc0974a7852d837f4565112",
-    "proposals_sha256": "5360b23c151250fe0503af8ca6944c49922bb9d1a3e335be8f0ac3434bc5e463",
+    "prose_sha256": "94e31c84c081b418dcba8c4689be3bef86948deaeb28ffc869fd664f6c9970eb",
+    "proposals_sha256": "e8443f5fae0cde02acff45b19b050a4f92fdff659e81a3cb56538d4481a91740",
     "archive_entries": 1037,
     "records_with_prose": 884,
     "reviewed_fields": 1071,
-    "passing_fields": 995,
-    "fields_with_proposals": 60,
+    "passing_fields": 1002,
+    "fields_with_proposals": 53,
     "truncated_fields_noted": 16
   }
 }

@@ -1,0 +1,77 @@
+"""200-record continuation: reproducible selection, L2 edits, and open questions."""
+import functools
+import re
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import readable_edition as edition
+from review_history_helper import read_review_history
+from test_recent_higher_level_review import newest_compare, site_id
+
+
+class Next200TextReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.archive = edition.load_json(edition.ARCHIVE)
+        cls.by_id = {e['record_id']: e for e in cls.archive['entries'] if e.get('record_id')}
+        cls.items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        ordered = [e for _, e in sorted(enumerate(cls.archive['entries']),
+                                         key=functools.cmp_to_key(newest_compare))]
+        eligible = [e for e in ordered[100:]
+                    if (e.get('content') or e.get('additional_author_text'))
+                    and e.get('rating') != '5/5']
+        cls.prior = ordered[:100] + eligible[:256]
+        cls.selected = eligible[256:456]
+        cls.report = read_review_history('undated-next-200-l2-l4-review.md')
+
+    def test_inventory_and_selection(self):
+        inventory = self.report.split('## Per-record inventory', 1)[1]
+        rows = re.findall(r'^\| (\d+) \| Undated \| `([^`]+)` \| ([^|]+) \|', inventory, re.M)
+        self.assertEqual([int(n) for n, _, _ in rows], list(range(1, 201)))
+        self.assertEqual([rid for _, rid, _ in rows], [site_id(e) for e in self.selected])
+        self.assertEqual([fields.strip() for _, _, fields in rows],
+                         ['body + comment' if e.get('additional_author_text') else 'body'
+                          for e in self.selected])
+        self.assertTrue(set(site_id(e) for e in self.selected).isdisjoint(site_id(e) for e in self.prior))
+        self.assertTrue(all(not e.get('date') and e.get('content') and e.get('rating') != '5/5'
+                            for e in self.selected))
+        self.assertEqual(sum(bool(e.get('additional_author_text')) for e in self.selected), 38)
+        self.assertEqual(Counter(e['content_status'] for e in self.selected),
+                         {'machulsky61_full_text_normalized': 200})
+        self.assertEqual((self.selected[0]['record_id'], self.selected[-1]['record_id']),
+                         ('dream_id_207991', 'dream_id_203992'))
+
+    def test_repairs_and_source_preservation(self):
+        section = self.report.split('## Applied L2 repairs', 1)[1].split('## L3:', 1)[0]
+        rows = re.findall(r'^\| `(dream_id_\d+)\.(content|additional_author_text)` \| `([^`]+)` \| `([^`]+)` \| ([\d.]+) \|', section, re.M)
+        self.assertEqual(len(rows), 11)
+        for rid, field, before, after, confidence in rows:
+            with self.subTest(rid=rid):
+                item = self.items[(rid, field)]
+                self.assertGreaterEqual(float(confidence), .80)
+                self.assertIn(before, self.by_id[rid][field])
+                self.assertIn(after, item['text'])
+                self.assertNotIn(before, item['text'])
+                self.assertTrue(any(f['after'] == after and 'L2 next 200 text records' in f['reason']
+                                    for f in item['fixes']))
+                self.assertEqual(edition.verify_item(item, self.by_id), [])
+
+    def test_existing_questions_and_date_caveats_remain(self):
+        proposals = edition.load_json(edition.PROPOSALS)
+        ids = {e['record_id'] for e in self.selected}
+        queued = [e for e in proposals['entries'] if e['record_id'] in ids]
+        self.assertEqual(len(queued), 18)
+        self.assertEqual(sum(len(e['unresolved']) for e in queued), 22)
+        for rid in ('dream_id_207526', 'dream_id_204981'):
+            entry = next(e for e in queued if e['record_id'] == rid)
+            self.assertEqual(entry['text'], self.items[(rid, 'content')]['text'])
+            self.assertTrue(entry['unresolved'])
+        for rid in ('dream_id_207952', 'dream_id_207950'):
+            self.assertIn('This date is not correct.', self.by_id[rid]['additional_author_text'])
+
+
+if __name__ == '__main__':
+    unittest.main()

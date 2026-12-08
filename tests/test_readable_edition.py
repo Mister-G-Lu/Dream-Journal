@@ -3,6 +3,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import readable_edition as edition
+from review_history_helper import read_review_history
 
 
 class ReviewRulesTests(unittest.TestCase):
@@ -211,6 +213,221 @@ class DatasetReviewTests(unittest.TestCase):
             for question in proposal['unresolved']:
                 self.assertLess(question['confidence'], 0.8)
                 self.assertNotIn('name of the ability may be missing', question['reason'])
+
+    def test_higher_level_repair_and_author_unknowns_preserve_open_questions(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        readable = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        potter = readable[('dream_id_200239', 'content')]
+        self.assertIn('a mysterious woman who is never seen — only her voice is heard — gives them two things to guess', potter['text'])
+        self.assertIn('she was over <unknown> years old', potter['text'])
+        self.assertIn('a mysterious woman, she is never seen only her voice is heard', archive['dream_id_200239']['content'])
+        self.assertIn('she was over years old', archive['dream_id_200239']['content'])
+        self.assertEqual(edition.verify_item(potter, archive), [])
+
+        grade = readable[('dream_id_203260', 'content')]
+        self.assertIn('my history class in real life, grade <unknown>', grade['text'])
+        self.assertIn('my history class in real life, th grade', archive['dream_id_203260']['content'])
+        self.assertEqual(edition.verify_item(grade, archive), [])
+        queue = edition.load_json(edition.PROPOSALS)
+        remaining = next(e for e in queue['entries'] if e['record_id'] == 'dream_id_203260')
+        self.assertEqual(remaining['text'], grade['text'])
+        self.assertTrue(any('Teachers begin at' in u['span'] for u in remaining['unresolved']))
+        # The L3 recasts were proposed, not approved, including the conflicting name.
+        name = readable[('dream_id_201891', 'content')]['text']
+        self.assertIn('First name D, last name J.', name)
+        self.assertNotIn('J first named last name I', name)
+        chance = readable[('dream_id_204135', 'content')]['text']
+        self.assertIn('with the sole exception of chance <unknown number>', chance)
+        self.assertNotIn('with the sole exception of one particular chance', chance)
+
+    def test_five_star_l2_repairs_are_recorded_and_verified(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        texts = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        cases = [
+            ('dream_id_197694', 'additional_author_text', 'referring the drink as to', 'referring to the drink as'),
+            ('dream_id_198619', 'content', 'all the complex switch and gears on the door', 'all the complex switches and gears on the door'),
+            ('dream_id_200069', 'content', 'another wave of warriors come,', 'another wave of warriors comes,'),
+            ('dream_id_200362', 'content', 'He took out pack of cards.', 'He took out a pack of cards.'),
+            ('dream_id_201165', 'content', 'resulting in his win of the third win.', 'resulting in his win of the third round.'),
+            ('dream_id_201446', 'content', 'who seemed to have hold a man captive', 'who seemed to have held a man captive'),
+            ('dream_id_202803', 'content', 'A deep sea angler shown its light', 'A deep sea angler shone its light'),
+            ('dream_id_202823', 'content', 'I backup until I reach', 'I back up until I reach'),
+            ('dream_id_204223', 'content', 'so I begun bending a river', 'so I began bending a river'),
+            ('dream_id_204802', 'content', 'to which I respond to by putting', 'to which I respond by putting'),
+            ('dream_id_205642', 'content', 'some other dream character question about my intentions', 'some other dream character questions about my intentions'),
+            ('dream_id_210297', 'content', 'all who ask him how he managed', 'all of whom ask him how he managed'),
+            ('dream_id_210776', 'content', 'A gigantic suit loom over,', 'A gigantic suit looms over,'),
+        ]
+        for rid, field, before, after in cases:
+            with self.subTest(record_id=rid, field=field):
+                self.assertEqual(archive[rid]['rating'], '5/5')
+                item = texts[(rid, field)]
+                self.assertIn(after, item['text'])
+                self.assertNotIn(before, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+                if edition.letters(before) != edition.letters(after):
+                    self.assertTrue(any(f['after'] == after and 'L2 grammar repair' in f['reason']
+                                        for f in item.get('fixes', [])))
+        self.assertIn('the <unknown> of clubs or spades', texts[('dream_id_200362', 'content')]['text'])
+        self.assertIn('I have only done it <unknown> times', texts[('dream_id_210776', 'content')]['text'])
+        self.assertIn("A past teacher that I didn't have in real life", texts[('dream_id_202823', 'content')]['text'])
+
+    def test_author_reviewed_five_star_l3_changes_and_unanswered_questions(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        cases = [
+            ('dream_id_198942', "my dream's the romantic and action dreams seem to actually overlap",
+             'my dreams — the romantic and action dreams — seem to actually overlap'),
+            ('dream_id_200812', "Her expression right after she wakes up pretty much just pretend that she's in bed.",
+             'After she wakes up, she seems to be pretending to be in bed.'),
+            ('dream_id_202596', 'show me this dream front your point of view',
+             'show me this dream from your point of view'),
+            ('dream_id_202823', 'A past teacher I have none in real life',
+             "A past teacher that I didn't have in real life"),
+        ]
+        for rid, before, after in cases:
+            with self.subTest(record_id=rid):
+                item = items[(rid, 'content')]
+                self.assertIn(before, archive[rid]['content'])
+                self.assertIn(after, item['text'])
+                self.assertNotIn(before, item['text'])
+                self.assertTrue(any(f['after'] == after and 'L3 author clarification' in f['reason']
+                                    for f in item.get('fixes', [])))
+                self.assertEqual(edition.verify_item(item, archive), [])
+        unresolved = {e['record_id']: e for e in edition.load_json(edition.PROPOSALS)['entries']}
+        self.assertNotIn('dream_id_209086', unresolved)
+        self.assertNotIn('dream_id_201179', unresolved)
+        self.assertIn('dream_id_203633', unresolved)  # unrelated open question remains
+        self.assertIn('with the sheet music measures shown', items[('dream_id_203873', 'content')]['text'])
+        self.assertIn('all beginning with "I love the way." and as the dream almost ends',
+                      items[('dream_id_204326', 'content')]['text'])
+        reason = next(f['reason'] for f in items[('dream_id_198942', 'content')]['fixes']
+                      if 'romantic and action dreams' in f['after'])
+        self.assertIn('not independently verified', reason)
+
+    def test_author_sheet_music_recast_and_accept_as_is_resolutions(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        sheet = items[('dream_id_203873', 'content')]
+        before = 'with the sheet music shown measures and others use it'
+        after = 'with the sheet music measures shown'
+        self.assertIn(before, archive['dream_id_203873']['content'])
+        self.assertNotIn(before, sheet['text'])
+        self.assertIn(after, sheet['text'])
+        self.assertTrue(any(f['after'] == after and 'author-supplied recast' in f['reason']
+                            for f in sheet['fixes']))
+        self.assertEqual(edition.verify_item(sheet, archive), [])
+        # The author accepted these three passages exactly as they were, not
+        # as a source recovery or as permission to guess the missing wording.
+        unchanged = {
+            'dream_id_204326': 'all beginning with "I love the way." and as the dream almost ends',
+            'dream_id_209086': 'and greets me back with a smile, who is inferred',
+            'dream_id_201179': 'this dream started off is all green flowery place',
+        }
+        for rid, span in unchanged.items():
+            self.assertIn(span, items[(rid, 'content')]['text'])
+        self.assertIn('this except no water', items[('dream_id_209086', 'content')]['text'])
+        log = edition.load_json(edition.RESOLUTIONS)
+        for rid, spans in [('dream_id_209086', 2), ('dream_id_201179', 1)]:
+            resolution = next(row for row in log['items'] if row['record_id'] == rid
+                              and row.get('batch') == 'author-accepted-existing-wording')
+            self.assertEqual(len(resolution['unresolved']), spans)
+            self.assertEqual(resolution['fill_spans'], [])
+            self.assertIn('not a source recovery', resolution['resolution'])
+        proposals = edition.load_json(edition.PROPOSALS)
+        self.assertEqual(proposals['entry_count'], len(proposals['entries']))
+        self.assertEqual(log['item_count'], len(log['items']))
+        self.assertEqual(proposals['resolved_queue_count'], log['item_count'])
+
+    def test_author_leagues_and_unknown_stubs_preserve_source_and_archive_questions(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = {
+            'dream_id_202803': ['Get me to 20,000 leagues under the sea!', 'link to article <unknown>'],
+            'dream_id_198619': ['the time was changed from <unknown> to <unknown>'],
+            'dream_id_200362': ['the <unknown> of clubs or spades', 'the <unknown> of clubs was folded', '[Original formatting: <unknown>]'],
+            'dream_id_210776': ['I have only done it <unknown> times'],
+            'dream_id_205246': ['dating her for <unknown> years', 'I am <unknown> years old'],
+            'dream_id_202465': ['[Original formatting: <unknown>]'],
+            'dream_id_209200': ['original melody here: <unknown>', 'I remember <unknown> bpm'],
+            'dream_id_203872': ['going back to sleep from <unknown> am'],
+            'dream_id_204520': ['as a kind of back cushion to absorb <unknown>'],
+            'dream_id_200690': ["I don't even know his name."],
+        }
+        for rid, spans in expected.items():
+            with self.subTest(record_id=rid):
+                item = items[(rid, 'content')]
+                for span in spans:
+                    self.assertIn(span, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+        restored = items[('dream_id_202803', 'content')]
+        self.assertIn('Get me to leagues under the sea!', archive['dream_id_202803']['content'])
+        self.assertTrue(any('20,000 leagues' in f['after'] and 'author confirmed' in f['reason']
+                            and 'not independently recovered' in f['reason'] for f in restored['fixes']))
+        self.assertIn('https www noteFlight com scores view abdfbfabcefa', archive['dream_id_209200']['content'])
+        self.assertIn("I don't even know his name p.", archive['dream_id_200690']['content'])
+        unresolved = edition.load_json(edition.PROPOSALS)['entries']
+        for rid in ('dream_id_209200', 'dream_id_203872', 'dream_id_204520', 'dream_id_200690'):
+            self.assertFalse(any(row['record_id'] == rid for row in unresolved))
+        self.assertTrue(any(row['record_id'] == 'dream_id_203633' for row in unresolved))
+        log = edition.load_json(edition.RESOLUTIONS)['items']
+        for rid, count in [('dream_id_209200', 2), ('dream_id_203872', 1),
+                           ('dream_id_204520', 1), ('dream_id_200690', 1)]:
+            row = next(row for row in log if row['record_id'] == rid
+                       and row.get('batch') == 'author-unknown-stubs')
+            self.assertEqual(len(row['unresolved']), count)
+            self.assertIn('not a source recovery', row['resolution'])
+        self.assertNotIn(('dream_id_228521', 'content'), items)  # locked partial excerpt
+        metadata = next(e for e in archive.values() if e.get('rating') == '5/5'
+                        and e.get('content_status') == 'metadata_only')
+        self.assertFalse(metadata.get('content'))  # no invented body
+        self.assertNotIn((metadata['record_id'], 'content'), items)
+
+    def test_author_requested_trailing_p_markers_are_removed(self):
+        archive = edition.load_json(edition.ARCHIVE)
+        readable = edition.load_readable()
+        texts = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
+        source = {e['record_id']: e for e in archive['entries'] if e.get('record_id')}
+        self.assertTrue(source['dream_id_200690']['content'].endswith("I don't even know his name p."))
+        self.assertTrue(source['dream_id_204599']['content'].endswith('just that it was great. P.'))
+        self.assertTrue(texts[('dream_id_200690', 'content')].endswith("I don't even know his name."))
+        self.assertTrue(texts[('dream_id_204599', 'content')].endswith('just that it was great.'))
+        self.assertNotIn('<unknown>', texts[('dream_id_200690', 'content')])
+        # The whole effective corpus was searched; genuine embedded abbreviations
+        # are not treated as standalone p. (e.g. p.m.).
+        pattern = re.compile(r'(?<![A-Za-z0-9])[pP]\.(?![A-Za-z0-9])')
+        self.assertIsNone(pattern.search('at 3 p.m.'))
+        for record in archive['entries']:
+            for field in edition.PROSE_FIELDS:
+                effective = texts.get((record.get('record_id'), field), record.get(field) or '')
+                self.assertIsNone(pattern.search(effective), (record.get('record_id'), field))
+        queue = edition.load_json(edition.PROPOSALS)
+        self.assertFalse(any(e['record_id'] in ('dream_id_204599', 'dream_id_200690')
+                             for e in queue['entries']))
+        log = edition.load_json(edition.RESOLUTIONS)['items']
+        entry = next(e for e in log if e.get('record_id') == 'dream_id_204599'
+                     and e.get('batch') == 'author-remove-trailing-p')
+        self.assertEqual(entry['fill_spans'], [{'before': 'just that it was great. P.',
+                                                'after': 'just that it was great.'}])
+        previous = next(e for e in log if e.get('record_id') == 'dream_id_200690'
+                        and e.get('batch') == 'author-unknown-stubs')
+        self.assertEqual(previous['subsequent_action']['after'], "I don't even know his name.")
+
+    def test_five_star_triage_inventory_covers_each_rated_record_once(self):
+        archive = edition.load_json(edition.ARCHIVE)
+        expected = {e['record_id'] for e in archive['entries'] if e.get('rating') == '5/5'}
+        report = read_review_history('five-star-l2-l4-review.md')
+        inventory = report.split('## Per-record inventory', 1)[1]
+        rows = [line.split('|')[1].strip().strip('`') for line in inventory.splitlines()
+                if line.startswith('| `')]
+        self.assertEqual(len(rows), 113)
+        self.assertEqual(len(set(rows)), len(rows))
+        self.assertEqual(set(rows), expected)
 
     def test_author_confirmed_music_notes_are_restored_and_retired(self):
         rid, field = 'dream_id_203279', 'content'

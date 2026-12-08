@@ -90,7 +90,7 @@ remain useful before release.
 
 ## Data
 
-- **`data/9spaceking-dreams-indexed.json`** — **1,031 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 52 spreadsheet drafts plus 2 entries with user-supplied text):
+- **`data/9spaceking-dreams-indexed.json`** — **1,037 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 52 spreadsheet drafts, 2 entries with user-supplied text, and 6 user-supplied metadata-only 4/5 stubs):
 - **`data/9spaceking-dreams-readable.json`** — the readable edition, in the smallest shape the page can render: **253 repaired fields** across the 1,071 prose fields, about **300 KB** instead of 481 KB. One row per dream, `[dream_id, content, additional_author_text, fixes?]`: the `dream_id_` prefix is folded into an integer, empty trailing cells are dropped, and a row appears only when the prose was actually repaired — everything else falls back to the archive text. `fixes` records only where wording moved (a short `after` span plus an index into the file's shared `reasons` table), so a wording repair is still auditable straight from the file. Screening decisions, batch logs and edit classes are **not** stored: the archive is the original copy, git history keeps the rest, and `scripts/readable_edition.py --verify` re-checks every stored text against the archive — L0 repairs must keep the archive's letters and digits, L1 repairs (which moved letters/digits) must declare each such place in `fixes`, and every stored text must end in terminal punctuation with no spacing defects.
 - **`data/dream-timeline.json`** — standalone archive of the embedded [Time.Graphics timeline `#135467`](https://time.graphics/line/135467) (updated `2021-06-02`): 15 eras, 68 events, 7 groups, 19 milestones (`1st` and `100th`–`1,800th`), and 23 Jimdo landmarks with verified `record_id` links.
 - **`data/jimdo-lore.json`** — structured, privacy-sanitized archive of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/): dream-self profile & 6-stat analysis, 16 arcs/sub-series, 4 theories + 3 unanswered plot mysteries, Top 10 favorites, 11 five-star similarities, 4 format breaks, 68 powers (with `EXCEPTION:` notes on all 13 implied powers), skills (incl. 5 lies), 9 weakness categories, character dossiers, 6-entry antagonist defeat scoreboard, monthly appearance tallies (`Mastermind`: 23, `Jamie`: 72 incl. 2013-01-05, `Abby`: 49), external media provenance refs, and 6 documented cross-source discrepancies.
@@ -122,6 +122,18 @@ not full text or a spreadsheet reconstruction. Its archived title/date/URL,
 records the contribution date, partial status and earlier null content.
 No recovery URL was supplied, and the original dream page was not independently
 retrieved. At the time, the dataset had **1,028 entries**, with **881 containing dream text**.
+
+### User-supplied metadata-only 4/5 stubs
+
+On **2026-12-08**, six public Dream Journal links and their **4/5** ratings were
+supplied by the journal owner: **Epileptic Official Trailer 2019** (`224116`),
+**Real Midnight** (`222690`), **Master of the Seven Seas** (`220504`),
+**As You Are** (`219423`), **High-Level Area** (`218596`), and **Mambo to Victory**
+(`217226`). They are stored in descending ID order as
+`user_supplied_metadata_only` entries, with `content: null`, unknown dates, and
+provenance distinguishing the user's titles/ratings from recovered source text.
+No dream text was found or reconstructed; the entries are searchable/filterable
+by their supplied 4/5 score and link to the supplied journal pages.
 
 ### Recovered Demonstration excerpt
 

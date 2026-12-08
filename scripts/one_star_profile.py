@@ -33,10 +33,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "9spaceking-dreams-indexed.json"
 
-# The captured 1-5 score lives in dreamjournal_metadata.rating. It is present on
-# 515 of 1031 rows and stops at this id, so anything above it has an UNKNOWN
-# rating, not a missing one. (514 were scraped; dream_id_201077 was added when the
-# author confirmed 3/5 in conversation on 2026-12-07.)
+# In the scraped historical range, captured 1-5 scores stop at this ID. The
+# original 515-score profile (514 scraped + dream_id_201077 confirmed 3/5) was
+# extended on 2026-12-08 by six user-confirmed 4/5 metadata stubs above this ID;
+# other newer entries remain unrated/unknown rather than missing a score.
 LATEST_RATED_ID = 213379
 
 # Motifs distilled by reading all 16 rating-1 records. Each is a claim about the

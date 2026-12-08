@@ -1,0 +1,58 @@
+name: Checks
+
+# Runs the repository's own guard rails. Everything here is standard library
+# Python 3.11+ plus the optional jsdom smoke tests from package.json.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python tests and guard checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      # The scripts advertise --check as the CI guard; run every one so a stale
+      # generated file fails here instead of silently shipping.
+      - name: Generated files are up to date
+        run: |
+          python3 scripts/build_static_site.py --check
+          python3 scripts/build_sync_manifest.py --check
+          python3 scripts/name_untitled_dreams.py --check
+          python3 scripts/label_five_star_dreams.py --check
+
+      - name: Readable edition verifies against the archive
+        run: python3 scripts/readable_edition.py --verify
+
+  node:
+    name: Static-site smoke tests (jsdom)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run test:smoke
+
+      - run: npm run test:lore
+
+  # The Playwright suites (tests/static_site_browser.mjs and
+  # tests/static_site_flows.mjs) need a served docs/ folder and a Chromium
+  # download. They are documented in the README but run manually for now.

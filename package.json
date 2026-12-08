@@ -1,0 +1,17 @@
+{
+  "name": "dream-journal-backup",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Optional Node tooling for the browser-facing tests. The site itself needs no JavaScript build step.",
+  "scripts": {
+    "test:smoke": "node tests/static_site_smoke.mjs",
+    "test:lore": "node tests/static_site_lore_smoke.mjs",
+    "test:browser": "node tests/static_site_browser.mjs",
+    "test:flows": "node tests/static_site_flows.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.2"
+  }
+}

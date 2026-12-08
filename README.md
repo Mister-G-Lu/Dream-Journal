@@ -248,6 +248,50 @@ Entries with `content_status: "machulsky61_full_text_normalized"` have **complet
 
 See `limitations` and `sources.machulsky61` inside the JSON for the machine-readable provenance and caveats.
 
+## Manual punctuation review
+
+The upstream export removed every punctuation mark and all capitalization, so the
+stored dream prose runs together. `scripts/proofread_entries.py` restores only the
+mechanical parts (final period, `I`, known names); the editorial pass — sentence
+boundaries, commas, quotation marks, apostrophes, capitalization — is a
+record-by-record review stored in `manual_punctuation_review.batches`.
+
+The review runs in **reader-priority order** and the two highlight tiers are
+complete: **all 5-star tracker entries and every landmark/milestone entry** (122
+fields — 101 punctuated and 21 confirmed already correct) now read as prose. The
+remaining 857 long-tail entries (620K characters) are still raw and are listed by
+`--stats`; the same pipeline can punctuate them in further batches.
+
+```bash
+python3 scripts/punctuate_entries.py --stats                     # pending work by tier
+python3 scripts/punctuate_entries.py --queue batch-014 --tier highlights --max-chars 7000
+python3 scripts/punctuate_entries.py --apply /tmp/review-014.txt --batch batch-014
+python3 scripts/punctuate_entries.py --verify                    # re-check every applied field
+```
+
+Applying a batch enforces the review rules:
+
+- **No new content.** Every batch is checked so that the field's letters and digits
+  are unchanged; only punctuation and capitalization may differ. Repaired glued
+  words or dropped words must be declared on a `!fix:` line and are stored with
+  the batch, so each field's wording change is auditable. Across all highlight
+  batches only **5** word-level fixes were needed.
+- **Stale files cannot overwrite.** Each queued block carries the stored text's
+  SHA-256; an apply whose hash no longer matches is refused.
+- **Readable output.** Applied fields must start with a capital, end with terminal
+  punctuation, and contain no double spaces or space-before-punctuation.
+- **Uncertain text stays.** Where upstream deleted digits (ranks, ages, tempos,
+  counts, years) or mangled a phrase beyond safe reconstruction, the text is left
+  in place, kept verbatim inside quotes, or split only at an obvious word seam,
+  and the reason is recorded under `unresolved` instead of being guessed at.
+
+`tests/test_punctuate_entries.py` locks the comparison rules, the verify pass, the
+tiered queue, and the "recorded, not rewritten" behaviour for unresolved fields.
+
+To continue the remaining long-tail entries, follow `PUNCTUATION-HANDOFF.md`:
+it documents the batch loop, the validation rules, the editorial conventions and
+the known traps in one place.
+
 ## Spell check
 
 `scripts/spellcheck_entries.py` applies a conservative proofreading pass over each entry's own prose (`content`, `additional_author_text`, `title`):

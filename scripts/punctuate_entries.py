@@ -56,6 +56,7 @@ DATASET = ROOT / "data" / "9spaceking-dreams-indexed.json"
 SCOPE_STATUS = "machulsky61_full_text_normalized"
 PROSE_FIELDS = ("content", "additional_author_text")
 WORD_RE = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*")
+ENTITY_RE = re.compile(r"(?<![A-Za-z])(hellip|ldquo|rdquo|quot|mdash|ndash|nbsp|amp|apos|lsquo|rsquo)(?![A-Za-z])")
 TERMINAL_RE = re.compile(r"[.!?…][\"'”’)\]]*$")
 BAD_SPACING_RE = re.compile(r"  | [,.!?;:]")
 
@@ -96,7 +97,18 @@ def reviewed_fields(data: dict) -> set[tuple[str, str]]:
     return done
 
 
-def pending(data: dict, tier_filter: str) -> list[tuple[dict, str, str]]:
+def dream_number(entry: dict) -> int:
+    """Numeric dream_id, used to order the backlog newest first.
+
+    ``dream_id`` order is the only age signal the appended machulsky61 records
+    carry (their dates were not captured), and the ids grow over time, so the
+    highest id is the newest dream.  Records without a numeric id sort last.
+    """
+    match = re.search(r"(\d+)$", str(entry.get("record_id") or ""))
+    return int(match.group(1)) if match else -1
+
+
+def pending(data: dict, tier_filter: str, order: str = "size") -> list[tuple[dict, str, str]]:
     done = reviewed_fields(data)
     rows: list[tuple[tuple, dict, str, str]] = []
     for index, entry in enumerate(data.get("entries", [])):
@@ -111,14 +123,19 @@ def pending(data: dict, tier_filter: str) -> list[tuple[dict, str, str]]:
                 continue
             if (entry.get("record_id"), field) in done:
                 continue
-            rows.append(((rank, len(text), index), entry, field, text))
+            if order == "newest":
+                # newest dream first, then the record's own fields in scope order
+                key = (rank, -dream_number(entry), -index, PROSE_FIELDS.index(field))
+            else:
+                key = (rank, len(text), index)
+            rows.append((key, entry, field, text))
     rows.sort(key=lambda row: row[0])
     return [(entry, field, text) for _, entry, field, text in rows]
 
 
 def cmd_queue(args: argparse.Namespace) -> int:
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
-    rows = pending(data, args.tier)
+    rows = pending(data, args.tier, args.order)
     total = 0
     shown = 0
     for entry, field, text in rows:
@@ -132,7 +149,8 @@ def cmd_queue(args: argparse.Namespace) -> int:
         print(text)
         print()
     print(
-        f"# queued {shown} field(s), {total} chars; {len(rows)} pending in tier {args.tier}",
+        f"# queued {shown} field(s), {total} chars; {len(rows)} pending in tier "
+        f"{args.tier}, order {args.order}",
         file=sys.stderr,
     )
     return 0
@@ -263,6 +281,9 @@ def cmd_apply(args: argparse.Namespace) -> int:
             problems.append(f"{block['record_id']}.{field}: no terminal punctuation")
             continue
         if after == before:
+            # Reviewer re-submitted the stored text unchanged: file it so the
+            # field is not queued again on the next pass.
+            unchanged.append({"record_id": block["record_id"], "field": field})
             continue
         entry[field] = after
         applied.append(
@@ -348,6 +369,94 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def batch_names(review: dict) -> list[str]:
+    return [b.get("batch", "") for b in (review.get("batches") or [])]
+
+
+def checkpoint(data: dict) -> dict:
+    """Fingerprint the review state so the next agent can detect drift.
+
+    The hash covers the identity and current text of every edited field, so any
+    edit to an already-applied field changes it. Counts travel alongside so a
+    human can read the state without recomputing anything.
+    """
+    review = data.get("manual_punctuation_review") or {}
+    batches = review.get("batches") or []
+    by_id = {entry.get("record_id"): entry for entry in data.get("entries", [])}
+    digest = hashlib.sha256()
+    edited = unchanged = unresolved = fixes = 0
+    for batch in batches:
+        fields = batch.get("fields") or []
+        edited += len(fields)
+        unchanged += len(batch.get("unchanged") or [])
+        unresolved += len(batch.get("unresolved") or [])
+        fixes += sum(len(item.get("fixes") or []) for item in fields)
+        for item in fields:
+            entry = by_id.get(item["record_id"]) or {}
+            text = entry.get(item["field"]) or ""
+            digest.update(f"{item['record_id']}|{item['field']}|{sha(text)}\n".encode())
+
+    newest = [b for b in batches if str(b.get("batch", "")).startswith("batch-newest-")]
+    cleared = sorted(
+        dream_number(by_id[item["record_id"]])
+        for batch in newest
+        for item in (batch.get("fields") or [])
+        if item["record_id"] in by_id
+    )
+    rows = pending(data, "all", "newest")
+    return {
+        "reviewed_fields": len(reviewed_fields(data)),
+        "edited_fields": edited,
+        "filed_unchanged": unchanged,
+        "filed_unresolved": unresolved,
+        "declared_word_fixes": fixes,
+        "batches": len(batches),
+        "newest_first_batches": len(newest),
+        "last_batch": batches[-1].get("batch", "") if batches else "",
+        "newest_cleared_high": f"dream_id_{cleared[-1]}" if cleared else "",
+        "newest_cleared_low": f"dream_id_{cleared[0]}" if cleared else "",
+        "next_queue_id": rows[0][0].get("record_id") if rows else "",
+        "oldest_pending_id": rows[-1][0].get("record_id") if rows else "",
+        "pending_fields": len(rows),
+        "pending_chars": sum(len(text) for _, _, text in rows),
+        "next_batch": f"batch-newest-{len(newest) + 1:03d}",
+        "reviewed_sha256": digest.hexdigest(),
+    }
+
+
+def cmd_hash(args: argparse.Namespace) -> int:
+    text = args.dataset.read_text(encoding="utf-8")
+    data = json.loads(text)
+    state = checkpoint(data)
+    if args.write_hash:
+        review = data.setdefault("manual_punctuation_review", {})
+        review["checkpoint"] = state
+        args.dataset.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote checkpoint to {args.dataset}")
+    width = max(len(k) for k in state)
+    for key, value in state.items():
+        print(f"{key.ljust(width)}  {value}")
+    return 0
+
+
+def cmd_check_hash(args: argparse.Namespace) -> int:
+    data = json.loads(args.dataset.read_text(encoding="utf-8"))
+    stored = (data.get("manual_punctuation_review") or {}).get("checkpoint")
+    if not stored:
+        print("no checkpoint stored; run --hash --write-hash first")
+        return 1
+    state = checkpoint(data)
+    drift = [k for k in state if stored.get(k) != state[k]]
+    if drift:
+        print("checkpoint is stale for: " + ", ".join(drift))
+        for key in drift:
+            print(f"  {key}: stored {stored.get(key)!r} -> now {state[key]!r}")
+        print("Re-run --hash --write-hash after confirming the change is intended.")
+        return 1
+    print(f"checkpoint matches ({state['reviewed_fields']} reviewed, {state['pending_fields']} pending)")
+    return 0
+
+
 def cmd_stats(args: argparse.Namespace) -> int:
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
     rows = pending(data, "all")
@@ -371,12 +480,25 @@ def main() -> int:
     parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--queue", metavar="NAME", help="print pending fields for a review batch")
     parser.add_argument("--tier", choices=("highlights", "all"), default="highlights")
+    parser.add_argument(
+        "--order",
+        choices=("size", "newest"),
+        default="size",
+        help="size: smallest fields first (default); newest: highest dream_id first, i.e. newest dreams to oldest",
+    )
     parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--apply", type=Path, metavar="WORKFILE", help="apply a completed review file")
     parser.add_argument("--batch", default="", help="batch name recorded with --apply")
     parser.add_argument("--verify", action="store_true", help="re-check every applied batch")
+    parser.add_argument("--hash", action="store_true", help="print the review checkpoint (progress fingerprint)")
+    parser.add_argument("--write-hash", action="store_true", help="store the checkpoint in the dataset (use with --hash)")
+    parser.add_argument("--check-hash", action="store_true", help="fail if the stored checkpoint is stale")
     parser.add_argument("--stats", action="store_true")
     args = parser.parse_args()
+    if args.check_hash:
+        return cmd_check_hash(args)
+    if args.hash:
+        return cmd_hash(args)
     if args.verify:
         return cmd_verify(args)
     if args.stats:
@@ -387,7 +509,7 @@ def main() -> int:
         return cmd_apply(args)
     if args.queue:
         return cmd_queue(args)
-    parser.error("choose --queue, --apply or --stats")
+    parser.error("choose --queue, --apply, --verify, --stats, --hash or --check-hash")
 
 
 if __name__ == "__main__":

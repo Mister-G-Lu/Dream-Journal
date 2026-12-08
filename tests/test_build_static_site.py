@@ -710,8 +710,10 @@ class BuildTest(unittest.TestCase):
         # Build the search term in pieces so the regression test does not itself
         # reintroduce the name into the repository.
         private_name = ('good' + 'win').casefold()
-        paths = list((site.ROOT / 'data').glob('*.json'))
-        paths += list((site.ROOT / 'scripts').glob('*.py'))
+        # rglob so a nested data/ layout stays covered; glob('*.json') would
+        # silently skip any subfolder and let a private name slip through.
+        paths = list((site.ROOT / 'data').rglob('*.json'))
+        paths += list((site.ROOT / 'scripts').rglob('*.py'))
         paths += list((site.ROOT / 'docs').rglob('*.js'))
         for path in paths:
             self.assertNotIn(private_name, path.read_text(encoding='utf-8').casefold(), str(path))

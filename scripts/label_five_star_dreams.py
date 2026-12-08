@@ -20,11 +20,24 @@ Sheets analyzed:
     note A23:I30 'Theoretical Dreams vs Events' are explicitly unwitnessed wish-list dreams)
   - calendar (monthly placements and Best/Runner-up of year for 2013-2022, adding 9 post-April-2021
     5-star dreams beyond the `Events` sheet's April 2021 cutoff)
+
+Usage::
+
+    python3 scripts/label_five_star_dreams.py                  # dry run: report only
+    python3 scripts/label_five_star_dreams.py --apply          # write the dataset in place
+    python3 scripts/label_five_star_dreams.py --check          # exit 1 if the labels are missing
+    python3 scripts/label_five_star_dreams.py --apply --output /tmp/out.json
+
+This used to rewrite ``data/9spaceking-dreams-indexed.json`` unconditionally on
+every run -- including a bare ``--help``, because it took no arguments at all.
+A no-argument run now reports what it *would* change and writes nothing.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -3149,8 +3162,9 @@ def _build_draft_entry(item: dict[str, Any]) -> dict[str, Any]:
     return entry
 
 
-def main() -> None:
-    dataset = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+def apply_labels(raw: str) -> tuple[str, dict[str, int]]:
+    """Return (rendered dataset, counts) with the spreadsheet labels applied."""
+    dataset = json.loads(raw)
     entries = dataset["entries"]
 
     by_rid = {e.get("record_id"): e for e in entries if e.get("record_id")}
@@ -3270,18 +3284,81 @@ def main() -> None:
         ],
     }
 
-    DATA_PATH.write_text(
-        json.dumps(dataset, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+    stats = {
+        "matched": len(MATCHED_DREAMS),
+        "from_events": events_matched,
+        "from_calendar": calendar_only_matched,
+        "drafts": len(drafts),
+        "tracked": len(MATCHED_DREAMS) + len(drafts),
+        "entries": len(dataset["entries"]),
+    }
+    return json.dumps(dataset, indent=2, ensure_ascii=False) + "\n", stats
+
+
+def missing_labels(raw: str) -> list[str]:
+    """record_ids that the spreadsheet says are 5/5 but the dataset has not marked."""
+    dataset = json.loads(raw)
+    by_rid = {e.get("record_id"): e for e in dataset["entries"]}
+    missing = []
+    for rid in MATCHED_DREAMS:
+        entry = by_rid.get(rid)
+        if entry is None or entry.get("rating") != "5/5" or "five_star_spreadsheet" not in entry:
+            missing.append(rid)
+    for item in SPREADSHEET_DRAFT_DREAMS:
+        if item["record_id"] not in by_rid:
+            missing.append(item["record_id"])
+    return missing
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    print(
-        f"Updated {DATA_PATH}: labeled {len(MATCHED_DREAMS)} existing entries with rating='5/5' "
-        f"({events_matched} from Events sheet + {calendar_only_matched} from calendar sheet) and "
-        f"added {len(drafts)} spreadsheet_events_draft entries "
-        f"({len(MATCHED_DREAMS) + len(drafts)} spreadsheet 5/5 dreams tracked in total, "
-        f"{len(dataset['entries'])} entries in the dataset)."
+    parser.add_argument("--dataset", type=Path, default=DATA_PATH,
+                        help="dataset to read (default: %(default)s)")
+    parser.add_argument("--output", type=Path,
+                        help="write here instead of in place")
+    parser.add_argument("--apply", action="store_true",
+                        help="write the dataset; without this the run only reports")
+    parser.add_argument("--check", action="store_true",
+                        help="exit 1 if the dataset is missing the spreadsheet labels")
+    args = parser.parse_args(argv)
+
+    original = args.dataset.read_text(encoding="utf-8")
+
+    if args.check:
+        # Guard only what this script owns. Comparing the whole document would
+        # report a false failure: entries added by later passes (direct
+        # submissions, 4/5 stubs) live outside these constants.
+        missing = missing_labels(original)
+        if missing:
+            print(f"Five-star spreadsheet labels missing for {len(missing)} records "
+                  f"(e.g. {missing[0]}); run scripts/label_five_star_dreams.py --apply",
+                  file=sys.stderr)
+            return 1
+        print("Five-star spreadsheet labels are applied.")
+        return 0
+
+    rendered, stats = apply_labels(original)
+    summary = (
+        f"label {stats['matched']} existing entries with rating='5/5' "
+        f"({stats['from_events']} from Events sheet + {stats['from_calendar']} from calendar sheet) "
+        f"and add {stats['drafts']} spreadsheet_events_draft entries "
+        f"({stats['tracked']} spreadsheet 5/5 dreams tracked in total, "
+        f"{stats['entries']} entries in the dataset)"
     )
+
+    target = args.output or args.dataset
+    if not args.apply:
+        print(f"Dry run (nothing written): would {summary}.")
+        print(f"Re-run with --apply to update {target}.")
+        return 0
+
+    target.write_text(rendered, encoding="utf-8")
+    print(f"Updated {target}: {summary}.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -28,11 +28,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / 'data' / '9spaceking-dreams-indexed.json'
 READABLE = ROOT / 'data' / '9spaceking-dreams-readable.json'
+RESOLUTIONS = ROOT / 'data' / '9spaceking-dreams-readable-resolutions.json'
 TIMELINE = ROOT / 'data' / 'dream-timeline.json'
 LORE = ROOT / 'data' / 'jimdo-lore.json'
 TEMPLATE = ROOT / 'web' / 'index.html'
 # `docs/` so GitHub Pages' "Deploy from a branch → /docs" works with no extra config.
 STATIC_DIR = ROOT / 'docs'
+
+# Reuse the readable edition's replay so the site never shows unrepaired text.
+sys.path.insert(0, str(ROOT / 'scripts'))
+import readable_edition  # noqa: E402
 
 GLOBAL_NAME = 'window.DREAM_DATA'
 
@@ -101,6 +106,53 @@ TIMELINE_KEEP = (
 )
 
 
+def _intern_notes(entries: list[dict]) -> list[str]:
+    """Move repeated entry notes into one shared table.
+
+    Most entries repeat a handful of scraper sentences verbatim, which cost
+    hundreds of kilobytes in the payload.  Each entry keeps ``note_index``;
+    ``payload['notes']`` holds the distinct strings.
+    """
+    table: list[str] = []
+    seen: dict[str, int] = {}
+    for entry in entries:
+        note = entry.pop('notes', None)
+        if not note:
+            continue
+        if note not in seen:
+            seen[note] = len(table)
+            table.append(note)
+        entry['note_index'] = seen[note]
+    return table
+
+
+def _intern_lookup(entries: list[dict], field: str, table_name: str, root_obj: dict,
+                   keep: tuple[str, ...] = ()) -> None:
+    """Move a repeated scalar field into a shared table.
+
+    ``author`` is the same string on every entry, ``source_type`` and
+    ``content_status`` have a dozen values between them, and ``date_confidence``
+    runs to a few dozen sentences.  Inlining them costs ~200 KB of the payload's
+    budget for no reader benefit, so each entry keeps ``<field>_id`` and the
+    distinct values live once in ``payload[table_name]``.
+    """
+    values: list[str] = []
+    seen: dict[str, int] = {}
+    for entry in entries:
+        value = entry.pop(field, None)
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            entry[field] = value
+            continue
+        if value not in seen:
+            seen[value] = len(values)
+            values.append(value)
+        entry[f'{field}_id'] = seen[value]
+    if values:
+        root_obj[table_name] = values
+
+
 def _compact_dict(d: dict | None, keys: tuple[str, ...]) -> dict | None:
     if not d:
         return None
@@ -143,6 +195,12 @@ def build_payload(
         (item.get('record_id'), item.get('field')): item
         for item in (readable or {}).get('entries', [])
     }
+    # The review status lives once, on the ledger row, not on every entry.
+    readable_status = {
+        (row['record_id'], row['field']): row.get('status') or 'verified'
+        for row in (readable_edition.ledger_rows(readable) if readable else [])
+    }
+    archive_by_id = {raw.get('record_id'): raw for raw in dataset['entries']}
     timeline = json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else None
     lore = json.loads(lore_path.read_text(encoding='utf-8')) if lore_path.exists() else None
     entries = []
@@ -161,29 +219,48 @@ def build_payload(
             if not item:
                 continue
             archive_text = raw.get(field)
-            candidate = item.get('text', archive_text)
+            # The edition stores the finished readable text per field, so this is
+            # a lookup, not a replay. It must never fall back to archive text.
+            candidate = readable_edition.readable_text(item, archive_by_id)
+            if candidate is None:
+                continue
             changed = candidate != archive_text
             readable_changed_count += int(changed)
-            status = item.get('status', 'imported_unreviewed')
+            status = readable_status.get((item.get('record_id'), field), 'verified')
             review_required = bool(item.get('review_required'))
             flags = item.get('flags') or []
+            unresolved_count = len(item.get('unresolved') or [])
             if changed or review_required or flags or status in ('draft', 'unresolved', 'verified'):
-                readable_fields[field] = {
-                    'status': status,
-                    'review_required': review_required,
-                    'flags': flags,
-                    'unresolved_count': len(item.get('unresolved') or []),
-                    'changed': changed,
-                }
-            if changed:
+                # The payload has a hard size budget, so record only the fields the
+                # reader actually needs: a one-letter status (changed plus its
+                # status code) when the text is clean and different, and the full
+                # record only when something is flagged or disputed. app.js fills
+                # defaults for the compact form.
+                if changed and not review_required and not flags and status != 'draft' \
+                        and unresolved_count == 0:
+                    readable_fields[field] = 'v' if status == 'verified' else status[:1]
+                else:
+                    readable_fields[field] = {
+                        'status': status,
+                        'review_required': review_required,
+                        'flags': flags,
+                        'unresolved_count': unresolved_count,
+                        'changed': changed,
+                    }
+            # The archive text is only worth carrying when it is short enough to
+            # compare by eye. The readable candidate stays verifiable against the
+            # dataset (its ledger row keeps the source hash and the edit list), so a
+            # full second copy of every repaired field is payload the reader never
+            # needs.
+            if changed and len(archive_text) <= 240:
                 entry[f'archive_{field}'] = archive_text
             if candidate is not None:
                 # The readable candidate is the default reader-facing text. Keep
                 # the original field alongside it only when a candidate differs.
                 entry[field] = candidate
         if readable_fields:
+            # The edition version is already announced once in meta.readable_edition.
             entry['readable_fields'] = readable_fields
-            entry['readable_edition_version'] = (readable or {}).get('edition_version')
         lucid_text = ' '.join(str(raw.get(key) or '') for key in ('title', 'content', 'additional_author_text'))
         # Separate literal keyword marker from lucidity score and spreadsheet flags.
         entry['lucid_keyword_mentioned'] = bool(re.search(r'\blucid\b', lucid_text, re.IGNORECASE))
@@ -222,6 +299,12 @@ def build_payload(
             'status': readable.get('status'),
             'changed_fields': readable_changed_count,
         }
+        resolutions = (
+            json.loads(RESOLUTIONS.read_text(encoding='utf-8')) if RESOLUTIONS.exists() else None
+        )
+        if resolutions:
+            # A count only: the resolution log itself stays out of the payload.
+            meta['readable_edition']['resolved_queue_items'] = len(resolutions.get('items') or [])
     meta['counts'] = {
         'entries': len(entries),
         'with_text': sum(1 for e in entries if e.get('content')),
@@ -242,6 +325,16 @@ def build_payload(
         root_obj['timeline'] = _rewrite_record_refs(timeline)
     if lore is not None:
         root_obj['lore'] = _rewrite_record_refs(lore)
+    for field, table_name in (
+        ('author', 'authors'),
+        ('source_type', 'source_types'),
+        ('content_status', 'content_statuses'),
+        ('date_confidence', 'date_confidences'),
+    ):
+        _intern_lookup(root_obj['entries'], field, table_name, root_obj)
+    notes_table = _intern_notes(root_obj['entries'])
+    if notes_table:
+        root_obj['notes'] = notes_table
     payload = json.dumps(root_obj, ensure_ascii=False, separators=(',', ':'), sort_keys=False)
     # Keep the script inert if a dream ever contains "</script".
     payload = payload.replace('</', '<\\/')
@@ -318,6 +411,9 @@ def main(argv: list[str] | None = None) -> int:
     for extra in args.also:
         build(extra, args.dataset, args.template)
     stats = info['stats']
+    # Mark every build directory so leftovers cannot appear in --check output.
+    for target in [args.output, *args.also]:
+        (target / '.nojekyll').write_text('', encoding='utf-8')
     outputs = ', '.join(str(path) for path in [args.output, *args.also])
     print(
         f'Wrote {outputs} (data/{info["digest"]}/entries.js, '

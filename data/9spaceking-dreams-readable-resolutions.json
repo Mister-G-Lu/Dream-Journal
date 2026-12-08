@@ -1,0 +1,2115 @@
+{
+  "schema_version": "readable-edition-resolutions-1",
+  "edition_version": "cgmr80-l0-l1-review-002",
+  "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
+  "scope": "Queue items that were answered instead of repaired by guesswork. Each one records what was open, what the maintainer supplied, and the batch that applied it, so the proposals file can stay a short list of work that is genuinely still open.",
+  "item_count": 105,
+  "items": [
+    {
+      "record_id": "dream_id_203293",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Maintainer marked this case pending in §17.",
+      "unresolved": [
+        {
+          "span": "his th year",
+          "reason": "Deleted ordinal digit; no number inferred, per maintainer decision log.",
+          "confidence": 0.41
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "looking like his th year",
+          "after": "looking like his [unknown number] year"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211004",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Two deleted-digit spans; L0 punctuation cannot repair either.",
+      "unresolved": [
+        {
+          "span": "his crewmate says that of people who tried it have failed",
+          "reason": "An ordinal or fraction digit was deleted upstream between \"that\" and \"of\"; the surviving words cannot be punctuated into a grammatical clause without inventing the number.",
+          "confidence": 0.5
+        },
+        {
+          "span": "Jack Sparrow then answers smugly, \"Make that,\" as he puts the telescope",
+          "reason": "The quoted reply is missing its number (\"Make that N\"); left verbatim rather than guessed.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "his crewmate says that of people who tried it have failed",
+          "after": "his crewmate says that [unknown number] of people who tried it have failed"
+        },
+        {
+          "before": "Jack Sparrow then answers smugly, \"Make that,\"",
+          "after": "Jack Sparrow then answers smugly, \"Make that [unknown number],\""
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209988",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing.",
+      "unresolved": [
+        {
+          "span": "stating that the woman faced approximately degrees from his point of view",
+          "reason": "The angle digit was deleted upstream; the clause cannot be punctuated into sense without inventing the number.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "the woman faced approximately degrees from his point of view",
+          "after": "the woman faced approximately [unknown number] degrees from his point of view"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209176",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing.",
+      "unresolved": [
+        {
+          "span": "I think it was the square root of, as well as for the width",
+          "reason": "The radicand digit was deleted; left as written.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I think it was the square root of, as well as for the width",
+          "after": "I think it was the square root of [unknown number], as well as [unknown number] for the width"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209700",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing.",
+      "unresolved": [
+        {
+          "span": "The final score is to, and I have won",
+          "reason": "The score digits were deleted, leaving \"is to\"; no number is inferred.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "The final score is to, and I have won",
+          "after": "The final score is [unknown number] to [unknown number], and I have won"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209691",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing.",
+      "unresolved": [
+        {
+          "span": "and I beat the world record as the watch states seconds. I say that it is meters, but it is most likely meters",
+          "reason": "The time and distance digits were deleted; kept verbatim.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "as the watch states seconds. I say that it is meters, but it is most likely meters",
+          "after": "as the watch states [unknown number] seconds. I say that it is [unknown number] meters, but it is most likely [unknown number] meters"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209352",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted digit(s) in the source; L0 punctuation cannot restore a number without guessing.",
+      "unresolved": [
+        {
+          "span": "and I see my paper only has or sentences",
+          "reason": "The sentence count was deleted; left as written.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "my paper only has or sentences",
+          "after": "my paper only has [unknown number] or [unknown number] sentences"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208364",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A verb was dropped after \"use\"; the ability meant is not recoverable.",
+      "unresolved": [
+        {
+          "span": "although why I didn't use is beyond me",
+          "reason": "Dropped verb; no safe repair without knowing what was used.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "although why I didn't use is beyond me",
+          "after": "although why I didn't use The Suspense is beyond me"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207701",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Dropped ability name after \"using\".",
+      "unresolved": [
+        {
+          "span": "I resolve to end the issue by using however",
+          "reason": "The ability name after \"using\" was deleted, leaving a dangling \"however\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I resolve to end the issue by using however",
+          "after": "I resolve to end the issue by using The Suspense, however"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208142",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A number is missing before \"year old\" and the \"instead of only ... and ... intervals of ten\" clause has content missing; neither can be reconstructed without inventing the values.",
+      "unresolved": [
+        {
+          "span": "young year old and instead of only and she will also have intervals of ten",
+          "reason": "A number is missing before \"year old\" and the \"instead of only ... and ... intervals of ten\" clause has content missing; neither can be reconstructed without inventing the values.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "look far too young year old to be",
+          "after": "look far too young, [unknown number] year old, to be"
+        },
+        {
+          "before": "since instead of only and she will also have intervals of ten",
+          "after": "since instead of only [unknown number] and [unknown number], she will also have intervals of ten"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208823",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A number was deleted after \"at least\"; the countdown length is unrecoverable.",
+      "unresolved": [
+        {
+          "span": "I tell myself to wait at least seconds, and begin counting down",
+          "reason": "A number was deleted after \"at least\"; the countdown length is unrecoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "wait at least seconds, and begin counting down",
+          "after": "wait at least [unknown number] seconds, and begin counting down"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208115",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name was deleted between \"use\" and \"to get around\"; the sentence no longer says what was used.",
+      "unresolved": [
+        {
+          "span": "I'm tempted to use to get around the gigantic temple in front of me",
+          "reason": "A power name was deleted between \"use\" and \"to get around\"; the sentence no longer says what was used.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I'm tempted to use to get around the gigantic temple",
+          "after": "I'm tempted to use The Suspense to get around the gigantic temple"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206585",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "The height figure was deleted before \"stories high\".",
+      "unresolved": [
+        {
+          "span": "at least stories high and at least as dominating as a football field",
+          "reason": "The height figure was deleted before \"stories high\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "at least stories high",
+          "after": "at least [unknown number] stories high"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206517",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The action name after \"begin using\" and the duration before \"seconds\" were both deleted.",
+      "unresolved": [
+        {
+          "span": "I am fighting some guy and begin using, however I abruptly end it with a shorter end about seconds into the song",
+          "reason": "The action name after \"begin using\" and the duration before \"seconds\" were both deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "and begin using, however I abruptly end it",
+          "after": "and begin using The Suspense, however I abruptly end it"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206350",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Two height figures were deleted; the comparison cannot be rebuilt without them.",
+      "unresolved": [
+        {
+          "span": "about as tall as a story skyscraper compared to a normal person ... inferred to be stories tall",
+          "reason": "Two height figures were deleted; the comparison cannot be rebuilt without them.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "about as tall as a story skyscraper",
+          "after": "about as tall as a [unknown number] story skyscraper"
+        },
+        {
+          "before": "inferred to be stories tall",
+          "after": "inferred to be [unknown number] stories tall"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206811",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Both final scores were deleted, so the margin that the sentence turns on is gone.",
+      "unresolved": [
+        {
+          "span": "He had billion, and I had billion, but I had beaten him by a narrow amount",
+          "reason": "Both final scores were deleted, so the margin that the sentence turns on is gone.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "He had billion, and I had billion",
+          "after": "He had [unknown number] billion, and I had [unknown number] billion"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205257",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name was deleted between \"use\" and \"toon force\"; this is one of several such gaps in the dream.",
+      "unresolved": [
+        {
+          "span": "I then wonder if I could use toon force like Bugs Bunny to simply erase the English teacher",
+          "reason": "A power name was deleted between \"use\" and \"toon force\"; this is one of several such gaps in the dream.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I then wonder if I could use toon force like Bugs Bunny",
+          "after": "I then wonder if I could use The Suspense or toon force like Bugs Bunny"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205228",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The power name after \"use\" was deleted and the closing clause lost its subject.",
+      "unresolved": [
+        {
+          "span": "Finally as my last resort I use, which easily teleports him ... as finishes up.",
+          "reason": "The power name after \"use\" was deleted and the closing clause lost its subject.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "Finally as my last resort I use, which easily teleports him",
+          "after": "Finally as my last resort I use The Suspense, which easily teleports him"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203516",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"as a because to my nightmare\" has no recoverable wording; the intended link to the nightmare is missing. Two deletions sit in this sentence: a number before \"days earlier\" and, most likely, the movie title before it. The duplicated clause also suggests words were lost between the two statements. Duplicate of the earlier deferral for this field; kept once.",
+      "unresolved": [
+        {
+          "span": "only to wake up finding a hand on my stomach, as a because to my nightmare",
+          "reason": "\"as a because to my nightmare\" has no recoverable wording; the intended link to the nightmare is missing.",
+          "confidence": 0.4
+        },
+        {
+          "span": "the title days earlier ... the title changes to days earlier",
+          "reason": "Two deletions sit in this sentence: a number before \"days earlier\" and, most likely, the movie title before it. The duplicated clause also suggests words were lost between the two statements.",
+          "confidence": 0.4
+        },
+        {
+          "span": "as a because to my nightmare",
+          "reason": "Duplicate of the earlier deferral for this field; kept once.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "the title days earlier",
+          "after": "the title [unknown number] days earlier"
+        },
+        {
+          "before": "the title changes to days earlier",
+          "after": "the title changes to [unknown number] days earlier"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204504",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name was deleted after \"use\"; the same construction loses its object later in the entry.",
+      "unresolved": [
+        {
+          "span": "I attempt to use, however it does not work",
+          "reason": "A power name was deleted after \"use\"; the same construction loses its object later in the entry.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "so I attempt to use, however it does not work",
+          "after": "so I attempt to use The Suspense, however it does not work"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202823",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Three ages were deleted from the first two sentences; nothing in the entry recovers them.",
+      "unresolved": [
+        {
+          "span": "A man looking like he is years old interviews me, while I look about years older than him, years old.",
+          "reason": "Three ages were deleted from the first two sentences; nothing in the entry recovers them.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "A man looking like he is years old interviews me, while I look about years older than him, years old.",
+          "after": "A man looking like he is [unknown number] years old interviews me, while I look about [unknown number] years older than him, [unknown number] years old."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202426",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The alarm time and the wake-up time were both deleted.",
+      "unresolved": [
+        {
+          "span": "my sister's alarm is right next door and it always beeps at about or so, and I wake up at.",
+          "reason": "The alarm time and the wake-up time were both deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "it always beeps at about or so, and I wake up at.",
+          "after": "it always beeps at about [unknown number] or so, and I wake up at [unknown number]."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201165",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause is missing the main verb after \"tempted\"; whether the thought was carried out is unclear from the stored text.",
+      "unresolved": [
+        {
+          "span": "I am tempted to have my sister to face him",
+          "reason": "The clause is missing the main verb after \"tempted\"; whether the thought was carried out is unclear from the stored text.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I am tempted to have my sister to face him",
+          "after": "I am tempted to have my sister [unknown verb] to face him"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200774",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A floor count was deleted before \"floors\"; the same deletion recurs in the additional text (\"renamed from the tower to tower of floors\").",
+      "unresolved": [
+        {
+          "span": "He takes off his mask revealing his true face and says that the building has floors.",
+          "reason": "A floor count was deleted before \"floors\"; the same deletion recurs in the additional text (\"renamed from the tower to tower of floors\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "the building has floors",
+          "after": "the building has [unknown number] floors"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200774",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Both halves of the old and new titles lost their numbers.",
+      "unresolved": [
+        {
+          "span": "Renamed from the tower to tower of floors.",
+          "reason": "Both halves of the old and new titles lost their numbers.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "Renamed from the tower to tower of floors",
+          "after": "Renamed from the [unknown number] tower to [unknown number] tower of floors"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200489",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The day number was deleted after the month.",
+      "unresolved": [
+        {
+          "span": "I seemed to have played this match game on November.",
+          "reason": "The day number was deleted after the month.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "played this match game on November",
+          "after": "played this match game on November [unknown number]"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200239",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The age figure was deleted.",
+      "unresolved": [
+        {
+          "span": "the mysterious woman was in fact Hermione except she was over years old",
+          "reason": "The age figure was deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "she was over years old",
+          "after": "she was over [unknown number] years old"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_199438",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A number was deleted inside the clause, leaving it ungrammatical.",
+      "unresolved": [
+        {
+          "span": "some numbers I think one of them was although I can't be too sure",
+          "reason": "A number was deleted inside the clause, leaving it ungrammatical.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "some numbers I think one of them was although I can't be too sure",
+          "after": "some numbers, I think one of them was [unknown number], although I can't be too sure"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206167",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "A room count was deleted, and a bare placeholder would read as broken prose here.",
+      "unresolved": [
+        {
+          "span": "I count the rooms and figure out that there are of them.",
+          "reason": "A room count was deleted, and a bare placeholder would read as broken prose here.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "l0l1-remaining-band-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213251",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"using\".",
+      "unresolved": [
+        {
+          "span": "I then try using while playing it",
+          "reason": "A power name is missing after \"using\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I then try using while playing it",
+          "after": "I then try using The Suspense while playing it"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211318",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The film title lost its number (\"Friday the 13th\").",
+      "unresolved": [
+        {
+          "span": "I am watching Friday the th but it is not the real movie",
+          "reason": "The film title lost its number (\"Friday the 13th\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I am watching Friday the th",
+          "after": "I am watching Friday the [unknown number]th"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201936",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A year was deleted.",
+      "unresolved": [
+        {
+          "span": "it is year and on my Facebook profile",
+          "reason": "A year was deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "it is year and on my Facebook profile",
+          "after": "it is [unknown number] year and on my Facebook profile"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205294",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"use\".",
+      "unresolved": [
+        {
+          "span": "so I use, which displays my ability to drive across highways",
+          "reason": "A power name is missing after \"use\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "so I use, which displays my ability to drive across highways",
+          "after": "so I use The Suspense, which displays my ability to drive across highways"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205352",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Every figure in the physics worked example was deleted; the calculation cannot be followed.",
+      "unresolved": [
+        {
+          "span": "which means I manage to kick her kilometers, go from km one way to km the other way, based on F ma, average North America person mass is kg",
+          "reason": "Every figure in the physics worked example was deleted; the calculation cannot be followed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "m s the acceleration would be approximately seconds, therefore it is newtons of force",
+          "after": "[unknown number] m/s², the acceleration would be approximately [unknown number] seconds, therefore it is [unknown number] newtons of force"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203802",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "A duration was deleted.",
+      "unresolved": [
+        {
+          "span": "why if I had less than minutes wouldn't seconds be the perfect solution",
+          "reason": "A duration was deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "why if I had less than minutes wouldn't seconds",
+          "after": "why if I had less than [unknown number] minutes wouldn't [unknown number] seconds"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205266",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"using\".",
+      "unresolved": [
+        {
+          "span": "I can resolve it very quickly and efficiently using, however to have fun",
+          "reason": "A power name is missing after \"using\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "and efficiently using, however to have fun",
+          "after": "and efficiently using The Suspense, however to have fun"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208409",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"using\".",
+      "unresolved": [
+        {
+          "span": "Finally I am forced to use my trump card using",
+          "reason": "A power name is missing after \"using\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "Finally I am forced to use my trump card using",
+          "after": "Finally I am forced to use my trump card, using The Suspense"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209273",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ordinal digits deleted; the partial fix already applied in the readable edition leaves the ordinal open.",
+      "unresolved": [
+        {
+          "span": "the th period",
+          "reason": "Ordinal digits deleted; the partial fix already applied in the readable edition leaves the ordinal open.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "which I mis remember as th period, in reality it is th period",
+          "after": "which I misremember as [unknown number]th period, in reality it is [unknown number]th period"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_213329",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A kill-count figure was deleted.",
+      "unresolved": [
+        {
+          "span": "with over kills necessary",
+          "reason": "A kill-count figure was deleted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "with over kills necessary",
+          "after": "with over [unknown number] kills necessary"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206612",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"use\".",
+      "unresolved": [
+        {
+          "span": "forced to use in order to gain advantage",
+          "reason": "A power name is missing after \"use\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "forced to use in order to gain advantage",
+          "after": "forced to use The Suspense in order to gain advantage"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212033",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The song title was deleted before \"plays\".",
+      "unresolved": [
+        {
+          "span": "as to the moon plays in the background",
+          "reason": "The song title was deleted before \"plays\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "as to the moon plays in the background",
+          "after": "as [unknown song] to the moon plays in the background"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212148",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A number is missing before \"week\".",
+      "unresolved": [
+        {
+          "span": "has returned from its last week hiatus",
+          "reason": "A number is missing before \"week\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "from its last week hiatus",
+          "after": "from its last [unknown number] week hiatus"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205388",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence is cut off mid-phrase (\"three dream\").",
+      "unresolved": [
+        {
+          "span": "With this dream's result in mind there have been three dream.",
+          "reason": "The sentence is cut off mid-phrase (\"three dream\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "there have been three dream.",
+          "after": "there have been three [unknown noun] dreams."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206093",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A verb phrase was deleted after \"attempt to\".",
+      "unresolved": [
+        {
+          "span": "Grimly, I attempt to, which actually still works",
+          "reason": "A verb phrase was deleted after \"attempt to\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "Grimly, I attempt to, which actually still works",
+          "after": "Grimly, I attempt to use The Suspense, which actually still works"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205626",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "The ranking ordinal lost its number.",
+      "unresolved": [
+        {
+          "span": "This is my th favorite dream of all time.",
+          "reason": "The ranking ordinal lost its number.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "This is my th favorite dream of all time",
+          "after": "This is my [unknown number]th favorite dream of all time"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205669",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The number itself is missing from the song and the discussion.",
+      "unresolved": [
+        {
+          "span": "They all love the number for some reason",
+          "reason": "The number itself is missing from the song and the discussion.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "They all love the number for some reason",
+          "after": "They all love the number [unknown number] for some reason"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206293",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"rap\" may be a deleted font size or a word of the author's; the figure cannot be recovered.",
+      "unresolved": [
+        {
+          "span": "I read this three page rap point font",
+          "reason": "\"rap\" may be a deleted font size or a word of the author's; the figure cannot be recovered.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r001",
+      "fill_spans": [
+        {
+          "before": "I read this three page rap point font",
+          "after": "I read this three page [unknown number] point font"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208093",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Times, a caller-ID name and a URL were all stripped upstream. The paragraph cannot be read without inventing the missing values, and the URL is spam residue rather than prose.",
+      "unresolved": [
+        {
+          "span": "After I wake up at am and write down the first dream, then at a party I call my future self, xxxx may have been or, interestingly in washington dc, http www people by name com caller id lookup",
+          "reason": "Times, a caller-ID name and a URL were all stripped upstream. The paragraph cannot be read without inventing the missing values, and the URL is spam residue rather than prose.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": [
+        {
+          "before": "After I wake up at am and write down the first dream",
+          "after": "After I wake up at [unknown time] and write down the first dream"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206740",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A verb was deleted between \"should\" and \"my way out\".",
+      "unresolved": [
+        {
+          "span": "We are desperate enough that I think I should my way out.",
+          "reason": "A verb was deleted between \"should\" and \"my way out\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": [
+        {
+          "before": "I think I should my way out",
+          "after": "I think I should use The Suspense to make my way out"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206044",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The source renders the laugh as spaced letters \"l o l\" while the same dream later quotes it as \"lol\"; the spacing is an upstream transcription artefact whose intent is unclear.",
+      "unresolved": [
+        {
+          "span": "then stated, \"l o l, nope,\" signifying that I had once again failed",
+          "reason": "The source renders the laugh as spaced letters \"l o l\" while the same dream later quotes it as \"lol\"; the spacing is an upstream transcription artefact whose intent is unclear.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205814",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Two distances were deleted; no number can be guessed.",
+      "unresolved": [
+        {
+          "span": "I estimate in real life anywhere from blocks, just imagine the state Empire State Building",
+          "reason": "Two distances were deleted; no number can be guessed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": [
+        {
+          "before": "anywhere from blocks, just imagine the state Empire State Building",
+          "after": "anywhere from [unknown number] blocks, just imagine the state Empire State Building"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205361",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A power name is missing after \"use\".",
+      "unresolved": [
+        {
+          "span": "When I reach the food I grab it, but then decide to use just because I can",
+          "reason": "A power name is missing after \"use\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": [
+        {
+          "before": "but then decide to use just because I can",
+          "after": "but then decide to use The Suspense just because I can"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201849",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Deleted clause; \"twice as much people\" is missing its comparison.",
+      "unresolved": [
+        {
+          "span": "there are nearly twice as much people",
+          "reason": "Deleted clause; \"twice as much people\" is missing its comparison.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": [
+        {
+          "before": "I estimate there are about people but there are much more",
+          "after": "I estimate there are about [unknown number] people but there are much more"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201891",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The initials are the author's deliberate oddity.",
+      "unresolved": [
+        {
+          "span": "he says it is D, J",
+          "reason": "The initials are the author's deliberate oddity.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_207488",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Quoted SAT answer choices lost their numbers upstream; restoring them would mean inventing the options.",
+      "unresolved": [
+        {
+          "span": "It goes like, \"Which of the following best fills in the sentence: a A, b I e, c E, d None of the above.\"",
+          "reason": "The multiple-choice options lost their numbers (a ?, b ?, c ?, d), so the quoted test item no longer parses.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_203033",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The Yu-Gi-Oh! card is \"Blue-Eyes White Dragon\"; the stored \"White Eyes Blue Dragon\" is a garbled game term, and the same sentence misspells \"dinosaur\". Correcting a game term and a proper name goes beyond mechanical punctuation.",
+      "unresolved": [
+        {
+          "span": "special summon a White Eyes Blue Dragon ... trap dinosuar",
+          "reason": "The Yu-Gi-Oh! card is \"Blue-Eyes White Dragon\"; the stored \"White Eyes Blue Dragon\" is a garbled game term, and the same sentence misspells \"dinosaur\". Correcting a game term and a proper name goes beyond mechanical punctuation.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_203192",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The episode title was left lowercase (\"the mane attraction\"), and it is ambiguous whether it is a title at all; capitalizing would decide that for the author.",
+      "unresolved": [
+        {
+          "span": "the third which is the mane attraction, an episode from MLP FiM",
+          "reason": "The episode title was left lowercase (\"the mane attraction\"), and it is ambiguous whether it is a title at all; capitalizing would decide that for the author.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_202802",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The predicate needs a noun (\"improvised\"), which changes the word rather than its punctuation.",
+      "unresolved": [
+        {
+          "span": "in fact all our songs we play for the audience are improvise",
+          "reason": "The predicate needs a noun (\"improvised\"), which changes the word rather than its punctuation.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_200225",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"flounding\" has no recoverable spelling (\"floundering\"?).",
+      "unresolved": [
+        {
+          "span": "the others just didn't see it in their panicking and flounding about",
+          "reason": "\"flounding\" has no recoverable spelling (\"floundering\"?).",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205021",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A fused clause; \"As I ask\" or \"Asked\" both read.",
+      "unresolved": [
+        {
+          "span": "Ask I ask her questions",
+          "reason": "A fused clause; \"As I ask\" or \"Asked\" both read.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205089",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"which I one\" repeats the pronoun.",
+      "unresolved": [
+        {
+          "span": "He asks which I one I would like",
+          "reason": "\"which I one\" repeats the pronoun.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_201436",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "A leading word is cut off (\"Th\").",
+      "unresolved": [
+        {
+          "span": "Th dream landmark.",
+          "reason": "A leading word is cut off (\"Th\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206518",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "A leading word is cut off (\"Th\").",
+      "unresolved": [
+        {
+          "span": "Th dream landmark.",
+          "reason": "A leading word is cut off (\"Th\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206516",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A \"a\" before \"BF program\" is missing; too minor to spend a guess on with the rest of the clause intact.",
+      "unresolved": [
+        {
+          "span": "two numbers into a third using BF program",
+          "reason": "A \"a\" before \"BF program\" is missing; too minor to spend a guess on with the rest of the clause intact.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_203009",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "A verb is missing between \"characters\" and \"talk\" (\"whose talk\"? \"whose words\"?); the intended grammar cannot be recovered.",
+      "unresolved": [
+        {
+          "span": "all other dream characters talk could have been lies",
+          "reason": "A verb is missing between \"characters\" and \"talk\" (\"whose talk\"? \"whose words\"?); the intended grammar cannot be recovered.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r004",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197728",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The verb's object is missing (\"await the ... because of the danger\").",
+      "unresolved": [
+        {
+          "span": "I await the because of the danger.",
+          "reason": "The verb's object is missing (\"await the ... because of the danger\").",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r004",
+      "fill_spans": [
+        {
+          "before": "I await the because of the danger",
+          "after": "I await the [unknown threat] because of the danger"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206061",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence has no subject; the custom continues from the previous clause.",
+      "unresolved": [
+        {
+          "span": "And go to lunch in the school many many times.",
+          "reason": "The sentence has no subject; the custom continues from the previous clause.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r004",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211908",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A noun was deleted after \"my\" and before \"because\".",
+      "unresolved": [
+        {
+          "span": "I try to convince her to join my because",
+          "reason": "A noun was deleted after \"my\" and before \"because\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r004",
+      "fill_spans": [
+        {
+          "before": "I try to convince her to join my because",
+          "after": "I try to convince her to join my [unknown cause] because"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202342",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Unclear whether \"sounds\" is a slip for \"parts\" or \"ones\".",
+      "unresolved": [
+        {
+          "span": "other sounds are only for premium members",
+          "reason": "Unclear whether \"sounds\" is a slip for \"parts\" or \"ones\".",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-queue-r004",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211272",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Deferred: clause boundaries are unclear beyond the obvious sentence start, so the text stays as written.",
+      "unresolved": [
+        {
+          "span": "with the same exact setting nothing in the background and people and it is also the first time where i did something in a dream just to prove my dedication to the relation in real life",
+          "reason": "The setting clause has no punctuation of its own and could attach to the dream, the previous dream, or the background/people list; with the deleted words unrecoverable, no L0 parse is safe.",
+          "confidence": 0.6
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_207223",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The author's own \"I can't remember\" breaks the sentence mid-clause; the missing words are unrecoverable.",
+      "unresolved": [
+        {
+          "span": "In yet another dream I mention of a secret ability I could, I can't remember what else I said here.",
+          "reason": "The clause stops mid-thought; punctuation cannot close a gap whose content is unknown.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "In yet another dream I mention of a secret ability I could, I can't remember what else I said here.",
+          "after": "In yet another dream I mention [unknown secret ability], but I can't remember what else I said here."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208219",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Unrecoverable quoted catchphrase.",
+      "unresolved": [
+        {
+          "span": "\"Why did you say yo? I usually say he yi.\"",
+          "reason": "The reported catchphrase \"he yi\" is a mangled transcription whose original wording is unknown; quoted as stored rather than corrected.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205790",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The transition sentence was mangled upstream (\"So s he does back to a girl\"); the intended wording cannot be recovered from context.",
+      "unresolved": [
+        {
+          "span": "\"Do whatever you want.\" So s he does back to a girl.",
+          "reason": "The transition sentence was mangled upstream (\"So s he does back to a girl\"); the intended wording cannot be recovered from context.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206723",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The content word after the doubled article was lost (\"a has\"); no reading of the bath scene restores it.",
+      "unresolved": [
+        {
+          "span": "I let out a a has. I sink into the warm water.",
+          "reason": "The content word after the doubled article was lost (\"a has\"); no reading of the bath scene restores it.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "and I let out a a has",
+          "after": "and I let out a [unknown sigh]"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205375",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The passage is a list of fighting forms whose names and counts were partly stripped, and it opens with a dangling \"As thus far I have shown\"; the missing names are unrecoverable.",
+      "unresolved": [
+        {
+          "span": "I haven't used it to knock anyone out yet, just move them, but this is still impressive",
+          "reason": "The passage is a list of fighting forms whose names and counts were partly stripped, and it opens with a dangling \"As thus far I have shown\"; the missing names are unrecoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205388",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence ends before saying three of what, and the count word is cut (\"three dream\"); the intended noun is unrecoverable.",
+      "unresolved": [
+        {
+          "span": "With this dream's result in mind there have been three dream.",
+          "reason": "The sentence ends before saying three of what, and the count word is cut (\"three dream\"); the intended noun is unrecoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197627",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The split contraction \"she ll\" can be joined, but the clause itself runs two events together without a boundary and the middle words cannot be recovered.",
+      "unresolved": [
+        {
+          "span": "I whisper to the person beside me she ll never get to the witch glances at me and continues on",
+          "reason": "The split contraction \"she ll\" can be joined, but the clause itself runs two events together without a boundary and the middle words cannot be recovered.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_202596",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The garbled token \"meseems\" cannot be split with confidence.",
+      "unresolved": [
+        {
+          "span": "the show meseems much more interesting",
+          "reason": "The garbled token \"meseems\" cannot be split with confidence.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199589",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "This passage runs two possessive pronouns (\"his my\") and then breaks into \"I he drinks the position\", which no punctuation closes without inventing words.",
+      "unresolved": [
+        {
+          "span": "with a great glint in his my eye, with a realization similar to when I gain my lucidity. I he drinks the position",
+          "reason": "This passage runs two possessive pronouns (\"his my\") and then breaks into \"I he drinks the position\", which no punctuation closes without inventing words.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199167",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The author explicitly says it is unclear what happened, and the clause mixes first and third person.",
+      "unresolved": [
+        {
+          "span": "I fall off a bridge and then enter a train, or I fall off the bridge in a train and is forced out of the train",
+          "reason": "The author explicitly says it is unclear what happened, and the clause mixes first and third person.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199536",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The note says three characters but lists four, and the text before \"Above\" is cut; which items are meant is ambiguous.",
+      "unresolved": [
+        {
+          "span": "my dream notes say \"hamon\", \"lolita\", \"the brother\" and \"not lolita\". Above I do not know the significance of these three characters",
+          "reason": "The note says three characters but lists four, and the text before \"Above\" is cut; which items are meant is ambiguous.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199207",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause has a duplicated modifier; the intended grammar cannot be settled.",
+      "unresolved": [
+        {
+          "span": "talk over me preventing me being the team leader from connecting to my team",
+          "reason": "The clause has a duplicated modifier; the intended grammar cannot be settled.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198942",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence was flattened by the upstream entity stripping; the intended items (\"slayed the gold\", \"treasures earned\") are visible but restoring them would mean rewriting the list.",
+      "unresolved": [
+        {
+          "span": "noting in my head about the monsters slayedthegold treasures earnedquot the difficult tasksquot",
+          "reason": "The sentence was flattened by the upstream entity stripping; the intended items (\"slayed the gold\", \"treasures earned\") are visible but restoring them would mean rewriting the list.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198709",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause before \"so\" is cut; what the god of luck did is missing.",
+      "unresolved": [
+        {
+          "span": "The god of luck so I betted against my sister",
+          "reason": "The clause before \"so\" is cut; what the god of luck did is missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "The god of luck so I betted against my sister",
+          "after": "The god of luck [unknown action], so I betted against my sister"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197973",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A character referenced as \"him\" is never introduced, and the sentence ends on a cut (\"narrato\"); the passage cannot be repaired without inventing participants.",
+      "unresolved": [
+        {
+          "span": "The king looked into him and only saw what was good about him",
+          "reason": "A character referenced as \"him\" is never introduced, and the sentence ends on a cut (\"narrato\"); the passage cannot be repaired without inventing participants.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197725",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The names are placeholders or were stripped (\"zack\", \"dack\", \"help\"), so the relationships cannot be reconstructed.",
+      "unresolved": [
+        {
+          "span": "two boys zack dack and help, a girl zack likes help and so does dack",
+          "reason": "The names are placeholders or were stripped (\"zack\", \"dack\", \"help\"), so the relationships cannot be reconstructed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197681",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The opening sentence has no main verb and refers to a challenge the reader has not seen.",
+      "unresolved": [
+        {
+          "span": "Take the challenge of being blind, my mother presumably in this dream.",
+          "reason": "The opening sentence has no main verb and refers to a challenge the reader has not seen.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198619",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The \"with what sounds like\" clause has no verb; the source loses the construction.",
+      "unresolved": [
+        {
+          "span": "It is later revealed that she is conversing secretly with another person, with what sounds like a gazillion switches and gears",
+          "reason": "The \"with what sounds like\" clause has no verb; the source loses the construction.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197630",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The tail is cut (\"add l.\"); the sentence cannot be completed.",
+      "unresolved": [
+        {
+          "span": "activities thinking add l.",
+          "reason": "The tail is cut (\"add l.\"); the sentence cannot be completed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213379",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence is fused (\"let us me\"); even the reading above guesses at the verb.",
+      "unresolved": [
+        {
+          "span": "He is a little surprised, but let us me.",
+          "reason": "The sentence is fused (\"let us me\"); even the reading above guesses at the verb.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213322",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A run of letters with no recoverable reading.",
+      "unresolved": [
+        {
+          "span": "use the root of dual to deducedualinei",
+          "reason": "A run of letters with no recoverable reading.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "use the root of dual to deducedualinei",
+          "after": "use the root of dual to deduce [unknown word]"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211306",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "The comparison target is missing, and the possessive lacks its apostrophe in a sentence that is otherwise cut.",
+      "unresolved": [
+        {
+          "span": "This dreams intensity is comparable to.",
+          "reason": "The comparison target is missing, and the possessive lacks its apostrophe in a sentence that is otherwise cut.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "This dreams intensity is comparable to.",
+          "after": "This dream's intensity is comparable to [unknown dream]."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202223",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause is cut and ungrammatical in a way punctuation cannot settle.",
+      "unresolved": [
+        {
+          "span": "It seems she succeeded as she, it classic PG movie view of a nude person only top frame of face, talks to me",
+          "reason": "The clause is cut and ungrammatical in a way punctuation cannot settle.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211781",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"thi\" is the author's alias for \"she\" and \"she\" follows it, so the clause has two subjects and no clean repair.",
+      "unresolved": [
+        {
+          "span": "the third one is thi she is the one physically closest to me",
+          "reason": "\"thi\" is the author's alias for \"she\" and \"she\" follows it, so the clause has two subjects and no clean repair.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206518",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The passive construction is fused (\"punished by forced to\"); no single reading is safe.",
+      "unresolved": [
+        {
+          "span": "punished by forced to giving me a blow job",
+          "reason": "The passive construction is fused (\"punished by forced to\"); no single reading is safe.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213007",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The reply is attributed to the wrong speaker mid-dialogue (\"I confirmed\" after he interrupts).",
+      "unresolved": [
+        {
+          "span": "I confirmed",
+          "reason": "The reply is attributed to the wrong speaker mid-dialogue (\"I confirmed\" after he interrupts).",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_203219",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The entry is deliberately written as pseudocode, so the \"&gt\" entities may be part of the convention rather than the archive stripping \">\". Normalizing them would mean deciding what the author meant.",
+      "unresolved": [
+        {
+          "span": "Initiate spaceking, create_program helpfulness, undefined value, &gt, set positive",
+          "reason": "The entry is deliberately written as pseudocode, so the \"&gt\" entities may be part of the convention rather than the archive stripping \">\". Normalizing them would mean deciding what the author meant.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_212831",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The phrase is a grammar joke the author is making in-dream; the spacing fix is applied but the joke is left as written.",
+      "unresolved": [
+        {
+          "span": "about the difference between then and than",
+          "reason": "The phrase is a grammar joke the author is making in-dream; the spacing fix is applied but the joke is left as written.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213404",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The description is self-contradictory; the author is unsure himself.",
+      "unresolved": [
+        {
+          "span": "a seat facing horizontally or vertically from Ellen's point of view, technically",
+          "reason": "The description is self-contradictory; the author is unsure himself.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_202727",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The reporting verb lost its preposition (\"goes\" for \"goes like\"); ambiguous enough to leave.",
+      "unresolved": [
+        {
+          "span": "which the Chinese narrator goes, \"Oh.\"",
+          "reason": "The reporting verb lost its preposition (\"goes\" for \"goes like\"); ambiguous enough to leave.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "spreadsheet_5star_2020_e_n_i_g_m_a",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A full stop is arguably enough, but the surrounding passage already uses semicolons for the same beat, so the style is the author's.",
+      "unresolved": [
+        {
+          "span": "She instantly agrees causing me to be suspicious",
+          "reason": "A full stop is arguably enough, but the surrounding passage already uses semicolons for the same beat, so the style is the author's.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_212523",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence breaks off mid-description.",
+      "unresolved": [
+        {
+          "span": "this is never made clear in her private part",
+          "reason": "The sentence breaks off mid-description.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206951",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Intentionally ambiguous ending.",
+      "unresolved": [
+        {
+          "span": "the score is never seen",
+          "reason": "Intentionally ambiguous ending.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205068",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The \"other's\" may be deliberate.",
+      "unresolved": [
+        {
+          "span": "I, Frisk, help resolve the other's conflicts",
+          "reason": "The \"other's\" may be deliberate.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206925",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence refers to a lunch scene that the stored text no longer contains, suggesting a deleted passage; it cannot be reconstructed.",
+      "unresolved": [
+        {
+          "span": "Based on another dream, we can assume the other day's lunch was already displayed.",
+          "reason": "The sentence refers to a lunch scene that the stored text no longer contains, suggesting a deleted passage; it cannot be reconstructed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the sentence refers back to a scene the archived text no longer carries, so the words on the page are all that survive and nothing is invented",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    }
+  ]
+}

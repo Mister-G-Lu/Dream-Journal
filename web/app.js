@@ -112,6 +112,23 @@
 
   const data = window.DREAM_DATA;
   const entries = (data && Array.isArray(data.entries)) ? data.entries : [];
+  // Repeated strings are stored once and referenced by index; restore the
+  // per-entry values so every reader below keeps working with plain fields.
+  if (data) {
+    const tables = [
+      ['notes', 'note_index', 'notes'],
+      ['authors', 'author_id', 'author'],
+      ['source_types', 'source_type_id', 'source_type'],
+      ['content_statuses', 'content_status_id', 'content_status'],
+      ['date_confidences', 'date_confidence_id', 'date_confidence'],
+    ];
+    tables.forEach(([table, key, field]) => {
+      if (!Array.isArray(data[table])) return;
+      entries.forEach((e) => {
+        if (e[key] !== undefined) e[field] = data[table][e[key]];
+      });
+    });
+  }
   const meta = (data && data.meta) || {};
   const timeline = (data && data.timeline) || null;
   const lore = (data && data.lore) || null;
@@ -1518,9 +1535,16 @@
       article.append(el('p', { class: `notice ${tone}` }, el('strong', { text: 'What this entry is: ' }), info.note));
     }
 
-    const readableFields = entry.readable_fields || {};
-    const changedReadableFields = Object.entries(readableFields).filter(([, details]) => details.changed);
-    const pendingReadableFields = Object.entries(readableFields).filter(([, details]) => details.review_required || ['draft', 'unresolved', 'needs_punctuation_review'].includes(details.status));
+    // A readable field is either a compact code (a changed field with nothing
+    // outstanding) or the full record that carries review details.
+    const readableFields = Object.entries(entry.readable_fields || {}).map(([field, details]) => {
+      const full = typeof details === 'string'
+        ? { status: details === 'v' ? 'verified' : details, changed: true, review_required: false, flags: [], unresolved_count: 0 }
+        : details;
+      return [field, full];
+    });
+    const changedReadableFields = readableFields.filter(([, details]) => details.changed);
+    const pendingReadableFields = readableFields.filter(([, details]) => details.review_required || ['draft', 'unresolved', 'needs_punctuation_review'].includes(details.status));
     if (pendingReadableFields.length) {
       const states = [...new Set(pendingReadableFields.map(([, details]) => details.status))];
       const note = states.includes('draft') || states.includes('needs_punctuation_review')

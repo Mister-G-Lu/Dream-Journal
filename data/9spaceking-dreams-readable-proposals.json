@@ -2,67 +2,9 @@
   "schema_version": "readable-edition-proposals-1",
   "edition_version": "cgmr80-l0-l1-review-001",
   "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
-  "scope": "Only unresolved/deferred items remain here. All accepted L0/L1 and paragraph-break proposals have been applied to the sparse readable edition; their edit logs are preserved there. Nothing in this file is applied automatically.",
-  "entry_count": 3,
-  "entries": [
-    {
-      "record_id": "dream_id_211272",
-      "field": "additional_author_text",
-      "source_sha256": "9524e23064df84c6fda6d9874dde729f502b3b112171313428e215e8d0c74c29",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "with the same exact setting nothing in the background and people",
-          "reason": "Clause boundaries are too unclear to repair with punctuation alone without guessing the intended relationship.",
-          "confidence": 0.6
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Deferred rather than forcing an L0 parse."
-    },
-    {
-      "record_id": "dream_id_209200",
-      "field": "content",
-      "source_sha256": "3aa2188c6215f63631c1444e24ebcf28fe31de2cd920a06cdfa9df524034a16f",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "I seem to recognize him falsely from a wikia page, stating that I had finally found a person who I could have relative skill to ... a flashback memory reveals a picture ... inferred to be about equal to his attack ability",
-          "reason": "Unclear attachment; do not guess punctuation beyond the approved name repair.",
-          "confidence": 0.65
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Previously flagged ambiguity after the maintainer-approved name/URL repairs."
-    },
-    {
-      "record_id": "dream_id_203293",
-      "field": "content",
-      "source_sha256": "f18731b24781060890628ca077726a768775317a964a6d3f964866efa93982f5",
-      "candidate_text": null,
-      "status": "review_queue",
-      "max_class": null,
-      "field_confidence": null,
-      "edits": [],
-      "unresolved": [
-        {
-          "span": "his th year",
-          "reason": "Deleted ordinal digit; no number inferred, per maintainer decision log.",
-          "confidence": 0.41
-        }
-      ],
-      "review_required": true,
-      "reason_for_queue": "Maintainer marked this case pending in §17."
-    }
-  ],
+  "scope": "The queue is empty. This file stays as the place for open questions; answered items live in 9spaceking-dreams-readable-resolutions.json. No field is waiting on a decision.",
+  "entry_count": 0,
+  "entries": [],
   "deferred_truncated_fields": [
     {
       "record_id": "dream_id_236337",
@@ -146,9 +88,13 @@
     }
   ],
   "resume_note": {
-    "stop_point": "The 100-record newest-first L0/L1 screen covers dream_id_236177 through dream_id_211290. The full 100+ word paragraph-break screen covers all 526 eligible prose records, and its 45 breaks across 43 dreams are now applied. Resume L0/L1 screening below dream_id_211290, skipping applied readable entries, the three unresolved queue items, and deferred truncated fields. Resume paragraph work only for newly added or previously omitted long dreams.",
-    "next_order": "newest first",
-    "next_record_before": "dream_id_211290"
+    "stop_point": "Every prose field has been screened, repaired, or reviewed as written.",
+    "next_order": "none",
+    "next_record_before": null,
+    "open_review_queue": 0,
+    "truncated_excerpt_fields": 16,
+    "resolved_queue_count": 105,
+    "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json"
   },
   "completed_work_summary": {
     "applied_on": "2026-12-08",
@@ -160,7 +106,12 @@
       "newest_first_range": [
         "dream_id_236177",
         "dream_id_211290"
-      ]
+      ],
+      "resume_range": [
+        "dream_id_211290",
+        "dream_id_201000"
+      ],
+      "bands_screened": 5
     },
     "paragraph_break_screen": {
       "batch_id": "long-dream-paragraphs-100w-r001",
@@ -170,6 +121,36 @@
       "breaks_applied": 45,
       "order": "newest first"
     },
-    "remaining_review_queue_count": 3
-  }
+    "remaining_review_queue_count": 0,
+    "screening": {
+      "archive_prose_fields": 1071,
+      "screened": 1071,
+      "edited": 253,
+      "clean": 802,
+      "queued": 16,
+      "unreviewed": 0,
+      "open_queue": 0,
+      "newest_first_range": [
+        "dream_id_236177",
+        "dream_id_197621"
+      ]
+    },
+    "maintainer_resolutions": {
+      "batch_ids": [
+        "resolve-queue-r001",
+        "resolve-queue-r002",
+        "resolve-queue-r003",
+        "resolve-queue-r004"
+      ],
+      "items_resolved": 105,
+      "rules": [
+        "a dropped power name in a dream about that power is The Suspense (power 22)",
+        "a figure the dreamer cannot recall becomes an explicit [unknown number] marker",
+        "a bracketed word marks a supplied non-numeric gap"
+      ],
+      "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json",
+      "queue_closed_on": "2026-12-08"
+    }
+  },
+  "resolved_queue_count": 69
 }

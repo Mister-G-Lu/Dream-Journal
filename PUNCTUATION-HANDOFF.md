@@ -11,12 +11,27 @@ continuing the work.
 | 5-star tracker dreams | 63 fields | ✅ reviewed |
 | Landmarks / milestones | 59 fields | ✅ reviewed |
 | Everything else | 857 fields, ~620K chars | 🟨 256 done newest→oldest; **547 left** |
+| HTML entity names in prose | 6 known fields | ✅ **none left anywhere** |
 
-Totals so far: **432 fields reviewed** across 35 review batches (21 of them
+Totals so far: **433 fields reviewed** across 36 review batches (21 of them
 newest-first). Batches `batch-newest-001` … `batch-newest-021` have cleared dream
 IDs `207131`–`213404` — the newest 256 fields — leaving **547 fields, ~380K chars**
-pending, all of them older dreams. The declared word-level fixes are glued seams
-and `quot`/`ldquo`/`mdash` entity fragments only, never rewordings.
+pending, all of them older dreams, plus one out-of-order field re-opened to
+finish the entity sweep. The declared word-level fixes are glued seams and
+`quot`/`ldquo`/`mdash` entity fragments only, never rewordings.
+
+### Entity names: done, everywhere
+
+`batch-entity-render` closed the last one. A word-bounded sweep for
+`hellip|ldquo|rdquo|quot|mdash|ndash|nbsp|amp|apos|lsquo|rsquo` over `content`
+and `additional_author_text` across **every** `content_status`, reviewed or not,
+now returns **0 hits**. Only `dream_id_211601.content` was still affected (three
+`hellip` runs, rendered as `…` with a declared fix); its four `--` runs from the
+earlier `mdash` pass were normalised to `—`. Five other fields
+(`212214`, `213007`, `211337`, `209274`, `207559`) were already rendered in
+earlier batches. Remember the sweep must be word-bounded and scoped to prose:
+a bare search matches `amp` inside "example" and `quot` inside every review
+`notes` field, which legitimately quotes the corrupted text.
 
 Check the live numbers any time:
 

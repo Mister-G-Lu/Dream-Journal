@@ -27533,7 +27533,7 @@
       "source_type": "machulsky61/Dream-Journal scrape of public Dream Journal page",
       "content_status": "machulsky61_full_text_normalized",
       "excerpt_truncated": false,
-      "content": "I am yet again talking to Abby in the same exact blank environment as in all the previous dreams. I cannot remember the exact topic, but our next chat in real life was via phone. It concerned her time in Illinois over spring break, when she was house hunting with her family. She told me she has found one better than her current one, -- me no bedroom closets this time, eha, well, my brother's room is not a closet exactly, hellip, me, but it is pretty small, is not it? Haha, -- but now, since she hadn't had time during spring break to do homework, she must finish a computer science project. I asked her to share the problem if she had time; she first misinterpreted as asking for code, which might have been private due to it being an assignment, then thanked her, stating it's nice to hear a familiar voice of a friend, you know, since I do not usually call anyone by phone, hellip, -- and with the response of a www, thank you, hellip, and then we exchanged goodbyes, -- a talk to you later, me, see you later. The next person to person conversation concerned the subject of how her day went and if she had finished the project. She said she had made considerable progress, possibly finished, and that she could share it with me tomorrow. She also showed me a small fan given by Explore Vision, which I saw many people in class having in possession. After chatting for a while, the scene transitions to a place where I am with my real life basketball teacher, but he is teaching me academic subjects in a strange cottage, looking like the Smurf's buildings except life size. Now after he finishes it is a bit dark outside. I stand outside and wait, and mom doesn't come for quite some time.",
+      "content": "I am yet again talking to Abby in the same exact blank environment as in all the previous dreams. I cannot remember the exact topic, but our next chat in real life was via phone. It concerned her time in Illinois over spring break, when she was house hunting with her family. She told me she has found one better than her current one, — me no bedroom closets this time, eha, well, my brother's room is not a closet exactly, …, me, but it is pretty small, is not it? Haha, — but now, since she hadn't had time during spring break to do homework, she must finish a computer science project. I asked her to share the problem if she had time; she first misinterpreted as asking for code, which might have been private due to it being an assignment, then thanked her, stating it's nice to hear a familiar voice of a friend, you know, since I do not usually call anyone by phone, … — and with the response of a www, thank you, …, and then we exchanged goodbyes, — a talk to you later, me, see you later. The next person to person conversation concerned the subject of how her day went and if she had finished the project. She said she had made considerable progress, possibly finished, and that she could share it with me tomorrow. She also showed me a small fan given by Explore Vision, which I saw many people in class having in possession. After chatting for a while, the scene transitions to a place where I am with my real life basketball teacher, but he is teaching me academic subjects in a strange cottage, looking like the Smurf's buildings except life size. Now after he finishes it is a bit dark outside. I stand outside and wait, and mom doesn't come for quite some time.",
       "notes": "Title and date were not captured by the upstream scraper; dream_id order does not reliably indicate dream date. Upstream machulsky61 NLP preprocessing lowercased all text, stripped all punctuation (sometimes joining words across inline HTML tags or leaving entity fragments such as 'quot'), and removed all digits.",
       "dreamjournal_metadata": {
         "rating": null,
@@ -39847,6 +39847,35 @@
             "record_id": "dream_id_207174",
             "field": "content",
             "note": "The cape's colour was stored as the placeholder \"approximately this color\", with the digit deleted upstream; it is kept as stored."
+          }
+        ]
+      },
+      {
+        "batch": "batch-entity-render",
+        "reviewed_at": "2026-12-08",
+        "method": "llm_editorial_pass",
+        "approach": "Sentence boundaries, commas, quotation marks, apostrophes and capitalization inferred from local syntax, scene transitions and explicit speech cues. Word tokens are unchanged except where a !fix entry records a repaired glued word or dropped word; no new content was composed.",
+        "fields": [
+          {
+            "record_id": "dream_id_211601",
+            "field": "content",
+            "chars_before": 1697,
+            "chars_after": 1677,
+            "fixes": [
+              {
+                "from": "hellip",
+                "to": "…",
+                "reason": "HTML entity name \"hellip\" rendered as an ellipsis"
+              }
+            ]
+          }
+        ],
+        "unchanged": [],
+        "unresolved": [
+          {
+            "record_id": "dream_id_211601",
+            "field": "content",
+            "note": "Last prose field in the dataset still holding a literal entity name. Three \"hellip\" runs rendered as ellipses; the four \"--\" runs left by the earlier \"mdash\" pass normalised to em dashes (punctuation only). Stored wording otherwise untouched, so the half-recorded lines remain: \"me no bedroom closets this time\" and the closing \"a talk to you later, me, see you later\"."
           }
         ]
       }

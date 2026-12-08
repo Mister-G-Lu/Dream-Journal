@@ -36376,6 +36376,46 @@
         ],
         "unchanged": [],
         "unresolved": []
+      },
+      {
+        "batch": "batch-013-noop",
+        "reviewed_at": "2026-12-08",
+        "method": "llm_editorial_pass",
+        "approach": "Sentence boundaries, commas, quotation marks, apostrophes and capitalization inferred from local syntax, scene transitions and explicit speech cues. Word tokens are unchanged except where a !fix entry records a repaired glued word or dropped word; no new content was composed.",
+        "fields": [],
+        "unchanged": [],
+        "unresolved": [
+          {
+            "record_id": "dream_id_207884",
+            "field": "additional_author_text",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          },
+          {
+            "record_id": "dream_id_197653",
+            "field": "additional_author_text",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          },
+          {
+            "record_id": "dream_id_210844",
+            "field": "additional_author_text",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          },
+          {
+            "record_id": "dream_id_197621",
+            "field": "content",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          },
+          {
+            "record_id": "dream_id_198162",
+            "field": "additional_author_text",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          },
+          {
+            "record_id": "dream_id_205428",
+            "field": "additional_author_text",
+            "note": "Already punctuated and capitalized as stored; no editorial change needed."
+          }
+        ]
       }
     ]
   }

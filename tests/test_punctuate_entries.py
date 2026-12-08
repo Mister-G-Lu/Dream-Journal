@@ -53,6 +53,40 @@ class ManualPunctuationTest(unittest.TestCase):
         self.assertIn("hinting my invincibility.", entry["content"])
         self.assertTrue(entry["content"].endswith("."))
 
+    def test_highlight_tiers_are_fully_reviewed(self):
+        """Every 5-star and landmark/milestone field is reviewed, not just queued."""
+        pending = editor.pending(self.dataset, "highlights")
+        self.assertEqual(pending, [])
+
+    def test_apply_refuses_stale_work_files(self):
+        import tempfile
+        work = "@@ dream_id_200069 | content\n!sha: 0000\nA stale replacement.\n"
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as handle:
+            handle.write(work)
+            path = handle.name
+        before = (ROOT / "data" / "9spaceking-dreams-indexed.json").read_text(encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "punctuate_entries.py"), "--apply", path, "--batch", "t"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("changed since queueing", result.stdout)
+        self.assertEqual(before, (ROOT / "data" / "9spaceking-dreams-indexed.json").read_text(encoding="utf-8"))
+
+    def test_undeclared_word_change_is_refused(self):
+        entry = self.by_id["dream_id_197621"]
+        import tempfile
+        work = f"@@ dream_id_197621 | content\n!sha: {editor.sha(entry['content'])}\nA cartoon villain dances around.\n"
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as handle:
+            handle.write(work)
+            path = handle.name
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "punctuate_entries.py"), "--apply", path, "--batch", "t"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("word content differs", result.stdout)
+
     def test_unchanged_and_unresolved_fields_are_recorded_not_rewritten(self):
         batches = self.dataset["manual_punctuation_review"].get("batches", [])
         unresolved = {

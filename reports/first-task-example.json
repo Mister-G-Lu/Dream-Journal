@@ -1,0 +1,81 @@
+{
+  "task": "Task 1 — Confidence-Gated Minimal Reword (CGMR-80)",
+  "task_doc": "FIRST-LLM-TASK.md",
+  "prompt": "prompts/reword-task1-system.md",
+  "note": "Illustrative worked example (§9.1). Not applied, not reviewed. Source is a real pending field so the pilot's first batch can be compared directly against this document.",
+  "example": {
+    "record_id": "dream_id_197725",
+    "field": "content",
+    "source": "This entire dream was in a Gravity Falls animation style a story is told about people two boys zack dack and help a girl zack likes help and so does dack one day dack sends a letter to help but it goes to zack instead awkward moment.",
+    "source_sha256": "b1eb09f5ad13f001617a48eaf132a025918670d978bd5ecd78bf05e63f3cc738",
+    "text": "This entire dream was in a Gravity Falls animation style. A story is told about people: two boys, Zack, Dack, and Help, a girl Zack likes. Help, and so does Dack. One day, Dack sends a letter to Help, but it goes to Zack instead. Awkward moment.",
+    "max_class": "L0",
+    "edits": [
+      {
+        "class": "L0",
+        "op": "split_sentence",
+        "before": "style a story",
+        "after": "style. A story",
+        "reason": "scene transition; new sentence",
+        "evidence": null,
+        "confidence": 0.98
+      },
+      {
+        "class": "L0",
+        "op": "insert_colon",
+        "before": "people two boys",
+        "after": "people: two boys",
+        "reason": "list introduction",
+        "evidence": null,
+        "confidence": 0.92
+      },
+      {
+        "class": "L0",
+        "op": "capitalize_list",
+        "before": "zack dack and help",
+        "after": "Zack, Dack, and Help",
+        "reason": "names repeated 3x in field; Help-as-name consistent across all mentions",
+        "evidence": "in-field repetition: zack x3, dack x3, help x3",
+        "confidence": 0.82
+      },
+      {
+        "class": "L0",
+        "op": "split_sentence",
+        "before": "zack likes help",
+        "after": "Zack likes. Help",
+        "reason": "sentence boundary; 'Help, and so does Dack' follows",
+        "evidence": null,
+        "confidence": 0.9
+      },
+      {
+        "class": "L0",
+        "op": "split_sentence",
+        "before": "dack one day",
+        "after": "Dack. One day",
+        "reason": "new sentence; time transition",
+        "evidence": null,
+        "confidence": 0.97
+      },
+      {
+        "class": "L0",
+        "op": "split_sentence",
+        "before": "zack instead awkward",
+        "after": "Zack instead. Awkward",
+        "reason": "sentence boundary; fragment preserved as sentence",
+        "evidence": null,
+        "confidence": 0.96
+      }
+    ],
+    "unresolved": [],
+    "field_confidence": 0.82,
+    "checks": {
+      "token_overlap": 1.0,
+      "entity_recall": 1.0,
+      "digits_source": 0,
+      "digits_candidate": 0,
+      "length_ratio": 1.04,
+      "verifier": "pass"
+    },
+    "disposition": "draft; eligible for verified after sampled human review. Edit #3 (0.82, Help-as-name) is in the borderline zone (0.80-0.84) and is always reviewed (FIRST-LLM-TASK.md V11)."
+  }
+}

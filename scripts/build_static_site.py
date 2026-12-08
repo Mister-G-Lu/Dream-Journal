@@ -56,6 +56,7 @@ KEEP = (
     'dreamjournal_metadata',
     'rating',
     'inferred_rating',
+    'rating_provenance',
     'five_star_spreadsheet',
     'content_provenance',
     'title_provenance',
@@ -159,7 +160,7 @@ def build_payload(
         # Only emit the convenience flag where it is true: the payload has a
         # hard 2 MB budget in tests, and a false on 1,023 entries costs ~2.5 KB.
         inf = raw.get('inferred_rating') or None
-        if inf:
+        if inf and (raw.get('dreamjournal_metadata') or {}).get('rating') is None:
             entry['inferred_rating'] = inf
             if inf.get('value') == 1:
                 entry['inferred_one_star'] = True

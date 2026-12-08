@@ -9,8 +9,8 @@ Two modes:
   --scan ID [ID...]  print the motif checklist for specific unrated record ids.
 
 Why a checklist and not a score: a bag-of-words classifier does not work here.
-Leave-one-out naive Bayes over the 514 scored rows predicts the majority class
-(3/5) for essentially every entry -- accuracy 0.455 with 0/16 one-star recall --
+Leave-one-out naive Bayes over the 515 scored rows predicts the majority class
+(3/5) for essentially every entry -- accuracy 0.445 with 0/16 one-star recall --
 and the "failure"/"chase" vocabularies are *more* common in 5/5 dreams than in
 1/5 ones. The rating therefore is not recoverable from the text; candidates have
 to be read. This script keeps the reading reproducible and auditable instead of
@@ -34,8 +34,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "9spaceking-dreams-indexed.json"
 
 # The captured 1-5 score lives in dreamjournal_metadata.rating. It is present on
-# 514 of 1031 rows and stops at this id, so anything above it has an UNKNOWN
-# rating, not a missing one.
+# 515 of 1031 rows and stops at this id, so anything above it has an UNKNOWN
+# rating, not a missing one. (514 were scraped; dream_id_201077 was added when the
+# author confirmed 3/5 in conversation on 2026-12-07.)
 LATEST_RATED_ID = 213379
 
 # Motifs distilled by reading all 16 rating-1 records. Each is a claim about the

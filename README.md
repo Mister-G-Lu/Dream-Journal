@@ -155,8 +155,9 @@ preserves the restoration.
 ## Rating analysis: which dreams are the 1/5s
 
 `reports/worst-dreams-one-star-candidates.md` profiles the author's **1/5 tier** — the 16
-entries carrying `dreamjournal_metadata.rating == 1` out of 514 scored records (3.1%) — and
-proposes eight unrated dreams to rate. Headlines:
+entries carrying `dreamjournal_metadata.rating == 1` out of 515 scored records (3.1%) — and
+proposes eight unrated dreams to rate. One of the eight has since been confirmed by the author
+at 3/5 (see [below](#the-shortlist-is-recorded-in-the-data-as-inferences)). Headlines:
 
 - The tier is **not** "the scariest dreams": it is **blocked agency**. No 1/5 is lucid
   (0/16, against 41% of 5/5s), 8/16 fail to use powers or signature moves, and the tier's
@@ -167,7 +168,7 @@ proposes eight unrated dreams to rate. Headlines:
 - The captured score **stops at `dream_id` 213379**; 283 unrated entries sit inside the
   comparable range, and 172 more (plus all 2021–2026 material) have *unknown* ratings. None of
   the 16 one-stars is above `dream_id` 207950, so "no 1/5s in 2017+" is a sampling artefact.
-- **The rating is not recoverable from the text.** Leave-one-out naive Bayes scores 0.455 with
+- **The rating is not recoverable from the text.** Leave-one-out naive Bayes scores 0.445 with
   0/16 one-star recall. `scripts/one_star_profile.py` therefore emits a measured motif
   prevalence table and a per-entry checklist, not a score. The only motifs with real lift over
   the 2/5 baseline are *fear stated outright*, *insects/vermin*, *body won't obey* and
@@ -180,29 +181,50 @@ python3 scripts/one_star_profile.py --scan dream_id_201077 dream_id_204136   # c
 
 ### The shortlist is recorded in the data, as inferences
 
-The eight candidates are tagged in `data/9spaceking-dreams-indexed.json` with a **separate
-top-level field**, never `dreamjournal_metadata.rating`:
+The seven remaining candidates are tagged in `data/9spaceking-dreams-indexed.json` with a
+**separate top-level field**, never `dreamjournal_metadata.rating`:
 
 ```json
 "inferred_rating": {
   "value": 1, "confidence": "high", "by": "agent-review", "date": "2026-12-07",
-  "basis": "powers sapped … matches 198601 and 197626 on every motif",
-  "evidence": "python3 scripts/one_star_profile.py --scan dream_id_201077"
+  "basis": "grandmother becomes a Gandalf-shadow and the dreamer states …",
+  "evidence": "python3 scripts/one_star_profile.py --scan dream_id_204136"
 }
 ```
 
 The page renders these as a **dashed teal `Inferred 1/5` badge** (deliberately unlike the gold
 5/5 star and the blue metadata badges), a detail panel that disclaims itself, and the
 `◆ Inferred 1/5 (to rate)` filter. `scripts/tag_inferred_ratings.py` applies them idempotently
-and **refuses to write over a real score**; `--clear` removes them all, and replacing one with
-the author's own score is a one-line edit to the real field. `tests/test_build_static_site.py`
-asserts no entry ever carries both.
+and **refuses to write over a real score**; `--clear` removes them all. `dream_id_201077` shows
+the retirement path: a real score goes in `dreamjournal_metadata.rating` (counted by the
+`score:1`–`score:5` filters and the rating chart, and badged as a plain `3/5` on the entry because
+`rating_provenance` marks it as author-confirmed — scraped scores stay in the metadata panel), a `rating_provenance` block records how it was confirmed and preserves the old
+inference for audit, and the site only shows the inferred badge/panel when no real score exists.
+`tests/test_build_static_site.py` asserts no entry ever carries both an active inference and a
+real score.
 
-**Top candidate: `dream_id_201077`** (powers sapped → scantron dictator → escalator into
-boiling water toward a trapped mother → lunchbox ignored with *"how does it feel to be
-betrayed"*), followed by `204136` (grandmother-as-Gandalf, *"I am so scared I wake up"*),
-`205583`, and `213295`. Note that `201077` is **not** the *Power Loss* nightmare dated 2015-02-25:
-the id axis interpolates `201077` to ≈ August 2015, so *Power Loss* is still a missing record.
+**Former top candidate, now rated: `dream_id_201077`.** Its punctuation was restored from the
+author's own reading (all 264 word tokens unchanged, spoken line in quotes, *Jaws* capitalized) and
+it was titled **How Does It Feel to Be Betrayed** by the review agent at the author's request. The
+author confirmed in conversation on 2026-12-07 that it is **3/5**, not the inferred 1/5:
+
+```json
+"dreamjournal_metadata": { "rating": 3, ... },
+"rating_provenance": {
+  "method": "author_confirmed_in_conversation", "supplied_at": "2026-12-07",
+  "previous_inferred_rating": { "value": 1, "confidence": "high", ... }
+}
+```
+
+The confirmed score lives in the field the site treats as a real Dream Journal score, so it
+counts in `score:3` filters and charts and is badged as a plain `3/5` on the entry; the retired
+inference is preserved verbatim under
+`rating_provenance` and no longer produces an `Inferred 1/5` badge, filter hit, or review-queue
+position. `scripts/tag_inferred_ratings.py` no longer shortlists `201077`, and its guard would skip
+it anyway. The remaining top candidates are `204136` (grandmother-as-Gandalf, *"I am so scared I
+wake up"*), `205583`, and `213295`. Note that `201077` is **not** the *Power Loss* nightmare dated
+2015-02-25: the id axis interpolates `201077` to ≈ August 2015, so *Power Loss* is still a missing
+record.
 
 ## Upstream source and provenance
 

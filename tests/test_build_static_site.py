@@ -10,6 +10,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import build_static_site as site
 
 
+def readable_details(entry, field):
+    """Normalise a readable_fields value: a compact code or the full record."""
+    details = entry['readable_fields'][field]
+    if isinstance(details, str):
+        return {
+            'status': 'verified' if details == 'v' else details,
+            'changed': True,
+            'review_required': False,
+            'flags': [],
+            'unresolved_count': 0,
+        }
+    return details
+
+
 class BuildTest(unittest.TestCase):
     def test_payload_is_loadable_jsonp(self):
         script, info = site.build_payload()
@@ -32,35 +46,56 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn('machulsky61_source', entry)  # heavy provenance stays in the dataset
         self.assertLess(len(script.encode()), 2_100_000)
 
+    def test_repeated_notes_are_stored_once(self):
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        notes = payload['notes']
+        self.assertEqual(len(notes), len(set(notes)))
+        # The scripted-out boilerplate appears once in the table, not 805 times.
+        self.assertTrue(any('upstream scraper' in note for note in notes))
+        referenced = [e['note_index'] for e in payload['entries'] if 'note_index' in e]
+        self.assertGreater(len(referenced), 700)
+        self.assertTrue(all(isinstance(i, int) and 0 <= i < len(notes) for i in referenced))
+        self.assertFalse(any('notes' in e for e in payload['entries']))
+        # Interning is where the payload's headroom comes from; keep it.
+        self.assertLess(info['bytes'], 2_000_000)
+
     def test_readable_edition_candidates_drive_payload_with_archive_toggle_data(self):
         script, info = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         oz = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_202803')
         self.assertIn('Tdlr version:', oz['content'])
-        self.assertEqual(oz['readable_fields']['content']['status'], 'verified')
+        self.assertEqual(readable_details(oz, 'content')['status'], 'verified')
+        self.assertEqual(oz['readable_fields']['content'], 'v')  # clean edits use the compact code
         self.assertIn('Tdlr version I ask subconscious', oz['archive_content'])
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
         self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
-        self.assertEqual(serendipity['readable_fields']['content']['status'], 'draft')
-        self.assertEqual(serendipity['readable_fields']['content']['unresolved_count'], 1)
+        self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
+        self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 1)
         poll = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_209200')
         self.assertIn('revealed to be Poll, and I seem', poll['content'])
-        self.assertEqual(poll['readable_fields']['content']['status'], 'verified')
+        # The name repair is applied, but a genuinely ambiguous span is left in
+        # place, so the field is a draft rather than "verified".
+        self.assertEqual(readable_details(poll, 'content')['status'], 'draft')
+        self.assertEqual(readable_details(poll, 'content')['unresolved_count'], 1)
+        self.assertTrue(readable_details(poll, 'content')['review_required'])
         self.assertEqual(poll['archive_content'].count('bepolland'), 1)
         self.assertEqual(info['stats']['entries'], 1031)
 
     def test_applied_candidates_render_and_review_queue_stays_out(self):
         proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'
         proposals = json.loads(proposals_path.read_text(encoding='utf-8'))
-        self.assertEqual(proposals['entry_count'], 3)
-        self.assertTrue(all(e['status'] == 'review_queue' for e in proposals['entries']))
+        self.assertGreaterEqual(proposals['entry_count'], 3)
+        self.assertTrue(all(e['status'] in ('review_queue', 'review_partial') for e in proposals['entries']))
+        self.assertTrue(all(e.get('unresolved') for e in proposals['entries']))
         summary = proposals['completed_work_summary']
         self.assertEqual(summary['applied_candidate_count'], 55)
         self.assertEqual(summary['l0_l1_screen']['record_count'], 100)
         self.assertEqual(summary['l0_l1_screen']['newest_first_range'], ['dream_id_236177', 'dream_id_211290'])
         self.assertEqual(summary['paragraph_break_screen']['records_screened'], 526)
         self.assertEqual(summary['paragraph_break_screen']['breaks_applied'], 45)
-        self.assertEqual(proposals['resume_note']['next_order'], 'newest first')
+        self.assertEqual(proposals['resume_note']['next_order'], 'triage the review queue')
+        self.assertEqual(proposals['completed_work_summary']['screening']['unreviewed'], 0)
 
         readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
         readable_by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
@@ -75,11 +110,48 @@ class BuildTest(unittest.TestCase):
         archive_211446 = next(e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries'] if e.get('record_id') == 'dream_id_211446')
         self.assertEqual(static_211446['content'], paragraph_entry['text'])
         self.assertEqual(static_211446['archive_content'], archive_211446['content'])
-        self.assertEqual(static_211446['readable_fields']['content']['status'], 'verified')
+        self.assertEqual(readable_details(static_211446, 'content')['status'], 'verified')
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
-        self.assertEqual(serendipity['readable_fields']['content']['status'], 'draft')
-        self.assertEqual(serendipity['readable_fields']['content']['unresolved_count'], 1)
+        self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
+        self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 1)
         self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
+
+        # The screening ledger covers every reviewed field, clean or edited, and
+        # no field is reviewed twice.
+        ledger = {(row['record_id'], row['field']) for row in readable['screening']['fields']}
+        self.assertEqual(len(ledger), len(readable['screening']['fields']))
+        self.assertIn(('dream_id_208518', 'content'), ledger)  # screened clean
+        self.assertIn(('dream_id_211272', 'content'), ledger)  # screened and edited
+        self.assertNotIn(('dream_id_203293', 'content'), ledger)  # deferred, never applied
+        for row in readable['screening']['fields']:
+            self.assertEqual(len(row['source_sha256']), 64)
+
+        # Screening is finished: every prose field is settled in the ledger, and
+        # a queued field may also be logged only when a reader-facing repair was
+        # actually applied (the review_partial case).
+        archive = json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']
+        prose = {(e.get('record_id'), f) for e in archive
+                 for f in ('content', 'additional_author_text') if e.get(f)}
+        queued = {(e['record_id'], e['field']): e for e in proposals['entries']}
+        truncated = {(e['record_id'], e['field']) for e in proposals['deferred_truncated_fields']}
+        self.assertEqual(len(prose), 1071)
+        # Fields parked as truncated excerpts are settled too, but they carry no
+        # review entry, so they never appear in a repair batch.
+        self.assertTrue(truncated <= prose)
+        self.assertEqual(prose - (ledger | set(queued) | truncated), set())
+        refs = {(row['record_id'], row['field']) for row in readable['screening']['fields'] if row.get('ref')}
+        self.assertTrue(refs <= set(ledger))
+        for key in set(ledger) & set(queued):
+            self.assertEqual(queued[key]['status'], 'review_partial')
+            self.assertIn(key, refs)
+        # An overlay entry always represents a real repair, never a copy of the
+        # archive text, and it is always reachable from its ledger row.
+        for item in readable['entries']:
+            key = (item['record_id'], item['field'])
+            self.assertTrue(item['edits'] or item['text'] != next(
+                e['content'] if item['field'] == 'content' else e['additional_author_text']
+                for e in archive if e.get('record_id') == item['record_id']))
+            self.assertIn(key, refs)
 
     def test_aquarius_recovered_excerpt_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text())

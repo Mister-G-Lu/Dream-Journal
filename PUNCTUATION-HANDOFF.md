@@ -10,7 +10,7 @@ continuing the work.
 | --- | --- | --- |
 | 5-star tracker dreams | 63 fields | ✅ reviewed |
 | Landmarks / milestones | 59 fields | ✅ reviewed |
-| Everything else | **857 fields, ~620K chars** | 🟨 in progress, newest→oldest |
+| Everything else | 857 fields, ~620K chars | 🟨 256 done newest→oldest; **547 left** |
 
 Totals so far: **432 fields reviewed** across 35 review batches (21 of them
 newest-first). Batches `batch-newest-001` … `batch-newest-021` have cleared dream

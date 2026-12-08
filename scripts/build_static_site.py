@@ -190,15 +190,15 @@ def build_payload(
 ) -> tuple[str, dict]:
     """Return (jsonp_script_source, stats) for the archive, readable edition, timeline, and lore."""
     dataset = json.loads(dataset_path.read_text(encoding='utf-8'))
-    readable = json.loads(readable_path.read_text(encoding='utf-8')) if readable_path.exists() else None
+    readable = readable_edition.load_readable(readable_path) if readable_path.exists() else None
     readable_by_field = {
         (item.get('record_id'), item.get('field')): item
         for item in (readable or {}).get('entries', [])
     }
-    # The review status lives once, on the ledger row, not on every entry.
+    # `--verify` checks every stored repair against the archive, so a stored
+    # entry is a verified candidate; only flags/unresolved mark it otherwise.
     readable_status = {
-        (row['record_id'], row['field']): row.get('status') or 'verified'
-        for row in (readable_edition.ledger_rows(readable) if readable else [])
+        key: item.get('status') or 'verified' for key, item in readable_by_field.items()
     }
     archive_by_id = {raw.get('record_id'): raw for raw in dataset['entries']}
     timeline = json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else None
@@ -294,11 +294,15 @@ def build_payload(
         if key in dataset
     }
     if readable is not None:
+        # Only what the page can truthfully say: the edition stores repaired
+        # prose, so the count is real; version/status are omitted when absent.
         meta['readable_edition'] = {
-            'edition_version': readable.get('edition_version'),
-            'status': readable.get('status'),
-            'changed_fields': readable_changed_count,
+            key: value for key, value in (
+                ('edition_version', readable.get('edition_version')),
+                ('status', readable.get('status')),
+            ) if value is not None
         }
+        meta['readable_edition']['changed_fields'] = readable_changed_count
         resolutions = (
             json.loads(RESOLUTIONS.read_text(encoding='utf-8')) if RESOLUTIONS.exists() else None
         )

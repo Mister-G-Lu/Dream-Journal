@@ -30,7 +30,56 @@ class BuildTest(unittest.TestCase):
         entry = next(e for e in data['entries'] if e['record_id'] == 'dream_id_215117')
         self.assertIn('Jimmy Neutron', entry['content'])
         self.assertNotIn('machulsky61_source', entry)  # heavy provenance stays in the dataset
-        self.assertLess(len(script.encode()), 2_000_000)
+        self.assertLess(len(script.encode()), 2_100_000)
+
+    def test_readable_edition_candidates_drive_payload_with_archive_toggle_data(self):
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        oz = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_202803')
+        self.assertIn('Tdlr version:', oz['content'])
+        self.assertEqual(oz['readable_fields']['content']['status'], 'verified')
+        self.assertIn('Tdlr version I ask subconscious', oz['archive_content'])
+        serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
+        self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
+        self.assertEqual(serendipity['readable_fields']['content']['status'], 'draft')
+        self.assertEqual(serendipity['readable_fields']['content']['unresolved_count'], 1)
+        poll = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_209200')
+        self.assertIn('revealed to be Poll, and I seem', poll['content'])
+        self.assertEqual(poll['readable_fields']['content']['status'], 'verified')
+        self.assertEqual(poll['archive_content'].count('bepolland'), 1)
+        self.assertEqual(info['stats']['entries'], 1031)
+
+    def test_applied_candidates_render_and_review_queue_stays_out(self):
+        proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'
+        proposals = json.loads(proposals_path.read_text(encoding='utf-8'))
+        self.assertEqual(proposals['entry_count'], 3)
+        self.assertTrue(all(e['status'] == 'review_queue' for e in proposals['entries']))
+        summary = proposals['completed_work_summary']
+        self.assertEqual(summary['applied_candidate_count'], 55)
+        self.assertEqual(summary['l0_l1_screen']['record_count'], 100)
+        self.assertEqual(summary['l0_l1_screen']['newest_first_range'], ['dream_id_236177', 'dream_id_211290'])
+        self.assertEqual(summary['paragraph_break_screen']['records_screened'], 526)
+        self.assertEqual(summary['paragraph_break_screen']['breaks_applied'], 45)
+        self.assertEqual(proposals['resume_note']['next_order'], 'newest first')
+
+        readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
+        readable_by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
+        self.assertNotIn(('dream_id_203293', 'content'), readable_by_key)
+        paragraph_entry = readable_by_key[('dream_id_211446', 'content')]
+        self.assertIn('\n\n', paragraph_entry['text'])
+        self.assertTrue(any(e['op'] == 'insert_paragraph_break' for e in paragraph_entry['edits']))
+
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        static_211446 = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_211446')
+        archive_211446 = next(e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries'] if e.get('record_id') == 'dream_id_211446')
+        self.assertEqual(static_211446['content'], paragraph_entry['text'])
+        self.assertEqual(static_211446['archive_content'], archive_211446['content'])
+        self.assertEqual(static_211446['readable_fields']['content']['status'], 'verified')
+        serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
+        self.assertEqual(serendipity['readable_fields']['content']['status'], 'draft')
+        self.assertEqual(serendipity['readable_fields']['content']['unresolved_count'], 1)
+        self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
 
     def test_aquarius_recovered_excerpt_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text())

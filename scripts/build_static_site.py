@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / 'data' / '9spaceking-dreams-indexed.json'
+READABLE = ROOT / 'data' / '9spaceking-dreams-readable.json'
 TIMELINE = ROOT / 'data' / 'dream-timeline.json'
 LORE = ROOT / 'data' / 'jimdo-lore.json'
 TEMPLATE = ROOT / 'web' / 'index.html'
@@ -133,12 +134,19 @@ def build_payload(
     dataset_path: Path = DATASET,
     timeline_path: Path = TIMELINE,
     lore_path: Path = LORE,
+    readable_path: Path = READABLE,
 ) -> tuple[str, dict]:
-    """Return (jsonp_script_source, stats) for the current dataset, timeline, and lore."""
+    """Return (jsonp_script_source, stats) for the archive, readable edition, timeline, and lore."""
     dataset = json.loads(dataset_path.read_text(encoding='utf-8'))
+    readable = json.loads(readable_path.read_text(encoding='utf-8')) if readable_path.exists() else None
+    readable_by_field = {
+        (item.get('record_id'), item.get('field')): item
+        for item in (readable or {}).get('entries', [])
+    }
     timeline = json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else None
     lore = json.loads(lore_path.read_text(encoding='utf-8')) if lore_path.exists() else None
     entries = []
+    readable_changed_count = 0
     for index, raw in enumerate(dataset['entries']):
         # Three homepage records have no dream id; give them a stable slug.
         rid = raw.get('record_id')
@@ -147,6 +155,35 @@ def build_payload(
             rid = f'homepage_{slug}'
         entry = {key: raw[key] for key in KEEP if raw.get(key) is not None}
         entry['record_id'] = rid
+        readable_fields = {}
+        for field in ('content', 'additional_author_text'):
+            item = readable_by_field.get((raw.get('record_id'), field))
+            if not item:
+                continue
+            archive_text = raw.get(field)
+            candidate = item.get('text', archive_text)
+            changed = candidate != archive_text
+            readable_changed_count += int(changed)
+            status = item.get('status', 'imported_unreviewed')
+            review_required = bool(item.get('review_required'))
+            flags = item.get('flags') or []
+            if changed or review_required or flags or status in ('draft', 'unresolved', 'verified'):
+                readable_fields[field] = {
+                    'status': status,
+                    'review_required': review_required,
+                    'flags': flags,
+                    'unresolved_count': len(item.get('unresolved') or []),
+                    'changed': changed,
+                }
+            if changed:
+                entry[f'archive_{field}'] = archive_text
+            if candidate is not None:
+                # The readable candidate is the default reader-facing text. Keep
+                # the original field alongside it only when a candidate differs.
+                entry[field] = candidate
+        if readable_fields:
+            entry['readable_fields'] = readable_fields
+            entry['readable_edition_version'] = (readable or {}).get('edition_version')
         lucid_text = ' '.join(str(raw.get(key) or '') for key in ('title', 'content', 'additional_author_text'))
         # Separate literal keyword marker from lucidity score and spreadsheet flags.
         entry['lucid_keyword_mentioned'] = bool(re.search(r'\blucid\b', lucid_text, re.IGNORECASE))
@@ -179,6 +216,12 @@ def build_payload(
         )
         if key in dataset
     }
+    if readable is not None:
+        meta['readable_edition'] = {
+            'edition_version': readable.get('edition_version'),
+            'status': readable.get('status'),
+            'changed_fields': readable_changed_count,
+        }
     meta['counts'] = {
         'entries': len(entries),
         'with_text': sum(1 for e in entries if e.get('content')),

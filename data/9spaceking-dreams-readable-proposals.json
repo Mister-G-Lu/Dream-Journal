@@ -1,0 +1,175 @@
+{
+  "schema_version": "readable-edition-proposals-1",
+  "edition_version": "cgmr80-l0-l1-review-001",
+  "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
+  "scope": "Only unresolved/deferred items remain here. All accepted L0/L1 and paragraph-break proposals have been applied to the sparse readable edition; their edit logs are preserved there. Nothing in this file is applied automatically.",
+  "entry_count": 3,
+  "entries": [
+    {
+      "record_id": "dream_id_211272",
+      "field": "additional_author_text",
+      "source_sha256": "9524e23064df84c6fda6d9874dde729f502b3b112171313428e215e8d0c74c29",
+      "candidate_text": null,
+      "status": "review_queue",
+      "max_class": null,
+      "field_confidence": null,
+      "edits": [],
+      "unresolved": [
+        {
+          "span": "with the same exact setting nothing in the background and people",
+          "reason": "Clause boundaries are too unclear to repair with punctuation alone without guessing the intended relationship.",
+          "confidence": 0.6
+        }
+      ],
+      "review_required": true,
+      "reason_for_queue": "Deferred rather than forcing an L0 parse."
+    },
+    {
+      "record_id": "dream_id_209200",
+      "field": "content",
+      "source_sha256": "3aa2188c6215f63631c1444e24ebcf28fe31de2cd920a06cdfa9df524034a16f",
+      "candidate_text": null,
+      "status": "review_queue",
+      "max_class": null,
+      "field_confidence": null,
+      "edits": [],
+      "unresolved": [
+        {
+          "span": "I seem to recognize him falsely from a wikia page, stating that I had finally found a person who I could have relative skill to ... a flashback memory reveals a picture ... inferred to be about equal to his attack ability",
+          "reason": "Unclear attachment; do not guess punctuation beyond the approved name repair.",
+          "confidence": 0.65
+        }
+      ],
+      "review_required": true,
+      "reason_for_queue": "Previously flagged ambiguity after the maintainer-approved name/URL repairs."
+    },
+    {
+      "record_id": "dream_id_203293",
+      "field": "content",
+      "source_sha256": "f18731b24781060890628ca077726a768775317a964a6d3f964866efa93982f5",
+      "candidate_text": null,
+      "status": "review_queue",
+      "max_class": null,
+      "field_confidence": null,
+      "edits": [],
+      "unresolved": [
+        {
+          "span": "his th year",
+          "reason": "Deleted ordinal digit; no number inferred, per maintainer decision log.",
+          "confidence": 0.41
+        }
+      ],
+      "review_required": true,
+      "reason_for_queue": "Maintainer marked this case pending in §17."
+    }
+  ],
+  "deferred_truncated_fields": [
+    {
+      "record_id": "dream_id_236337",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236265",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236228",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236140",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236123",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236087",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236006",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_236005",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_228521",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_214090",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_214018",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_213998",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_213904",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_213896",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "dream_id_213868",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    },
+    {
+      "record_id": "spreadsheet_5star_2020_demonstration",
+      "field": "content",
+      "reason": "Source is explicitly truncated; do not invent a terminal boundary or complete clipped words."
+    }
+  ],
+  "resume_note": {
+    "stop_point": "The 100-record newest-first L0/L1 screen covers dream_id_236177 through dream_id_211290. The full 100+ word paragraph-break screen covers all 526 eligible prose records, and its 45 breaks across 43 dreams are now applied. Resume L0/L1 screening below dream_id_211290, skipping applied readable entries, the three unresolved queue items, and deferred truncated fields. Resume paragraph work only for newly added or previously omitted long dreams.",
+    "next_order": "newest first",
+    "next_record_before": "dream_id_211290"
+  },
+  "completed_work_summary": {
+    "applied_on": "2026-12-08",
+    "applied_candidate_count": 55,
+    "l0_l1_screen": {
+      "batch_id": "newest-unreviewed-100-r001",
+      "record_count": 100,
+      "field_count": 116,
+      "newest_first_range": [
+        "dream_id_236177",
+        "dream_id_211290"
+      ]
+    },
+    "paragraph_break_screen": {
+      "batch_id": "long-dream-paragraphs-100w-r001",
+      "word_threshold": 100,
+      "records_screened": 526,
+      "records_with_breaks": 43,
+      "breaks_applied": 45,
+      "order": "newest first"
+    },
+    "remaining_review_queue_count": 3
+  }
+}

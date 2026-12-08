@@ -1518,14 +1518,45 @@
       article.append(el('p', { class: `notice ${tone}` }, el('strong', { text: 'What this entry is: ' }), info.note));
     }
 
-    if (entry.content) {
-      article.append(el('div', { class: 'body' }, entry.content));
-    } else {
-      article.append(el('p', { class: 'body muted', text: 'No dream text was recovered for this entry.' }));
+    const readableFields = entry.readable_fields || {};
+    const changedReadableFields = Object.entries(readableFields).filter(([, details]) => details.changed);
+    const pendingReadableFields = Object.entries(readableFields).filter(([, details]) => details.review_required || ['draft', 'unresolved', 'needs_punctuation_review'].includes(details.status));
+    if (pendingReadableFields.length) {
+      const states = [...new Set(pendingReadableFields.map(([, details]) => details.status))];
+      const note = states.includes('draft') || states.includes('needs_punctuation_review')
+        ? 'This readable candidate is a draft and still needs maintainer review.'
+        : 'An uncertain span is retained from the archive text; no guess was applied.';
+      article.append(el('p', { class: 'notice notice-draft readable-review-note' }, el('strong', { text: 'Readable-edition review: ' }), note));
     }
 
-    if (entry.additional_author_text) {
-      article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', el('div', { class: 'body' }, entry.additional_author_text)));
+    let showArchiveText = false;
+    const contentBody = entry.content
+      ? el('div', { class: 'body' }, entry.content)
+      : el('p', { class: 'body muted', text: 'No dream text was recovered for this entry.' });
+    const additionalBody = entry.additional_author_text
+      ? el('div', { class: 'body' }, entry.additional_author_text)
+      : null;
+    if (changedReadableFields.length) {
+      const toggle = el('button', {
+        type: 'button',
+        class: 'edition-toggle',
+        text: 'Show archive text',
+        'aria-pressed': 'false',
+      });
+      toggle.addEventListener('click', () => {
+        showArchiveText = !showArchiveText;
+        toggle.textContent = showArchiveText ? 'Show readable edition' : 'Show archive text';
+        toggle.setAttribute('aria-pressed', String(showArchiveText));
+        if (entry.content) contentBody.textContent = showArchiveText ? (entry.archive_content ?? entry.content) : entry.content;
+        if (additionalBody) additionalBody.textContent = showArchiveText ? (entry.archive_additional_author_text ?? entry.additional_author_text) : entry.additional_author_text;
+      });
+      article.append(el('div', { class: 'edition-toolbar' },
+        el('span', { class: 'fineprint', text: 'Readable edition shown' }), toggle));
+    }
+    article.append(contentBody);
+
+    if (entry.additional_author_text && additionalBody) {
+      article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', additionalBody));
     }
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);

@@ -444,6 +444,12 @@ button.link-button {
 }
 .notice-missing { border-color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .notice-draft { border-color: var(--draft-plum); background: var(--draft-pinkwash); }
+.readable-review-note { margin: .65rem 0; }
+.edition-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .75rem 0 .35rem; padding: .55rem .7rem; border: 1px solid var(--border-line); border-radius: .6rem; background: var(--card-background); }
+.edition-toggle { border: 1px solid var(--link-and-button-purple); border-radius: 999px; padding: .4rem .8rem; background: transparent; color: var(--link-and-button-purple); font: inherit; font-size: .9rem; cursor: pointer; }
+.edition-toggle:hover { background: var(--purple-wash); }
+.edition-toggle:focus-visible { outline: 3px solid var(--link-and-button-purple); outline-offset: 2px; }
+@media (max-width: 520px) { .edition-toolbar { align-items: flex-start; flex-direction: column; } }
 
 /* Colour swatches shown in the five-star tracker ("Blue", "Gold", ...). */
 .swatches { display: inline-flex; flex-wrap: wrap; gap: .3rem; vertical-align: middle; }

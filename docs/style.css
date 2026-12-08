@@ -370,6 +370,38 @@ mark { background: var(--search-highlight-yellow); color: inherit; border-radius
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin: 1.2rem 0 0; }
 .page { text-align: center; font-size: .86rem; color: var(--secondary-text); font-variant-numeric: tabular-nums; }
 
+.year-jump { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .95rem; }
+.year-jump-btn {
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--link-and-button-purple);
+  background: var(--purple-wash);
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  padding: .22rem .72rem;
+  min-height: 32px;
+  cursor: pointer;
+}
+.year-jump-btn:hover { border-color: var(--link-and-button-purple); }
+
+.year-marker { margin: 1.15rem 0 .6rem; }
+.year-marker:first-child { margin-top: 0; }
+.year-marker-label {
+  display: inline-block;
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--secondary-text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-line);
+  border-radius: 999px;
+  padding: .18rem .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.year-marker:focus { outline: 2px solid var(--link-and-button-purple); outline-offset: 4px; border-radius: 4px; }
+
 .crumbs { margin: 0 0 .8rem; }
 
 button.link-button {
@@ -1395,7 +1427,7 @@ main.wide-panel.timeline-panel { max-width: 1240px; }
 }
 
 @media print {
-  #search, .pager, .detail-actions, .crumbs, .limits, .skip-link, .view-nav, .konami-banner, .motif-controls, .panel-controls, .tl-shell, .tl-locate-btn, .export-actions, .add-entry { display: none; }
+  #search, .pager, .year-jump, .detail-actions, .crumbs, .limits, .skip-link, .view-nav, .konami-banner, .motif-controls, .panel-controls, .tl-shell, .tl-locate-btn, .export-actions, .add-entry { display: none; }
   body { background: white; }
   .card, .dream { box-shadow: none; }
 }

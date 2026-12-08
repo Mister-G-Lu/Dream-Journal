@@ -49,6 +49,7 @@ $('#query').value = 'jimmy neutron';
 $('#search').dispatchEvent(new window.Event('submit', { cancelable: true }));
 await new Promise((r) => setTimeout(r, 50));
 assert($('#summary').textContent.includes('match'), 'search updates summary: ' + $('#summary').textContent);
+assert(/\d[\d,]* words across these results/.test($('#summary').textContent), 'filtered summary totals the matching word count');
 assert(window.location.hash.includes('q=jimmy+neutron'), 'hash tracks query: ' + window.location.hash);
 const firstCard = $('#results').querySelector('.dream-link');
 assert(/jimmy/i.test(firstCard.textContent), 'Jimmy Neutron result on top: ' + firstCard.textContent);
@@ -60,6 +61,8 @@ await new Promise((r) => setTimeout(r, 50));
 assert(!$('#detail').hidden && $('#listing').hidden, 'detail view shown');
 assert(/Jimmy Neutron/.test($('#dream').textContent), 'detail includes dream text');
 assert($('#dream').querySelector('.badge-normalized, .badge-good'), 'detail shows a content-status badge');
+assert(/Word count: \d/.test($('#dream .word-count-line')?.textContent || ''), 'detail states the dream’s word count');
+assert(/^\d[\d,]* words?$/.test($('#dream .detail-meta .badge-words')?.textContent || ''), 'detail meta shows the word-count badge');
 assert(window.location.hash.includes('dream=dream_id_'), 'hash tracks open dream');
 
 // back
@@ -86,8 +89,10 @@ assert(!window.location.hash || window.location.hash === '#', 'clear resets hash
 assert($('#summary').textContent.includes('1,037'), 'clear restores full list');
 
 // New faceted controls and accessible overview charts.
-assert($('#charts').querySelectorAll('.chart-group').length === 4, 'overview renders four chart groups');
+assert($('#charts').querySelectorAll('.chart-group').length === 5, 'overview renders five chart groups');
 assert($('#charts').textContent.includes('Known dream years'), 'overview documents partial date coverage');
+assert($('#charts').textContent.includes('Dream length (words)'), 'overview charts the live word-count distribution');
+assert(/words of dreams/.test($('#stats').textContent), 'header stats total the archive word count');
 $('#status-filter').value = 'metadata_only';
 $('#status-filter').dispatchEvent(new window.Event('change'));
 await new Promise((r) => setTimeout(r, 50));
@@ -146,6 +151,30 @@ await new Promise((r) => setTimeout(r, 50));
 assert(window.document.querySelector('.card-meta').textContent.includes('2012'), 'oldest sort starts at the earliest dreams');
 assert($('#results .year-marker-label').textContent === '2012', 'oldest sort leads with the earliest year marker');
 
+// Word-count badges and the longest/shortest sorts.
+const countsOnPage = () => [...window.document.querySelectorAll('#results .badge-words')]
+  .map((badge) => Number(badge.textContent.replace(/[^0-9]/g, '')));
+assert(countsOnPage().length > 0, 'cards show a live word count badge');
+$('#sort').value = 'longest';
+$('#sort').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+const longestCounts = countsOnPage();
+assert(longestCounts.length === 20, 'every card on a longest-first page has a word count: ' + longestCounts.length);
+assert(longestCounts.every((n, i) => i === 0 || longestCounts[i - 1] >= n), 'longest first is non-increasing: ' + longestCounts.join(','));
+assert($('#results .dream-link').textContent === 'SERENDIPITY', 'longest dream leads the longest-first sort');
+assert($('#year-jump').hidden && !$('#results .year-marker'), 'word-count sorts omit date-only year markers');
+
+$('#sort').value = 'shortest';
+$('#sort').dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 50));
+const shortestCounts = countsOnPage();
+assert(shortestCounts.length === 20, 'shortest-first page is filled with text-bearing entries');
+assert(shortestCounts.every((n, i) => i === 0 || shortestCounts[i - 1] <= n), 'shortest first is non-decreasing: ' + shortestCounts.join(','));
+window.location.hash = '#sort=shortest&page=52';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#results .card') && !$('#results .badge-words'), 'entries without recovered text trail the shortest-first list');
+
 // year jump lands on the first entry of that year
 $('#sort').value = 'newest';
 $('#sort').dispatchEvent(new window.Event('change'));
@@ -172,6 +201,19 @@ window.location.hash = '#dream=dream_id_215117';
 window.dispatchEvent(new window.Event('hashchange'));
 await new Promise((r) => setTimeout(r, 50));
 assert(/Doki Doki Jimmy Neutron Club/.test($('#dream').textContent), 'deep link opens the dream');
+
+// A user-requested rename is shown and explained, with the old name searchable.
+window.location.hash = '#dream=dream_id_209200';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#dream h2').textContent === 'Haunting x Moonlight', 'renamed dream uses its new title');
+assert($('#dream .title-note'), 'detail explains where the title came from');
+assert(/Earlier title: “Haunting Moonlight Music and Troupe Fight”/.test($('#dream .title-note').textContent), 'title note records the previous name');
+assert(!/Title supplied from Time.Graphics/.test($('#dream .lore-strip').textContent), 'timeline no longer claims the revised title was supplied by it');
+window.location.hash = '#q=%22Haunting+Moonlight+Music+and+Troupe+Fight%22';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#results .dream-link')?.textContent === 'Haunting x Moonlight', 'the old title still finds the renamed dream');
 
 // XSS: no innerHTML path, content rendered as text
 assert(!$('#dream').querySelector('script'), 'no script injected');
@@ -204,5 +246,37 @@ await new Promise((r) => setTimeout(r, 50));
 assert($('#dream .related-list')?.children.length > 0, 'related dreams use shared metadata and tracker tags');
 assert([...$('#dream .detail-actions').querySelectorAll('button')].some((b) => b.textContent === 'Download Markdown'), 'single-entry Markdown export is available');
 assert([...$('#dream .detail-actions').querySelectorAll('button')].some((b) => b.textContent === 'Download JSON'), 'single-entry JSON export is available');
+
+// Insights: Top 10 Longest Dreams.
+window.location.hash = '#view=insights';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+const longestHeading = [...window.document.querySelectorAll('#panel-view .section-heading')]
+  .find((heading) => heading.textContent === 'Top 10 Longest Dreams');
+assert(longestHeading, 'Insights has a Top 10 Longest Dreams shelf');
+const longestGrid = longestHeading.nextElementSibling.nextElementSibling;
+assert(longestGrid.classList.contains('grid-2'), 'longest shelf uses the Top 10 grid');
+const longestCards = [...longestGrid.querySelectorAll('.panel-card')];
+assert(longestCards.length === 10, 'longest shelf lists exactly ten dreams: ' + longestCards.length);
+const longestWords = longestCards.map((card) => Number(card.querySelector('p').textContent.match(/([\d,]+) words/)[1].replace(/,/g, '')));
+assert(longestWords.every((n, i) => i === 0 || longestWords[i - 1] >= n), 'Top 10 lengths descend: ' + longestWords.join(','));
+assert(longestCards[0].textContent.includes('SERENDIPITY'), 'SERENDIPITY is the longest dream');
+assert([...window.document.querySelectorAll('#panel-view a')]
+  .some((a) => a.getAttribute('href') === '#sort=longest' && /Sort the whole journal by length/.test(a.textContent)),
+  'Insights links to the longest-first sort');
+
+// Add Entry counts words while composing, with the same rule as the archive.
+const addEntryForm = $('#add-entry');
+const contentField = addEntryForm.querySelector('textarea[name="content"]');
+contentField.value = "one two three don't half-remembered — five";
+contentField.dispatchEvent(new window.Event('input'));
+assert($('#content-word-count').textContent === '6 words', 'Add Entry counts dream words live: ' + $('#content-word-count').textContent);
+const commentsField = addEntryForm.querySelector('textarea[name="additional_author_text"]');
+commentsField.value = 'a b';
+commentsField.dispatchEvent(new window.Event('input'));
+assert($('#comments-word-count').textContent === '2 words', 'Add Entry counts author comments live');
+addEntryForm.reset();
+await new Promise((r) => setTimeout(r, 20));
+assert($('#content-word-count').textContent === '0 words', 'Add Entry counters reset with the form');
 
 console.log('\nAll static-site smoke tests passed.');

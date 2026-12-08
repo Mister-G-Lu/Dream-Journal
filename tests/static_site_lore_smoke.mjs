@@ -199,7 +199,8 @@ assert($('#panel-view').textContent.includes('Short Analysis') && $$('.panel-car
 
 // 5. Insights & Live 5-Star Analytics
 go('#view=insights');
-assert($$('.rank-badge').length === 10, 'Top 10 shelf renders 10 ranked favorites');
+assert($$('.rank-badge').length === 20, 'favorites and longest-dream shelves each render 10 ranks');
+assert($('#panel-view').textContent.includes('Top 10 Longest Dreams'), 'longest-dream shelf rendered');
 assert($('#panel-view').textContent.includes('54.3%'), 'live lucidity computes 54.3% (57 of 105)');
 assert($('#panel-view').textContent.includes('~51%'), 'compares against 2019 essay ~51%');
 assert($('#panel-view').textContent.includes('Lipogram Story') && $('#panel-view').textContent.includes('The Program'), 'format-break showcase rendered');

@@ -38,6 +38,16 @@ WORD_TOKEN_RE = re.compile(r'[a-z]+')
 # on AQUARIUS — locked by tests/test_build_static_site.py and archive provenance.
 LOCKED_PRIMARY_RECORDS = {'dream_id_228521'}
 
+# A title the journal owner chose, supplied or confirmed is a primary field too:
+# a later re-enrichment must never restore the archive's old name over it. The
+# rename itself stays auditable in each entry's title_provenance.
+USER_CHOSEN_TITLE_METHODS = frozenset({
+    'renamed_at_user_request',
+    'agent_chosen_title_at_user_request',
+    'user_supplied_link',
+    'user_confirmed_match_from_supplied_url',
+})
+
 # SHA-256 digests of lowercase "first last" pairs and "(last)" tokens scrubbed from public
 # Jimdo lore/timeline files, stored hashed so personal names stay out of repository code.
 PRIVACY_DISALLOWED_SHA256 = frozenset({
@@ -224,7 +234,12 @@ def apply_enrichment(dataset: dict, timeline: dict, lore: dict) -> tuple[dict, d
         # Capture previous enrichment markers so re-runs stay idempotent.
         prev_jimdo = entry.get('jimdo_source') or {}
         prev_tl = entry.get('timeline_source') or {}
-        had_title_originally = entry.get('title') is not None and not prev_jimdo.get('title_applied') and not prev_tl.get('title_applied')
+        chosen_title = (entry.get('title_provenance') or {}).get('method') in USER_CHOSEN_TITLE_METHODS
+        had_title_originally = chosen_title or (
+            entry.get('title') is not None
+            and not prev_jimdo.get('title_applied')
+            and not prev_tl.get('title_applied')
+        )
         orig_date = prev_jimdo.get('previous_date') if 'previous_date' in prev_jimdo else (
             prev_tl.get('previous_date') if 'previous_date' in prev_tl else entry.get('date')
         )

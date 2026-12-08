@@ -73,11 +73,12 @@
       note: 'An excerpt of the dream, not necessarily its full length.',
     },
   };
-  const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id', 'review']);
+  const SORTS = new Set(['source', 'newest', 'oldest', 'dream_id', 'review', 'longest', 'shortest']);
   // Default reading order: by dream date, most recent first. Lower dream IDs
   // were written earlier, so they sort below higher IDs ("Earlier").
   const DEFAULT_SORT = 'newest';
   const DATE_SORTS = new Set(['newest', 'oldest']);
+  const WORD_SORTS = new Set(['longest', 'shortest']);
   const ONLY = new Set([
     'five_star', 'has_text', 'drafts', 'inferred_one_star',
     'lucid_mentioned', 'lucidity_score', 'tracker_lucid', 'non_draft_text',
@@ -138,6 +139,40 @@
   const timeline = (data && data.timeline) || null;
   const lore = (data && data.lore) || null;
   const fmt = new Intl.NumberFormat();
+
+  /* --------------------------- word counting ---------------------------
+   * Counts are derived on every page load from the reader-facing text, never
+   * stored in the dataset, so a repaired, edited or freshly imported entry can
+   * never show a stale number. A word is a run of letters or digits; internal
+   * apostrophes and hyphens stay inside one word ("don’t", "half-remembered"),
+   * while standalone punctuation such as "—" is not a word. */
+  const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
+
+  function countWords(text) {
+    if (!text) return 0;
+    const matches = String(text).match(WORD_PATTERN);
+    return matches ? matches.length : 0;
+  }
+
+  function dreamWords(e) {
+    if (e._words === undefined) e._words = countWords(e.content);
+    return e._words;
+  }
+
+  function commentWords(e) {
+    if (e._commentWords === undefined) e._commentWords = countWords(e.additional_author_text);
+    return e._commentWords;
+  }
+
+  function wordCountText(words) {
+    return `${fmt.format(words)} ${words === 1 ? 'word' : 'words'}`;
+  }
+
+  function wordCountBits(words, comments) {
+    const bits = [`${wordCountText(words)} in the dream text`];
+    if (comments) bits.push(`${wordCountText(comments)} in author comments`);
+    return bits;
+  }
 
   const entryById = new Map(entries.map((e) => [e.record_id, e]));
   const periodBySlug = new Map(((timeline && timeline.periods) || []).map((p) => [p.slug, p]));
@@ -291,6 +326,19 @@
       return copy;
     }
     if (sort === 'source') return copy; // dataset order is already source order
+    if (WORD_SORTS.has(sort)) {
+      const sign = sort === 'longest' ? -1 : 1;
+      // Entries with no recovered dream text have no meaningful length, so they
+      // follow the counted entries in both directions instead of leading the
+      // "shortest first" list with 150 empty records.
+      copy.sort((a, b) => {
+        const wa = dreamWords(a);
+        const wb = dreamWords(b);
+        if ((wa === 0) !== (wb === 0)) return wa === 0 ? 1 : -1;
+        return sign * (wa - wb) || (a._order - b._order);
+      });
+      return copy;
+    }
     if (sort === 'review') {
       // Review queue: inferred 1/5 dreams first (high confidence first), then everything else.
       const rank = (e) => {
@@ -489,6 +537,16 @@
       : null;
   }
 
+  function wordCountBadge(e) {
+    const words = dreamWords(e);
+    if (!words) return null;
+    return el('span', {
+      class: 'badge badge-words',
+      text: wordCountText(words),
+      title: `Dream text length, counted live from the text this page displays: ${wordCountText(words)}. Each run of letters or digits is one word, and internal apostrophes or hyphens stay inside the word. Author comments are counted separately on the entry page.`,
+    });
+  }
+
   function trackerTitle(e) {
     const fs = e.five_star_spreadsheet;
     return (fs && (fs.inferred_title || fs.spreadsheet_label)) || null;
@@ -500,6 +558,18 @@
 
   function titleSource(e) {
     return (!e.title && trackerTitle(e)) ? 'Title from the author’s 5/5 tracker' : null;
+  }
+
+  /* Titles can be user-supplied or renamed, so the detail page says where the
+   * displayed name came from instead of passing it off as a recovered title. */
+  function titleProvenanceNote(entry) {
+    const tp = entry.title_provenance;
+    if (!tp) return null;
+    const bits = [];
+    if (tp.previous_title) bits.push(`Earlier title: “${tp.previous_title}”.`);
+    if (tp.note) bits.push(tp.note);
+    if (!bits.length) return null;
+    return el('p', { class: 'fineprint title-note' }, el('strong', { text: 'Title note: ' }), bits.join(' '));
   }
 
   function excerptAround(e, terms) {
@@ -699,6 +769,46 @@
           el('span', { class: 'bar-count', text: fmt.format(count) })))));
   }
 
+  /* One pass over the archive for the word-count summaries shared by the
+   * header stats, the length chart and the Insights top ten. */
+  const LENGTH_BUCKETS = [
+    ['No recovered text', 0, 0],
+    ['1–99 words', 1, 99],
+    ['100–249 words', 100, 249],
+    ['250–499 words', 250, 499],
+    ['500–749 words', 500, 749],
+    ['750+ words', 750, Infinity],
+  ];
+  let wordStatsCache = null;
+
+  function wordStats() {
+    if (wordStatsCache) return wordStatsCache;
+    let totalWords = 0;
+    let withText = 0;
+    let longest = 0;
+    const buckets = new Map(LENGTH_BUCKETS.map(([label]) => [label, 0]));
+    for (const e of entries) {
+      const words = dreamWords(e);
+      totalWords += words;
+      if (words > 0) withText += 1;
+      if (words > longest) longest = words;
+      for (const [label, min, max] of LENGTH_BUCKETS) {
+        if (words >= min && words <= max) {
+          buckets.set(label, buckets.get(label) + 1);
+          break;
+        }
+      }
+    }
+    wordStatsCache = {
+      totalWords,
+      withText,
+      longest,
+      average: withText ? Math.round(totalWords / withText) : 0,
+      rows: LENGTH_BUCKETS.map(([label]) => [label, buckets.get(label)]),
+    };
+    return wordStatsCache;
+  }
+
   function renderCharts() {
     const target = $('#charts');
     if (!target) return;
@@ -731,8 +841,10 @@
       ['Lucidity score recorded', lucidityScores],
       ['Tracker marked lucid', trackerLucid],
     ];
+    const lengths = wordStats();
     target.replaceChildren(
       chartGroup('Known dream years', `Only ${entries.length - unknownDate} of ${entries.length} entries have a year recorded; unknown dates are not inferred.`, yearRows),
+      chartGroup('Dream length (words)', `Counted live from the text shown on the page: ${fmt.format(lengths.totalWords)} words across ${fmt.format(lengths.withText)} entries with recovered text (average ${fmt.format(lengths.average)}; longest ${fmt.format(lengths.longest)}).`, lengths.rows),
       chartGroup('Text completeness / source status', 'Categories describe what survives in this backup, not the original site.', statusRows),
       chartGroup('Rating evidence', 'Dream Journal scores and the author’s separate 5/5 tracker are shown independently.', ratingRows),
       chartGroup('Lucid-related evidence', 'These measures are not interchangeable and do not alone prove a dream was lucid.', evidenceRows));
@@ -740,9 +852,11 @@
 
   function renderStats() {
     const counts = meta.counts || {};
+    const words = wordStats();
     const items = [
       counts.entries ? `${fmt.format(counts.entries)} entries` : null,
       counts.with_text ? `${fmt.format(counts.with_text)} with dream text` : null,
+      words.totalWords ? `${fmt.format(words.totalWords)} words of dreams` : null,
       counts.five_star ? `${fmt.format(counts.five_star)} five-star` : null,
       counts.drafts ? `${fmt.format(counts.drafts)} spreadsheet drafts` : null,
       meta.dataset_version ? `dataset v${meta.dataset_version}` : null,
@@ -778,6 +892,7 @@
       el('span', { text: shortDate(e) }),
       el('span', { class: 'dot', 'aria-hidden': 'true' }),
       e.record_id ? el('span', { text: e.record_id.replace(/^dream_id_/, '#') }) : null,
+      wordCountBadge(e),
       ratingBadge(e),
       inferredRatingBadge(e),
       lucidMentionBadge(e),
@@ -815,6 +930,11 @@
     const copy = { ...e };
     delete copy._hay;
     delete copy._order;
+    delete copy._words;
+    delete copy._commentWords;
+    // Derived at export time, so exports never disagree with the page.
+    copy.word_count = dreamWords(e);
+    if (commentWords(e)) copy.comment_word_count = commentWords(e);
     return copy;
   }
 
@@ -856,8 +976,13 @@
       downloadFile(`dream-journal-results-${stamp}.json`, 'application/json;charset=utf-8', JSON.stringify(payload, null, 2));
       return;
     }
-    const columns = ['record_id', 'title', 'date', 'rating', 'content_status', 'source_type', 'lucid_keyword_mentioned', 'content', 'additional_author_text', 'original_excerpt', 'original_content_status', 'notes', 'dreamjournal_metadata', 'five_star_spreadsheet', 'content_provenance', 'title_provenance', 'source_url'];
-    const lines = [columns.join(','), ...list.map((e) => columns.map((key) => csvValue(e[key])).join(','))];
+    const columns = ['record_id', 'title', 'date', 'word_count', 'comment_word_count', 'rating', 'content_status', 'source_type', 'lucid_keyword_mentioned', 'content', 'additional_author_text', 'original_excerpt', 'original_content_status', 'notes', 'dreamjournal_metadata', 'five_star_spreadsheet', 'content_provenance', 'title_provenance', 'source_url'];
+    const cell = (e, key) => {
+      if (key === 'word_count') return dreamWords(e);
+      if (key === 'comment_word_count') return commentWords(e) || '';
+      return e[key];
+    };
+    const lines = [columns.join(','), ...list.map((e) => columns.map((key) => csvValue(cell(e, key))).join(','))];
     downloadFile(`dream-journal-results-${stamp}.csv`, 'text/csv;charset=utf-8', `\uFEFF${lines.join('\r\n')}`);
   }
 
@@ -869,6 +994,7 @@
       '',
       `- Record ID: ${e.record_id || 'unknown'}`,
       `- Date: ${e.date_text || e.date || 'unknown'}`,
+      `- Word count: ${dreamWords(e)} in the dream text${commentWords(e) ? `, ${commentWords(e)} in author comments` : ''} (counted from the text shown here)`,
       `- Content status: ${STATUS[e.content_status]?.label || e.content_status || 'unknown'}`,
       `- Rating: ${e.rating || (metadata.rating == null ? 'not recorded' : `${metadata.rating}/5`)}${e.rating ? ' (tracker)' : ' (Dream Journal metadata)'}`,
       `- Lucid keyword mentioned: ${e.lucid_keyword_mentioned ? 'yes' : 'no'} (not a verified lucid-status label)`,
@@ -992,6 +1118,12 @@
     $('#clear').hidden = !state.q && !hasFilter && state.sort === DEFAULT_SORT;
     if (list.length) {
       summary.append(document.createTextNode(` Showing ${(state.page - 1) * PAGE_SIZE + 1}–${Math.min(state.page * PAGE_SIZE, list.length)}.`));
+      // A filtered set has its own length: sum the live counts so "how much
+      // reading is this?" is answerable without exporting the results.
+      if (state.q || hasFilter) {
+        const words = list.reduce((total, e) => total + dreamWords(e), 0);
+        summary.append(document.createTextNode(` ${fmt.format(words)} words across these results.`));
+      }
     }
 
     // Year markers and the year jump bar only make sense when the listing is
@@ -1506,6 +1638,7 @@
       el('span', { text: shortDate(entry) }),
       el('span', { class: 'dot', 'aria-hidden': 'true' }),
       el('span', { text: entry.record_id ? entry.record_id.replace(/^dream_id_/, '#') : 'No dream ID' }),
+      wordCountBadge(entry),
       ratingBadge(entry),
       inferredRatingBadge(entry),
       lucidMentionBadge(entry),
@@ -1515,6 +1648,9 @@
     if (titleSource(entry)) {
       article.append(el('p', { class: 'fineprint', text: titleSource(entry) + '.' }));
     }
+
+    const titleNote = titleProvenanceNote(entry);
+    if (titleNote) article.append(titleNote);
 
     if (entry.date_text && entry.date && !entry.date_text.startsWith(entry.date)) {
       article.append(el('p', { class: 'fineprint', text: entry.date_text }));
@@ -1565,6 +1701,20 @@
     const additionalBody = entry.additional_author_text
       ? el('div', { class: 'body' }, entry.additional_author_text)
       : null;
+    // The count follows the text actually on screen, so switching between the
+    // readable edition and the archive wording updates it instead of drifting.
+    const wordValue = el('span', { class: 'word-count-value' });
+    const refreshWordCount = () => {
+      wordValue.textContent = wordCountBits(
+        countWords(contentBody.textContent),
+        countWords(additionalBody ? additionalBody.textContent : ''),
+      ).join(' · ');
+    };
+    const wordLine = el('p', { class: 'word-count-line' },
+      el('strong', null, 'Word count: '),
+      wordValue,
+      el('span', { class: 'fineprint', text: ' Counted live from the text shown, ignoring standalone punctuation; a hyphenated word or contraction counts once. Sort results by length from the Search view.' }));
+    refreshWordCount();
     if (changedReadableFields.length) {
       const toggle = el('button', {
         type: 'button',
@@ -1578,6 +1728,7 @@
         toggle.setAttribute('aria-pressed', String(showArchiveText));
         if (entry.content) contentBody.textContent = showArchiveText ? (entry.archive_content ?? entry.content) : entry.content;
         if (additionalBody) additionalBody.textContent = showArchiveText ? (entry.archive_additional_author_text ?? entry.additional_author_text) : entry.additional_author_text;
+        refreshWordCount();
       });
       article.append(el('div', { class: 'edition-toolbar' },
         el('span', { class: 'fineprint', text: 'Readable edition shown' }), toggle));
@@ -1587,6 +1738,8 @@
     if (entry.additional_author_text && additionalBody) {
       article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', additionalBody));
     }
+
+    if (dreamWords(entry) || commentWords(entry)) article.append(wordLine);
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);
     if (starred) article.append(starred);
@@ -2863,6 +3016,21 @@
           el('p', { text: item.note }))),
       refId(item) ? el('div', { class: 'card-footer' }, dreamAnchor(refId(item), 'Open entry →')) : null));
 
+    // Top 10 Longest — computed from the word counts the page shows everywhere.
+    const lengths = wordStats();
+    const longestDreams = entries
+      .filter((e) => dreamWords(e) > 0)
+      .map((e) => ({ e, words: dreamWords(e) }))
+      .sort((a, b) => b.words - a.words || (a.e._order - b.e._order))
+      .slice(0, 10);
+    const longestCards = longestDreams.map(({ e, words }, index) => el('article', { class: 'panel-card' },
+      el('div', { class: 'top-card-row' },
+        el('span', { class: 'rank-badge', text: `#${index + 1}` }),
+        el('div', null,
+          el('h4', { text: recordLabel(e) }),
+          el('p', { text: `${wordCountText(words)} · ${shortDate(e)}${e.rating === '5/5' ? ' · ★ 5/5' : ''}${commentWords(e) ? ` · +${wordCountText(commentWords(e))} in comments` : ''}` }))),
+      refId(e) ? el('div', { class: 'card-footer' }, dreamAnchor(refId(e), 'Open entry →')) : null));
+
     // Format-break showcase
     const fbCards = (lore.format_breaks || []).map((fb) => el('article', { class: 'panel-card' },
       el('div', { class: 'lore-pills' }, el('span', { class: 'pill pill-format', text: fb.kind })),
@@ -2972,6 +3140,10 @@
         el('p', { text: 'Comparing the author’s qualitative essays from 9skdream.jimdofree.com against live distributions computed directly from the journal archive.' })),
       el('h3', { class: 'section-heading', text: 'Personal Top 10 Favorite Dreams' }),
       el('div', { class: 'grid-2' }, topTenCards),
+      el('h3', { class: 'section-heading', text: 'Top 10 Longest Dreams' }),
+      el('p', { class: 'section-sub', text: `Measured live in words of dream text (author comments excluded): ${fmt.format(lengths.totalWords)} words across the ${fmt.format(lengths.withText)} entries that have recovered text, averaging ${fmt.format(lengths.average)} words each.` }),
+      el('div', { class: 'grid-2' }, longestCards),
+      el('p', null, el('a', { href: searchHash('', { sort: 'longest' }), class: 'tag-link', text: 'Sort the whole journal by length (longest first) →' })),
       el('h3', { class: 'section-heading', text: 'Format-Break Showcase' }),
       el('p', { class: 'section-sub', text: 'Entries where 9spaceking broke standard dream-journal prose (pseudo-code, SCP log, lipogram).' }),
       el('div', { class: 'grid-2' }, fbCards),
@@ -3173,10 +3345,25 @@
     const addEntry = $('#add-entry');
     if (addEntry) {
       let draftId;
+      // Live counters while composing, using the same counting rule as the
+      // archive so an entry's count does not change once it is imported.
+      const counters = [...addEntry.querySelectorAll('[data-word-count-for]')];
+      const refreshWordCounters = () => {
+        for (const out of counters) {
+          const field = addEntry.elements.namedItem(out.dataset.wordCountFor);
+          out.textContent = wordCountText(countWords(field ? field.value : ''));
+        }
+      };
+      for (const out of counters) {
+        const field = addEntry.elements.namedItem(out.dataset.wordCountFor);
+        if (field) field.addEventListener('input', refreshWordCounters);
+      }
+      refreshWordCounters();
       addEntry.addEventListener('reset', () => {
         draftId = undefined;
         const status = $('#add-entry-status');
         if (status) status.textContent = '';
+        setTimeout(refreshWordCounters, 0); // values reset after this event
       });
       addEntry.addEventListener('submit', (event) => {
         event.preventDefault();

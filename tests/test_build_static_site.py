@@ -83,6 +83,23 @@ class BuildTest(unittest.TestCase):
             self.assertIn('user_supplied_metadata_only', payload['content_statuses'])
             self.assertNotIn('content', entry)  # null text is omitted from the compact payload
 
+    def test_user_requested_rename_is_recorded_not_silently_applied(self):
+        script, _ = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        entry = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_209200')
+        self.assertEqual(entry['title'], 'Haunting x Moonlight')
+        self.assertEqual(entry['title_provenance']['method'], 'renamed_at_user_request')
+        self.assertEqual(entry['title_provenance']['previous_title'],
+                         'Haunting Moonlight Music and Troupe Fight')
+        self.assertIn('2026-12-08', entry['title_provenance']['observed_at'])
+        # The archived Time.Graphics event keeps its own wording; the source
+        # record stays searchable under the old name rather than being rewritten.
+        self.assertEqual(entry['timeline_source']['official_title'],
+                         'Haunting Moonlight Music and Troupe Fight')
+        timeline = json.loads(site.TIMELINE.read_text(encoding='utf-8'))
+        event = next(ev for ev in timeline['events'] if ev['event_id'] == 1719129)
+        self.assertEqual(event['official_title'], 'Haunting Moonlight Music and Troupe Fight')
+
     def test_repeated_notes_are_stored_once(self):
         script, info = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))

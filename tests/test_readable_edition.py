@@ -244,7 +244,10 @@ class DatasetReviewTests(unittest.TestCase):
         self.assertGreaterEqual(item['text'].count('\n\n'), 4)
 
     def test_archive_is_unchanged_and_aquarius_stays_verbatim(self):
-        self.assertEqual(edition.archive_sha(), 'f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26bc')
+        # Pinned to the archive after the journal owner's title rename of
+        # dream_id_209200 ("Haunting x Moonlight"). That change touched titles and
+        # provenance only — no prose field — so the review checkpoint still holds.
+        self.assertEqual(edition.archive_sha(), '475a3522cae482f97e9f2fda1c48d5391128b7e54fccda998cb1b040e8e1d288')
         self.assertFalse(any(e['record_id'] == 'dream_id_228521' for e in edition.load_readable()['entries']))
 
 

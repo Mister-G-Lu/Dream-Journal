@@ -8,6 +8,25 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import build_static_site as site
+import readable_edition
+
+
+def readable_text(item):
+    """The edition stores the finished readable text; this is just a lookup."""
+    archive = {e.get('record_id'): e
+               for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
+    return readable_edition.readable_text(item, archive)
+
+
+def fix_reasons(readable, item):
+    """A fix's reason is interned in ``screening.fix_reasons``."""
+    return readable_edition.entry_fixes(item, readable)
+
+
+def ledger(readable):
+    """Ledger rows are positional in the file; decode them to dicts."""
+    return {(row['record_id'], row['field']): row
+            for row in readable_edition.ledger_rows(readable)}
 
 
 def readable_details(entry, field):
@@ -90,16 +109,13 @@ class BuildTest(unittest.TestCase):
         dataset = {e.get('record_id'): e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
         self.assertIn('Tdlr version I ask subconscious', dataset['dream_id_202803']['content'])
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
-        self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
-        self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
-        self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 1)
+        self.assertIn('this scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
+        # Both repairs are closed, so the fields are clean verified candidates.
+        self.assertEqual(serendipity['readable_fields']['content'], 'v')
+        self.assertNotIn('this scene pretty much except', serendipity['content'])
         poll = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_209200')
         self.assertIn('revealed to be Poll, and I seem', poll['content'])
-        # The name repair is applied, but a genuinely ambiguous span is left in
-        # place, so the field is a draft rather than "verified".
-        self.assertEqual(readable_details(poll, 'content')['status'], 'draft')
-        self.assertEqual(readable_details(poll, 'content')['unresolved_count'], 1)
-        self.assertTrue(readable_details(poll, 'content')['review_required'])
+        self.assertEqual(poll['readable_fields']['content'], 'v')
         self.assertNotIn('archive_content', poll)  # long repaired field, verified by the ledger
         self.assertEqual(info['stats']['entries'], 1031)
 
@@ -129,33 +145,50 @@ class BuildTest(unittest.TestCase):
         self.assertIn(('dream_id_213322', 'content'), readable_by_key)
         self.assertIn(('dream_id_203293', 'content'), readable_by_key)
         paragraph_entry = readable_by_key[('dream_id_211446', 'content')]
-        self.assertIn('\n\n', paragraph_entry['text'])
-        self.assertTrue(any(e['op'] == 'insert_paragraph_break' for e in paragraph_entry['edits']))
+        self.assertIn('\n\n', readable_text(paragraph_entry))
+        # The paragraph break is implemented in the stored text, not queued as an
+        # edit to apply later; no wording change was needed to insert it.
+        raw_211446 = next(e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']
+                          if e.get('record_id') == 'dream_id_211446')
+        self.assertNotIn('\n\n', raw_211446['content'])
+        self.assertFalse(paragraph_entry.get('fixes'))
 
         script, _ = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         static_211446 = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_211446')
         archive_211446 = next(e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries'] if e.get('record_id') == 'dream_id_211446')
-        self.assertEqual(static_211446['content'], paragraph_entry['text'])
+        self.assertEqual(static_211446['content'], readable_text(paragraph_entry))
         # The archive copy is kept only when it is short enough to compare by eye;
         # long repaired fields are verified from the ledger, not by a second copy.
         self.assertNotIn('archive_content', static_211446)
         self.assertEqual(static_211446['readable_fields']['content'], 'v')
         self.assertEqual(readable_details(static_211446, 'content')['status'], 'verified')
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
-        self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
-        self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 1)
-        self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
+        self.assertEqual(readable_details(serendipity, 'content')['status'], 'verified')
+        self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 0)
+        self.assertIn('this scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
 
         # The screening ledger covers every reviewed field, clean or edited, and
         # no field is reviewed twice.
-        ledger = {(row['record_id'], row['field']) for row in readable['screening']['fields']}
-        self.assertEqual(len(ledger), len(readable['screening']['fields']))
-        self.assertIn(('dream_id_208518', 'content'), ledger)  # screened clean
-        self.assertIn(('dream_id_211272', 'content'), ledger)  # screened and edited
-        self.assertIn(('dream_id_213322', 'content'), ledger)
-        for row in readable['screening']['fields']:
-            self.assertEqual(len(row['source_sha256']), 64)
+        rows = ledger(readable)
+        keys = set(rows)
+        self.assertEqual(len(keys), len(readable['screening']['fields']))
+        self.assertIn(('dream_id_208518', 'content'), keys)  # screened clean
+        self.assertIn(('dream_id_211272', 'content'), keys)  # screened and edited
+        self.assertIn(('dream_id_213322', 'content'), keys)
+        # The source hash is stored only where an edit is replayed on that exact
+        # text: a clean row just asserts "identical to the pinned archive", and a
+        # "reviewed, no change needed" row has nothing to replay either.
+        edited = {(e['record_id'], e['field']) for e in readable['entries']}
+        clean_decisions = {'screen-clean', 'accept-no-change'}
+        for key, row in rows.items():
+            if row.get('source_sha256'):
+                self.assertEqual(len(row['source_sha256']), 64)
+                self.assertNotIn(row['decision'], clean_decisions)
+                self.assertTrue(key in edited or row['decision'] == 'reviewed-keep-as-written')
+            else:
+                self.assertIn(row['decision'], clean_decisions)
+                self.assertNotIn(key, edited)
 
         # Screening is finished: every prose field is settled in the ledger, and
         # a queued field may also be logged only when a reader-facing repair was
@@ -169,20 +202,25 @@ class BuildTest(unittest.TestCase):
         # Fields parked as truncated excerpts are settled too, but they carry no
         # review entry, so they never appear in a repair batch.
         self.assertTrue(truncated <= prose)
-        self.assertEqual(prose - (ledger | set(queued) | truncated), set())
-        refs = {(row['record_id'], row['field']) for row in readable['screening']['fields'] if row.get('ref')}
-        self.assertTrue(refs <= set(ledger))
-        for key in set(ledger) & set(queued):
-            self.assertEqual(queued[key]['status'], 'review_partial')
-            self.assertIn(key, refs)
+        self.assertEqual(prose - (keys | set(queued) | truncated), set())
+        self.assertEqual(set(queued), set())
         # An overlay entry always represents a real repair, never a copy of the
         # archive text, and it is always reachable from its ledger row.
+        archive_by_id = {e.get('record_id'): e for e in archive}
+        edited = set()
         for item in readable['entries']:
             key = (item['record_id'], item['field'])
-            self.assertTrue(item['edits'] or item['text'] != next(
-                e['content'] if item['field'] == 'content' else e['additional_author_text']
-                for e in archive if e.get('record_id') == item['record_id']))
-            self.assertIn(key, refs)
+            source = archive_by_id[item['record_id']][item['field']]
+            # No queue of edits: the repaired prose is stored, done.
+            self.assertNotIn('edits', item)
+            self.assertTrue(item['text'])
+            self.assertNotEqual(item['text'], source)
+            for fix in fix_reasons(readable, item):
+                self.assertTrue(fix['reason'])
+            edited.add(key)
+        pinned = {k for k, row in rows.items()
+                  if row.get('source_sha256') and row['decision'] != 'reviewed-keep-as-written'}
+        self.assertEqual(edited, pinned)
 
     def test_maintainer_filled_gaps_are_marked_not_invented(self):
         """Queue items get answered by the dreamer, never by a guessed value."""
@@ -193,10 +231,10 @@ class BuildTest(unittest.TestCase):
 
         by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
         # A dropped power name is resolved to the dreamer's power 22.
-        self.assertIn('The Suspense', by_key[('dream_id_213251', 'content')]['text'])
+        self.assertIn('The Suspense', readable_text(by_key[('dream_id_213251', 'content')]))
         # A figure he cannot recall is an explicit marker, never a number.
-        self.assertIn('[unknown number]', by_key[('dream_id_209988', 'content')]['text'])
-        self.assertNotRegex(by_key[('dream_id_209988', 'content')]['text'], r'approximately \d+ degrees')
+        self.assertIn('[unknown number]', readable_text(by_key[('dream_id_209988', 'content')]))
+        self.assertNotRegex(readable_text(by_key[('dream_id_209988', 'content')]), r'approximately \d+ degrees')
 
         resolved_keys = {(i['record_id'], i['field']) for i in resolutions['items']}
         open_keys = {(i['record_id'], i['field']) for i in proposals['entries']}

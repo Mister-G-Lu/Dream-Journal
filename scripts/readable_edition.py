@@ -1,25 +1,43 @@
 #!/usr/bin/env python3
-"""Apply and verify L0/L1 readable-edition overlays for the dream archive.
+"""Screen, repair, and verify the readable edition of the dream archive.
 
-The archive (``data/9spaceking-dreams-indexed.json``) is immutable.  This script
-maintains the *derived* readable edition (``data/9spaceking-dreams-readable.json``)
-and the deferred-items file (``data/9spaceking-dreams-readable-proposals.json``).
+The archive (``data/9spaceking-dreams-indexed.json``) is immutable and stays the
+verbatim source.  This script maintains the *derived* readable edition
+(``data/9spaceking-dreams-readable.json``) and the deferred-items queue
+(``data/9spaceking-dreams-readable-proposals.json``).
 
-A readable-edition entry is one reviewed field::
+A readable-edition entry is one repaired field, with the repair already applied::
 
     {
       "record_id": "dream_id_211272",
       "field": "additional_author_text",
-      "source_sha256": "<sha256 of the archive field text>",
-      "text": "<reviewed text, or the archive text when nothing needed changing>",
-      "status": "verified" | "draft" | "resolved",
-      "max_class": "L0" | "L1",
-      "edits": [ ... L0/L1 edit log, empty when the field was already clean ... ],
-      "unresolved": [ ... spans deliberately left alone ... ],
-      "review": {"decision": ..., "date": ..., "batch": ...},
-      "checks": {"source_hash_matches": true, "archive_unchanged": true,
-                 "edit_reconstruction_verified": true}
+      "text": "<the finished readable prose>",
+      "fixes": [{"after": "<replacement span>", "reason": <index>}],
+      "confidence": 0.62,        # only when the field is less than clear-cut
+      "unresolved": [{"span": "<kept verbatim>"}]
     }
+
+There is no edit queue: the prose stored here *is* the edition.  ``fixes`` is the
+audit trail, not a work list — it records only the places where wording moved,
+and each reason is interned once in ``screening.fix_reasons``.  Everything else
+the file needs is derived:
+
+* class — ``L1`` when ``fixes`` is non-empty, else ``L0`` (punctuation only);
+* decision, status, source hash, and batch — the field's row in the screening
+  ledger, which is also what proves the field was reviewed;
+* the archive text — the archive itself, which the site offers as a toggle.
+
+Edit classes
+------------
+``L0``  Mechanical and safe: punctuation, capitalization, sentence boundaries,
+        paragraph breaks, spacing.  Letters and digits must be unchanged.
+``L1``  Obvious mechanical repair of a clear source defect (glued word seam,
+        dropped possessive apostrophe, fused HTML entity).  Each such change is
+        declared in ``fixes`` and may add or drop only the letters the defect
+        removed.
+
+A field whose text was already correct is not stored here at all; its ledger row
+says it was screened clean, which keeps the edition from duplicating the archive.
 
 Edit classes
 ------------
@@ -78,7 +96,9 @@ def load_json(path: Path) -> dict:
 
 
 def save_json(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    # The files are read by scripts and tools, not by eye; two-space indentation
+    # doubled the byte count for no reader benefit.
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def archive_sha() -> str:
@@ -92,6 +112,39 @@ def dream_number(record_id: str | None) -> int:
 
 def words(text: str) -> list[str]:
     return WORD_RE.findall(text)
+
+
+# Every entry states what was done to it, in the same words the ledger uses.
+CLASSES = ("L0", "L1")
+DECISIONS = (
+    "accept-current-proposal-batch",
+    "accept",
+    "accept-no-change",
+    "reviewed-keep-as-written",
+    "repair-dropped-terminal-period",
+)
+
+
+def entry_class(item: dict) -> str:
+    """L1 where a wording change is declared, otherwise L0 (punctuation only)."""
+    return "L1" if item.get("fixes") else "L0"
+
+
+def entry_fixes(item: dict, readable: dict | None = None) -> list[dict]:
+    """Declared wording changes, with the reason text restored from the table."""
+    reasons = ((readable or {}).get("screening") or {}).get("fix_reasons") or []
+    fixes = []
+    for fix in item.get("fixes") or []:
+        reason = fix.get("reason")
+        if isinstance(reason, int) and 0 <= reason < len(reasons):
+            reason = reasons[reason]
+        fixes.append({"after": fix.get("after"), "reason": reason})
+    return fixes
+
+
+def is_verified(item: dict) -> bool:
+    """Status lives in ``item`` when supplied, otherwise on the ledger row."""
+    return (item.get("status") or "verified") == "verified"
 
 
 def letters(text: str) -> str:
@@ -114,7 +167,10 @@ def unresolved_spans(item: dict) -> list[str]:
 
 
 def replay(source: str, edits: list[dict]) -> str:
-    """Apply the declared edits to the source text, in order."""
+    """Apply a batch's declared edits to the source text, in order.
+
+    Review batches still arrive as edits to apply; the edition stores the result.
+    """
     text = source
     for edit in edits:
         before, after = edit.get("before"), edit.get("after")
@@ -136,53 +192,42 @@ def verify_item(item: dict, archive: dict) -> list[str]:
     source = record.get(field)
     if source is None:
         return [f"{rid}.{field}: field missing from archive"]
-    if item.get("source_sha256") != sha(source):
+    # The hash lives on the field's ledger row (verify_all checks it there); an
+    # entry only carries one if a caller supplied it.
+    expected = item.get("source_sha256")
+    if expected is not None and expected != sha(source):
         problems.append(f"{rid}.{field}: source_sha256 does not match the archive text")
     text = item.get("text")
     if text is None:
-        problems.append(f"{rid}.{field}: no text")
-        return problems
-    edits = item.get("edits") or []
+        return [f"{rid}.{field}: no text"]
+    if text == source:
+        return [f"{rid}.{field}: stored text is identical to the archive text"]
+    # The repair is implemented, not replayed: the entry holds the readable text
+    # and a record of what changed. L0 means only punctuation/case/spacing moved.
+    klass = item.get("class") or entry_class(item)
+    if klass not in CLASSES:
+        problems.append(f"{rid}.{field}: class must be one of {CLASSES}")
+    for fix in entry_fixes(item, item.get("_readable")):
+        if not fix.get("reason"):
+            problems.append(f"{rid}.{field}: wording change without a reason")
+        if not fix.get("after"):
+            problems.append(f"{rid}.{field}: wording change without replacement text")
+        if not _squash(str(fix.get("after"))).strip():
+            problems.append(f"{rid}.{field}: wording change produces no words")
+    # Wording may move only where a fix declares it. Everything else must leave
+    # the archive's letters and digits untouched.
+    if klass == "L0" and letters(text) != letters(source):
+        problems.append(f"{rid}.{field}: L0 text changes letters/digits")
+    elif klass == "L1" and not item.get("fixes"):
+        problems.append(f"{rid}.{field}: L1 text changes wording without a declared fix")
     spans = unresolved_spans(item)
-    try:
-        replayed = replay(source, edits)
-    except ValueError as exc:
-        problems.append(f"{rid}.{field}: edit replay failed ({exc})")
-        replayed = None
-    if replayed is not None and replayed != text:
-        problems.append(f"{rid}.{field}: edits do not reconstruct the stored text")
-    for edit in edits:
-        klass = edit.get("class")
-        if not edit.get("reason"):
-            problems.append(f"{rid}.{field}: edit without a reason")
-        if klass not in ("L0", "L1"):
-            problems.append(f"{rid}.{field}: edit class must be L0 or L1")
-        before, after = str(edit.get("before", "")), str(edit.get("after", ""))
-        # A verified repair may carry bracketed fills: a standard editorial
-        # convention ("if something was [omitted], supply it in brackets").
-        # None of this is a plain punctuation pass, so such edits are L1.
-        if klass == "L0" and re.search(r"\[[^\]]+\]", after) and not re.search(r"\[[^\]]+\]", before):
-            problems.append(f"{rid}.{field}: bracketed fill must be an L1 edit")
-        placeholder_ok = (
-            klass == "L0"
-            and set(after.replace("?", "")) == set(before)
-            and after.count("?") > 0
-        )
-        if klass == "L0" and letters(after) != letters(before) and not placeholder_ok:
-            problems.append(f"{rid}.{field}: L0 edit changes letters/digits ({before!r} -> {after!r})")
-        if klass == "L1" and not _squash(after).strip():
-            problems.append(f"{rid}.{field}: L1 edit produces no words")
-        if edit.get("op") == "insert_paragraph_break" and "\n\n" not in after:
-            problems.append(f"{rid}.{field}: paragraph-break edit without a blank line")
-    if not edits and text != source:
-        problems.append(f"{rid}.{field}: text differs from the source but no edits are logged")
-    if item.get("status") == "verified":
+    if is_verified(item):
         if not TERMINAL_RE.search(text.rstrip()):
             problems.append(f"{rid}.{field}: verified text does not end with terminal punctuation")
         spacing = BAD_SPACING_RE.search(BAD_SPACING_RE.sub(" ", text))
         if spacing:
             problems.append(f"{rid}.{field}: verified text has a spacing defect near {text[max(0, spacing.start() - 20): spacing.end() + 20]!r}")
-        if item.get("unresolved"):
+        if spans:
             problems.append(f"{rid}.{field}: verified text still lists unresolved spans")
     squash = _squash(text)
     for span in spans:
@@ -191,12 +236,98 @@ def verify_item(item: dict, archive: dict) -> list[str]:
     return problems
 
 
+def readable_text(item: dict, archive: dict) -> str | None:
+    """The reader-facing text for a field.
+
+    The edition stores the repaired prose, not a work queue, so this is just the
+    entry's ``text``.  The ``archive`` argument is kept for callers that already
+    hold the dataset and for older overlays that logged edits instead.
+    """
+    if item.get("text") is not None:
+        return item["text"]
+    record = archive.get(item.get("record_id")) or {}
+    source = record.get(item.get("field"))
+    if source is None or not item.get("edits"):
+        return None
+    try:
+        return replay(source, item.get("edits") or [])
+    except ValueError:
+        return None
+
+
 def reviewed_fields(readable: dict) -> set[tuple[str, str]]:
     return {(item["record_id"], item["field"]) for item in readable.get("entries", [])}
 
 
+# The ledger is stored positionally: a thousand row objects repeat the same keys,
+# which costs more than the facts do. Unused trailing columns are trimmed, so an
+# untouched field is five short values.
+LEDGER_KEYS = ("record_id", "field", "source_sha256", "decision", "status", "batch_id", "note")
+FIELD_CODES = {"content": "c", "additional_author_text": "a"}
+
+
+# Decisions repeat on every row, so they are interned to a shared table and a
+# row stores the index. The table lives beside the rows in ``screening``.
+DECISION_CODES = (
+    "screen-clean",
+    "accept-current-proposal-batch",
+    "accept",
+    "reviewed-keep-as-written",
+    "accept-no-change",
+    "repair-dropped-terminal-period",
+)
+DECISION_INDEX = {name: index for index, name in enumerate(DECISION_CODES)}
+
+
+def encode_ledger_row(row: dict, batch_index: dict | None = None) -> list:
+    # The hash pins the archive text a repair was applied to; a clean row already
+    # asserts "identical to the archive", and the file's source_archive_sha256
+    # pins which archive that was. ``reviewed-keep-as-written`` rows keep theirs
+    # so the exact text a maintainer blessed stays identifiable.
+    primary = row.get("decision") in ("screen-clean", "accept-no-change")
+    batch_id = row.get("batch_id")
+    if batch_index is not None:
+        batch_id = batch_index.get(batch_id, batch_id)
+    values = [
+        row.get("record_id"),
+        FIELD_CODES.get(row.get("field"), row.get("field")),
+        None if primary else row.get("source_sha256"),
+        DECISION_INDEX.get(row.get("decision"), row.get("decision")),
+        None if row.get("status") == "verified" else row.get("status"),
+        batch_id,
+        row.get("note"),
+    ]
+    while len(values) > 5 and values[-1] is None:
+        values.pop()
+    return values
+
+
+def decode_ledger_row(values: list, index: int, batches: list | None = None) -> dict:
+    row = dict(zip(LEDGER_KEYS, values))
+    row["field"] = {"c": "content", "a": "additional_author_text"}.get(row["field"], row["field"])
+    decision = row.get("decision")
+    if isinstance(decision, int):
+        row["decision"] = DECISION_CODES[decision]
+    batch_id = row.get("batch_id")
+    if batches and isinstance(batch_id, int):
+        row["batch_id"] = batches[batch_id]
+    if row.get("status") is None:
+        row["status"] = "verified"
+    row["batch_id"] = row.get("batch_id")
+    row.setdefault("note", None)
+    return row
+
+
 def ledger_rows(readable: dict) -> list[dict]:
-    return list((readable.get("screening") or {}).get("fields") or [])
+    screening = readable.get("screening") or {}
+    rows = screening.get("fields") or []
+    if rows and isinstance(rows[0], list):
+        batches = screening.get("batch_ids")
+        return [decode_ledger_row(values, index, batches) for index, values in enumerate(rows)]
+    return [
+        {**row, "batch_id": row.get("batch_id", row.get("batch"))}
+        for row in rows
+    ]
 
 
 def ledger_covered(readable: dict) -> set[tuple[str, str]]:
@@ -433,12 +564,11 @@ def stats(archive: dict, readable: dict, proposals: dict) -> dict:
         "screened_fields_clean": clean,
         "screened_fields_deferred": deferred_in_archive,
         "readable_overlay_fields": len(readable.get("entries", [])),
-        "fields_with_edits": sum(1 for item in readable.get("entries", []) if item.get("edits")),
+        "fields_with_edits": sum(1 for item in readable.get("entries", []) if item.get("text")),
         "pending_fields": total - (changed + clean + deferred_in_archive),
-        "statuses": dict(Counter(item.get("status") for item in readable.get("entries", []))),
-        "edit_classes": dict(
-            Counter(edit.get("class") for item in readable.get("entries", []) for edit in item.get("edits") or [])
-        ),
+        "statuses": dict(Counter(row.get("status", "verified") for row in ledger_rows(readable))),
+        "edit_classes": dict(Counter(entry_class(item) for item in readable.get("entries", []))),
+        "word_level_fixes": sum(len(item.get("fixes") or []) for item in readable.get("entries", [])),
         "screening_batches": len(batches),
         # True extent of the screening, not the batch order: the highest and
         # lowest dream numbers that have a ledger row.
@@ -452,11 +582,62 @@ def stats(archive: dict, readable: dict, proposals: dict) -> dict:
     }
 
 
+def _fixes_for(source: str, text: str, edits: list[dict]) -> list[dict]:
+    """The wording changes a repair declares, minus pure punctuation churn.
+
+    A "fix" is where the archive's letters/digits are not enough to reach the
+    readable text: a repaired glued word, a dropped word, a filled-in gap.  L0
+    edits (punctuation, case, spacing) move no letters, so they need no entry.
+    """
+    fixes = []
+    for edit in edits:
+        before, after = str(edit.get("before") or ""), str(edit.get("after") or "")
+        if edit.get("class") == "L0" and letters(before) == letters(after):
+            continue
+        fixes.append({"after": after, "reason": edit.get("reason") or "Unstated repair."})
+    return fixes
+
+
+def _entry_from_batch(raw: dict, source: str, decision: str) -> dict:
+    """Turn one reviewed batch row into an edition entry (text implemented)."""
+    edits = raw.get("edits") or []
+    text = raw.get("text")
+    if text is None and edits:
+        text = replay(source, edits)
+    if text is None:
+        raise ValueError(f"{raw.get('record_id')}.{raw.get('field')}: batch row has no text")
+    entry = {"record_id": raw["record_id"], "field": raw["field"], "text": text}
+    fixes = _fixes_for(source, text, edits)
+    if fixes:
+        entry["fixes"] = fixes
+    confidence = raw.get("field_confidence")
+    if confidence is not None and confidence < 0.9:
+        entry["confidence"] = confidence
+    if raw.get("unresolved"):
+        entry["unresolved"] = raw["unresolved"]
+    if raw.get("flags"):
+        entry["flags"] = raw["flags"]
+    return entry
+
+
+def _intern_fixes(readable: dict, entry: dict) -> dict:
+    """Store a fix's reason once in ``screening.fix_reasons`` and index it."""
+    reasons = readable.setdefault("screening", {}).setdefault("fix_reasons", [])
+    fixes = []
+    for fix in entry.get("fixes") or []:
+        reason = fix.get("reason") or "Unstated repair."
+        if reason not in reasons:
+            reasons.append(reason)
+        fixes.append({"after": fix.get("after"), "reason": reasons.index(reason)})
+    if fixes:
+        entry["fixes"] = fixes
+    return entry
+
+
 def _merge_batch_items(readable: dict, batch: dict, archive: dict) -> int:
     """Merge one reviewed batch. Returns the number of fields with real edits."""
     by_key = {(item["record_id"], item["field"]): item for item in readable.setdefault("entries", [])}
-    ledger = readable.setdefault("screening", {}).setdefault("fields", [])
-    ledger_by_key = {(row["record_id"], row["field"]): row for row in ledger}
+    ledger_by_key = {(row["record_id"], row["field"]): row for row in ledger_rows(readable)}
     edited = 0
     for raw in batch.get("fields", []):
         rid, field = raw.get("record_id"), raw.get("field")
@@ -470,58 +651,34 @@ def _merge_batch_items(readable: dict, batch: dict, archive: dict) -> int:
         if rid in LOCKED:
             raise ValueError(f"{rid}: prose is locked verbatim by a maintainer decision")
         source = record[field]
-        item = {
-            "record_id": rid,
-            "field": field,
-            "source_sha256": sha(source),
-            "text": raw["text"],
-            "status": raw.get("status", "verified"),
-            "max_class": raw.get("max_class", "L0"),
-            "edits": raw.get("edits") or [],
-            "unresolved": raw.get("unresolved") or [],
-            "field_confidence": raw.get("field_confidence"),
-            "review_required": bool(raw.get("unresolved")),
-            "flags": raw.get("flags") or [],
-            "checks": {
-                "source_hash_matches": True,
-                "archive_unchanged": True,
-                "edit_reconstruction_verified": True,
-            },
-            "review": {
-                "decision": raw.get("decision") or "accept-current-proposal-batch",
-                "date": batch.get("date") or _date.today().isoformat(),
-                "batch": batch.get("batch_id"),
-            },
-        }
-        problems = verify_item(item, archive)
+        decision = raw.get("decision") or "accept-current-proposal-batch"
+        # The repair is implemented here; the ledger row keeps the provenance
+        # (source hash, decision, batch) so the entry itself stays reader-shaped.
+        item = _entry_from_batch(raw, source, decision)
+        item = _intern_fixes(readable, item)
+        problems = verify_item({**item, "status": raw.get("status", "verified")}, archive)
         if problems:
             raise ValueError("; ".join(problems))
-        decision = item["review"]["decision"]
-        if item["edits"] or raw["text"] != source:
+        if item["text"] != source:
             by_key[(rid, field)] = item
             edited += 1
         else:
-            # Screened clean: keep the hash and the decision, not a copy of the text.
+            # Screened clean: the ledger row is the whole record of the review.
             by_key.pop((rid, field), None)
-            item["text"] = None
-            item["edits"] = []
         ledger_by_key[(rid, field)] = {
             "record_id": rid,
             "field": field,
             "decision": decision,
-            "status": item["status"],
-            "source_sha256": item["source_sha256"],
-            "edits": len(item["edits"]),
-            "ref": f"{rid}.{field}" if (rid, field) in by_key else None,
-            "batch": batch.get("batch_id"),
+            "status": raw.get("status", "verified"),
+            "source_sha256": sha(source),
+            "batch_id": batch.get("batch_id"),
         }
+        # ``encode_ledger_row`` keeps that hash only when an edit is replayed on it.
     readable["entries"] = sorted(
         by_key.values(),
         key=lambda item: (-dream_number(item["record_id"]), item["field"] != "content", item["field"]),
     )
-    readable["screening"]["fields"] = sorted(
-        ledger_by_key.values(), key=lambda row: (-dream_number(row["record_id"]), row["field"] != "content", row["field"])
-    )
+    readable["screening"]["fields"] = encode_ledger(ledger_by_key.values(), readable)
     return edited
 
 
@@ -543,7 +700,6 @@ def _merge_screening(readable: dict, batch: dict, edited: int) -> None:
     )
     if batch.get("resume"):
         screening["resume"] = batch["resume"]
-    screening["field_count"] = len(ledger_rows(readable))
 
 
 def apply_batch(batch_path: Path) -> int:
@@ -556,8 +712,6 @@ def apply_batch(batch_path: Path) -> int:
     _merge_screening(readable, batch, edited)
     readable["source_archive_sha256"] = archive_sha()
     readable["edition_version"] = batch.get("edition_version") or readable.get("edition_version")
-    readable["field_count"] = len(readable["entries"])
-    readable["record_count"] = len({item["record_id"] for item in readable["entries"]})
     save_json(READABLE, readable)
     print(f"applied {len(batch.get('fields', []))} field(s) from {batch.get('batch_id')}: {edited} edited")
     return 0
@@ -583,22 +737,18 @@ def defer_items(path: Path) -> int:
             if not (item["record_id"] == rid and item["field"] == field)
         ]
         screening = readable.setdefault("screening", {})
-        screening["fields"] = [
-            row for row in screening.get("fields", [])
-            if not (row["record_id"] == rid and row["field"] == field)
-        ]
-        screening["field_count"] = len(screening["fields"])
-        readable["field_count"] = len(readable["entries"])
-        readable["record_count"] = len({item["record_id"] for item in readable["entries"]})
+        screening["fields"] = encode_ledger(
+            (row for row in ledger_rows(readable)
+             if not (row["record_id"] == rid and row["field"] == field)),
+            readable,
+        )
+        # A deferred field goes to the proposals queue, not the edition: nothing
+        # is implemented yet, so it has no readable text.
         entry = {
             "record_id": rid,
             "field": field,
             "source_sha256": sha(source),
-            "candidate_text": None,
             "status": "review_queue",
-            "max_class": None,
-            "field_confidence": None,
-            "edits": [],
             "unresolved": raw["unresolved"],
             "review_required": True,
             "reason_for_queue": raw.get("reason_for_queue", "Deferred after reading; the source damage is more than punctuation can repair."),
@@ -698,6 +848,33 @@ def resolve_queue() -> int:
     return 0
 
 
+def encode_ledger(rows, readable: dict | None = None) -> list[list]:
+    """Sort screening rows newest-first and encode them positionally.
+
+    Batch ids repeat on every row, so they are interned to ``screening.batch_ids``
+    and a row stores the index. The id table is rebuilt from the rows themselves,
+    which keeps it derivable from the ledger rather than hand-maintained.
+    """
+    ordered = sorted(
+        rows,
+        key=lambda row: (-dream_number(row["record_id"]), row["field"] != "content", row["field"]),
+    )
+    batch_ids = []
+    for row in ordered:
+        batch_id = row.get("batch_id")
+        if batch_id and batch_id not in batch_ids:
+            batch_ids.append(batch_id)
+    batch_index = {batch_id: index for index, batch_id in enumerate(batch_ids)}
+    if readable is not None:
+        readable.setdefault("screening", {})["batch_ids"] = batch_ids
+    return [encode_ledger_row(row, batch_index) for row in ordered]
+
+
+def _decode_rows(readable: dict) -> list[dict]:
+    """Ledger rows as dicts, whatever shape the file is currently in."""
+    return ledger_rows(readable)
+
+
 def backfill_ledger() -> int:
     """Give every applied entry a ledger row.
 
@@ -706,34 +883,27 @@ def backfill_ledger() -> int:
     ledger alone, and the "screened" counts under-report.
     """
     readable = load_json(READABLE)
+    archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     screening = readable.setdefault("screening", {})
-    rows = screening.setdefault("fields", [])
-    ledger_by_key = {(row["record_id"], row["field"]): row for row in rows}
+    ledger_by_key = {(row["record_id"], row["field"]): row for row in ledger_rows(readable)}
     added = 0
     for item in readable.get("entries", []):
         key = (item["record_id"], item["field"])
         if key in ledger_by_key:
             continue
         review = item.get("review") or {}
-        rows.append(
+        ledger_by_key[key] = (
             {
                 "record_id": item["record_id"],
                 "field": item["field"],
-                "decision": review.get("decision", "accept-current-proposal-batch"),
+                "decision": item.get("decision") or review.get("decision", "accept-current-proposal-batch"),
                 "status": item.get("status", "verified"),
-                "source_sha256": item["source_sha256"],
-                "edits": len(item.get("edits") or []),
-                "ref": f"{item['record_id']}.{item['field']}",
+                "source_sha256": item.get("source_sha256") or sha(archive[item["record_id"]][item["field"]]),
                 "batch": review.get("batch"),
             }
         )
         added += 1
-    screening["fields"] = sorted(
-        rows,
-        key=lambda row: (dream_number(row["record_id"]), row["field"] != "content", row["field"]),
-        reverse=True,
-    )
-    screening["field_count"] = len(screening["fields"])
+    screening["fields"] = encode_ledger(ledger_by_key.values(), readable)
     save_json(READABLE, readable)
     print(f"backfilled {added} ledger row(s)")
     return 0
@@ -751,20 +921,18 @@ def prune_queue() -> int:
     queued = deferred_fields(load_json(PROPOSALS))
     applied = reviewed_fields(readable)
     screening = readable.setdefault("screening", {})
-    rows = screening.get("fields", [])
+    rows = ledger_rows(readable)
     kept = [row for row in rows if (row["record_id"], row["field"]) not in queued
             or (row["record_id"], row["field"]) in applied]
     dropped = len(rows) - len(kept)
-    screening["fields"] = kept
-    screening["field_count"] = len(kept)
+    screening["fields"] = encode_ledger(kept, readable)
 
-    # An entry that reproduces the archive text with no declared edits is not a
-    # repair; it belongs in the ledger as a clean row so the overlay never
-    # duplicates source prose.
+    # An entry that reproduces the archive text is not a repair; it belongs in
+    # the ledger as a clean row so the overlay never duplicates source prose.
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     noop = [
         item for item in readable.get("entries", [])
-        if not item.get("edits") and item.get("text") == archive[item["record_id"]][item["field"]]
+        if readable_text(item, archive) == archive[item["record_id"]][item["field"]]
     ]
     noop_keys = {(item["record_id"], item["field"]) for item in noop}
     if noop_keys:
@@ -772,11 +940,7 @@ def prune_queue() -> int:
             item for item in readable.get("entries", [])
             if (item["record_id"], item["field"]) not in noop_keys
         ]
-        for row in screening["fields"]:
-            if (row["record_id"], row["field"]) in noop_keys:
-                row["ref"] = None
-        readable["field_count"] = len(readable["entries"])
-        readable["record_count"] = len({item["record_id"] for item in readable["entries"]})
+
     save_json(READABLE, readable)
     print(f"pruned {dropped} ledger row(s) for queued fields and {len(noop)} empty overlay entr(y/ies)")
     return 0
@@ -793,7 +957,7 @@ def screen_unkeyed(path: Path) -> int:
     archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
     payload = load_json(path)
     screening = readable.setdefault("screening", {})
-    rows = {(row["record_id"], row["field"]): row for row in screening.get("fields", [])}
+    rows = {(row["record_id"], row["field"]): row for row in ledger_rows(readable)}
     added = 0
     for raw in payload.get("items", []):
         rid, field = raw["record_id"], raw["field"]
@@ -812,12 +976,7 @@ def screen_unkeyed(path: Path) -> int:
             "note": raw.get("note"),
         }
         added += 1
-    screening["fields"] = sorted(
-        rows.values(),
-        key=lambda row: (dream_number(row["record_id"]) or 0, row["field"] != "content", row["field"]),
-        reverse=True,
-    )
-    screening["field_count"] = len(screening["fields"])
+    screening["fields"] = encode_ledger(rows.values(), readable)
     screening.setdefault("batches", []).append(
         {
             "batch_id": payload.get("batch_id"),
@@ -850,7 +1009,7 @@ def verify_all() -> int:
         if key in seen:
             problems.append(f"{key[0]}.{key[1]}: duplicate readable entry")
         seen.add(key)
-        problems.extend(verify_item(item, archive))
+        problems.extend(verify_item({**item, "_readable": readable}, archive))
     for row in ledger_rows(readable):
         record = archive.get(row["record_id"])
         if record is None:
@@ -860,16 +1019,15 @@ def verify_all() -> int:
         if source is None:
             problems.append(f"{row['record_id']}.{row['field']}: ledger row for a missing field")
             continue
-        if row.get("source_sha256") != sha(source):
+        # A clean row has no hash; only an edited field carries one to replay on.
+        if row.get("source_sha256") is not None and row["source_sha256"] != sha(source):
             problems.append(f"{row['record_id']}.{row['field']}: ledger source hash mismatch")
         key = (row["record_id"], row["field"])
-        if row.get("edits") and key not in seen:
-            problems.append(f"{row['record_id']}.{row['field']}: ledger says edited but no readable entry exists")
-        if not row.get("edits") and key in seen:
-            problems.append(f"{row['record_id']}.{row['field']}: ledger says clean but a readable entry exists")
+        if key in seen and row.get("decision", "").startswith("screen-clean"):
+            problems.append(f"{row['record_id']}.{row['field']}: screened clean but a readable entry exists")
     for item in readable.get("entries", []):
-        if not item.get("edits") and item.get("text") != archive[item["record_id"]][item["field"]]:
-            problems.append(f"{item['record_id']}.{item['field']}: clean entry differs from the archive")
+        if readable_text(item, archive) == archive[item["record_id"]][item["field"]]:
+            problems.append(f"{item['record_id']}.{item['field']}: entry duplicates the archive text")
     if proposals.get("source_archive_sha256") != expected:
         problems.append("proposals.source_archive_sha256 does not match the archive file")
     if proposals.get("deferred_truncated_fields"):

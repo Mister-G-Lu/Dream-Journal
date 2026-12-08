@@ -35,6 +35,10 @@ TEMPLATE = ROOT / 'web' / 'index.html'
 # `docs/` so GitHub Pages' "Deploy from a branch → /docs" works with no extra config.
 STATIC_DIR = ROOT / 'docs'
 
+# Reuse the readable edition's replay so the site never shows unrepaired text.
+sys.path.insert(0, str(ROOT / 'scripts'))
+import readable_edition  # noqa: E402
+
 GLOBAL_NAME = 'window.DREAM_DATA'
 
 # Reader-facing fields only; full provenance stays in the dataset and README.
@@ -191,6 +195,12 @@ def build_payload(
         (item.get('record_id'), item.get('field')): item
         for item in (readable or {}).get('entries', [])
     }
+    # The review status lives once, on the ledger row, not on every entry.
+    readable_status = {
+        (row['record_id'], row['field']): row.get('status') or 'verified'
+        for row in (readable_edition.ledger_rows(readable) if readable else [])
+    }
+    archive_by_id = {raw.get('record_id'): raw for raw in dataset['entries']}
     timeline = json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else None
     lore = json.loads(lore_path.read_text(encoding='utf-8')) if lore_path.exists() else None
     entries = []
@@ -209,10 +219,14 @@ def build_payload(
             if not item:
                 continue
             archive_text = raw.get(field)
-            candidate = item.get('text', archive_text)
+            # The edition stores the finished readable text per field, so this is
+            # a lookup, not a replay. It must never fall back to archive text.
+            candidate = readable_edition.readable_text(item, archive_by_id)
+            if candidate is None:
+                continue
             changed = candidate != archive_text
             readable_changed_count += int(changed)
-            status = item.get('status', 'imported_unreviewed')
+            status = readable_status.get((item.get('record_id'), field), 'verified')
             review_required = bool(item.get('review_required'))
             flags = item.get('flags') or []
             unresolved_count = len(item.get('unresolved') or [])

@@ -166,7 +166,7 @@ MATCHED_DREAMS: dict[str, dict[str, Any]] = {
             "Fly failure",
         ],
         "match_evidence": (
-            "Brags 'nobody can beat goodwin to the airplane' to crush Ellen Wray, races toward inferred "
+            "Brags 'nobody can beat <my first name> to the airplane' to crush Ellen Wray, races toward inferred "
             "airport, jumps/runs into a net (matches CFL notes on Ellen, airport?, and fly failure)."
         ),
     },

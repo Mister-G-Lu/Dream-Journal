@@ -1,9 +1,9 @@
 {
   "schema_version": "readable-edition-resolutions-1",
   "edition_version": "cgmr80-l0-l1-review-002",
-  "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
+  "source_archive_sha256": "f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26bc",
   "scope": "Queue items that were answered instead of repaired by guesswork. Each one records what was open, what the maintainer supplied, and the batch that applied it, so the proposals file can stay a short list of work that is genuinely still open.",
-  "item_count": 105,
+  "item_count": 149,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -2110,6 +2110,1020 @@
       "resolved_at": "2026-12-08",
       "batch": "close-queue-r003",
       "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_207110",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous preposition in the finger/building comparison.",
+      "unresolved": [
+        {
+          "span": "pointing a single finger as the building",
+          "reason": "Whether the finger represented the building or pointed at it was unclear.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Maintainer confirmed pointing at the building; replaced as with at.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "pointing a single finger as the building",
+          "after": "pointing a single finger at the building"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207094",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "typed on itsyrofoamwhich is something completely off my elections or my alternatives",
+          "reason": "Corrupted wording leaves multiple plausible reconstructions.",
+          "confidence": 0.4
+        },
+        {
+          "span": "about lengths of the woman",
+          "reason": "A quantity appears to be missing; no number can be inferred.",
+          "confidence": 0.35
+        },
+        {
+          "span": "like a star hotel",
+          "reason": "A possible star rating is missing; no number can be inferred.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "typed on itsyrofoamwhich is",
+          "after": "typed on “itsyrofoam” which is"
+        },
+        {
+          "before": "about lengths of the woman",
+          "after": "about <unknown number> lengths of the woman"
+        },
+        {
+          "before": "like a star hotel",
+          "after": "like a 5 star hotel"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207072",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "No matter how fast I run, I far I run",
+          "reason": "The damaged second clause could have more than one reconstruction.",
+          "confidence": 0.7
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "No matter how fast I run, I far I run",
+          "after": "No matter how fast I run, how far I run"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207022",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "two people were are friends with each other",
+          "reason": "Both past and present tense are plausible.",
+          "confidence": 0.65
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "two people were are friends with each other",
+          "after": "two people were friends with each other"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207006",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "I go to staircases per second",
+          "reason": "A speed quantity may be missing.",
+          "confidence": 0.4
+        },
+        {
+          "span": "has tried over times to capture me",
+          "reason": "A count appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "I go to staircases per second",
+          "after": "I go to <unknown number> staircases per second"
+        },
+        {
+          "before": "has tried over times to capture me",
+          "after": "has tried over <unknown number> times to capture me"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203513",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "protect my secrets for up to days",
+          "reason": "A number of days appears to be missing; no quantity can be inferred.",
+          "confidence": 0.35
+        },
+        {
+          "span": "I can survive for days up here",
+          "reason": "A number of days appears to be missing; no quantity can be inferred.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "protect my secrets for up to days",
+          "after": "protect my secrets for up to <unknown number> days"
+        },
+        {
+          "before": "I can survive for days up here",
+          "after": "I can survive for <unknown number> days up here"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203238",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "traveled forward in time years",
+          "reason": "The number of years may be missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "traveled forward in time years",
+          "after": "traveled forward in time <unknown number> years"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203238",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "not rated stars",
+          "reason": "A star rating appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "not rated stars",
+          "after": "not rated <unknown number> stars"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203220",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "with obstacles in total",
+          "reason": "The total number of obstacles appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "with obstacles in total",
+          "after": "with <unknown number> obstacles in total"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203167",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "totalling scenes",
+          "reason": "The number of scenes appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "totalling scenes",
+          "after": "totalling <unknown number> scenes"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203132",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "Th dream landmark",
+          "reason": "An ordinal number appears to be missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "Th dream landmark",
+          "after": "<unknown number> dream landmark"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202955",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "lasting precisely seconds",
+          "reason": "The duration appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "lasting precisely seconds",
+          "after": "lasting precisely <unknown number> seconds"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201847",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "a d sculpture",
+          "reason": "The sculpture dimension may be missing.",
+          "confidence": 0.4
+        },
+        {
+          "span": "pages numbered",
+          "reason": "The page numbers may be missing.",
+          "confidence": 0.4
+        },
+        {
+          "span": "dream number.",
+          "reason": "The dream number may be missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "a d sculpture",
+          "after": "a <unknown number>d sculpture"
+        },
+        {
+          "before": "pages numbered",
+          "after": "pages numbered <unknown number>"
+        },
+        {
+          "before": "dream number.",
+          "after": "dream number <unknown number>."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201273",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "only drove it at mph",
+          "reason": "Speed value is missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "only drove it at mph",
+          "after": "only drove it at <unknown number> mph"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200382",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "oddly minutes before my alarm",
+          "reason": "A number of minutes appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "oddly minutes before my alarm",
+          "after": "oddly <unknown number> minutes before my alarm"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_198916",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "Th dream landmark",
+          "reason": "An ordinal number appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "Th dream landmark",
+          "after": "<unknown number> dream landmark"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_198162",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "hit him exactly times with each golden gun",
+          "reason": "A number of shots appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "hit him exactly times with each golden gun",
+          "after": "hit him exactly <unknown number> times with each golden gun"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197684",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "about feet away from the bomb",
+          "reason": "The distance in feet appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "about feet away from the bomb",
+          "after": "about <unknown number> feet away from the bomb"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197656",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "A battery with a ratio of size of a D battery",
+          "reason": "A ratio appears to be missing; its size cannot be reconstructed.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "a ratio of size of a D battery",
+          "after": "a ratio of <unknown number> size of a D battery"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205626",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "a song that lasts precisely seconds long",
+          "reason": "A number of seconds appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "I write down seconds",
+          "reason": "A number of seconds appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "a song that lasts precisely seconds long",
+          "after": "a song that lasts precisely <unknown number> seconds long"
+        },
+        {
+          "before": "I write down seconds",
+          "after": "I write down <unknown number> seconds"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204948",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "sounds like it's from the s",
+          "reason": "The decade appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "sounds like it's from the s",
+          "after": "sounds like it's from the <unknown number>s"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204634",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "there is hardly seconds left on the clock",
+          "reason": "A number of seconds may be missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "there is hardly seconds left on the clock",
+          "after": "there is hardly <unknown number> seconds left on the clock"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204491",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "estimate is from computers half divided in the room, left and right rows of",
+          "reason": "The computer and row counts appear to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "estimate is from computers half divided in the room, left and right rows of",
+          "after": "estimate is from <unknown number> computers half divided in the room, left and right rows of <unknown number>"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204343",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "game that is the th edition",
+          "reason": "Edition number is missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "game that is the th edition",
+          "after": "game that is edition <unknown number>"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204246",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "a futuristic projection but not years later",
+          "reason": "The number of years appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "a futuristic projection but not years later",
+          "after": "a futuristic projection but not <unknown number> years later"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204223",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "rated stars on Dream Journal",
+          "reason": "The star rating appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "rated stars on Dream Journal",
+          "after": "rated <unknown number> stars on Dream Journal"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204135",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "where I have chances",
+          "reason": "The number of chances appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "the th chance",
+          "reason": "An ordinal is missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "where I have chances",
+          "after": "where I have <unknown number> chances"
+        },
+        {
+          "before": "the th chance",
+          "after": "chance <unknown number>"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204079",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Ambiguous or missing archive text.",
+      "unresolved": [
+        {
+          "span": "last more seconds",
+          "reason": "A duration appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "no way for us to last seconds",
+          "reason": "A duration appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "Could my endurance handle seconds?",
+          "reason": "A duration appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied wording or directed <unknown number> for missing counts.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "last more seconds",
+          "after": "last <unknown number> more seconds"
+        },
+        {
+          "before": "no way for us to last seconds",
+          "after": "no way for us to last <unknown number> seconds"
+        },
+        {
+          "before": "Could my endurance handle seconds?",
+          "after": "Could my endurance handle <unknown number> seconds?"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_199610",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Adjacent alternative pronouns.",
+      "unresolved": [
+        {
+          "span": "but he she is corrected",
+          "reason": "Conflicting pronouns; the intended pronoun is unclear.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Maintainer directed slash between pronouns.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "but he she is corrected",
+          "after": "but he/she is corrected"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197688",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Adjacent alternative pronouns.",
+      "unresolved": [
+        {
+          "span": "he it explains the areas",
+          "reason": "Conflicting pronouns; the intended pronoun is unclear.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer directed slash between pronouns.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "he it explains the areas",
+          "after": "he/it explains the areas"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206526",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "I use to hit her, but after only the first three notes",
+          "reason": "The source appears to omit the thing used, apparently a song; its identity is unknown.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "I use to hit her",
+          "after": "I use The Suspense to hit her"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203595",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "then went forth to use, in which he froze",
+          "reason": "The thing used appears to be missing; do not infer an ability.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "then went forth to use, in which he froze",
+          "after": "then went forth to use The Suspense, in which he froze"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205888",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "I use to easily accomplish their goal",
+          "reason": "The thing used appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "I use to easily accomplish their goal",
+          "after": "I use The Suspense to easily accomplish their goal"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205520",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "Later I used in frustration",
+          "reason": "The object or ability used appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "Later I used in frustration",
+          "after": "Later I used The Suspense in frustration"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205117",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "I use swiftly grabbing by her hand",
+          "reason": "The thing used appears to be missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "I use swiftly grabbing by her hand",
+          "after": "I use The Suspense, swiftly grabbing by her hand"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204859",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "wondering if I could use twice within a dream",
+          "reason": "The ability used appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "wondering if I could use twice within a dream",
+          "after": "wondering if I could use The Suspense twice within a dream"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204021",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "I thought about using but decided it too boring",
+          "reason": "The thing considered appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "I thought about using but decided it too boring",
+          "after": "I thought about using The Suspense but decided it too boring"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201211",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing or ambiguous words.",
+      "unresolved": [
+        {
+          "span": "\"Yo man,\" join me dancing like a maniac",
+          "reason": "It is unclear whether this is a request to join or a description of Marty joining the narrator.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Maintainer supplied the missing reading.",
+      "resolved_at": "2026-12-08",
+      "fill_spans": [
+        {
+          "before": "\"Yo man,\" join me dancing like a maniac",
+          "after": "\"Yo man, join me,\" he said, dancing like a maniac"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203654",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Corrupted Noteflight URL",
+      "unresolved": [
+        {
+          "span": "https www noteFlight com scores view ebcfabbcffb",
+          "reason": "URL punctuation missing",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied URL applied; score page currently reports not found",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-noteflight-url",
+      "fill_spans": [
+        {
+          "before": "https www noteFlight com scores view ebcfabbcffb",
+          "after": "http://www.noteflight.com/scores/view/ebcfabbcffb"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206525",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Malformed URL",
+      "unresolved": [
+        {
+          "span": "http dreamjournal net journal dream username SpaceKing dream_id",
+          "reason": "The URL has lost punctuation and its target identifier; its destination cannot be reconstructed reliably. Online search found the author journal but did not establish the referenced dream; preserve the original rather than link to an unrelated page.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "User authorized closest matching link. Closest match in local archive is dream_id_204887, which describes the confession; target page not independently verified online.",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-closest-url",
+      "fill_spans": [
+        {
+          "before": "http dreamjournal net journal dream username SpaceKing dream_id",
+          "after": "http://www.dreamjournal.net/journal/dream/dream_id/204887/username/9spaceking"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201842",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Malformed URL",
+      "unresolved": [
+        {
+          "span": "http://www.dreamjournal.net/journal/dream?username=SpaceKing&dream_id=add&l",
+          "reason": "The archived URL appears malformed; its intended destination is not established. Online search found the author journal but did not establish the referenced dream; preserve the original rather than link to an unrelated page.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "User authorized closest matching link. Closest online match is the author journal; exact same-night entry could not be identified.",
+      "resolved_at": "2026-12-08",
+      "batch": "resolve-closest-url",
+      "fill_spans": [
+        {
+          "before": "http://www.dreamjournal.net/journal/dream?username=SpaceKing&dream_id=add&l",
+          "after": "http://www.dreamjournal.net/journal/user/9spaceking"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203654",
+      "field": "additional_author_text",
+      "was": "previously resolved URL",
+      "reason_for_queue": "Maintainer replaced earlier Noteflight link",
+      "unresolved": [],
+      "resolution": "Maintainer provided a replacement URL; the Noteflight page identifies Burn by 9spaceking.",
+      "resolved_at": "2026-12-08",
+      "batch": "update-burn-url",
+      "fill_spans": [
+        {
+          "before": "http://www.noteflight.com/scores/view/ebcfabbcffb",
+          "after": "https://www.noteflight.com/music/titles/0adf3709-da34-4433-ad30-52b87f7b71ee"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212665",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Previously held for overlap gate",
+      "unresolved": [
+        {
+          "span": "She then asks my nicely",
+          "reason": "High-confidence typo correction is held for review because token overlap falls below the 0.97 gate.",
+          "confidence": 0.97
+        }
+      ],
+      "resolution": "Maintainer authorized acceptance of all proposed edits with confidence at least 80%.",
+      "resolved_at": "2026-12-08",
+      "batch": "promote-proposals-80",
+      "fill_spans": [
+        {
+          "before": "She then asks my nicely",
+          "after": "She then asks me nicely"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206094",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Previously held for overlap gate",
+      "unresolved": [
+        {
+          "span": "A blur of events involve",
+          "reason": "High-confidence grammar correction is held for review because token overlap is below 0.97.",
+          "confidence": 0.99
+        }
+      ],
+      "resolution": "Maintainer authorized acceptance of all proposed edits with confidence at least 80%.",
+      "resolved_at": "2026-12-08",
+      "batch": "promote-proposals-80",
+      "fill_spans": [
+        {
+          "before": "A blur of events involve",
+          "after": "A blur of events involves"
+        }
+      ]
     }
   ]
 }

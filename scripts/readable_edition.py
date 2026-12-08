@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Screen, repair, and verify the readable edition of the dream archive.
 
-The archive (``data/9spaceking-dreams-indexed.json``) is immutable and stays the
+The archive (``data/9spaceking-dreams-indexed.json``) is immutable except for
+explicit maintainer-directed privacy redactions, and stays the
 verbatim source.  This script maintains the *derived* readable edition
 (``data/9spaceking-dreams-readable.json``) and the deferred-items queue
 (``data/9spaceking-dreams-readable-proposals.json``).

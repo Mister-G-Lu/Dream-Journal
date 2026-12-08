@@ -1,7 +1,7 @@
 {
   "schema_version": "readable-edition-resolutions-1",
   "edition_version": "cgmr80-l0-l1-review-004",
-  "source_archive_sha256": "475a3522cae482f97e9f2fda1c48d5391128b7e54fccda998cb1b040e8e1d288",
+  "source_archive_sha256": "0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8",
   "scope": "Accepted queue resolutions, from explicit maintainer readings or context-verified L0/L1 repairs. Each item records the former question and applied reading. A different unresolved span on the same field stays in the proposals file.",
   "item_count": 157,
   "items": [

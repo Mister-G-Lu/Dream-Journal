@@ -32,17 +32,19 @@ Edit classes
 ------------
 ``L0``  Mechanical and safe: punctuation, capitalization, sentence boundaries,
         paragraph breaks, spacing.  Letters and digits must be unchanged.
-``L1``  Obvious mechanical repair of a clear source defect (glued word seam,
-        dropped possessive apostrophe, fused HTML entity).  Each such change is
-        declared in ``fixes`` and may add or drop only the letters the defect
-        removed.
+``L1``  Context-verified typo/grammar repair, fused HTML entity, or explicitly
+        maintainer-supplied missing wording. Every letter/digit change must be
+        covered by a reasoned replacement span in ``fixes``. Missing facts are
+        never guessed; uncertain wording stays in proposals.
 
 Commands::
 
     python3 scripts/readable_edition.py --stats                    # coverage
+    python3 scripts/readable_edition.py --report --lexical         # ALL effective prose
     python3 scripts/readable_edition.py --screen --region 211290-210000
-    python3 scripts/readable_edition.py --apply /tmp/batch.json   # record a review
-    python3 scripts/readable_edition.py --verify                  # re-check all
+    python3 scripts/readable_edition.py --apply /tmp/batch.json     # apply safe repairs
+    python3 scripts/readable_edition.py --complete-review          # after reading candidates
+    python3 scripts/readable_edition.py --verify                   # re-check all
 
 ``--apply`` refuses to write when a batch's recorded archive hash no longer
 matches, when a field is missing its ``text``, or when a declared fix is
@@ -57,6 +59,7 @@ import re
 import sys
 from collections import Counter
 from datetime import date as _date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -277,6 +280,44 @@ def replay(source: str, edits: list[dict]) -> str:
     return text
 
 
+def wording_problems(source: str, text: str, fixes: list[dict]) -> list[str]:
+    """Every changed letter/digit must fall inside a declared replacement span.
+
+    A single unrelated fix must not make an arbitrary L1 rewrite pass. Compare
+    alphanumeric streams so punctuation, case, paragraphing, and word seams
+    remain L0. Replacement spans include context for deletions; overlapping
+    declarations can jointly cover a change.
+    """
+    before, after = letters(source), letters(text)
+    if before == after:
+        return []
+    problems = []
+    intervals: list[tuple[int, int]] = []
+    for fix in fixes:
+        span = letters(str(fix.get("after") or ""))
+        if not span:
+            continue  # verify_item reports empty declarations separately
+        start, found = 0, False
+        while (position := after.find(span, start)) != -1:
+            intervals.append((position, position + len(span)))
+            start, found = position + 1, True
+        if not found:
+            problems.append(f"declared replacement is no longer in the text: {fix.get('after')!r}")
+    merged: list[tuple[int, int]] = []
+    for lo, hi in sorted(intervals):
+        if merged and lo <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(hi, merged[-1][1]))
+        else:
+            merged.append((lo, hi))
+    for op, i, j, k, end in SequenceMatcher(a=before, b=after, autojunk=False).get_opcodes():
+        if op != "equal" and not any(lo <= k and end <= hi for lo, hi in merged):
+            problems.append(
+                f"undeclared wording change: {before[max(0, i - 15):j + 15]!r} -> "
+                f"{after[max(0, k - 15):end + 15]!r}"
+            )
+    return problems
+
+
 def verify_item(item: dict, archive: dict) -> list[str]:
     """Return a list of problems (empty when the field is trustworthy)."""
     problems: list[str] = []
@@ -314,11 +355,14 @@ def verify_item(item: dict, archive: dict) -> list[str]:
         problems.append(f"{rid}.{field}: L0 text changes letters/digits")
     elif klass == "L1" and not item.get("fixes"):
         problems.append(f"{rid}.{field}: L1 text changes wording without a declared fix")
+    elif klass == "L1":
+        problems.extend(f"{rid}.{field}: {problem}" for problem in
+                        wording_problems(source, text, entry_fixes(item, item.get("_readable"))))
     spans = unresolved_spans(item)
     if is_verified(item):
         if not TERMINAL_RE.search(text.rstrip()):
             problems.append(f"{rid}.{field}: verified text does not end with terminal punctuation")
-        spacing = BAD_SPACING_RE.search(BAD_SPACING_RE.sub(" ", text))
+        spacing = BAD_SPACING_RE.search(text)
         if spacing:
             problems.append(f"{rid}.{field}: verified text has a spacing defect near {text[max(0, spacing.start() - 20): spacing.end() + 20]!r}")
         if spans:
@@ -366,6 +410,11 @@ def pending_rows(archive: dict, readable: dict, proposals: dict, region: tuple[i
     entries, and the three homepage snippets) are ordered by date after the
     numbered records and before the null-id record, which cannot be keyed.
     """
+    # Clean fallback prose is deliberately not duplicated in readable.json.
+    # A digest-bound full-corpus checkpoint records that it was reviewed too.
+    # Without this, every unchanged field would be called "pending" forever.
+    if review_is_current(archive, readable, proposals):
+        return []
     done = reviewed_fields(readable) | deferred_fields(proposals)
     rows = []
     for record in archive.get("entries", []):
@@ -400,8 +449,12 @@ def pending_rows(archive: dict, readable: dict, proposals: dict, region: tuple[i
 # Each detector is deterministic and narrow: it reports only defects that an
 # L0/L1 repair could address without guessing at missing content.
 ENTITY_RE = re.compile(r"(?<![A-Za-z])(quot|ldquo|rdquo|mdash|ndash|nbsp|amp|apos|lsquo|rsquo|hellip)(?![A-Za-z])")
-LOWER_I_RE = re.compile(r"(?<![A-Za-z])i(?![A-Za-z'])")
-LOWER_AFTER_STOP_RE = re.compile(r"[.!?]\s+([a-z])")
+LOWER_I_RE = re.compile(r"(?<![A-Za-z])i(?![A-Za-z']|\.e\.)")
+LOWER_AFTER_STOP_RE = re.compile(r"(?<!\.)[.!?]\s+([a-z])")
+ABBREVIATION_RE = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|Prof|Sr|Jr|Bros|vs|etc|v|i\.e|e\.g)\.$", re.I)
+# Outline markers are not closing parentheses: "1) opening; 2) ..." and
+# "a) A, b) B" occur in the drafts and in a quoted multiple-choice question.
+OUTLINE_MARKER_RE = re.compile(r"(^|[,:;\n]\s*)(?:\d+|[a-z])\)(?=\s)", re.M)
 
 
 def detect(text: str) -> list[dict]:
@@ -422,7 +475,9 @@ def detect(text: str) -> list[dict]:
     for match in LOWER_I_RE.finditer(text):
         add("lowercase_i", match.start(), text[max(0, match.start() - 30): match.end() + 30])
     for match in LOWER_AFTER_STOP_RE.finditer(text):
-        add("lowercase_after_stop", match.start(), text[max(0, match.start() - 40): match.end() + 40])
+        if ABBREVIATION_RE.search(text[:match.start() + 1]):
+            continue
+        add("lowercase_after_stop", match.start(1), match.group(1))
     if text and text[0].islower():
         add("lowercase_start", 0, text[:40])
     if not TERMINAL_RE.search(text.rstrip()):
@@ -438,34 +493,30 @@ def detect(text: str) -> list[dict]:
         after_do_so = previous and previous.group(1).lower() == "do" and last.lower() == "so"
         if after_do_so:
             pass
-        elif last.lower() in CLIPPED_TAIL_WORDS or (len(last) == 1 and last.lower() not in ("a", "i")):
-            add("clipped_tail", max(0, len(text) - 40), text[-40:])
+        elif last.lower() in CLIPPED_TAIL_WORDS or (last == "p" and len(last) == 1):
+            add("clipped_tail", tail.start(1), last)
     if text.count('"') % 2 and not re.search(r"\d\"", text):
         add("unbalanced_quotes", 0, "", "odd number of double quotes and no inch mark")
-    if text.count("(") != text.count(")"):
-        add("unbalanced_parentheses", 0, "", f'{text.count("(")} ( vs {text.count(")")} )')
+    parentheses = OUTLINE_MARKER_RE.sub(r"\1", text)
+    if parentheses.count("(") != parentheses.count(")"):
+        add("unbalanced_parentheses", 0, "", f'{parentheses.count("(")} ( vs {parentheses.count(")")} )')
     for match in re.finditer(r"\n{3,}", text):
         add("extra_blank_lines", match.start(), repr(match.group(0)))
     for match in re.finditer(r"(?<![A-Za-z])th(?![A-Za-z])", text):
-        before = text[max(0, match.start() - 12): match.start()].rstrip()
-        if re.search(r"\b(?:my|his|her|the|your|our|their|a|an)$", before, re.I):
-            add("deleted_ordinal_digit", match.start(), text[max(0, match.start() - 40): match.end() + 40])
+        before = text[:match.start()].rstrip()
+        if re.search(r"(?:\d|[<\[]unknown number[>\]])$", before, re.I):
+            continue
+        add("deleted_ordinal_digit", match.start(), match.group(0))
     return findings
 
 
 # Real-word confusions and unpunctuated contractions that a spellchecker cannot
 # catch.  Each pattern is written to fire only in the context where the other
 # spelling is wrong.
-# Function words that a sentence cannot sensibly end on, plus the marker for a
-# transcription that stops mid-word.
-CLIPPED_TAIL_WORDS = {
-    "the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at", "by",
-    "for", "with", "from", "into", "onto", "over", "under", "about", "than",
-    "that", "this", "these", "those", "my", "his", "her", "their", "our",
-    "your", "its", "was", "were", "is", "are", "be", "been", "being", "has",
-    "have", "had", "as", "if", "when", "while", "because", "so", "very",
-    "also", "not", "no", "yes", "he", "she", "it", "they", "we", "you",
-}
+# Only high-signal clipped endings. Pronouns, particle verbs, elided auxiliaries,
+# and quoted answers are valid endings: "return it", "pulls me in", "I wasn't",
+# "before I am able to", and "yes" must not become bogus proposals.
+CLIPPED_TAIL_WORDS = {"the", "a", "an", "and", "or", "but", "if", "because", "although"}
 # Pronoun-style phrases that legitimately end a sentence ("before I am able to
 # do so.") must not be treated as clipped function words.
 CLIPPED_TAIL_EXCEPTIONS = {"do", "so", "too", "either", "yet"}
@@ -514,59 +565,139 @@ def candidates(text: str) -> list[dict]:
                     "context": text[max(0, match.start() - 60): match.end() + 60],
                 }
             )
+    # A missed punctuation pass can look like one enormous "sentence" and
+    # evade lowercase-after-stop checks entirely. Lyrics and encoded passages
+    # can legitimately trigger this, so it remains a contextual review candidate.
+    for match in re.finditer(r"[^,.;:!?…\n]+", text):
+        if len(words(match.group(0))) >= 90:
+            found.append({"rule": "long_unpunctuated_run", "span": match.group(0).strip(),
+                          "context": text[max(0, match.start() - 40):match.end() + 40]})
     return found
 
 
-def report(archive: dict, readable: dict, proposals: dict, region: tuple[int, int] | None,
-           lexical: bool = False) -> dict:
-    """Run the detectors over every pending field and summarise the findings."""
-    rows = pending_rows(archive, readable, proposals, region)
-    findings = []
+def effective_rows(archive: dict, readable: dict, region: tuple[int, int] | None = None) -> list[dict]:
+    """Every nonempty prose field, including unchanged archive fallbacks."""
+    applied = {(e["record_id"], e["field"]): e for e in readable.get("entries", [])}
+    rows = []
+    for record in archive.get("entries", []):
+        rid = record.get("record_id")
+        if region and not region[0] <= dream_number(rid) <= region[1]:
+            continue
+        for field in PROSE_FIELDS:
+            source = record.get(field)
+            if not source:
+                continue
+            item = applied.get((rid, field))
+            rows.append({"record_id": rid, "field": field, "source": source,
+                         "text": item["text"] if item else source,
+                         "content_status": record.get("content_status"),
+                         "repaired": item is not None})
+    return rows
+
+
+def prose_digest(archive: dict, readable: dict) -> str:
+    """Bind a full review to both the original and the effective prose."""
+    rows = [[row["record_id"], row["field"], sha(row["source"]), sha(row["text"])]
+            for row in effective_rows(archive, readable)]
+    return sha(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+
+
+def proposals_digest(proposals: dict) -> str:
+    pending = {key: proposals.get(key) or [] for key in ("entries", "deferred_truncated_fields")}
+    return sha(json.dumps(pending, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+
+def review_is_current(archive: dict, readable: dict, proposals: dict) -> bool:
+    checkpoint = proposals.get("review_checkpoint") or {}
+    return (checkpoint.get("prose_sha256") == prose_digest(archive, readable)
+            and checkpoint.get("proposals_sha256") == proposals_digest(proposals))
+
+
+def finding_is_noted(finding: dict, text: str, proposal: dict | None) -> bool:
+    """An unrelated proposal on the same field cannot hide a new defect."""
+    if not proposal:
+        return False
+    offset = finding.get("offset", 0)
+    for unresolved in proposal.get("unresolved") or []:
+        if not isinstance(unresolved, dict):
+            continue
+        span = unresolved.get("span") or ""
+        # Case changes in an accepted partial repair do not invalidate the note.
+        for match in re.finditer(re.escape(span), text, re.I) if span else []:
+            if match.start() <= offset < match.end():
+                return True
+        if finding["rule"] in (unresolved.get("rules") or []):
+            return True
+    return False
+
+
+def audit_all(archive: dict, readable: dict, proposals: dict,
+              region: tuple[int, int] | None = None, lexical: bool = False) -> dict:
+    """Screen all effective prose, not just fields absent from the edition.
+
+    Lexical findings are review candidates (real names, intentional repetitions,
+    lyrics, and pseudo-code can be valid). Mechanical findings must be repaired
+    or covered by a specific open question / preserved truncated excerpt.
+    """
+    rows = effective_rows(archive, readable, region)
+    queued = {(e["record_id"], e["field"]): e for e in proposals.get("entries", [])}
+    truncated = {(e["record_id"], e["field"]) for e in proposals.get("deferred_truncated_fields", [])}
+    keys = {(row["record_id"], row["field"]) for row in rows}
     counts: Counter = Counter()
+    findings, unnoted, blocked = [], [], set()
     for row in rows:
+        key = (row["record_id"], row["field"])
         detected = detect(row["text"])
-        if lexical:
-            detected = detected + candidates(row["text"])
-        for item in detected:
-            counts[item["rule"]] += 1
-        if detected:
-            findings.append(
-                {
-                    "record_id": row["record_id"],
-                    "field": row["field"],
-                    "content_status": row["content_status"],
-                    "chars": row["chars"],
-                    "rules": sorted({item["rule"] for item in detected}),
-                    "findings": detected,
-                }
-            )
+        for finding in detected:
+            finding["noted"] = key in truncated or finding_is_noted(finding, row["text"], queued.get(key))
+            if not finding["noted"]:
+                blocked.add(key)
+                unnoted.append({"record_id": row["record_id"], "field": row["field"], **finding})
+        lexical_findings = candidates(row["text"]) if lexical else []
+        all_findings = detected + lexical_findings
+        counts.update(item["rule"] for item in all_findings)
+        if all_findings:
+            findings.append({"record_id": row["record_id"], "field": row["field"],
+                             "content_status": row["content_status"], "chars": len(row["text"]),
+                             "rules": sorted({item["rule"] for item in all_findings}),
+                             "findings": all_findings})
     return {
-        "pending_fields": len(rows),
+        "archive_entries": len(archive.get("entries", [])),
+        "reviewed_fields": len(rows),
+        "records_with_prose": len({row["record_id"] for row in rows}),
+        "passing_fields": len(keys - set(queued) - truncated - blocked),
+        "fields_with_proposals": len(keys & set(queued) - truncated),
+        "truncated_fields_noted": len(keys & truncated),
+        "uncovered_fields": len(blocked),
+        "unnoted_findings": unnoted,
         "flagged_fields": len(findings),
         "rule_counts": dict(counts),
         "fields": findings,
     }
 
 
+def report(archive: dict, readable: dict, proposals: dict, region: tuple[int, int] | None,
+           lexical: bool = False) -> dict:
+    """Run the detectors over all dream bodies and author comments."""
+    return audit_all(archive, readable, proposals, region, lexical)
+
+
 def stats(archive: dict, readable: dict, proposals: dict) -> dict:
-    # The file now stores only the repaired fields, so "screened clean" is no
-    # longer recoverable from it; the coverage numbers report what the file has.
-    deferred_keys = deferred_fields(proposals)
+    # Unchanged prose falls back to the archive. It is reviewed, not pending,
+    # once the full-corpus checkpoint matches these exact inputs.
     edited = reviewed_fields(readable)
-    total = deferred_in_archive = 0
-    for record in archive.get("entries", []):
-        for field in PROSE_FIELDS:
-            if not record.get(field):
-                continue
-            total += 1
-            if (record.get("record_id"), field) in deferred_keys:
-                deferred_in_archive += 1
+    total = len(effective_rows(archive, readable))
+    current = review_is_current(archive, readable, proposals)
+    audit = audit_all(archive, readable, proposals)
     numbers = [dream_number(item["record_id"]) for item in readable.get("entries", [])
                if str(item.get("record_id") or "").startswith("dream_id_")]
     return {
         "archive_prose_fields": total,
         "readable_fields": len(edited),
-        "pending_fields": total - len(edited) - deferred_in_archive,
+        "pending_fields": len(pending_rows(archive, readable, proposals, None)),
+        "review_current": current,
+        "passing_fields": audit["passing_fields"],
+        "unnoted_mechanical_findings": len(audit["unnoted_findings"]),
         "edit_classes": dict(Counter(entry_class(item) for item in readable.get("entries", []))),
         "word_level_fixes": sum(len(item.get("fixes") or []) for item in readable.get("entries", [])),
         # True extent of the repairs: the highest and lowest dream numbers stored.
@@ -578,6 +709,50 @@ def stats(archive: dict, readable: dict, proposals: dict) -> dict:
         "deferred_truncated": len(proposals.get("deferred_truncated_fields", [])),
         "queue_resolved": len((load_json(RESOLUTIONS) if RESOLUTIONS.exists() else {}).get("items", [])),
     }
+
+
+def complete_review() -> int:
+    """Checkpoint a finished review without storing or duplicating clean prose.
+
+    Run this only after reading the L1 candidates and recording uncertain spans.
+    Verification refuses unnoted mechanical defects. Later prose or proposal
+    changes invalidate the checkpoint instead of inheriting a stale "all done".
+    """
+    if verify_all(require_review=False):
+        return 1
+    archive = load_json(ARCHIVE)
+    readable = load_readable()
+    proposals = load_json(PROPOSALS)
+    audit = audit_all(archive, readable, proposals)
+    checkpoint = {"reviewed_on": _date.today().isoformat(),
+                  "prose_sha256": prose_digest(archive, readable),
+                  "proposals_sha256": proposals_digest(proposals),
+                  **{key: audit[key] for key in ("archive_entries", "records_with_prose", "reviewed_fields",
+                                                "passing_fields", "fields_with_proposals", "truncated_fields_noted")}}
+    proposals["review_checkpoint"] = checkpoint
+    resolved = len((load_json(RESOLUTIONS) if RESOLUTIONS.exists() else {}).get("items", []))
+    proposals["entry_count"] = len(proposals.get("entries", []))
+    proposals["resolved_queue_count"] = resolved
+    summary = proposals.setdefault("completed_work_summary", {})
+    summary["remaining_review_queue_count"] = proposals["entry_count"]
+    summary["screening"] = {
+        "archive_prose_fields": audit["reviewed_fields"], "screened": audit["reviewed_fields"],
+        "passing": audit["passing_fields"], "queued": audit["fields_with_proposals"],
+        "truncated": audit["truncated_fields_noted"], "unreviewed": 0,
+        "open_queue": proposals["entry_count"],
+    }
+    proposals["resume_note"] = {
+        "stop_point": "Every nonempty dream body and author comment passes the L0/L1 review or has a specific proposal / preserved-excerpt note.",
+        "next_order": "none", "next_record_before": None,
+        "open_review_queue": proposals["entry_count"],
+        "truncated_excerpt_fields": audit["truncated_fields_noted"],
+        "resolved_queue_count": resolved,
+        "resolutions_file": str(RESOLUTIONS.relative_to(ROOT)),
+    }
+    save_json(PROPOSALS, proposals)
+    print(f"review complete: {audit['reviewed_fields']} fields; {audit['passing_fields']} pass; "
+          f"{audit['fields_with_proposals']} have proposals; {audit['truncated_fields_noted']} preserved excerpts noted")
+    return 0
 
 
 def _fixes_for(source: str, text: str, edits: list[dict]) -> list[dict]:
@@ -645,16 +820,18 @@ def _merge_batch_items(readable: dict, batch: dict, archive: dict) -> int:
         if rid in LOCKED:
             raise ValueError(f"{rid}: prose is locked verbatim by a maintainer decision")
         source = record[field]
+        if raw.get("source_sha256") is not None and raw["source_sha256"] != sha(source):
+            raise ValueError(f"{rid}.{field}: source_sha256 does not match the archive text")
         item = _entry_from_batch(raw, source, raw.get("decision"))
         item = _intern_fixes(readable, item)
+        if item["text"] == source and not item.get("unresolved"):
+            by_key.pop((rid, field), None)  # clean review: keep the archive fallback
+            continue
         problems = verify_item({**item, "status": raw.get("status", "verified")}, archive)
         if problems:
             raise ValueError("; ".join(problems))
-        if item["text"] != source:
-            by_key[(rid, field)] = item
-            edited += 1
-        else:
-            by_key.pop((rid, field), None)  # no repair: the archive text is the edition
+        by_key[(rid, field)] = item
+        edited += 1
     readable["entries"] = sorted(
         by_key.values(),
         key=lambda item: (-dream_number(item["record_id"]), item["field"] != "content", item["field"]),
@@ -724,12 +901,11 @@ def _record_label(number: int) -> str:
 
 
 def resolve_queue() -> int:
-    """Retire queue rows once a batch has filled the gap they described.
+    """Retire explicitly accepted rows only after all their questions are cleared.
 
-    The maintainer supplies a value (a remembered power name, or an explicit
-    marker for a figure nobody can recall), the field is applied as a repair, and
-    the queue entry becomes a ``resolved_queue_items`` record of what was supplied
-    rather than an open question.
+    Merely finding a readable entry is not evidence that every gap was filled:
+    safe edits and an unrelated unresolved span often share a field. Resolution
+    of individual spans must be explicit; keep partially answered rows open.
     """
     proposals = load_json(PROPOSALS)
     readable = load_readable()
@@ -753,7 +929,7 @@ def resolve_queue() -> int:
         if entry is None:
             keep.append(item)
             continue
-        if item.get("status") not in ("review_queue", "review_partial"):
+        if item.get("decision") != "accepted" or item.get("unresolved"):
             keep.append(item)
             continue
         resolved.append(
@@ -787,8 +963,9 @@ def resolve_queue() -> int:
     return 0
 
 
-def verify_all() -> int:
-    archive = {record["record_id"]: record for record in load_json(ARCHIVE)["entries"]}
+def verify_all(require_review: bool = True) -> int:
+    dataset = load_json(ARCHIVE)
+    archive = {record["record_id"]: record for record in dataset["entries"]}
     readable = load_readable()
     proposals = load_json(PROPOSALS)
     expected = archive_sha()
@@ -805,21 +982,40 @@ def verify_all() -> int:
             problems.append(f"{item['record_id']}.{item['field']}: entry duplicates the archive text")
     if proposals.get("source_archive_sha256") != expected:
         problems.append("proposals.source_archive_sha256 does not match the archive file")
-    if proposals.get("deferred_truncated_fields"):
-        for item in proposals["deferred_truncated_fields"]:
-            if not item.get("reason"):
-                problems.append(f"deferred {item.get('record_id')}: no reason recorded")
+    proposal_seen: set[tuple[str, str]] = set()
+    applied = {(item["record_id"], item["field"]): item for item in readable.get("entries", [])}
+    for item in proposals.get("deferred_truncated_fields", []):
+        if not item.get("reason"):
+            problems.append(f"deferred {item.get('record_id')}: no reason recorded")
+        if not (archive.get(item.get("record_id")) or {}).get(item.get("field")):
+            problems.append(f"deferred {item.get('record_id')}: prose field missing from archive")
     for item in proposals.get("entries", []):
+        key = (item.get("record_id"), item.get("field"))
+        if key in proposal_seen:
+            problems.append(f"proposal {key[0]}.{key[1]}: duplicate proposal")
+        proposal_seen.add(key)
         record = archive.get(item.get("record_id"))
         if record is None:
             problems.append(f"proposal {item.get('record_id')}: record missing")
             continue
         source = record.get(item.get("field"))
-        if source is not None and item.get("source_sha256") != sha(source):
-            problems.append(f"proposal {item['record_id']}.{item['field']}: source hash mismatch")
-        key = (item.get("record_id"), item.get("field"))
+        if source is None:
+            problems.append(f"proposal {key[0]}.{key[1]}: field missing from archive")
+            continue
+        if item.get("source_sha256") != sha(source):
+            problems.append(f"proposal {key[0]}.{key[1]}: source hash mismatch")
         if key in seen and item.get("status") != "review_partial":
             problems.append(f"proposal {key[0]}.{key[1]}: also applied in readable")
+        effective = applied.get(key, {}).get("text", source)
+        if item.get("text") is not None and item.get("status") == "review_partial" and item["text"] != effective:
+            problems.append(f"proposal {key[0]}.{key[1]}: partial text differs from the readable edition")
+        if not item.get("unresolved"):
+            problems.append(f"proposal {key[0]}.{key[1]}: no open question; retire the answered proposal")
+        for span in unresolved_spans(item):
+            if letters(span) not in letters(effective):
+                problems.append(f"proposal {key[0]}.{key[1]}: unresolved span is no longer in the effective text")
+    if proposals.get("entry_count") != len(proposals.get("entries", [])):
+        problems.append("proposals.entry_count does not match the open queue")
 
     # A field may be partly applied (a safe L0 repair) and still queued for a
     # deeper unresolved span.  Those rows are keyed by status "review_partial"
@@ -829,12 +1025,18 @@ def verify_all() -> int:
             key = (item.get("record_id"), item.get("field"))
             if key not in seen:
                 problems.append(f"proposal {key[0]}.{key[1]}: marked partly applied but has no readable entry")
+    audit = audit_all(dataset, readable, proposals)
+    for finding in audit["unnoted_findings"]:
+        problems.append(f"{finding['record_id']}.{finding['field']}: unnoted {finding['rule']} near {finding['span']!r}")
+    if require_review and not review_is_current(dataset, readable, proposals):
+        problems.append("full-corpus review checkpoint is missing or stale; screen the changed prose and record --complete-review")
     if problems:
         for problem in problems:
             print("FAIL", problem)
         print(f"{len(problems)} problem(s)")
         return 1
-    print(f"OK: {len(readable.get('entries', []))} readable fields verified against the archive")
+    print(f"OK: {len(readable.get('entries', []))} readable fields verified against the archive; "
+          f"all {audit['reviewed_fields']} prose fields pass or have proposals / excerpt notes")
     return 0
 
 
@@ -848,10 +1050,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--apply", type=Path, default=None, help="apply a reviewed batch file")
     parser.add_argument("--defer", type=Path, default=None, help="move fields into the proposals review queue")
     parser.add_argument("--resolve-queue", action="store_true",
-                        help="move queued fields whose gap was filled by a batch out of the queue")
-    parser.add_argument("--verify", action="store_true", help="re-check every readable and deferred item")
+                        help="retire explicitly accepted queue rows with no remaining unresolved spans")
+    parser.add_argument("--verify", action="store_true", help="verify repairs, proposals, and the full-corpus review checkpoint")
+    parser.add_argument("--complete-review", action="store_true", help="checkpoint a finished full-corpus review after checking L1 candidates")
     parser.add_argument("--stats", action="store_true", help="print coverage numbers")
-    parser.add_argument("--report", action="store_true", help="run the mechanical detectors over pending fields")
+    parser.add_argument("--report", action="store_true", help="run the mechanical detectors over ALL effective prose fields")
     parser.add_argument("--lexical", action="store_true", help="include lexical/real-word candidates in the report")
     args = parser.parse_args(argv)
 
@@ -863,6 +1066,8 @@ def main(argv: list[str] | None = None) -> int:
         return resolve_queue()
     if args.verify:
         return verify_all()
+    if args.complete_review:
+        return complete_review()
     archive = load_json(ARCHIVE)
     readable = load_readable()
     proposals = load_json(PROPOSALS)

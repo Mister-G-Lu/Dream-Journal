@@ -19,8 +19,9 @@ fields; checkpoint `d729dece0e8c599f66823cf3f6709bfec387646ed04e2e4e7fd828279438
 > the **smallest** reword that makes the field readable, as a full candidate
 > plus a typed edit log where **every edit carries a confidence score**; only
 > edits with **confidence ≥ 0.80** may enter the draft, everything below 0.80
-> is left as an explicit `unresolved` span for a human, and a deterministic
-> verifier plus a human reviewer dispose of the result.
+> is left as an explicit `unresolved` span and **brought to you (the
+> maintainer) for a decision**, and a deterministic verifier plus your review
+> dispose of the result. Nothing below 80% is ever auto-published.
 
 This is the first application of the L0–L4 contract from `REWORD-PROJECT.md`
 §3, with one addition the parent proposal did not name: **confidence as the
@@ -52,8 +53,8 @@ the field is clean.
 | --- | ---: | --- | --- |
 | **A — mechanical** | 0.95–1.00 | L0 typography, L1 splits with gazetteer evidence | Draft; 20% sample review |
 | **B — repair** | 0.80–0.94 | L1 typo, L2 article/preposition/agreement | Draft; 20% sample + all flags reviewed |
-| **C — recast** | 0.60–0.79 | L3 clause recast, ambiguous name/word split | Draft only; **100% human**, never auto-publish |
-| **D — decline** | < 0.60 | Anything requiring a guess (digit, name, dropped noun) | Do not edit; file `unresolved` with reason |
+| **C — recast** | 0.60–0.79 | L3 clause recast, ambiguous name/word split | **→ your queue**; draft only, never auto-publish |
+| **D — decline** | < 0.60 | Anything requiring a guess (digit, name, dropped noun) | **→ your queue**; do not edit, file `unresolved` with reason |
 
 The 0.80 line is the boundary between B and C: below it, the model is
 admitting it is choosing between plausible readings. Above it, the model
@@ -88,6 +89,36 @@ better"). The closeness budget makes minimality checkable:
 A candidate that is fluent but 20% different from the source fails the budget
 even at 0.99 confidence. A candidate that is 99% identical but contains one
 0.72 edit is not published — that edit becomes `unresolved`.
+
+### 2.5 The human queue: everything below 80% comes to you
+
+Per your decision (2026-12-08): **anything with confidence < 0.80 is brought
+to you (the maintainer) for a decision. Nothing below 80% is ever
+auto-published.**
+
+Concretely:
+
+- **What lands in your queue:** every field containing any edit or unresolved
+  span with confidence < 0.80 (Bands C and D), plus every borderline field
+  (0.80–0.84, V11), every L3/L4 edit, and every verifier flag — regardless of
+  confidence. In the pilot, that is effectively 100% of fields; in
+  production it is the only 100%-reviewed set.
+- **What you see:** source, candidate, word-level diff, edit log with
+  confidences, verifier report, and the model's reason for the low score.
+  The queue is sorted **lowest confidence first** (most uncertain first), so
+  the hardest calls come first.
+- **What you decide** (per field): `accept` (publish as `verified`),
+  `accept-with-edits` (publish your corrected candidate as `reworked`),
+  `rework` (regenerate with your note), or `unresolved` (publish the archive
+  text with the reason). Your decision and date are recorded in
+  `review{}` (`REWORD-PROJECT.md` §7.1).
+- **What never happens:** a < 0.80 edit is never silently applied, never
+  published as `verified`, and never counted toward the publishable rate
+  until you have decided. If you do not decide, the field stays `draft` and
+  the site falls back to the archive text.
+
+This is the safety valve that makes the 80% threshold usable: the model is
+allowed to propose a 0.72 reading, but only you can promote it.
 
 ---
 
@@ -288,10 +319,11 @@ confidence-specific rules:
 | V11 | **Calibration flag** | Edit confidence in 0.80–0.84 (just above threshold) | Flag → human (borderline) |
 | V12 | Archive untouched | Dataset hash unchanged after run | Reject whole run |
 
-V10 is the user's 80% rule made mechanical: a field containing any edit below
-0.80 cannot be `verified` without a human decision. V11 handles the
-borderline zone — edits at 0.80–0.84 are legal but always reviewed, because
-that is where miscalibration hurts most.
+V10 is the 80% rule made mechanical: a field containing any edit below
+0.80 cannot be `verified` without your decision — it goes to your queue
+(§2.5) and stays `draft` until you decide. V11 handles the borderline zone
+— edits at 0.80–0.84 are legal but always reviewed by you, because that is
+where miscalibration hurts most.
 
 ---
 
@@ -436,15 +468,16 @@ prompt/model/threshold change. A drop in any metric blocks the change.
 
 ---
 
-## 11. Human review protocol (pilot: 100%)
+## 11. Human review protocol — your queue (pilot: 100%)
 
-Every pilot field is reviewed by one named reviewer (author/maintainer,
-`REWORD-PROJECT.md` D5). The reviewer sees source, candidate, word-level
-diff, edit log with confidences, and verifier report, and chooses:
+Every pilot field is reviewed by you, the maintainer (`REWORD-PROJECT.md`
+D5 — decided 2026-12-08: anything below 80% comes to you). The reviewer sees
+source, candidate, word-level diff, edit log with confidences, and verifier
+report, and chooses:
 
 - `accept` — publish as `verified`.
-- `accept-with-edits` — publish the reviewer's corrected candidate as
-  `reworked` (new candidate stored, original draft kept).
+- `accept-with-edits` — publish your corrected candidate as `reworked`
+  (new candidate stored, original draft kept).
 - `rework` — send back for regeneration with a note.
 - `unresolved` — publish the archive text with the reason.
 
@@ -452,9 +485,10 @@ Rubric (1–5 each, `REWORD-PROJECT.md` §9.3): faithfulness ≥ 4, no new facts
 = 5, readability ≥ 4, voice ≥ 3. Any "no new facts" < 5 is a critical error
 and rejects the batch.
 
-In production (Task 2), sampling drops to 20% of L0–L2 per batch, but Band C
-(0.60–0.79), borderline (0.80–0.84), L3/L4, and all verifier flags remain
-100% reviewed.
+In production (Task 2), sampling drops to 20% of L0–L2 per batch, but your
+queue — Band C (0.60–0.79), Band D (< 0.60), borderline (0.80–0.84), L3/L4,
+and all verifier flags — remains 100% reviewed by you. Nothing in your queue
+is ever auto-published.
 
 ---
 
@@ -475,7 +509,12 @@ python3 scripts/reword_entries.py --generate /tmp/r001.jsonl \
 python3 scripts/reword_entries.py --check /tmp/r001.candidates.jsonl \
     --report /tmp/r001.report.md
 
-# 4. human review (100% for pilot); then accept
+# 3b. build your review queue: everything < 0.80, borderline, L3/L4, flags
+#     sorted lowest-confidence first
+python3 scripts/reword_entries.py --review-queue /tmp/r001.candidates.jsonl \
+    --out /tmp/r001.your-queue.md
+
+# 4. you review (100% for pilot); then accept your decisions
 python3 scripts/reword_entries.py --accept /tmp/r001.candidates.jsonl \
     --batch batch-r001
 

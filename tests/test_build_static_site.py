@@ -18,17 +18,6 @@ def readable_text(item):
     return readable_edition.readable_text(item, archive)
 
 
-def fix_reasons(readable, item):
-    """A fix's reason is interned in ``screening.fix_reasons``."""
-    return readable_edition.entry_fixes(item, readable)
-
-
-def ledger(readable):
-    """Ledger rows are positional in the file; decode them to dicts."""
-    return {(row['record_id'], row['field']): row
-            for row in readable_edition.ledger_rows(readable)}
-
-
 def readable_details(entry, field):
     """Normalise a readable_fields value: a compact code or the full record."""
     details = entry['readable_fields'][field]
@@ -168,59 +157,30 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(readable_details(serendipity, 'content')['unresolved_count'], 0)
         self.assertIn('this scene [repeats], pretty much, except across a vast landscape', serendipity['content'])
 
-        # The screening ledger covers every reviewed field, clean or edited, and
-        # no field is reviewed twice.
-        rows = ledger(readable)
-        keys = set(rows)
-        self.assertEqual(len(keys), len(readable['screening']['fields']))
-        self.assertIn(('dream_id_208518', 'content'), keys)  # screened clean
-        self.assertIn(('dream_id_211272', 'content'), keys)  # screened and edited
-        self.assertIn(('dream_id_213322', 'content'), keys)
-        # The source hash is stored only where an edit is replayed on that exact
-        # text: a clean row just asserts "identical to the pinned archive", and a
-        # "reviewed, no change needed" row has nothing to replay either.
-        edited = {(e['record_id'], e['field']) for e in readable['entries']}
-        clean_decisions = {'screen-clean', 'accept-no-change'}
-        for key, row in rows.items():
-            if row.get('source_sha256'):
-                self.assertEqual(len(row['source_sha256']), 64)
-                self.assertNotIn(row['decision'], clean_decisions)
-                self.assertTrue(key in edited or row['decision'] == 'reviewed-keep-as-written')
-            else:
-                self.assertIn(row['decision'], clean_decisions)
-                self.assertNotIn(key, edited)
-
-        # Screening is finished: every prose field is settled in the ledger, and
-        # a queued field may also be logged only when a reader-facing repair was
-        # actually applied (the review_partial case).
+        # The file stores one row per dream; every stored text is a real repair.
         archive = json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']
-        prose = {(e.get('record_id'), f) for e in archive
-                 for f in ('content', 'additional_author_text') if e.get(f)}
-        queued = {(e['record_id'], e['field']): e for e in proposals['entries']}
-        truncated = {(e['record_id'], e['field']) for e in proposals['deferred_truncated_fields']}
-        self.assertEqual(len(prose), 1071)
-        # Fields parked as truncated excerpts are settled too, but they carry no
-        # review entry, so they never appear in a repair batch.
-        self.assertTrue(truncated <= prose)
-        self.assertEqual(prose - (keys | set(queued) | truncated), set())
-        self.assertEqual(set(queued), set())
-        # An overlay entry always represents a real repair, never a copy of the
-        # archive text, and it is always reachable from its ledger row.
         archive_by_id = {e.get('record_id'): e for e in archive}
+        stored = {(e['record_id'], e['field']) for e in readable['entries']}
+        self.assertEqual(len(stored), len(readable['entries']))  # no field twice
         edited = set()
         for item in readable['entries']:
             key = (item['record_id'], item['field'])
             source = archive_by_id[item['record_id']][item['field']]
-            # No queue of edits: the repaired prose is stored, done.
-            self.assertNotIn('edits', item)
+            self.assertNotIn('edits', item)  # no queue of edits: the prose is stored
             self.assertTrue(item['text'])
             self.assertNotEqual(item['text'], source)
-            for fix in fix_reasons(readable, item):
-                self.assertTrue(fix['reason'])
             edited.add(key)
-        pinned = {k for k, row in rows.items()
-                  if row.get('source_sha256') and row['decision'] != 'reviewed-keep-as-written'}
-        self.assertEqual(edited, pinned)
+        self.assertEqual(edited, stored)
+
+        # The review queue is empty, so every prose field is either stored here,
+        # the archive text itself, or a parked truncated excerpt.
+        prose = {(e.get('record_id'), f) for e in archive
+                 for f in ('content', 'additional_author_text') if e.get(f)}
+        queued = {(e['record_id'], e['field']) for e in proposals['entries']}
+        truncated = {(e['record_id'], e['field']) for e in proposals['deferred_truncated_fields']}
+        self.assertEqual(len(prose), 1071)
+        self.assertTrue(truncated <= prose)
+        self.assertEqual(set(queued), set())
 
     def test_maintainer_filled_gaps_are_marked_not_invented(self):
         """Queue items get answered by the dreamer, never by a guessed value."""
@@ -526,78 +486,116 @@ class BuildTest(unittest.TestCase):
             self.assertIn(rid, out)
 
     def test_readable_file_is_only_the_reader_facing_prose(self):
-        """readable.json is the smallest shape the page can render.
+        """readable.json holds the repaired prose and nothing else.
 
-        The site shows one repaired string per field, so the file holds one row
-        per dream: ``[dream_id_number, content, additional_author_text]``, with
-        the ``dream_id_`` prefix folded into the integer and empty trailing cells
-        dropped.  Anything else (ledger, fixes, confidence) is audit provenance
-        and must live in the separate audit file.
+        The site shows one repaired string per field, so the file stores one row
+        per dream: ``[dream_id, content, additional_author_text, fixes?]`` with
+        the ``dream_id_`` prefix folded into an integer, empty trailing cells
+        dropped and a declared fix's reason pointing into a shared ``reasons``
+        table. Provenance the page never renders (ledger, decisions, batches)
+        stays out; the archive and git history are the source of truth.
         """
         path = site.ROOT / 'data' / '9spaceking-dreams-readable.json'
         display = json.loads(path.read_text(encoding='utf-8'))
-        self.assertEqual(list(display), ['schema_version', 'entries'])  # nothing else
+        self.assertEqual(set(display), {'schema_version', 'reasons', 'entries'})
         self.assertEqual(display['schema_version'], 'readable-edition-display-1')
         for row in display['entries']:
             self.assertIsInstance(row, list)
-            self.assertIn(len(row), (2, 3))
-            self.assertTrue(isinstance(row[0], int) or isinstance(row[0], str))
+            self.assertIn(len(row), (2, 3, 4))
             self.assertFalse(str(row[0]).startswith('dream_id_'))  # prefix folded away
-            for text in row[1:]:
+            self.assertTrue(isinstance(row[0], int) or isinstance(row[0], str))
+            for text in row[1:3]:
                 self.assertTrue(text is None or isinstance(text, str))
-            # A record may carry only an author comment, so the content cell can
-            # be empty; the last stored cell never is.
-            self.assertTrue(row[-1])
-        # Rows are one per dream, newest first; the ledger covers every reviewed
-        # field and loads transparently from the audit file.
+            self.assertTrue(row[-1])  # the last stored cell is never empty
+            if len(row) == 4:
+                self.assertIsInstance(row[3], dict)  # the fixes map
+                for code, fixes in row[3].items():
+                    self.assertIn(code, ('c', 'a'))
+                    for fix in fixes:
+                        self.assertTrue(fix['after'])
+                        self.assertTrue(0 <= fix['reason'] < len(display['reasons']))
+        # One row per dream, newest first.
         ids = [row[0] for row in display['entries']]
         self.assertEqual(len(ids), len(set(ids)))
         numbers = [i for i in ids if isinstance(i, int)]
         self.assertEqual(numbers, sorted(numbers, reverse=True))
-        readable = readable_edition.load_readable(path)
-        self.assertEqual(len(readable_edition.ledger_rows(readable)), 1055)
-        self.assertEqual(len(readable['entries']), 253)
-        self.assertEqual(readable['screening']['resume']['next_order'], 'none')
-        # The display text is exactly the text the build ships to the page.
-        script, _ = site.build_payload()
-        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
-        built = {e['record_id']: e for e in payload['entries']}
-        dataset_ids = {e.get('record_id') for e in
-                       json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
-        checked = 0
-        for item in readable['entries']:
-            if item['record_id'] in dataset_ids:
-                self.assertEqual(built[item['record_id']][item['field']], item['text'])
-                checked += 1
-        self.assertGreater(checked, 240)
         # The compact form is what keeps the file small: text plus row framing.
-        text_bytes = sum(len(text.encode()) for row in display['entries'] for text in row[1:] if text)
-        self.assertLess(path.stat().st_size, text_bytes + 20_000)
+        text_bytes = sum(len(text.encode()) for row in display['entries'] for text in row[1:3] if text)
+        self.assertLess(path.stat().st_size, text_bytes + 40_000)
 
-    def test_audit_file_keeps_the_provenance_out_of_the_display_file(self):
-        audit_path = site.ROOT / 'data' / '9spaceking-dreams-readable-audit.json'
-        audit = json.loads(audit_path.read_text(encoding='utf-8'))
-        self.assertEqual(audit['schema_version'], 'readable-edition-audit-1')
-        for key in ('screening', 'edition_version', 'source_archive_sha256', 'scope'):
-            self.assertIn(key, audit)
-        self.assertEqual(len(audit['screening']['fields']), 1055)
-        self.assertTrue(audit['screening']['fix_reasons'])
-        # Per-field detail is positional: [id, field code, fixes, confidence, ...]
-        # Ids are integers where the dream id allows it; the one spreadsheet slug
-        # has no numeric id and stays a string.
-        for row in audit['entries']:
-            self.assertTrue(isinstance(row[0], (int, str)))
-            self.assertIn(row[1], ('c', 'a'))
-        self.assertEqual(sum(1 for row in audit['entries'] if isinstance(row[0], str)), 1)
-        # A loaded edition round-trips byte-for-byte through save_readable.
+    def test_readable_prose_does_not_disturb_ratings_tags_or_lore(self):
+        """The front end's metadata must not depend on where prose comes from.
+
+        Switching the displayed text to the readable edition must leave every
+        rating, tag, five-star flag, lore link and count byte-identical to the
+        archive's own values.
+        """
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        archive = json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']
+        readable = readable_edition.load_readable()
+        repaired = {(e['record_id'], e['field']): e['text'] for e in readable['entries']}
+        built = {e['record_id']: e for e in payload['entries']}
+        self.assertEqual(len(built), len(archive))
+
+        metadata_fields = (
+            'rating', 'inferred_rating', 'five_star_spreadsheet', 'lore_tags',
+            'dreamjournal_metadata', 'date', 'title', 'source_url',
+            'rating_provenance', 'content_provenance',
+        )
+        # Repeated scalars are interned into shared tables by the build; resolve
+        # them so the comparison is against the reader-facing value.
+        interned = {
+            'content_status': 'content_statuses', 'author': 'authors',
+            'source_type': 'source_types', 'date_confidence': 'date_confidences',
+        }
+        checked = 0
+        for raw in archive:
+            rid = raw.get('record_id')
+            if not rid:
+                continue
+            entry = built[rid]
+            for field in metadata_fields:
+                if raw.get(field) is not None:
+                    self.assertEqual(entry.get(field), raw[field], f'{rid}.{field} changed')
+            for field, table in interned.items():
+                if raw.get(field) is not None:
+                    self.assertEqual(payload[table][entry[f'{field}_id']], raw[field],
+                                     f'{rid}.{field} changed')
+            # Prose comes from the edition when repaired, otherwise the archive.
+            for field in ('content', 'additional_author_text'):
+                expected = repaired.get((rid, field), raw.get(field))
+                self.assertEqual(entry.get(field), expected, f'{rid}.{field}')
+            checked += 1
+        self.assertEqual(checked, 1028)  # every record with a dream id
+
+        # The repaired fields really are the ones the page ships.
+        changed = sum(1 for (rid, field) in repaired
+                      if built[rid].get(field) != next(r for r in archive
+                                                       if r.get('record_id') == rid).get(field))
+        self.assertEqual(changed, 253)
+        # Ratings and tags are as the archive records them: the readable
+        # edition contributes prose only.
+        # These are the counts the front page renders in its summary bar; they
+        # come from ratings and lore tags, which the readable edition never writes.
+        self.assertEqual(info['stats']['five_star'], 113)
+        self.assertEqual(info['stats']['inferred_one_star'], 7)
+        self.assertEqual(info['stats']['landmarks'], 56)
+        self.assertEqual(info['stats']['lucid'], 138)
+        self.assertEqual(info['stats']['drafts'], 52)
+        # A repaired entry keeps its rating and tags.
+        for rid in ('dream_id_201077', 'dream_id_215117', 'dream_id_228521'):
+            self.assertEqual(built[rid].get('rating'), next(
+                r for r in archive if r.get('record_id') == rid).get('rating'))
+
+    def test_readable_file_round_trips_without_loss(self):
         readable = readable_edition.load_readable()
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'readable.json'
-            audit_out = Path(tmp) / 'audit.json'
-            readable_edition.save_readable(readable, out, audit_out)
+            readable_edition.save_readable(readable, out)
             self.assertEqual(out.read_bytes(),
                              (site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_bytes())
-            self.assertEqual(json.loads(audit_out.read_text())['screening'], audit['screening'])
+
 
     def test_committed_site_is_current(self):
         self.assertFalse(site.is_stale(), 'run python3 scripts/build_static_site.py and commit docs/')

@@ -122,6 +122,33 @@ def _intern_notes(entries: list[dict]) -> list[str]:
     return table
 
 
+def _intern_lookup(entries: list[dict], field: str, table_name: str, root_obj: dict,
+                   keep: tuple[str, ...] = ()) -> None:
+    """Move a repeated scalar field into a shared table.
+
+    ``author`` is the same string on every entry, ``source_type`` and
+    ``content_status`` have a dozen values between them, and ``date_confidence``
+    runs to a few dozen sentences.  Inlining them costs ~200 KB of the payload's
+    budget for no reader benefit, so each entry keeps ``<field>_id`` and the
+    distinct values live once in ``payload[table_name]``.
+    """
+    values: list[str] = []
+    seen: dict[str, int] = {}
+    for entry in entries:
+        value = entry.pop(field, None)
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            entry[field] = value
+            continue
+        if value not in seen:
+            seen[value] = len(values)
+            values.append(value)
+        entry[f'{field}_id'] = seen[value]
+    if values:
+        root_obj[table_name] = values
+
+
 def _compact_dict(d: dict | None, keys: tuple[str, ...]) -> dict | None:
     if not d:
         return None
@@ -206,7 +233,12 @@ def build_payload(
                         'unresolved_count': unresolved_count,
                         'changed': changed,
                     }
-            if changed:
+            # The archive text is only worth carrying when it is short enough to
+            # compare by eye. The readable candidate stays verifiable against the
+            # dataset (its ledger row keeps the source hash and the edit list), so a
+            # full second copy of every repaired field is payload the reader never
+            # needs.
+            if changed and len(archive_text) <= 240:
                 entry[f'archive_{field}'] = archive_text
             if candidate is not None:
                 # The readable candidate is the default reader-facing text. Keep
@@ -279,6 +311,13 @@ def build_payload(
         root_obj['timeline'] = _rewrite_record_refs(timeline)
     if lore is not None:
         root_obj['lore'] = _rewrite_record_refs(lore)
+    for field, table_name in (
+        ('author', 'authors'),
+        ('source_type', 'source_types'),
+        ('content_status', 'content_statuses'),
+        ('date_confidence', 'date_confidences'),
+    ):
+        _intern_lookup(root_obj['entries'], field, table_name, root_obj)
     notes_table = _intern_notes(root_obj['entries'])
     if notes_table:
         root_obj['notes'] = notes_table

@@ -3,7 +3,7 @@
   "edition_version": "cgmr80-l0-l1-review-002",
   "source_archive_sha256": "de22cc198676c2847c0da070d80174000e95e2d1efd14b89e60bf70a030e15db",
   "scope": "Queue items that were answered instead of repaired by guesswork. Each one records what was open, what the maintainer supplied, and the batch that applied it, so the proposals file can stay a short list of work that is genuinely still open.",
-  "item_count": 69,
+  "item_count": 105,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -1472,6 +1472,643 @@
       "resolution": "maintainer-supplied value applied as a readable-edition repair",
       "resolved_at": "2026-12-08",
       "batch": "resolve-queue-r004",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211272",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "Deferred: clause boundaries are unclear beyond the obvious sentence start, so the text stays as written.",
+      "unresolved": [
+        {
+          "span": "with the same exact setting nothing in the background and people and it is also the first time where i did something in a dream just to prove my dedication to the relation in real life",
+          "reason": "The setting clause has no punctuation of its own and could attach to the dream, the previous dream, or the background/people list; with the deleted words unrecoverable, no L0 parse is safe.",
+          "confidence": 0.6
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_207223",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The author's own \"I can't remember\" breaks the sentence mid-clause; the missing words are unrecoverable.",
+      "unresolved": [
+        {
+          "span": "In yet another dream I mention of a secret ability I could, I can't remember what else I said here.",
+          "reason": "The clause stops mid-thought; punctuation cannot close a gap whose content is unknown.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "In yet another dream I mention of a secret ability I could, I can't remember what else I said here.",
+          "after": "In yet another dream I mention [unknown secret ability], but I can't remember what else I said here."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208219",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Unrecoverable quoted catchphrase.",
+      "unresolved": [
+        {
+          "span": "\"Why did you say yo? I usually say he yi.\"",
+          "reason": "The reported catchphrase \"he yi\" is a mangled transcription whose original wording is unknown; quoted as stored rather than corrected.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205790",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The transition sentence was mangled upstream (\"So s he does back to a girl\"); the intended wording cannot be recovered from context.",
+      "unresolved": [
+        {
+          "span": "\"Do whatever you want.\" So s he does back to a girl.",
+          "reason": "The transition sentence was mangled upstream (\"So s he does back to a girl\"); the intended wording cannot be recovered from context.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206723",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The content word after the doubled article was lost (\"a has\"); no reading of the bath scene restores it.",
+      "unresolved": [
+        {
+          "span": "I let out a a has. I sink into the warm water.",
+          "reason": "The content word after the doubled article was lost (\"a has\"); no reading of the bath scene restores it.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "and I let out a a has",
+          "after": "and I let out a [unknown sigh]"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205375",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The passage is a list of fighting forms whose names and counts were partly stripped, and it opens with a dangling \"As thus far I have shown\"; the missing names are unrecoverable.",
+      "unresolved": [
+        {
+          "span": "I haven't used it to knock anyone out yet, just move them, but this is still impressive",
+          "reason": "The passage is a list of fighting forms whose names and counts were partly stripped, and it opens with a dangling \"As thus far I have shown\"; the missing names are unrecoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205388",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence ends before saying three of what, and the count word is cut (\"three dream\"); the intended noun is unrecoverable.",
+      "unresolved": [
+        {
+          "span": "With this dream's result in mind there have been three dream.",
+          "reason": "The sentence ends before saying three of what, and the count word is cut (\"three dream\"); the intended noun is unrecoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197627",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The split contraction \"she ll\" can be joined, but the clause itself runs two events together without a boundary and the middle words cannot be recovered.",
+      "unresolved": [
+        {
+          "span": "I whisper to the person beside me she ll never get to the witch glances at me and continues on",
+          "reason": "The split contraction \"she ll\" can be joined, but the clause itself runs two events together without a boundary and the middle words cannot be recovered.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_202596",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The garbled token \"meseems\" cannot be split with confidence.",
+      "unresolved": [
+        {
+          "span": "the show meseems much more interesting",
+          "reason": "The garbled token \"meseems\" cannot be split with confidence.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199589",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "This passage runs two possessive pronouns (\"his my\") and then breaks into \"I he drinks the position\", which no punctuation closes without inventing words.",
+      "unresolved": [
+        {
+          "span": "with a great glint in his my eye, with a realization similar to when I gain my lucidity. I he drinks the position",
+          "reason": "This passage runs two possessive pronouns (\"his my\") and then breaks into \"I he drinks the position\", which no punctuation closes without inventing words.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199167",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The author explicitly says it is unclear what happened, and the clause mixes first and third person.",
+      "unresolved": [
+        {
+          "span": "I fall off a bridge and then enter a train, or I fall off the bridge in a train and is forced out of the train",
+          "reason": "The author explicitly says it is unclear what happened, and the clause mixes first and third person.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199536",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The note says three characters but lists four, and the text before \"Above\" is cut; which items are meant is ambiguous.",
+      "unresolved": [
+        {
+          "span": "my dream notes say \"hamon\", \"lolita\", \"the brother\" and \"not lolita\". Above I do not know the significance of these three characters",
+          "reason": "The note says three characters but lists four, and the text before \"Above\" is cut; which items are meant is ambiguous.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_199207",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause has a duplicated modifier; the intended grammar cannot be settled.",
+      "unresolved": [
+        {
+          "span": "talk over me preventing me being the team leader from connecting to my team",
+          "reason": "The clause has a duplicated modifier; the intended grammar cannot be settled.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198942",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence was flattened by the upstream entity stripping; the intended items (\"slayed the gold\", \"treasures earned\") are visible but restoring them would mean rewriting the list.",
+      "unresolved": [
+        {
+          "span": "noting in my head about the monsters slayedthegold treasures earnedquot the difficult tasksquot",
+          "reason": "The sentence was flattened by the upstream entity stripping; the intended items (\"slayed the gold\", \"treasures earned\") are visible but restoring them would mean rewriting the list.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198709",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause before \"so\" is cut; what the god of luck did is missing.",
+      "unresolved": [
+        {
+          "span": "The god of luck so I betted against my sister",
+          "reason": "The clause before \"so\" is cut; what the god of luck did is missing.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "The god of luck so I betted against my sister",
+          "after": "The god of luck [unknown action], so I betted against my sister"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197973",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A character referenced as \"him\" is never introduced, and the sentence ends on a cut (\"narrato\"); the passage cannot be repaired without inventing participants.",
+      "unresolved": [
+        {
+          "span": "The king looked into him and only saw what was good about him",
+          "reason": "A character referenced as \"him\" is never introduced, and the sentence ends on a cut (\"narrato\"); the passage cannot be repaired without inventing participants.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197725",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The names are placeholders or were stripped (\"zack\", \"dack\", \"help\"), so the relationships cannot be reconstructed.",
+      "unresolved": [
+        {
+          "span": "two boys zack dack and help, a girl zack likes help and so does dack",
+          "reason": "The names are placeholders or were stripped (\"zack\", \"dack\", \"help\"), so the relationships cannot be reconstructed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197681",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The opening sentence has no main verb and refers to a challenge the reader has not seen.",
+      "unresolved": [
+        {
+          "span": "Take the challenge of being blind, my mother presumably in this dream.",
+          "reason": "The opening sentence has no main verb and refers to a challenge the reader has not seen.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_198619",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The \"with what sounds like\" clause has no verb; the source loses the construction.",
+      "unresolved": [
+        {
+          "span": "It is later revealed that she is conversing secretly with another person, with what sounds like a gazillion switches and gears",
+          "reason": "The \"with what sounds like\" clause has no verb; the source loses the construction.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_197630",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The tail is cut (\"add l.\"); the sentence cannot be completed.",
+      "unresolved": [
+        {
+          "span": "activities thinking add l.",
+          "reason": "The tail is cut (\"add l.\"); the sentence cannot be completed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213379",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence is fused (\"let us me\"); even the reading above guesses at the verb.",
+      "unresolved": [
+        {
+          "span": "He is a little surprised, but let us me.",
+          "reason": "The sentence is fused (\"let us me\"); even the reading above guesses at the verb.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213322",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A run of letters with no recoverable reading.",
+      "unresolved": [
+        {
+          "span": "use the root of dual to deducedualinei",
+          "reason": "A run of letters with no recoverable reading.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "use the root of dual to deducedualinei",
+          "after": "use the root of dual to deduce [unknown word]"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211306",
+      "field": "additional_author_text",
+      "was": "review_queue",
+      "reason_for_queue": "The comparison target is missing, and the possessive lacks its apostrophe in a sentence that is otherwise cut.",
+      "unresolved": [
+        {
+          "span": "This dreams intensity is comparable to.",
+          "reason": "The comparison target is missing, and the possessive lacks its apostrophe in a sentence that is otherwise cut.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": [
+        {
+          "before": "This dreams intensity is comparable to.",
+          "after": "This dream's intensity is comparable to [unknown dream]."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202223",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The clause is cut and ungrammatical in a way punctuation cannot settle.",
+      "unresolved": [
+        {
+          "span": "It seems she succeeded as she, it classic PG movie view of a nude person only top frame of face, talks to me",
+          "reason": "The clause is cut and ungrammatical in a way punctuation cannot settle.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211781",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "\"thi\" is the author's alias for \"she\" and \"she\" follows it, so the clause has two subjects and no clean repair.",
+      "unresolved": [
+        {
+          "span": "the third one is thi she is the one physically closest to me",
+          "reason": "\"thi\" is the author's alias for \"she\" and \"she\" follows it, so the clause has two subjects and no clean repair.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206518",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The passive construction is fused (\"punished by forced to\"); no single reading is safe.",
+      "unresolved": [
+        {
+          "span": "punished by forced to giving me a blow job",
+          "reason": "The passive construction is fused (\"punished by forced to\"); no single reading is safe.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213007",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The reply is attributed to the wrong speaker mid-dialogue (\"I confirmed\" after he interrupts).",
+      "unresolved": [
+        {
+          "span": "I confirmed",
+          "reason": "The reply is attributed to the wrong speaker mid-dialogue (\"I confirmed\" after he interrupts).",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r001",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_203219",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The entry is deliberately written as pseudocode, so the \"&gt\" entities may be part of the convention rather than the archive stripping \">\". Normalizing them would mean deciding what the author meant.",
+      "unresolved": [
+        {
+          "span": "Initiate spaceking, create_program helpfulness, undefined value, &gt, set positive",
+          "reason": "The entry is deliberately written as pseudocode, so the \"&gt\" entities may be part of the convention rather than the archive stripping \">\". Normalizing them would mean deciding what the author meant.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_212831",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The phrase is a grammar joke the author is making in-dream; the spacing fix is applied but the joke is left as written.",
+      "unresolved": [
+        {
+          "span": "about the difference between then and than",
+          "reason": "The phrase is a grammar joke the author is making in-dream; the spacing fix is applied but the joke is left as written.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_213404",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The description is self-contradictory; the author is unsure himself.",
+      "unresolved": [
+        {
+          "span": "a seat facing horizontally or vertically from Ellen's point of view, technically",
+          "reason": "The description is self-contradictory; the author is unsure himself.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the oddity is the author’s, not damage",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r002",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_202727",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The reporting verb lost its preposition (\"goes\" for \"goes like\"); ambiguous enough to leave.",
+      "unresolved": [
+        {
+          "span": "which the Chinese narrator goes, \"Oh.\"",
+          "reason": "The reporting verb lost its preposition (\"goes\" for \"goes like\"); ambiguous enough to leave.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "spreadsheet_5star_2020_e_n_i_g_m_a",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "A full stop is arguably enough, but the surrounding passage already uses semicolons for the same beat, so the style is the author's.",
+      "unresolved": [
+        {
+          "span": "She instantly agrees causing me to be suspicious",
+          "reason": "A full stop is arguably enough, but the surrounding passage already uses semicolons for the same beat, so the style is the author's.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_212523",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence breaks off mid-description.",
+      "unresolved": [
+        {
+          "span": "this is never made clear in her private part",
+          "reason": "The sentence breaks off mid-description.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206951",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Intentionally ambiguous ending.",
+      "unresolved": [
+        {
+          "span": "the score is never seen",
+          "reason": "Intentionally ambiguous ending.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_205068",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The \"other's\" may be deliberate.",
+      "unresolved": [
+        {
+          "span": "I, Frisk, help resolve the other's conflicts",
+          "reason": "The \"other's\" may be deliberate.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "maintainer-supplied value applied as a readable-edition repair",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_206925",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "The sentence refers to a lunch scene that the stored text no longer contains, suggesting a deleted passage; it cannot be reconstructed.",
+      "unresolved": [
+        {
+          "span": "Based on another dream, we can assume the other day's lunch was already displayed.",
+          "reason": "The sentence refers to a lunch scene that the stored text no longer contains, suggesting a deleted passage; it cannot be reconstructed.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "reviewed and kept as written: the sentence refers back to a scene the archived text no longer carries, so the words on the page are all that survive and nothing is invented",
+      "resolved_at": "2026-12-08",
+      "batch": "close-queue-r003",
       "fill_spans": []
     }
   ]

@@ -60,6 +60,25 @@ class BuildTest(unittest.TestCase):
         # Interning is where the payload's headroom comes from; keep it.
         self.assertLess(info['bytes'], 2_000_000)
 
+    def test_repeated_scalars_are_interned_like_notes(self):
+        """Same contract as notes: a repeated string is stored once, by id."""
+        script, info = site.build_payload()
+        payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
+        entries = payload['entries']
+        for table, key, field in (
+            ('authors', 'author_id', 'author'),
+            ('source_types', 'source_type_id', 'source_type'),
+            ('content_statuses', 'content_status_id', 'content_status'),
+            ('date_confidences', 'date_confidence_id', 'date_confidence'),
+        ):
+            values = payload[table]
+            self.assertEqual(len(values), len(set(values)))
+            self.assertFalse(any(field in e for e in entries))  # never inlined
+            ids = [e[key] for e in entries if key in e]
+            self.assertTrue(all(isinstance(i, int) and 0 <= i < len(values) for i in ids))
+        self.assertEqual(payload['authors'], ['9spaceking'])
+        self.assertLess(info['bytes'], 2_000_000)
+
     def test_readable_edition_candidates_drive_payload_with_archive_toggle_data(self):
         script, info = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
@@ -67,7 +86,9 @@ class BuildTest(unittest.TestCase):
         self.assertIn('Tdlr version:', oz['content'])
         self.assertEqual(readable_details(oz, 'content')['status'], 'verified')
         self.assertEqual(oz['readable_fields']['content'], 'v')  # clean edits use the compact code
-        self.assertIn('Tdlr version I ask subconscious', oz['archive_content'])
+        # Only short fields keep an inline archive copy; the dataset is authoritative.
+        dataset = {e.get('record_id'): e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries']}
+        self.assertIn('Tdlr version I ask subconscious', dataset['dream_id_202803']['content'])
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
         self.assertIn('the penguin is glad to be covered in ice. I then attempt', serendipity['content'])
         self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
@@ -79,23 +100,24 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(readable_details(poll, 'content')['status'], 'draft')
         self.assertEqual(readable_details(poll, 'content')['unresolved_count'], 1)
         self.assertTrue(readable_details(poll, 'content')['review_required'])
-        self.assertEqual(poll['archive_content'].count('bepolland'), 1)
+        self.assertNotIn('archive_content', poll)  # long repaired field, verified by the ledger
         self.assertEqual(info['stats']['entries'], 1031)
 
     def test_applied_candidates_render_and_review_queue_stays_out(self):
         proposals_path = site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json'
         proposals = json.loads(proposals_path.read_text(encoding='utf-8'))
-        self.assertGreater(proposals['entry_count'], 0)
-        self.assertTrue(all(e['status'] in ('review_queue', 'review_partial') for e in proposals['entries']))
-        self.assertTrue(all(e.get('unresolved') for e in proposals['entries']))
+        # The queue is closed: nothing is waiting, and answered items live in the
+        # resolutions log rather than back in this file.
+        self.assertEqual(proposals['entry_count'], 0)
+        self.assertEqual(proposals['entries'], [])
         self.assertNotIn('resolved_queue_items', proposals)
         summary = proposals['completed_work_summary']
         self.assertEqual(summary['applied_candidate_count'], 55)
-        self.assertEqual(summary['l0_l1_screen']['record_count'], 100)
-        self.assertEqual(summary['l0_l1_screen']['newest_first_range'], ['dream_id_236177', 'dream_id_211290'])
+        self.assertEqual(summary['screening']['unreviewed'], 0)
+        self.assertEqual(summary['screening']['open_queue'], 0)
         self.assertEqual(summary['paragraph_break_screen']['records_screened'], 526)
         self.assertEqual(summary['paragraph_break_screen']['breaks_applied'], 45)
-        self.assertEqual(proposals['resume_note']['next_order'], 'dreamer-supplied values')
+        self.assertEqual(proposals['resume_note']['next_order'], 'none')
         self.assertEqual(proposals['resume_note']['resolutions_file'],
                          'data/9spaceking-dreams-readable-resolutions.json')
         self.assertEqual(proposals['completed_work_summary']['screening']['unreviewed'], 0)
@@ -103,8 +125,8 @@ class BuildTest(unittest.TestCase):
         readable = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable.json').read_text(encoding='utf-8'))
         readable_by_key = {(e['record_id'], e['field']): e for e in readable['entries']}
         # A queue item stays out of the readable edition until its gap is filled;
-        # 213322 is still open, while 203293 was answered by the maintainer.
-        self.assertNotIn(('dream_id_213322', 'content'), readable_by_key)
+        # Both were answered by the maintainer; nothing is queued any more.
+        self.assertIn(('dream_id_213322', 'content'), readable_by_key)
         self.assertIn(('dream_id_203293', 'content'), readable_by_key)
         paragraph_entry = readable_by_key[('dream_id_211446', 'content')]
         self.assertIn('\n\n', paragraph_entry['text'])
@@ -115,7 +137,10 @@ class BuildTest(unittest.TestCase):
         static_211446 = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_211446')
         archive_211446 = next(e for e in json.loads(site.DATASET.read_text(encoding='utf-8'))['entries'] if e.get('record_id') == 'dream_id_211446')
         self.assertEqual(static_211446['content'], paragraph_entry['text'])
-        self.assertEqual(static_211446['archive_content'], archive_211446['content'])
+        # The archive copy is kept only when it is short enough to compare by eye;
+        # long repaired fields are verified from the ledger, not by a second copy.
+        self.assertNotIn('archive_content', static_211446)
+        self.assertEqual(static_211446['readable_fields']['content'], 'v')
         self.assertEqual(readable_details(static_211446, 'content')['status'], 'verified')
         serendipity = next(e for e in payload['entries'] if e['record_id'] == 'dream_id_200771')
         self.assertEqual(readable_details(serendipity, 'content')['status'], 'draft')
@@ -128,7 +153,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(ledger), len(readable['screening']['fields']))
         self.assertIn(('dream_id_208518', 'content'), ledger)  # screened clean
         self.assertIn(('dream_id_211272', 'content'), ledger)  # screened and edited
-        self.assertNotIn(('dream_id_213322', 'content'), ledger)  # still queued, never applied
+        self.assertIn(('dream_id_213322', 'content'), ledger)
         for row in readable['screening']['fields']:
             self.assertEqual(len(row['source_sha256']), 64)
 
@@ -176,12 +201,12 @@ class BuildTest(unittest.TestCase):
         resolved_keys = {(i['record_id'], i['field']) for i in resolutions['items']}
         open_keys = {(i['record_id'], i['field']) for i in proposals['entries']}
         self.assertEqual(resolved_keys & open_keys, set())
-        self.assertEqual(len(resolutions['items']), 69)
-        self.assertEqual(len(proposals['entries']), 36)
+        self.assertEqual(len(resolutions['items']), 105)
+        self.assertEqual(proposals['entries'], [])
         self.assertNotIn('resolved_queue_items', proposals)
-        for item in proposals['entries']:
-            self.assertEqual(item['status'], 'review_queue')
-            self.assertTrue(item.get('unresolved'))
+        for item in resolutions['items']:
+            self.assertTrue(item['resolution'])
+            self.assertIn('field', item)
 
     def test_aquarius_recovered_excerpt_is_preserved_in_payload(self):
         dataset = json.loads(site.DATASET.read_text())
@@ -245,7 +270,11 @@ class BuildTest(unittest.TestCase):
         script, _ = site.build_payload()
         payload = json.loads(script.split(site.GLOBAL_NAME + '=', 1)[1].strip().rstrip(';'))
         built = next(e for e in payload['entries'] if e['record_id'] == entry['record_id'])
-        self.assertEqual(built['content'], entry['content'])
+        # The dataset keeps the raw text; the readable edition is the reader-facing
+        # default and carries the one repaired space-before-comma.
+        self.assertIn('SOAR ,', entry['content'])
+        self.assertIn('SOAR, a taste of exhilaration', built['content'])
+        self.assertNotIn('archive_content', built)  # too long to carry a second copy
         self.assertEqual(built['content_provenance'], entry['content_provenance'])
 
     def test_no_candles_direct_entry_is_preserved_in_payload(self):

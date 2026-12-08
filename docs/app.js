@@ -112,11 +112,21 @@
 
   const data = window.DREAM_DATA;
   const entries = (data && Array.isArray(data.entries)) ? data.entries : [];
-  // Notes are stored once and referenced by index; restore the per-entry text
-  // so every reader below keeps working with entry.notes.
-  if (data && Array.isArray(data.notes)) {
-    entries.forEach((e) => {
-      if (e.note_index !== undefined) e.notes = data.notes[e.note_index];
+  // Repeated strings are stored once and referenced by index; restore the
+  // per-entry values so every reader below keeps working with plain fields.
+  if (data) {
+    const tables = [
+      ['notes', 'note_index', 'notes'],
+      ['authors', 'author_id', 'author'],
+      ['source_types', 'source_type_id', 'source_type'],
+      ['content_statuses', 'content_status_id', 'content_status'],
+      ['date_confidences', 'date_confidence_id', 'date_confidence'],
+    ];
+    tables.forEach(([table, key, field]) => {
+      if (!Array.isArray(data[table])) return;
+      entries.forEach((e) => {
+        if (e[key] !== undefined) e[field] = data[table][e[key]];
+      });
     });
   }
   const meta = (data && data.meta) || {};

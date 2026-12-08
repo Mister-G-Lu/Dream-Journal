@@ -115,7 +115,7 @@ await new Promise((r) => setTimeout(r, 50));
 assert($('#summary').textContent.includes('97 dreams match'), 'known-year range filters dated entries');
 $('#clear').click();
 await new Promise((r) => setTimeout(r, 50));
-for (const [name, expected, label] of [['lucid_mentioned', '169', 'literal lucid mentions'], ['lucidity_score', '101', 'recorded lucidity scores'], ['tracker_lucid', '57', 'tracker lucid flags'], ['non_draft_text', '831', 'non-draft text']]) {
+for (const [name, expected, label] of [['lucid_mentioned', '169', 'literal lucid mentions'], ['lucidity_score', '101', 'recorded lucidity scores'], ['tracker_lucid', '57', 'tracker lucid flags'], ['non_draft_text', '832', 'non-draft text']]) {
   const box = $(`#search input[name="${name}"]`);
   box.checked = true;
   box.dispatchEvent(new window.Event('change'));

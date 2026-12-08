@@ -90,7 +90,7 @@ remain useful before release.
 
 ## Data
 
-- **`data/9spaceking-dreams-indexed.json`** — **1,031 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 53 spreadsheet drafts plus 1 draft with a recovered excerpt):
+- **`data/9spaceking-dreams-indexed.json`** — **1,031 entries** (dataset version 4; 884 with dream text, 113 labelled `5/5`, 52 spreadsheet drafts plus 2 entries with user-supplied text):
 - **`data/dream-timeline.json`** — standalone archive of the embedded [Time.Graphics timeline `#135467`](https://time.graphics/line/135467) (updated `2021-06-02`): 15 eras, 68 events, 7 groups, 19 milestones (`1st` and `100th`–`1,800th`), and 23 Jimdo landmarks with verified `record_id` links.
 - **`data/jimdo-lore.json`** — structured, privacy-sanitized archive of [`9skdream.jimdofree.com`](https://9skdream.jimdofree.com/): dream-self profile & 6-stat analysis, 16 arcs/sub-series, 4 theories + 3 unanswered plot mysteries, Top 10 favorites, 11 five-star similarities, 4 format breaks, 68 powers (with `EXCEPTION:` notes on all 13 implied powers), skills (incl. 5 lies), 9 weakness categories, character dossiers, 6-entry antagonist defeat scoreboard, monthly appearance tallies (`Mastermind`: 23, `Jamie`: 72 incl. 2013-01-05, `Abby`: 49), external media provenance refs, and 6 documented cross-source discrepancies.
   - **214 original records** from search-engine snippets and Wayback captures (retrieved 2026-10-29). Of these, **172 have no dream-text replacement or addition**; **AQUARIUS** now has a recovered excerpt (see below).
@@ -100,7 +100,7 @@ remain useful before release.
     - **15 of the 41 overlaps** also gained upstream `additional_author_text`.
   - **760 additional records** appended (sorted by `dream_id` ascending), covering the rest of the **801 `9spaceking` dreams** (`dream_id` 197621–213404) found in upstream `Data/limp1.pickle` (678 rows) and `Data/limp2.pickle` (123 rows). Upstream `Data/limp3.pickle`–`Data/limp13.pickle` contain no `9spaceking` rows.
   - **59 records labelled `rating: "5/5"`** from the author's `Five star dream's` spreadsheet, each with a `five_star_spreadsheet` provenance block.
-  - **53 draft entries** (content_status `spreadsheet_events_draft`) added from that spreadsheet for the five-star dreams that have no surviving text in this dataset — see [Five-star spreadsheet](#five-star-spreadsheet-dataset-version-3). One further draft, **Demonstration**, has since gained a user-supplied recovered excerpt. The 53 drafts, that recovered-excerpt draft, and the 59 labels together cover **all 113 five-star dreams** the author tracks.
+  - **52 draft entries** (content_status `spreadsheet_events_draft`) added from that spreadsheet for the five-star dreams that have no surviving text in this dataset — see [Five-star spreadsheet](#five-star-spreadsheet-dataset-version-3). Two further drafts, **Demonstration** and **E N I G M A**, have since gained user-supplied text. The 52 drafts, those two entries, and the 59 labels together cover **all 113 five-star dreams** the author tracks.
 
 ### Direct entries
 
@@ -137,10 +137,20 @@ The pre-recovery draft reconstruction is preserved verbatim in `original_excerpt
 with `original_content_status: "spreadsheet_events_draft"`, and the spreadsheet
 block, 5/5 rating, timeline/lore tags and exact date are unchanged.
 `content_provenance` records the contribution date and partial status. This is the
-first draft to graduate to a recovered excerpt: the dataset now has **53 drafts**
-plus one recovered-excerpt draft, and `scripts/label_five_star_dreams.py` preserves
+first draft to graduate to a recovered excerpt; after the subsequent E N I G M A restoration, the dataset has **52 drafts**
+plus two entries with user-supplied text, and `scripts/label_five_star_dreams.py` preserves
 the recovery if it is re-run. No recovery URL was supplied, and the original dream
 page was not independently retrieved.
+
+### Restored E N I G M A text
+
+On **2026-12-07**, the user supplied the restored text of **E N I G M A**
+(`spreadsheet_5star_2020_e_n_i_g_m_a`). It replaces the spreadsheet draft in
+`content`, with the previous reconstruction retained in `original_excerpt`.
+The existing rating, date, spreadsheet and timeline metadata remain intact.
+The original page was not independently retrieved; the text is attributed to the
+user's restoration, not to a verified source page. The tracker refresh script
+preserves the restoration.
 
 ## Rating analysis: which dreams are the 1/5s
 
@@ -289,9 +299,9 @@ Each matched record gains `rating: "5/5"` and a `five_star_spreadsheet` block (l
 - **7 matched from `calendar` only** (May 2021 – July 2022, `dream_id_229499`–`233303`): these dataset records are title/date metadata rows, so their `content` is `null`; the spreadsheet block carries what is known about them.
 - The 10 upstream `machulsky61` records whose `dreamjournal_metadata.rating` was already `5` but that never appear as spreadsheet rows are deliberately **not** re-labelled — the spreadsheet is the source of truth here.
 
-### 53 draft entries for the spreadsheet-only dreams
+### 52 draft entries for the spreadsheet-only dreams
 
-Aug 2017 – Jan 2021 and Sep 2022 fall outside the dataset's coverage window (the `machulsky61` scrape stops around June 2017, Wayback dream-list chunks 2–27 were never transcribed, and the last snapshot is 2022-07-11), so 54 five-star dreams had no counterpart in the dataset. As the journal owner asked, those are now part of the dataset as clearly-marked drafts (one, **Demonstration**, has since gained a user-supplied recovered excerpt — see below):
+Aug 2017 – Jan 2021 and Sep 2022 fall outside the dataset's coverage window (the `machulsky61` scrape stops around June 2017, Wayback dream-list chunks 2–27 were never transcribed, and the last snapshot is 2022-07-11), so 54 five-star dreams had no counterpart in the dataset. As the journal owner asked, those are now part of the dataset as clearly-marked drafts (two, **Demonstration** and **E N I G M A**, have since gained user-supplied text — see above):
 
 - `record_id` is stable (`spreadsheet_5star_<year>_<slug>`), so re-running the script updates rather than duplicates them; they are appended after the existing records in date order.
 - `content_status` is `spreadsheet_events_draft` and `content_provenance.original_dream_text_recovered` is `false` — these entries must never be mistaken for the author's prose.
@@ -304,7 +314,7 @@ Coverage: 5 drafts from 2017, 16 from 2018, 9 from 2019, 22 from 2020, 1 from 20
 python3 scripts/label_five_star_dreams.py            # apply in place (idempotent)
 ```
 
-The run is recorded in `sources.five_star_dreams_spreadsheet` (counts, the draft index, the draft policy, and the per-dream reasons they had no dataset match) and a `spreadsheet_events_draft` caveat is appended to `limitations`. A draft that has since gained a user-supplied recovered excerpt (`Demonstration`) keeps that excerpt and its preserved draft when the script is re-run. `scripts/spellcheck_entries.py` and `scripts/fix_normalization.py` are no-ops on these drafts, so the three scripts can be run in any order.
+The run is recorded in `sources.five_star_dreams_spreadsheet` (counts, the draft index, the draft policy, and the per-dream reasons they had no dataset match) and a `spreadsheet_events_draft` caveat is appended to `limitations`. A draft that has since gained user-supplied text (`Demonstration` or `E N I G M A`) keeps that text and its preserved draft when the script is re-run. `scripts/spellcheck_entries.py` and `scripts/fix_normalization.py` are no-ops on these drafts, so the three scripts can be run in any order.
 
 ## Jimdo website & Time.Graphics timeline (dataset version 4)
 

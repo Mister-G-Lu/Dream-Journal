@@ -12,11 +12,11 @@ continuing the work.
 | Landmarks / milestones | 59 fields | ✅ reviewed |
 | Everything else | **857 fields, ~620K chars** | 🟨 in progress, newest→oldest |
 
-Totals so far: **356 fields reviewed** across 30 review batches (16 of them
-newest-first). Batches `batch-newest-001` … `batch-newest-016` have cleared dream
-IDs `208277`–`213404`, the newest 197 fields, with **66** declared word-level
-fixes in total — all glued seams and `quot`/`ldquo`/`mdash` entity fragments,
-never rewordings.
+Totals so far: **432 fields reviewed** across 35 review batches (21 of them
+newest-first). Batches `batch-newest-001` … `batch-newest-021` have cleared dream
+IDs `207131`–`213404` — the newest 256 fields — leaving **547 fields, ~380K chars**
+pending, all of them older dreams. The declared word-level fixes are glued seams
+and `quot`/`ldquo`/`mdash` entity fragments only, never rewordings.
 
 Check the live numbers any time:
 

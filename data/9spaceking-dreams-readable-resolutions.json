@@ -3,7 +3,7 @@
   "edition_version": "cgmr80-l0-l1-review-004",
   "source_archive_sha256": "0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8",
   "scope": "Accepted queue resolutions, from explicit maintainer readings or context-verified L0/L1 repairs. Each item records the former question and applied reading. A different unresolved span on the same field stays in the proposals file.",
-  "item_count": 157,
+  "item_count": 164,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -3307,6 +3307,170 @@
         {
           "before": "cathen moves to band finallyc.",
           "after": "C, and then moves to B and finally C."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209086",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Wording interpretation deferred for author review.",
+      "unresolved": [
+        {
+          "span": "and greets me back with a smile, who is inferred",
+          "reason": "The missing subject and intended clause structure are uncertain.",
+          "confidence": 0.35
+        },
+        {
+          "span": "this except no water",
+          "reason": "The intended comparison is incomplete.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author accepted the current readable wording as-is and asked to dismiss this question. No missing words, subject, comparison, or facts were restored; this is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-accepted-existing-wording",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_201179",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Wording interpretation deferred for author review.",
+      "unresolved": [
+        {
+          "span": "this dream started off is all green flowery place",
+          "reason": "The wording of the setting is corrupted and its precise construction is unclear.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author accepted the current readable wording as-is and asked to dismiss this question. No missing words, subject, comparison, or facts were restored; this is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-accepted-existing-wording",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_209200",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Missing or damaged detail deferred for clarification.",
+      "unresolved": [
+        {
+          "span": "https www noteFlight com scores view abdfbfabcefa",
+          "reason": "The normalized URL has lost punctuation and possibly digits in its score identifier; do not guess a working target.",
+          "confidence": 0.35
+        },
+        {
+          "span": "even faster as I remember bpm",
+          "reason": "The tempo number was removed upstream; its value cannot be recovered.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author does not recall the missing details and requested <unknown> markers. Retired from the active queue; underlying original wording or value remains unknown and is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-unknown-stubs",
+      "fill_spans": [
+        {
+          "before": "https www noteFlight com scores view abdfbfabcefa",
+          "after": "<unknown>"
+        },
+        {
+          "before": "even faster as I remember bpm",
+          "after": "even faster as I remember <unknown> bpm"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203872",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Missing or damaged detail deferred for clarification.",
+      "unresolved": [
+        {
+          "span": "going back to sleep from am",
+          "reason": "The time was removed upstream; the actual time is unknown.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author does not recall the missing details and requested <unknown> markers. Retired from the active queue; underlying original wording or value remains unknown and is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-unknown-stubs",
+      "fill_spans": [
+        {
+          "before": "going back to sleep from am",
+          "after": "going back to sleep from <unknown> am"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204520",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Missing or damaged detail deferred for clarification.",
+      "unresolved": [
+        {
+          "span": "as a kind of back cushion to absorb,",
+          "reason": "The object of “absorb” is missing or the sentence has been clipped internally.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author does not recall the missing details and requested <unknown> markers. Retired from the active queue; underlying original wording or value remains unknown and is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-unknown-stubs",
+      "fill_spans": [
+        {
+          "before": "as a kind of back cushion to absorb,",
+          "after": "as a kind of back cushion to absorb <unknown>,"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_200690",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "Missing or damaged detail deferred for clarification.",
+      "unresolved": [
+        {
+          "span": "I don't even know his name p.",
+          "reason": "The stray final letter may be a truncated word or marker.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author does not recall the missing details and requested <unknown> markers. Retired from the active queue; underlying original wording or value remains unknown and is not a source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-unknown-stubs",
+      "fill_spans": [
+        {
+          "before": "I don't even know his name p.",
+          "after": "I don't even know his name <unknown>."
+        }
+      ],
+      "subsequent_action": {
+        "date": "2026-12-08",
+        "decision": "Author later requested removing the isolated p. marker; the placeholder introduced by this resolution was removed from the readable edition. The source fragment stays in the archive.",
+        "before": "I don't even know his name <unknown>.",
+        "after": "I don't even know his name."
+      }
+    },
+    {
+      "record_id": "dream_id_204599",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": "The trailing P. might be a marker or truncated word.",
+      "unresolved": [
+        {
+          "span": "just that it was great. P.",
+          "reason": "The final letter may be a truncated word or marker.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author instructed removal of isolated trailing p. / P. markers; paragraph-markup origin is possible, not verified. No missing prose is reconstructed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-remove-trailing-p",
+      "fill_spans": [
+        {
+          "before": "just that it was great. P.",
+          "after": "just that it was great."
         }
       ]
     }

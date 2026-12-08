@@ -10,8 +10,8 @@ The review covers all **1,071 nonempty prose fields** (dream bodies and author c
 
 | Outcome | Fields |
 | --- | ---: |
-| Pass L0/L1 with no open question | **995** |
-| Unanswered proposals explicitly recorded | **60** (68 questions) |
+| Pass L0/L1 with no question in its queue | **1002** |
+| Unanswered proposals explicitly recorded | **53** (59 questions) |
 | Truncated / recovered excerpts preserved and noted | **16** |
 | Unreviewed fields or unnoted mechanical findings | **0** |
 
@@ -19,15 +19,15 @@ These outcomes total 1,071 fields. A safe repair can be published while a differ
 
 ## Applied and retired
 
-- **80%+ proposals:** all proposed repairs at or above the threshold are implemented. Sixteen accepted edit records were already published but still attached to partial proposals; those pending stubs are now removed. Confidence applies to the individual proposed repair, not to already-correct prose elsewhere in its field.
+- **80%+ L0/L1 proposals:** all qualifying proposed repairs at or above the threshold from that review are implemented. Sixteen accepted edit records were already published but still attached to partial proposals; those pending stubs are now removed. Confidence applies to the individual proposed repair, not to already-correct prose elsewhere in its field.
 - **Missing abilities:** restored **The Suspense in 23 places**, including additional omissions found by the full scan. Existing named powers (`r p`, table turn, etc.) are retained. The missing name and the later missing object in `203261`, the missing quoted name in `209292`, and the omitted reference in the `207431` author comment are closed.
 - **Author correction:** `203060` now ends with **“and I fall asleep.”** Its proposal is removed.
 - **Partial questions stay open:** `203633` now has “with the help of The Suspense ability”; its unrelated damaged war/tribe clause is still proposed. The times in `204036` and the ratings in `207526` are likewise not guessed or discarded because their ability gaps were answered.
 - **Author-confirmed music:** `203279` (School of Two Trees) now ends **“Thus it begins with octaves below C, and then moves to B and finally C.”** The author identified the notes as C → B → C; its corrupted-notation question is closed. No octave numbers, rhythm or tempo were inferred.
 - **Full pass and follow-up:** 177 readable fields changed: **52 newly repaired fields and 125 refinements**. Repairs include spelling/grammar, glued seams, punctuation, quotation boundaries, explicit unknown-number markers in clear numeric gaps, and the long previously unpunctuated runs in **Serendipity**. No deleted numeric value was reconstructed as a fact.
-- **Queue reconciliation:** eight original proposal fields closed; fourteen newly identified fields were added. The net queue is 60 fields, rather than an artificial zero created by dropping unanswered questions. Its 68 remaining questions are all below 80% (30–55%) and do not block completion of the L0/L1 pass.
+- **Queue reconciliation:** the original review closed eight fields and added fourteen, leaving 60 fields and 68 questions. The author subsequently accepted the existing wording for `dream_id_209086` and `dream_id_201179`, retiring those two fields and three questions without inventing missing content. The author later requested `<unknown>` stubs for the remaining four five-star queue fields, retiring those four fields and five questions without recovering the underlying facts. The author then directed removal of isolated trailing `p.`/`P.` markers, closing the `dream_id_204599` question and replacing the earlier `dream_id_200690` placeholder. The remaining 53 fields and 59 questions are all below 80% and do not block completion of the L0/L1 pass.
 
-The compact readable edition now contains **467 repaired fields** and **440 declared repair spans**. The [accepted-resolutions log](../data/9spaceking-dreams-readable-resolutions.json) contains 157 historical resolution records; it is not an open work queue.
+The compact readable edition now contains **647 repaired fields** and **538 declared repair spans**. The [accepted-resolutions log](../data/9spaceking-dreams-readable-resolutions.json) contains 164 historical resolution records; it is not an open work queue.
 
 ## Review and verification
 
@@ -58,7 +58,7 @@ Archive SHA-256: `f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26
 
 L0/L1 screening is complete. The recommended next phase is a **read-only metadata/completeness inventory**: prioritize the 763 records without titles, 736 without dates, and 41 with month-only dates, and distinguish recoverable source evidence from facts only the author can supply. Follow with original-text recovery (52 spreadsheet drafts, 153 records without prose, and 16 partial prose fields), author review of the seven inferred ratings, and release/browser checks before publishing. See [the prioritized next steps](../README.md#next-steps-after-l0l1).
 
-The 68 questions below remain available for opportunistic clarification; they are not a reason to repeat the full proofreading pass. A stylistic/L2 rewrite is optional and has not been started.
+The 59 L0/L1 questions below remain available for opportunistic clarification; they are not a reason to repeat the full proofreading pass. A subsequent [five-star L2–L4 review](l2-l4-review.md#five-star-review) records additional findings separately.
 
 ## Remaining questions
 
@@ -82,10 +82,6 @@ The machine-readable source of truth is [readable-proposals.json](../data/9space
 | `dream_id_209472` | Dream | `does not work of the time` | 35% — The missing proportion of time cannot be recovered. |
 | `dream_id_209403` | Dream | `https www reddit com r quiver comments plw and_shes_spent` | 35% — The Reddit URL has lost punctuation and possibly digits from its post ID; preserve the text rather than invent a destination. |
 | `dream_id_209257` | Dream | `some sn which makes fun of` | 45% — The apparent show abbreviation “sn” is uncertain; the source does not establish its expansion. |
-| `dream_id_209200` | Dream | `https www noteFlight com scores view abdfbfabcefa` | 35% — The normalized URL has lost punctuation and possibly digits in its score identifier; do not guess a working target. |
-| `dream_id_209200` | Dream | `even faster as I remember bpm` | 35% — The tempo number was removed upstream; its value cannot be recovered. |
-| `dream_id_209086` | Dream | `and greets me back with a smile, who is inferred` | 35% — The missing subject and intended clause structure are uncertain. |
-| `dream_id_209086` | Dream | `this except no water` | 35% — The intended comparison is incomplete. |
 | `dream_id_208764` | Dream | `my steps goal` | 40% — The missing description or number for the goal is uncertain. |
 | `dream_id_208655` | Dream | `good time soul sister she was mine I'm yours you're going to go far kid complicated you raise me up one night town drive by crystallize waka waka africa star machine the magic inside we could happen let me go` | 40% — The unpunctuated song list has uncertain title boundaries. |
 | `dream_id_207945` | Author comment | `was Mastermind, was the dream guide, had Doctor Who, and was Sora and Shiro` | 35% — The references preceding these dream characters appear omitted and cannot be recovered. |
@@ -103,8 +99,6 @@ The machine-readable source of truth is [readable-proposals.json](../data/9space
 | `dream_id_204981` | Dream | `suitcases leading through a sifting black mats` | 45% — The description is damaged; the intended noun and action are unclear. |
 | `dream_id_204887` | Dream | `those words turn into the messages top` | 45% — The wording is unclear and could involve a lost word boundary. |
 | `dream_id_204859` | Author comment | `https www noteFlight com scores view acdbabcedefddaccdff` | 35% — This normalized Noteflight score link has lost punctuation and possibly digits from its identifier; the exact destination is unknown. |
-| `dream_id_204599` | Dream | `just that it was great. P.` | 40% — The final letter may be a truncated word or marker. |
-| `dream_id_204520` | Dream | `as a kind of back cushion to absorb,` | 40% — The object of “absorb” is missing or the sentence has been clipped internally. |
 | `dream_id_204504` | Dream | `then across a barbed wire` | 40% — The action before “across” is missing; its exact wording is not recoverable. |
 | `dream_id_204479` | Dream | `Is first name sigglename meant to look and sound like suggest, name, last name.` | 35% — The name description is damaged and cannot be reconstructed confidently. |
 | `dream_id_204443` | Dream | `in lower caseglas well as an extra screen welcoming me with nonsenseng lsvcmhere` | 35% — Text is corrupted; the intended words cannot be fully reconstructed. |
@@ -114,7 +108,6 @@ The machine-readable source of truth is [readable-proposals.json](../data/9space
 | `dream_id_204036` | Dream | `I wake up at,` | 35% — The wake-up time appears to be missing. |
 | `dream_id_203977` | Dream | `Even Needs he seemed to be at a lack of words` | 40% — Unclear whether “Needs” is a name or corrupted text. |
 | `dream_id_203904` | Dream | `the font looks like, therefore` | 35% — The font description appears to be missing; its appearance cannot be inferred. |
-| `dream_id_203872` | Dream | `going back to sleep from am` | 35% — The time was removed upstream; the actual time is unknown. |
 | `dream_id_203698` | Author comment | `my actual birthday is.` | 35% — The birthday date appears to be missing. |
 | `dream_id_203633` | Dream | `they are warring with the because being an elite force sent to the core to negotiate peace` | 35% — This clause appears corrupted and the missing words cannot be recovered confidently. |
 | `dream_id_203474` | Dream | `Various things happen, although I cannot remember the entire scenery, concludes with my voice` | 50% — The subject of the concluding clause is unclear or missing. |
@@ -125,8 +118,6 @@ The machine-readable source of truth is [readable-proposals.json](../data/9space
 | `dream_id_202554` | Dream | `named Cory Corey` | 50% — The source contains two possible spellings of the name. |
 | `dream_id_202551` | Dream | `went to sleep at am` | 35% — The sleep time was removed upstream; it is not recoverable from the surviving text. |
 | `dream_id_202479` | Dream | `I my presentation remembered this detail` | 45% — The relationship between the narrator and the presentation is unclear. |
-| `dream_id_201179` | Dream | `this dream started off is all green flowery place` | 50% — The wording of the setting is corrupted and its precise construction is unclear. |
-| `dream_id_200690` | Dream | `I don't even know his name p.` | 40% — The stray final letter may be a truncated word or marker. |
 | `dream_id_198889` | Dream | `the girl protagonist dances with her boyfriend's it's complicated` | 45% — The relationship description and punctuation are unclear; the intended wording is uncertain. |
 | `dream_id_197727` | Dream | `Show name, show motto: I'm name and she's name` | 35% — These name and motto placeholders cannot be expanded confidently. |
 | `dream_id_197690` | Dream | `the alarm showing and beeping` | 45% — A displayed time may be missing. |

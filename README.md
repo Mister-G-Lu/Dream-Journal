@@ -288,6 +288,10 @@ Applying a batch enforces the review rules:
 `tests/test_punctuate_entries.py` locks the comparison rules, the verify pass, the
 tiered queue, and the "recorded, not rewritten" behaviour for unresolved fields.
 
+To continue the remaining long-tail entries, follow `PUNCTUATION-HANDOFF.md`:
+it documents the batch loop, the validation rules, the editorial conventions and
+the known traps in one place.
+
 ## Spell check
 
 `scripts/spellcheck_entries.py` applies a conservative proofreading pass over each entry's own prose (`content`, `additional_author_text`, `title`):

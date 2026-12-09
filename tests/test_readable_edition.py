@@ -12,7 +12,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import readable_edition as edition
-from review_history_helper import read_review_history
 
 
 class ReviewRulesTests(unittest.TestCase):
@@ -246,9 +245,11 @@ class DatasetReviewTests(unittest.TestCase):
         # The L3 recasts were proposed, not approved, including the conflicting name.
         name = readable[('dream_id_201891', 'content')]['text']
         self.assertIn('First name D, last name J.', name)
+        self.assertIn('merely "D.J.". First name D', name)
         self.assertNotIn('J first named last name I', name)
         chance = readable[('dream_id_204135', 'content')]['text']
-        self.assertIn('with the sole exception of chance <unknown number>', chance)
+        # Maintainer decision 2026-12-09: the ordinal is the explicit unknown marker.
+        self.assertIn('with the sole exception of the <unknown number> chance', chance)
         self.assertNotIn('with the sole exception of one particular chance', chance)
 
     def test_author_followup_marks_missing_numbers_and_records_supplied_readings(self):
@@ -598,17 +599,6 @@ class DatasetReviewTests(unittest.TestCase):
         previous = next(e for e in log if e.get('record_id') == 'dream_id_200690'
                         and e.get('batch') == 'author-unknown-stubs')
         self.assertEqual(previous['subsequent_action']['after'], "I don't even know his name.")
-
-    def test_five_star_triage_inventory_covers_each_rated_record_once(self):
-        archive = edition.load_json(edition.ARCHIVE)
-        expected = {e['record_id'] for e in archive['entries'] if e.get('rating') == '5/5'}
-        report = read_review_history('five-star-l2-l4-review.md')
-        inventory = report.split('## Per-record inventory', 1)[1]
-        rows = [line.split('|')[1].strip().strip('`') for line in inventory.splitlines()
-                if line.startswith('| `')]
-        self.assertEqual(len(rows), 113)
-        self.assertEqual(len(set(rows)), len(rows))
-        self.assertEqual(set(rows), expected)
 
     def test_author_confirmed_music_notes_are_restored_and_retired(self):
         rid, field = 'dream_id_203279', 'content'

@@ -93,7 +93,7 @@
     "next_record_before": null,
     "open_review_queue": 0,
     "truncated_excerpt_fields": 16,
-    "resolved_queue_count": 221,
+    "resolved_queue_count": 223,
     "resolutions_file": "data/9spaceking-dreams-readable-resolutions.json"
   },
   "completed_work_summary": {
@@ -190,10 +190,10 @@
       ]
     }
   },
-  "resolved_queue_count": 221,
+  "resolved_queue_count": 223,
   "review_checkpoint": {
     "reviewed_on": "2026-12-09",
-    "prose_sha256": "83e89ad2527422e0fc85669af3112640bef2a0036d01564d1f9d39aac5880ad6",
+    "prose_sha256": "3a82e5a7ee75076389a5d398e3dda492042fd725ebe81a032d0d9208033f899b",
     "proposals_sha256": "be433ce9d023309331a3c1e4858dc17d70f561001bb473afe945498299ae1391",
     "archive_entries": 1037,
     "records_with_prose": 884,

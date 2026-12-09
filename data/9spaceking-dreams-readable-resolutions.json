@@ -3,7 +3,7 @@
   "edition_version": "cgmr80-l0-l1-review-004",
   "source_archive_sha256": "0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8",
   "scope": "Accepted queue resolutions, from explicit maintainer readings or context-verified L0/L1 repairs. Each item records the former question and applied reading. A different unresolved span on the same field stays in the proposals file.",
-  "item_count": 221,
+  "item_count": 223,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -4751,6 +4751,50 @@
         {
           "before": "Her daughter also gave off the illusion",
           "after": "The aforementioned daughter also gave off the illusion"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_201891",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Name initials are the author's deliberate oddity.",
+      "unresolved": [
+        {
+          "span": "he says it is D, J",
+          "reason": "Initials written as 'D' and 'J' in the archive.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Maintainer chose the written form 'D.J.' (equivalent to 'DJ' for this purpose); the quoted name is written with the author's initials.",
+      "resolved_at": "2026-12-09",
+      "batch": "maintainer-decision-2026-12-09",
+      "fill_spans": [
+        {
+          "before": "merely \"D. J.\". First name D",
+          "after": "merely \"D.J.\". First name D"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204135",
+      "field": "content",
+      "was": "review_queue",
+      "reason_for_queue": "Missing ordinal in the archive text.",
+      "unresolved": [
+        {
+          "span": "the th chance",
+          "reason": "An ordinal is missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Maintainer decision: the missing ordinal is shown as the explicit <unknown number> marker; no ordinal inferred.",
+      "resolved_at": "2026-12-09",
+      "batch": "maintainer-decision-2026-12-09",
+      "fill_spans": [
+        {
+          "before": "chance <unknown number>",
+          "after": "the <unknown number> chance"
         }
       ]
     }

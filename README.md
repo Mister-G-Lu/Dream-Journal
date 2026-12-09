@@ -332,7 +332,7 @@ includes the initial proposals and additional non-five-star cases: one L2 repair
 was applied and two unavailable values marked `<unknown>` at the author's
 request. No general automatic publishing mechanism has been added.
 
-**Update (2026-12-09):** the nine first-batch L2 wording suggestions in the [initial proposals](reports/l2-l4-review.md#initial-proposals) were approved by the maintainer and applied to the readable edition: `dream_id_211120` (two spans), `197694`, `199610`, `200069`, `200080`, `200326`, `200522` and `201092`. Each change touches only the quoted span; the archive is unchanged. The two L3 items in that batch (`201891`, `204135`) remain open for human review.
+**Update (2026-12-09):** the nine first-batch L2 wording suggestions in the [initial proposals](reports/l2-l4-review.md#initial-proposals) were approved by the maintainer and applied to the readable edition: `dream_id_211120` (two spans), `197694`, `199610`, `200069`, `200080`, `200326`, `200522` and `201092`. Each change touches only the quoted span; the archive is unchanged. The two L3 items in that batch were then decided by the maintainer on 2026-12-09: `201891` uses the written name **D.J.**, and `204135` shows the missing ordinal as the explicit marker **“the <unknown number> chance”** with no ordinal inferred. Both decisions are in the resolutions log.
 
 ## Rating analysis: which dreams are the 1/5s
 

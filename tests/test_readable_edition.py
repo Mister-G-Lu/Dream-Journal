@@ -246,9 +246,11 @@ class DatasetReviewTests(unittest.TestCase):
         # The L3 recasts were proposed, not approved, including the conflicting name.
         name = readable[('dream_id_201891', 'content')]['text']
         self.assertIn('First name D, last name J.', name)
+        self.assertIn('merely "D.J.". First name D', name)
         self.assertNotIn('J first named last name I', name)
         chance = readable[('dream_id_204135', 'content')]['text']
-        self.assertIn('with the sole exception of chance <unknown number>', chance)
+        # Maintainer decision 2026-12-09: the ordinal is the explicit unknown marker.
+        self.assertIn('with the sole exception of the <unknown number> chance', chance)
         self.assertNotIn('with the sole exception of one particular chance', chance)
 
     def test_author_followup_marks_missing_numbers_and_records_supplied_readings(self):

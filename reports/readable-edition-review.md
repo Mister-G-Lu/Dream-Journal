@@ -52,15 +52,15 @@ python3 scripts/build_static_site.py --check
 python3 -m unittest discover -s tests
 ```
 
-**Current validation:** all **135 Python tests** pass; the readable-edition verifier, sync-manifest check, and rebuilt `docs/` freshness check pass. The earlier standalone review run recorded 83 Python tests at its checkpoint.
+**Current validation (2026-12-09):** all **88 Python tests** and both jsdom suites (`test:smoke`, `test:lore`) pass on Node 22, and the readable-edition verifier, the sync-manifest/title/label checks and the rebuilt `docs/` freshness check all pass. The earlier figures of 135 and 83 tests belong to the retired standalone review run and its checkpoint.
 
 `--report --lexical` intentionally includes false-positive review candidates (for example musical note repetitions and the reversed passage); it is not an automatic rewrite list. Only run `--complete-review` after reviewing future candidates and applying or noting them.
 
-Archive SHA-256: `f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26bc`.
+Archive SHA-256 (re-confirmed 2026-12-09): `0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8`.
 
 ## Handoff / next steps
 
-L0/L1 screening is complete. The recommended next phase is a **read-only metadata/completeness inventory**: prioritize the 763 records without titles, 736 without dates, and 41 with month-only dates, and distinguish recoverable source evidence from facts only the author can supply. Follow with original-text recovery (52 spreadsheet drafts, 153 records without prose, and 16 partial prose fields), author review of the seven inferred ratings, and release/browser checks before publishing. See [the prioritized next steps](../README.md#next-steps-after-l0l1).
+L0/L1 screening is complete. **Updated 2026-12-09:** every entry now has a title (763 agent-chosen titles await source checks; no entry is untitled), 736 entries still have no date, and 54 carry month-only dates (`date` = `YYYY-MM`). The remaining work is a **read-only metadata/completeness inventory** that distinguishes recoverable source evidence from facts only the author can supply. Follow with original-text recovery (52 spreadsheet drafts, 153 records without prose, and 16 partial prose fields), author review of the seven inferred ratings, and release/browser checks before publishing. See [the prioritized next steps](../README.md#next-steps).
 
 The table below preserves the **initial 59-question checkpoint** for historical reference; those entries are not active proposals. The live machine-readable queue is empty. Later decisions are in the [resolutions log](../data/9spaceking-dreams-readable-resolutions.json). A subsequent [five-star L2–L4 review](l2-l4-review.md#five-star-review) records separate source-gap findings.
 

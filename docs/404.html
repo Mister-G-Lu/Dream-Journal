@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found – 9spaceking's Dream Journal</title>
+<meta name="description" content="That page is not part of 9spaceking's Dream Journal backup.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/Dream-Journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Dream-Journal/style.css">
+<style>
+.dream-page { max-width: 44rem; margin: 0 auto; }
+.dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
+  margin: .2rem 0 1.4rem; font-size: .86rem; }
+.dream-page .site-line a { font-weight: 650; }
+.dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
+  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+.dream-page .entry-meta .dot { opacity: .5; }
+.dream-page .badge { display: inline-block; }
+.dream-page .body p { margin: 0 0 .95rem; }
+.dream-page .body { white-space: normal; }
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+  border-radius: 10px; background: var(--card-background); font-size: .86rem; }
+.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance p { margin: .3rem 0; }
+.dream-page .cta { margin: 1.6rem 0 .4rem; }
+.dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
+  background: var(--link-and-button-purple); color: #fff; font-weight: 700; }
+.dream-years { list-style: none; padding: 0; columns: 2 16rem; column-gap: 2rem; }
+.dream-years li { break-inside: avoid; margin: .2rem 0; }
+.dream-years .count { color: var(--secondary-text); font-size: .85rem; }
+.dreams-index h2 { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<main class="dream-page">
+<p class="site-line"><a href="/Dream-Journal/">← 9spaceking&#x27;s Dream Journal</a></p>
+<h1>This page is not in the backup</h1>
+<p>Either the address is mistyped, or the dream it points at was never recovered. Nothing was deleted:
+the backup only ever adds entries.</p>
+<form id="nf-search" role="search">
+<label for="nf-query">Search the journal instead</label>
+<div class="searchbox">
+<input id="nf-query" type="search" name="q" placeholder="Try: lucid, Abby, Jimmy Neutron" autocomplete="off">
+<button type="submit">Search</button>
+</div>
+</form>
+<p class="cta"><a href="/Dream-Journal/dreams/">Browse all dreams →</a></p>
+<script>
+document.getElementById('nf-search').addEventListener('submit', function (event) {
+  event.preventDefault();
+  var q = document.getElementById('nf-query').value.trim();
+  location.href = '/Dream-Journal/' + (q ? '#q=' + encodeURIComponent(q) : '');
+});
+</script>
+</main>
+</body>
+</html>

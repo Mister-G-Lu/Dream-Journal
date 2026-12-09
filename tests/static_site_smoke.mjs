@@ -279,4 +279,57 @@ addEntryForm.reset();
 await new Promise((r) => setTimeout(r, 20));
 assert($('#content-word-count').textContent === '0 words', 'Add Entry counters reset with the form');
 
+// --- Per-entry static pages, browse index, sitemap, 404 -------------------
+const readPage = (rel) => readFileSync(`${root}docs/${rel}`, 'utf8');
+
+const entryHtml = readPage('dreams/dream_id_215117/index.html');
+const entryDom = new JSDOM(entryHtml, { url: 'https://mister-g-lu.github.io/Dream-Journal/dreams/dream_id_215117/' });
+const entryDoc = entryDom.window.document;
+assert(entryDoc.querySelector('h1').textContent === 'Doki Doki Jimmy Neutron Club', 'entry page has the dream title as h1');
+assert(entryDoc.querySelectorAll('.body p').length >= 2, 'entry page splits the dream into paragraphs');
+assert(entryDoc.querySelector('link[rel="canonical"]').getAttribute('href').endsWith('/dreams/dream_id_215117/'),
+  'entry page canonical is the page URL');
+assert(entryDoc.querySelector('meta[property="og:image"]').getAttribute('content').endsWith('/assets/og-default.png'),
+  'entry page has an OG image');
+assert(entryDoc.querySelector('.provenance'), 'entry page states its provenance');
+assert([...entryDoc.querySelectorAll('a')].some((a) => a.getAttribute('href') === '../../index.html#dream=dream_id_215117'),
+  'entry page links back into the interactive viewer');
+
+// A format-break entry keeps its line structure as separate paragraphs.
+const programDoc = new JSDOM(readPage('dreams/dream_id_203219/index.html')).window.document;
+const programLines = [...programDoc.querySelectorAll('.body p')].map((p) => p.textContent);
+assert(programLines.length === 9, 'pseudo-code entry renders 9 separate lines: ' + programLines.length);
+assert(programLines.includes('Dream begin.') && programLines.includes('End program.'),
+  'pseudo-code entry keeps its begin/end lines');
+
+// A textless record says so instead of inventing text.
+const stubDoc = new JSDOM(readPage('dreams/dream_id_224116/index.html')).window.document;
+assert(/No dream text was recovered/.test(stubDoc.querySelector('.body').textContent),
+  'textless entry states that no text was recovered');
+assert(/Metadata only/.test(stubDoc.querySelector('.entry-meta').textContent),
+  'textless entry carries its content status');
+
+// The browse index lists every dream and links to the pages.
+const browseDoc = new JSDOM(readPage('dreams/index.html')).window.document;
+const browseLinks = browseDoc.querySelectorAll('.dream-years a');
+assert(browseLinks.length === 1037, 'browse index lists every dream: ' + browseLinks.length);
+assert([...browseLinks].every((a) => a.getAttribute('href').endsWith('/index.html')), 'browse links open the static pages');
+
+// Discovery surfaces exist and agree with the page count.
+const sitemap = readPage('sitemap.xml');
+assert((sitemap.match(/<loc>/g) || []).length === 1039, 'sitemap lists home, browse index and every dream');
+assert(readPage('robots.txt').includes('Sitemap: https://mister-g-lu.github.io/Dream-Journal/sitemap.xml'),
+  'robots.txt points at the sitemap');
+const missing = new JSDOM(readPage('404.html')).window.document;
+assert(missing.querySelector('#nf-search'), '404 page offers a search box');
+assert(missing.querySelector('meta[name="robots"]').getAttribute('content') === 'noindex', '404 page is noindex');
+
+// The detail view offers a permalink to the dream's own static page.
+window.location.hash = '#dream=dream_id_215117';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 60));
+const permalink = [...window.document.querySelectorAll('#dream a')].find((a) => a.textContent === 'Permalink');
+assert(permalink && permalink.getAttribute('href') === 'dreams/dream_id_215117/index.html',
+  'detail view links to the dream page: ' + (permalink && permalink.getAttribute('href')));
+
 console.log('\nAll static-site smoke tests passed.');

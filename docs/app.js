@@ -1787,6 +1787,8 @@
 
     article.append(el('p', { class: 'detail-actions' },
       el('button', { type: 'button', class: 'primary', text: lastPanelHash ? '← Back' : '← Back to results', onclick: goBack }),
+      // Every dream also has a real page (/dreams/<id>/) for sharing and search.
+      entry.record_id ? el('a', { class: 'link-button', href: `dreams/${encodeURIComponent(entry.record_id)}/index.html`, text: 'Permalink' }) : null,
       el('button', { type: 'button', text: '🎲 Another dream', onclick: () => randomDream() }),
       el('button', { type: 'button', text: 'Download Markdown', onclick: () => exportEntryMarkdown(entry) }),
       el('button', { type: 'button', text: 'Download JSON', onclick: () => downloadFile(`${(entry.record_id || 'dream').replace(/[^a-z0-9_-]/gi, '-')}.json`, 'application/json;charset=utf-8', JSON.stringify(safeExportEntry(entry), null, 2)) })));

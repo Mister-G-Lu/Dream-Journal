@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /Dream-Journal/404.html
+
+Sitemap: https://mister-g-lu.github.io/Dream-Journal/sitemap.xml

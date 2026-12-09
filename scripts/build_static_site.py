@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Build a self-contained static search site for the dream journal.
 
-Outputs ``docs/index.html``, ``docs/app.js``, ``docs/style.css`` and
-``docs/data/<digest>/entries.js``. The
+Outputs ``docs/index.html``, ``docs/app.js``, ``docs/style.css``,
+``docs/data/<digest>/entries.js`` and one real page per dream under
+``docs/dreams/<record_id>/``. The
 ``entries.js`` payload is a JSONP script (not JSON) so the site also works
 straight from a ``file://`` URL, where browsers block ``fetch`` of local
 files. No Python (or anything else) is needed to view the result: open
 ``docs/index.html`` in a browser, or serve the ``docs`` folder with any
 static host (GitHub Pages uses it as-is).
+
+The per-dream pages are plain server-rendered HTML carrying the same readable
+text the viewer shows, with canonical/OG tags, a sitemap and a 404 page. They
+exist so each dream has a stable URL a crawler, link preview or reader without
+JavaScript can reach; the interactive viewer keeps its ``#dream=…`` hashes.
 
 Usage::
 
@@ -18,12 +24,15 @@ Usage::
 from __future__ import annotations
 
 import argparse
+from datetime import date as _date
 import hashlib
+import html
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / 'data' / '9spaceking-dreams-indexed.json'
@@ -32,8 +41,33 @@ RESOLUTIONS = ROOT / 'data' / '9spaceking-dreams-readable-resolutions.json'
 TIMELINE = ROOT / 'data' / 'dream-timeline.json'
 LORE = ROOT / 'data' / 'jimdo-lore.json'
 TEMPLATE = ROOT / 'web' / 'index.html'
+ASSETS = ROOT / 'web' / 'assets'
 # `docs/` so GitHub Pages' "Deploy from a branch → /docs" works with no extra config.
 STATIC_DIR = ROOT / 'docs'
+
+# Absolute origin for canonical/OG/sitemap URLs. Override with --site-url when
+# the journal moves to a custom domain, or when previewing a local build.
+SITE_URL = 'https://mister-g-lu.github.io/Dream-Journal'
+SITE_NAME = "9spaceking's Dream Journal"
+
+_DESCRIPTION_MARKERS = re.compile(r'<(?:unknown|unknown number|my full name|my first name)>', re.I)
+
+
+def page_description(entry: dict, limit: int = 155) -> str:
+    """A truthful one-line description for meta tags.
+
+    Never quotes a privacy placeholder (``<my full name>``) into a description,
+    and never claims text exists for an entry that has none.
+    """
+    text = _DESCRIPTION_MARKERS.sub('', entry.get('content') or '')
+    text = re.sub(r'\s+', ' ', text).strip()
+    if text:
+        if len(text) > limit:
+            cut = text[:limit].rsplit(' ', 1)[0].rstrip(' ,;:.')
+            text = f'{cut}…'
+        return text
+    title = entry.get('title') or 'This dream'
+    return f'{title}: an entry in the public backup of 9spaceking\'s dream journal. No dream text was recovered.'
 
 # Reuse the readable edition's replay so the site never shows unrepaired text.
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -347,15 +381,323 @@ def build_payload(
     return script, {'digest': digest, 'stats': meta['counts'], 'bytes': len(script.encode('utf-8'))}
 
 
-def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE) -> dict:
+
+# ---------------------------------------------------------------------------
+# Per-entry pages
+# ---------------------------------------------------------------------------
+#
+# The viewer is a hash router over one document, so every dream shares one URL.
+# These pages give each dream a real one: static HTML, readable-edition text,
+# a canonical address, and a route back into the interactive archive.
+
+PAGE_CSS = """
+.dream-page { max-width: 44rem; margin: 0 auto; }
+.dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
+  margin: .2rem 0 1.4rem; font-size: .86rem; }
+.dream-page .site-line a { font-weight: 650; }
+.dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
+  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+.dream-page .entry-meta .dot { opacity: .5; }
+.dream-page .badge { display: inline-block; }
+.dream-page .body p { margin: 0 0 .95rem; }
+.dream-page .body { white-space: normal; }
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+  border-radius: 10px; background: var(--card-background); font-size: .86rem; }
+.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance p { margin: .3rem 0; }
+.dream-page .cta { margin: 1.6rem 0 .4rem; }
+.dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
+  background: var(--link-and-button-purple); color: #fff; font-weight: 700; }
+.dream-years { list-style: none; padding: 0; columns: 2 16rem; column-gap: 2rem; }
+.dream-years li { break-inside: avoid; margin: .2rem 0; }
+.dream-years .count { color: var(--secondary-text); font-size: .85rem; }
+.dreams-index h2 { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
+"""
+
+
+def _para(text: str) -> str:
+    """Escape one dream body and split it into paragraphs.
+
+    Escaping is mandatory: the prose contains literal ``<unknown>`` and
+    ``<my full name>`` markers that would otherwise be parsed as tags. Blank
+    lines are the only paragraph separator, which is what the readable edition
+    stores and what ``.body { white-space: pre-wrap }`` renders in the viewer.
+    """
+    escaped = html.escape(text, quote=False)
+    parts = [p.strip() for p in escaped.split('\n\n')]
+    return ''.join(f'<p>{p}</p>\n' for p in parts if p)
+
+
+STATUS_LABELS = {
+    'machulsky61_full_text_normalized': ('Complete-length text, normalized', 'missing',
+        'Complete length as captured, but upstream preprocessing lowercased the text, '
+        'stripped punctuation and removed digits.'),
+    'metadata_only': ('Metadata only', 'missing',
+        'The archive preserved this entry\'s listing but no dream text.'),
+    'spreadsheet_events_draft': ('Spreadsheet reconstruction', 'missing',
+        'A draft rebuilt from the author\'s 5/5 tracker outline, not the original dream text.'),
+    'archive_profile_excerpt_truncated': ('Truncated excerpt', 'missing',
+        'An archive excerpt that stops mid-entry; the tail was not recovered.'),
+    'archive_profile_excerpt_as_shown': ('Archive excerpt', 'missing',
+        'An excerpt as an archive capture showed it.'),
+    'user_supplied_metadata_only': ('Metadata only (owner-supplied)', 'missing',
+        'The journal owner supplied the title, link and rating; no dream text was recovered.'),
+    'indexed_full_text': ('Indexed full text', 'missing',
+        'Text preserved from a search-engine snippet of the public page.'),
+    'journal_full_text': ('Full text', 'missing', 'Full dream text preserved in this backup.'),
+    'title_only': ('Title only', 'missing',
+        'Only the title survived; no dream text was recovered.'),
+    'user_supplied_excerpt': ('Owner-supplied excerpt', 'missing',
+        'An excerpt supplied by the journal owner and kept verbatim.'),
+    'user_supplied_restored_text': ('Owner-supplied text', 'missing',
+        'Text supplied by the journal owner; the source page was not independently retrieved.'),
+    'excerpt': ('Excerpt', 'missing',
+        'Only an excerpt of this dream survived in this backup.'),
+    'indexed_full_text_with_additional_comment': ('Indexed full text + comment', 'missing',
+        'Full text and the author\'s comment as preserved from a search-engine snippet.'),
+}
+
+PROVENANCE_LINE = (
+    'Part of a public, partial backup of 9spaceking\'s dream journal. Some entries are '
+    'incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.'
+)
+
+
+def render_entry_page(entry: dict, site_url: str = SITE_URL) -> str:
+    """One self-contained page for one dream, at /dreams/<record_id>/."""
+    rid = entry['record_id']
+    title = entry.get('title') or 'Untitled dream'
+    canonical = f'{site_url}/dreams/{quote(rid)}/'
+    status = entry.get('content_status') or ''
+    label, tone, status_note = STATUS_LABELS.get(
+        status, (status.replace('_', ' ') or 'Status unknown', 'missing', ''))
+
+    meta_bits = []
+    date_text = entry.get('date') or entry.get('date_text')
+    meta_bits.append(f'<span>{html.escape(str(date_text))}</span>' if date_text else '<span>Undated</span>')
+    meta_bits.append(f'<span>{html.escape(rid.replace("dream_id_", "#"))}</span>' if rid.startswith('dream_id_') else '')
+    if entry.get('rating') == '5/5':
+        meta_bits.append('<span class="badge badge-star">★ 5/5</span>')
+    score = (entry.get('dreamjournal_metadata') or {}).get('rating')
+    if score is not None:
+        meta_bits.append(f'<span class="badge badge-scored">{html.escape(str(score))}/5</span>')
+    inf = entry.get('inferred_rating')
+    if inf and score is None:
+        meta_bits.append(f'<span class="badge badge-inferred">Inferred {html.escape(str(inf.get("value")))}/5</span>')
+    meta_bits.append(f'<span class="badge badge-{tone}">{html.escape(label)}</span>')
+
+    body = _para(entry.get('content') or '')
+    if not body:
+        body = ('<p class="muted">No dream text was recovered for this entry. '
+                'The listing, title and metadata survive; the dream itself does not.</p>')
+    comments = _para(entry.get('additional_author_text') or '')
+
+    provenance = [f'<p>{html.escape(PROVENANCE_LINE)}</p>']
+    if status_note:
+        provenance.append(f'<p><strong>What this entry is:</strong> {html.escape(status_note)}</p>')
+    if entry.get('title_provenance', {}).get('method') == 'agent_chosen_title_at_user_request':
+        provenance.append('<p><strong>Title:</strong> chosen by the archive reviewer at the owner\'s '
+                          'request because the source captured no title. Not a recovered source title.</p>')
+    source_url = entry.get('source_url')
+    if source_url and source_url.startswith('http'):
+        provenance.append(f'<p><strong>Source:</strong> <a href="{html.escape(source_url)}" '
+                          f'rel="noopener noreferrer">public Dream Journal page</a></p>')
+
+    description = page_description(entry)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} – {SITE_NAME}</title>
+<meta name="description" content="{html.escape(description)}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{html.escape(canonical)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{html.escape(SITE_NAME)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{html.escape(canonical)}">
+<meta property="og:image" content="{site_url}/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<style>{PAGE_CSS}</style>
+</head>
+<body>
+<main class="dream-page">
+<p class="site-line"><a href="../../index.html">← {html.escape(SITE_NAME)}</a>
+<a href="../index.html">All dreams</a></p>
+<article>
+<h1>{html.escape(title)}</h1>
+<p class="entry-meta">{' <span class="dot" aria-hidden="true">·</span> '.join(b for b in meta_bits if b)}</p>
+<div class="body">
+{body}</div>
+{f'<h2>Author comments</h2>{chr(10)}<div class="body">{comments}</div>' if comments else ''}
+</article>
+<section class="provenance" aria-label="Provenance">
+<h2>Where this text comes from</h2>
+{chr(10).join(provenance)}
+</section>
+<p class="cta"><a href="../../index.html#dream={quote(rid)}">Open in the interactive archive →</a></p>
+</main>
+</body>
+</html>
+'''
+
+
+def render_dreams_index(entries: list[dict], site_url: str = SITE_URL) -> str:
+    """A plain browse page: every dream, grouped by year, linking to its page."""
+    by_year: dict[str, list[dict]] = {}
+    for entry in entries:
+        year = str(entry.get('date') or '')[:4]
+        key = year if re.fullmatch(r'[0-9]{4}', year) else 'Undated'
+        by_year.setdefault(key, []).append(entry)
+    ordered = sorted((k for k in by_year if k != 'Undated'), reverse=True)
+    if 'Undated' in by_year:
+        ordered.append('Undated')
+    sections = []
+    for year in ordered:
+        rows = ''.join(
+            f'<li><a href="{quote(e["record_id"])}/index.html">{html.escape(e.get("title") or "Untitled dream")}</a></li>\n'
+            for e in by_year[year])
+        sections.append(f'<h2 id="y{year}">{html.escape(year)} '
+                        f'<span class="count">({len(by_year[year])})</span></h2>\n<ul class="dream-years">\n{rows}</ul>')
+    nav = ' · '.join(f'<a href="#y{y}">{html.escape(y)}</a>' for y in ordered)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All {len(entries):,} dreams – {SITE_NAME}</title>
+<meta name="description" content="Every recovered dream in the public backup of 9spaceking's dream journal, grouped by year.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{site_url}/dreams/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All {len(entries):,} dreams – {SITE_NAME}">
+<meta property="og:image" content="{site_url}/assets/og-default.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>{PAGE_CSS}</style>
+</head>
+<body>
+<main class="dream-page dreams-index">
+<p class="site-line"><a href="../index.html">← {html.escape(SITE_NAME)}</a></p>
+<h1>All {len(entries):,} dreams</h1>
+<p class="section-sub">Grouped by recovered date. {len(by_year.get("Undated", [])):,} entries have no
+recovered date and are listed last; they are not placed by guesswork.</p>
+<p class="fineprint">{nav}</p>
+{chr(10).join(sections)}
+</main>
+</body>
+</html>
+'''
+
+
+def render_404(site_url: str = SITE_URL) -> str:
+    """GitHub Pages serves this for unknown paths, including bad dream IDs."""
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found – {SITE_NAME}</title>
+<meta name="description" content="That page is not part of 9spaceking's Dream Journal backup.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/Dream-Journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Dream-Journal/style.css">
+<style>{PAGE_CSS}</style>
+</head>
+<body>
+<main class="dream-page">
+<p class="site-line"><a href="/Dream-Journal/">← {html.escape(SITE_NAME)}</a></p>
+<h1>This page is not in the backup</h1>
+<p>Either the address is mistyped, or the dream it points at was never recovered. Nothing was deleted:
+the backup only ever adds entries.</p>
+<form id="nf-search" role="search">
+<label for="nf-query">Search the journal instead</label>
+<div class="searchbox">
+<input id="nf-query" type="search" name="q" placeholder="Try: lucid, Abby, Jimmy Neutron" autocomplete="off">
+<button type="submit">Search</button>
+</div>
+</form>
+<p class="cta"><a href="/Dream-Journal/dreams/">Browse all dreams →</a></p>
+<script>
+document.getElementById('nf-search').addEventListener('submit', function (event) {{
+  event.preventDefault();
+  var q = document.getElementById('nf-query').value.trim();
+  location.href = '/Dream-Journal/' + (q ? '#q=' + encodeURIComponent(q) : '');
+}});
+</script>
+</main>
+</body>
+</html>
+'''
+
+
+def render_sitemap(entries: list[dict], site_url: str = SITE_URL, lastmod: str | None = None) -> str:
+    """Every real URL the site serves. Hash-routed viewer states are not pages."""
+    lastmod = lastmod or _date.today().isoformat()
+    urls = [f'<url><loc>{site_url}/</loc><lastmod>{lastmod}</lastmod><priority>1.0</priority></url>',
+            f'<url><loc>{site_url}/dreams/</loc><lastmod>{lastmod}</lastmod><priority>0.9</priority></url>']
+    urls += [f'<url><loc>{site_url}/dreams/{quote(e["record_id"])}/</loc>'
+             f'<lastmod>{lastmod}</lastmod></url>' for e in entries]
+    body = '\n'.join(urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'{body}\n</urlset>\n')
+
+
+def render_robots(site_url: str = SITE_URL) -> str:
+    return ('User-agent: *\n'
+            'Allow: /\n'
+            'Disallow: /Dream-Journal/404.html\n'
+            f'\nSitemap: {site_url}/sitemap.xml\n')
+
+
+def write_pages(output: Path, payload: dict, site_url: str = SITE_URL) -> dict:
+    """Write every per-dream page, the browse index, sitemap, robots and 404."""
+    entries = payload['entries']
+    # The payload interns repeated scalars into lookup tables to stay small.
+    # Pages need the real strings back.
+    statuses = payload.get('content_statuses') or []
+    for entry in entries:
+        if isinstance(entry.get('content_status_id'), int) and statuses:
+            entry['content_status'] = statuses[entry['content_status_id']]
+    dreams_dir = output / 'dreams'
+    if dreams_dir.exists():
+        shutil.rmtree(dreams_dir)  # rebuilt wholesale, so removed entries vanish
+    for entry in entries:
+        page_dir = dreams_dir / entry['record_id']
+        page_dir.mkdir(parents=True)
+        (page_dir / 'index.html').write_text(render_entry_page(entry, site_url), encoding='utf-8')
+    dreams_dir.mkdir(parents=True, exist_ok=True)
+    (dreams_dir / 'index.html').write_text(render_dreams_index(entries, site_url), encoding='utf-8')
+    (output / 'sitemap.xml').write_text(render_sitemap(entries, site_url), encoding='utf-8')
+    (output / 'robots.txt').write_text(render_robots(site_url), encoding='utf-8')
+    (output / '404.html').write_text(render_404(site_url), encoding='utf-8')
+    assets_dst = output / 'assets'
+    if assets_dst.exists():
+        shutil.rmtree(assets_dst)
+    if ASSETS.is_dir():
+        shutil.copytree(ASSETS, assets_dst)
+    return {'pages': len(entries), 'sitemap_urls': len(entries) + 2}
+
+
+def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE,
+          site_url: str = SITE_URL) -> dict:
     script, info = build_payload(dataset_path)
-    html = template.read_text(encoding='utf-8')
-    if not re.search(r'<!--\s*DATA_SCRIPT\s*-->', html):
+    page = template.read_text(encoding='utf-8')
+    if not re.search(r'<!--\s*DATA_SCRIPT\s*-->', page):
         raise SystemExit(f'{template} is missing the <!-- DATA_SCRIPT --> placeholder')
-    html = re.sub(
+    page = re.sub(
         r'<!--\s*DATA_SCRIPT\s*-->',
         f'<script src="data/{info["digest"]}/entries.js" defer></script>',
-        html,
+        page,
     )
     data_dir = output / 'data'
     if data_dir.exists():
@@ -375,20 +717,58 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
         shutil.copytree(vendor_src, vendor_dst)
     # Keep the cache-busting query in sync with the asset contents.
     digest = hashlib.sha256((template.parent / 'app.js').read_bytes() + (template.parent / 'style.css').read_bytes()).hexdigest()[:8]
-    html = re.sub(r'((?:app\.js|style\.css))\?v=[^"]+', lambda m: f'{m.group(1)}?v={digest}', html)
-    (output / 'index.html').write_text(html, encoding='utf-8')
+    page = re.sub(r'((?:app\.js|style\.css))\?v=[^"]+', lambda m: f'{m.group(1)}?v={digest}', page)
+    # Social, canonical and icon tags are generated from one place so a moved
+    # site or a changed title cannot drift between the home page and the
+    # per-entry pages.
+    page = _inject_home_head(page, site_url)
+    (output / 'index.html').write_text(page, encoding='utf-8')
     (output / '.nojekyll').write_text('', encoding='utf-8')  # for GitHub Pages
+    info.update(write_pages(output, _payload_object(script), site_url))
     return info
 
 
-def is_stale(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE) -> bool:
+
+HOME_HEAD = (
+    '<link rel="canonical" href="{site}/">\n'
+    '<meta name="theme-color" content="#181626" media="(prefers-color-scheme: dark)">\n'
+    '<meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)">\n'
+    '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n'
+    '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n'
+    '<meta property="og:type" content="website">\n'
+    '<meta property="og:site_name" content="{name}">\n'
+    '<meta property="og:title" content="{name}">\n'
+    '<meta property="og:description" content="A public, searchable backup of 9spaceking\'s dream journal: '
+    '1,037 dreams, the author\'s 5/5 tracker, timelines, story arcs and lore.">\n'
+    '<meta property="og:url" content="{site}/">\n'
+    '<meta property="og:image" content="{site}/assets/og-default.png">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n'
+)
+
+
+def _inject_home_head(page: str, site_url: str = SITE_URL) -> str:
+    """Add canonical, icon, theme-color and social tags to the viewer template."""
+    block = HOME_HEAD.format(site=site_url, name=html.escape(SITE_NAME, quote=True))
+    return page.replace('</head>', block + '</head>', 1)
+
+
+def _payload_object(script: str) -> dict:
+    """Parse the JSONP payload back into the dict the pages are built from."""
+    prefix = GLOBAL_NAME + '='
+    body = script.split(prefix, 1)[1].strip().rstrip(';')
+    return json.loads(body.replace('<\\/', '</'))
+
+
+def is_stale(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE,
+             site_url: str = SITE_URL) -> bool:
+
     import tempfile
 
     # Use the same deterministic build path so HTML, scripts, styles and payload
     # are all checked, including missing or manually edited output files.
     with tempfile.TemporaryDirectory() as tmp:
         expected = Path(tmp) / 'site'
-        build(expected, dataset_path, template)
+        build(expected, dataset_path, template, site_url)
         expected_files = {p.relative_to(expected) for p in expected.rglob('*') if p.is_file()}
         actual_files = {p.relative_to(output) for p in output.rglob('*') if p.is_file()}
         if expected_files != actual_files:
@@ -402,18 +782,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--template', type=Path, default=TEMPLATE)
     parser.add_argument('--output', type=Path, default=STATIC_DIR)
     parser.add_argument('--check', action='store_true', help='exit 1 when the built site is out of date')
+    parser.add_argument('--site-url', default=SITE_URL, help='absolute origin for canonical/OG/sitemap URLs')
     parser.add_argument('--also', type=Path, action='append', default=[],
                         help='extra output directory to build in the same run (e.g. --also /tmp/dream-site)')
     args = parser.parse_args(argv)
     if args.check:
-        if is_stale(args.output, args.dataset, args.template):
+        if is_stale(args.output, args.dataset, args.template, args.site_url):
             print('docs/ is out of date: run python3 scripts/build_static_site.py', file=sys.stderr)
             return 1
         print('docs/ is up to date')
         return 0
-    info = build(args.output, args.dataset, args.template)
+    info = build(args.output, args.dataset, args.template, args.site_url)
     for extra in args.also:
-        build(extra, args.dataset, args.template)
+        build(extra, args.dataset, args.template, args.site_url)
     stats = info['stats']
     # Mark every build directory so leftovers cannot appear in --check output.
     for target in [args.output, *args.also]:

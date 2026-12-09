@@ -21,6 +21,18 @@ The initial checkpoint covers all **1,071 nonempty prose fields** (dream bodies 
 
 These outcomes total 1,071 fields. A safe repair can be published while a different question on the same field remains open; it is counted in the proposal row, not falsely marked fully resolved.
 
+## Format-break line structure (2026-12-09)
+
+The three recovered format-break entries had been flattened to a single paragraph by upstream preprocessing. Their structure is still visible in the surviving prose itself — SCP record fields, one pseudo-code statement per line, scene transitions — so each was re-paragraphed as **L0 only** (blank lines inserted, no word added, removed or reordered):
+
+| Record | Entry | Paragraphs | Basis |
+| --- | --- | ---: | --- |
+| `dream_id_217674` | Final SCP-682 Termination Log | 5 | `Item:` / `Tissue Test Record:` / `Termination Test Record:` / the expunged-events narrative / the termination account |
+| `dream_id_203219` | The Program | 9 | the framing sentence, then one statement per line from `Dream begin.` to `End program.` |
+| `dream_id_199064` | Cool Movie | 4 | the framing sentence, the middle section, `The scene flashes…`, the ending |
+
+Applied through `readable_edition.py --apply` as batch `format-break-line-structure-2026-12-09`; the letter/digit invariant was asserted before applying and `--verify` re-checks it. The fourth format break (Lipogram Story) has no recovered text, so it has no line structure to restore. Line breaks beyond paragraph boundaries (indentation, blank lines inside the SCP log) are **not** recovered and were not invented.
+
 ## Applied and retired
 
 - **80%+ L0/L1 proposals:** all qualifying proposed repairs at or above the threshold from that review are implemented. Sixteen accepted edit records were already published but still attached to partial proposals; those pending stubs are now removed. Confidence applies to the individual proposed repair, not to already-correct prose elsewhere in its field.

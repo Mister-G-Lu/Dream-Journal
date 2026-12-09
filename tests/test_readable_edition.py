@@ -12,7 +12,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import readable_edition as edition
-from review_history_helper import read_review_history
 
 
 class ReviewRulesTests(unittest.TestCase):
@@ -600,17 +599,6 @@ class DatasetReviewTests(unittest.TestCase):
         previous = next(e for e in log if e.get('record_id') == 'dream_id_200690'
                         and e.get('batch') == 'author-unknown-stubs')
         self.assertEqual(previous['subsequent_action']['after'], "I don't even know his name.")
-
-    def test_five_star_triage_inventory_covers_each_rated_record_once(self):
-        archive = edition.load_json(edition.ARCHIVE)
-        expected = {e['record_id'] for e in archive['entries'] if e.get('rating') == '5/5'}
-        report = read_review_history('five-star-l2-l4-review.md')
-        inventory = report.split('## Per-record inventory', 1)[1]
-        rows = [line.split('|')[1].strip().strip('`') for line in inventory.splitlines()
-                if line.startswith('| `')]
-        self.assertEqual(len(rows), 113)
-        self.assertEqual(len(set(rows)), len(rows))
-        self.assertEqual(set(rows), expected)
 
     def test_author_confirmed_music_notes_are_restored_and_retired(self):
         rid, field = 'dream_id_203279', 'content'

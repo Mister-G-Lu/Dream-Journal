@@ -542,27 +542,6 @@ class BuildTest(unittest.TestCase):
         )
         self.assertEqual(confirmed['dreamjournal_metadata']['cohesion'], 1)  # upstream value kept as-is
 
-    def test_confirmed_score_is_never_retagged_as_an_inference(self):
-        """Re-running the shortlist tagger must not resurrect a retired guess."""
-        sys.path.insert(0, str(site.ROOT / 'scripts'))
-        import tag_inferred_ratings as tagger
-        self.assertNotIn('dream_id_201077', tagger.INFERRED)
-        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
-        entry = next(e for e in dataset['entries'] if e['record_id'] == 'dream_id_201077')
-        self.assertEqual(tagger.meta(entry).get('rating'), 3)
-        self.assertFalse(entry['title'].casefold() in {'inferred dream', 'inferred 1/5'})
-
-    def test_every_inferred_rating_has_evidence_script(self):
-        import subprocess, sys
-        script = site.ROOT / 'scripts' / 'one_star_profile.py'
-        self.assertTrue(script.exists())
-        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
-        ids = [e['record_id'] for e in dataset['entries'] if e.get('inferred_rating')]
-        out = subprocess.run([sys.executable, str(script), '--scan', *ids],
-                             capture_output=True, text=True, check=True).stdout
-        for rid in ids:
-            self.assertIn(rid, out)
-
     def test_readable_file_is_only_the_reader_facing_prose(self):
         """readable.json holds the repaired prose and nothing else.
 

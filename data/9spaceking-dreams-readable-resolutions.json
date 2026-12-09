@@ -3,7 +3,7 @@
   "edition_version": "cgmr80-l0-l1-review-004",
   "source_archive_sha256": "0afae5b0755452cd7db62d81da30d7a9e28dc9e5099245e8591ab10b9cf4a6e8",
   "scope": "Accepted queue resolutions, from explicit maintainer readings or context-verified L0/L1 repairs. Each item records the former question and applied reading. A different unresolved span on the same field stays in the proposals file.",
-  "item_count": 164,
+  "item_count": 221,
   "items": [
     {
       "record_id": "dream_id_203293",
@@ -3471,6 +3471,1286 @@
         {
           "before": "just that it was great. P.",
           "after": "just that it was great."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203260",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Teachers begin at are of a rank and you get promoted up of a rank each week, up to rank, for ranks in total",
+          "reason": "Several ranks and quantities appear to be missing.",
+          "confidence": 0.3
+        }
+      ],
+      "resolution": "Author directed explicit <unknown> markers for the omitted rank increment, starting rank, upper rank, and total rank count. The questions are closed as resolved with every numerical value still unknown.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "Teachers begin at are of a rank and you get promoted up of a rank each week, up to rank, for ranks in total",
+          "after": "Teachers begin at <unknown> rank and you get promoted up <unknown> rank each week, up to <unknown> rank, for <unknown> ranks in total"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_213362",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "starting from as I venture",
+          "reason": "The starting coordinates were stripped upstream; the number or coordinate pair cannot be recovered.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed explicit <unknown> markers for both omitted starting coordinates. The question is closed as resolved without inferring either coordinate.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "starting from as I venture",
+          "after": "starting from (<unknown>, <unknown>) as I venture"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211807",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "looking like point font",
+          "reason": "The font size was removed upstream; no numeric size is inferred.",
+          "confidence": 0.35
+        },
+        {
+          "span": "the first is for months then onwards",
+          "reason": "Stage durations or thresholds are missing; their values cannot be recovered.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed explicit <unknown> markers for the omitted font size and duration. Both questions are closed as resolved; neither value is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "looking like point font",
+          "after": "looking like <unknown>-point font"
+        },
+        {
+          "before": "the first is for months then onwards",
+          "after": "the first is for <unknown> months then onwards"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_211306",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "guessing random numbers such asaorai, probably meant to say a based upon this progression",
+          "reason": "The sizes and intended progression are corrupted and cannot be reconstructed safely.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> markers for the corrupted numeric example and intended value. The number-related question is closed as resolved; no size or progression is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "guessing random numbers such asaorai, probably meant to say a based upon this progression",
+          "after": "guessing random numbers such as <unknown>, probably meant to say <unknown> based upon this progression"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_210212",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "as my watch reads",
+          "reason": "The time shown on the watch is omitted; it cannot be reconstructed.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed an explicit <unknown> marker for the omitted watch time. The question is closed as resolved without inferring a time.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "as my watch reads",
+          "after": "as my watch reads <unknown>"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209699",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "as I have thousands of light the energy in the game",
+          "reason": "The game description is corrupted and cannot be reconstructed reliably.",
+          "confidence": 0.3
+        }
+      ],
+      "resolution": "Author supplied the tentative reading “thousands of light, the energy in the game”; it is applied and the queue question is closed at the author’s direction. This is an attributed interpretation, not independent source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "as I have thousands of light the energy in the game",
+          "after": "as I have thousands of light, the energy in the game"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_210955",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "a marco f king star girl",
+          "reason": "The parody lyric is corrupted and the intended wording is uncertain.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied the tentative reading “Marco fucking star girl” for the corrupted parody phrase; it is applied and the queue question is closed at the author’s direction. This is an attributed interpretation, not independent source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-unknown-values-and-readings",
+      "fill_spans": [
+        {
+          "before": "a marco f king star girl",
+          "after": "a Marco fucking star girl"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_210680",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "if they would help us the paper loads",
+          "reason": "The quoted phrase is corrupted and its intended wording is uncertain.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “help us with the paper loads” for the damaged quotation. The question is resolved; no other wording was reconstructed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "if they would help us the paper loads",
+          "after": "if they would help us with the paper loads"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_210272",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "that left it was over",
+          "reason": "The intended wording connecting the title and earlier dream is uncertain.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed deletion of the confusing note and replacement with “The title is a play on words.” The interpretation is attributed to the author.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "The title is a play on words. It refers to the dream Lucidity Haunting Music and Troupe Fight that left it was over, but some similar events occur; it also refers to how my left hand joined the events in the dream.",
+          "after": "The title is a play on words."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209472",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "does not work of the time",
+          "reason": "The missing proportion of time cannot be recovered.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “work all of the time” to resolve the missing-proportion wording.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "does not work of the time",
+          "after": "does not work all of the time"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209403",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "https www reddit com r quiver comments plw and_shes_spent",
+          "reason": "The Reddit URL has lost punctuation and possibly digits from its post ID; preserve the text rather than invent a destination.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed deletion of the damaged URL sentence. The link was removed rather than reconstructed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "while this occurs. This matches the gif in here https www reddit com r quiver comments plw and_shes_spent.\n\nThe scene then transitions",
+          "after": "while this occurs.\n\nThe scene then transitions"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207945",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "was Mastermind, was the dream guide, had Doctor Who, and was Sora and Shiro",
+          "reason": "The references preceding these dream characters appear omitted and cannot be recovered.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author said the comment looks fine and asked to remove the question. Accepted as-is; no omitted references were invented.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_207796",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the other half from modern s",
+          "reason": "The omitted decade is unknown.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “from modern” for the damaged phrase; no decade was inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "the other half from modern s",
+          "after": "the other half from modern"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207687",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "it skips to from almost instantly, then goes to floor something just as fast. I go back down to and all the way up to",
+          "reason": "Several elevator floor numbers are missing; their positions and destinations are unclear.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied a replacement description for the elevator sequence. The new detail is attributed to the author, not independently recovered.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "As I go in it explains that it is designed to be the fastest elevator in the world; indeed it skips to from almost instantly, then goes to floor something just as fast. I go back down to and all the way up to, which still takes less than one second, with no disturbance or turbulence.",
+          "after": "As I go in it explains that it is designed to be the fastest elevator in the world. Almost instantly it goes from bottom to a high floor. I go back down to a lower floor all the way up to one of the top floors, which still takes less than one second, with no disturbance or turbulence."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207623",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the ship is at least floors high",
+          "reason": "Several floor and exit numbers are omitted, including in the evacuation announcement.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed an <unknown> marker for the missing floor count. No floor count is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "the ship is at least floors high",
+          "after": "the ship is at least <unknown> floors high"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207526",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the movie's ratings have dropped to on rotten tomatoes",
+          "reason": "Several ratings and other values are missing, and their formats are unclear.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> markers for the omitted rating values. The separate question about “the very first time I get” remains open.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "the movie's ratings have dropped to on rotten tomatoes",
+          "after": "the movie's ratings have dropped to <unknown> on Rotten Tomatoes"
+        },
+        {
+          "before": "in contrast to the it has in reality",
+          "after": "in contrast to the <unknown> it has in reality"
+        },
+        {
+          "before": "Roger Ebert has only given a in majority for my performance",
+          "after": "Roger Ebert has only given a <unknown> in majority for my performance"
+        },
+        {
+          "before": "while in real life he has given a for the movie",
+          "after": "while in real life he has given a <unknown> for the movie"
+        },
+        {
+          "before": "say pull it into the s",
+          "after": "say pull it into the <unknown>s"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206797",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "impossible to be true on",
+          "reason": "The date or other information following “on” appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “later” for the first missing temporal phrase. The parallel “false on” phrase remains open rather than being inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "impossible to be true on",
+          "after": "impossible to be true later"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197625",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the promise of amazing.",
+          "reason": "The noun or phrase following amazing appears incomplete and cannot be inferred reliably.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “something” in “the promise of something amazing”; the reading is attributed to the author, not independently recovered.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "amazing.",
+          "after": "something amazing."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197627",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Is the usual time I get home from school.",
+          "reason": "The time appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing time. No time is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "Is the usual time I get home from school.",
+          "after": "<unknown> is the usual time I get home from school."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197727",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Show name, show motto: I'm name and she's name",
+          "reason": "These name and motto placeholders cannot be expanded confidently.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied <something> markers for both missing name elements. These are attributed placeholders, not recovered names.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "I'm name and she's name",
+          "after": "I'm <something> name and she's <something> name"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202551",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "went to sleep at am",
+          "reason": "The sleep time was removed upstream; it is not recoverable from the surviving text.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing sleep time. No time is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "went to sleep at am",
+          "after": "went to sleep at <unknown>"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203633",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "they are warring with the because being an elite force sent to the core to negotiate peace",
+          "reason": "This clause appears corrupted and the missing words cannot be recovered confidently.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied “warring with someone because”; the remainder of the existing phrase is retained verbatim and no further wording is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "they are warring with the because being an elite force sent to the core to negotiate peace",
+          "after": "they are warring with someone because being an elite force sent to the core to negotiate peace"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203698",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "my actual birthday is.",
+          "reason": "The birthday date appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <censored> for the missing birthday. No date is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "my actual birthday is.",
+          "after": "my actual birthday is <censored>."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203904",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the font looks like, therefore",
+          "reason": "The font description appears to be missing; its appearance cannot be inferred.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing font description.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "the font looks like,",
+          "after": "the font looks like <unknown>,"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204036",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "my watch already said",
+          "reason": "The watch reading appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "needed to be back around.",
+          "reason": "The return time appears to be missing.",
+          "confidence": 0.35
+        },
+        {
+          "span": "I wake up at,",
+          "reason": "The wake-up time appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing watch reading. No time is inferred. Author directed <unknown> for the missing return time. No time is inferred. Author directed <unknown> for the missing wake-up time. No time is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "my watch already said,",
+          "after": "my watch already said <unknown>,"
+        },
+        {
+          "before": "I only needed to be back around.",
+          "after": "I only needed to be back around <unknown>."
+        },
+        {
+          "before": "I wake up at,",
+          "after": "I wake up at <unknown>,"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197690",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the alarm showing and beeping",
+          "reason": "A displayed time may be missing.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing alarm time. No time is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "the alarm showing and beeping",
+          "after": "the alarm showing <unknown> and beeping"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208764",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "my steps goal",
+          "reason": "The missing description or number for the goal is uncertain.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author directed <unknown> for the missing number in the steps goal. No count is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "my steps goal",
+          "after": "my <unknown>-step goal"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205479",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "there are multiple of steps necessary",
+          "reason": "It is unclear whether a count was omitted or “of” is extraneous.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author directed <unknown> for the uncertain step count; no number is inferred.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-followup",
+      "fill_spans": [
+        {
+          "before": "there are multiple of steps necessary",
+          "after": "<unknown> steps are necessary"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204443",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "in lower caseglas well as an extra screen welcoming me with nonsenseng lsvcmhere",
+          "reason": "Text is corrupted; the intended words cannot be fully reconstructed.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author supplied the reading “in lower case glass, as well as an extra screen welcoming me with nonsense English ‘LSVCM’” and confirmed only the first word; the remaining unreadable wording is retained as uncertainty, not source recovery.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "in lower caseglas well as an extra screen welcoming me with nonsenseng lsvcmhere only the first word can be certain",
+          "after": "in lower case glass, as well as an extra screen welcoming me with nonsense English “LSVCM”—only the first word can be certain"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204479",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Is first name sigglename meant to look and sound like suggest, name, last name.",
+          "reason": "The name description is damaged and cannot be reconstructed confidently.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author confirmed “Sigglename” is dream nonsense; preserve it as such rather than infer a real name or word.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "Is first name sigglename meant to look and sound like suggest, name, last name.",
+          "after": "Is first name “Sigglename” meant to look and sound like suggest, name, last name."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204859",
+      "field": "additional_author_text",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "https www noteFlight com scores view acdbabcedefddaccdff",
+          "reason": "This normalized Noteflight score link has lost punctuation and possibly digits from its identifier; the exact destination is unknown.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed removal of the damaged link; no destination was reconstructed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "Link for The Suspense https www noteFlight com scores view acdbabcedefddaccdff.",
+          "after": "Link for The Suspense."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_206797",
+      "field": "additional_author_text",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "false on",
+          "reason": "The information following “on” appears to be missing.",
+          "confidence": 0.35
+        }
+      ],
+      "resolution": "Author directed the ending to read “false”; the trailing “on” is removed and no missing value is supplied.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "false on.",
+          "after": "false."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203977",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Even Needs he seemed to be at a lack of words",
+          "reason": "Unclear whether “Needs” is a name or corrupted text.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author confirmed the character is “the man named Needs”; wording is attributed to the author, not independently recovered.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "Even Needs he seemed to be at a lack of words",
+          "after": "Even the man named Needs seemed to be at a lack of words"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204185",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "noting it with are",
+          "reason": "The notation is unclear and may be corrupted.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author supplied “with a ‘re’” as the notation; this reading is attributed to the author.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "noting it with are",
+          "after": "noting it with a “re”"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204504",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "then across a barbed wire",
+          "reason": "The action before “across” is missing; its exact wording is not recoverable.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author supplied “then went across a barbed wire” for the missing action.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "then across a barbed wire",
+          "after": "then went across a barbed wire"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_208655",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "good time soul sister she was mine I'm yours you're going to go far kid complicated you raise me up one night town drive by crystallize waka waka africa star machine the magic inside we could happen let me go",
+          "reason": "The unpunctuated song list has uncertain title boundaries.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author supplied the song-title boundaries and punctuation; capitalization and wording otherwise remain as in the submitted text.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": [
+        {
+          "before": "good time soul sister she was mine I'm yours you're going to go far kid complicated you raise me up one night town drive by crystallize waka waka africa star machine the magic inside we could happen let me go",
+          "after": "good time, soul sister, she was mine, I'm yours, you're going to go far kid, complicated, you raise me up, one night town, drive by, crystallize, waka waka africa, star machine, the magic inside, we could happen, let me go"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202848",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "he is mechanical model, model model, yellow model",
+          "reason": "The description of the dream-journal models is damaged; the original labels or word boundaries cannot be established.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author directed “ignore”; accepted the existing dream-journal model wording as-is and did not guess labels.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-next-low-confidence-10",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_211601",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "eha, well, my brother's room is not a closet exactly, …, me, but it is pretty small, is not it?",
+          "reason": "Author clarified the “current one—no bedroom closets” phrase; the remaining clipped dialogue and speaker attribution are still unclear.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author clarified that Abby found a room better than her current one. Author supplied the reading “exactly, but it is pretty small”; removed the corrupted ellipsis, speaker label, and trailing question wording.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "She told me she has found one better than her current one",
+          "after": "She told me she has found a room better than her current one"
+        },
+        {
+          "before": "eha, well, my brother's room is not a closet exactly, …, me, but it is pretty small, is not it?",
+          "after": "eha, well, my brother's room is not a closet exactly, but it is pretty small."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197678",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "It is inferred that I could make my vision even better, than perfect vision is very arguable because is just the normal vision",
+          "reason": "The sentence has multiple possible interpretations and cannot be repaired confidently.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied the interpretation: better than perfect vision is arguably just normal vision, so the dreamer’s vision could be sharper.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "It is inferred that I could make my vision even better, than perfect vision is very arguable because is just the normal vision, therefore I could have had an even sharper vision just unbeknownst to that fact.",
+          "after": "It is inferred that I could make my vision even better than perfect vision. But it’s arguably just normal vision. So my vision could be sharper."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_197689",
+      "field": "additional_author_text",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "I could mandatory change how I sang",
+          "reason": "“Mandatory” may be a typo for an adverb or a different word; the intended mechanism is uncertain.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author corrected “mandatory” to “intentionally.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "I could mandatory change how I sang",
+          "after": "I could intentionally change how I sang"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_198889",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the girl protagonist dances with her boyfriend's it's complicated",
+          "reason": "The relationship description and punctuation are unclear; the intended wording is uncertain.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied “Boyfriends. It’s complicated.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "the girl protagonist dances with her boyfriend's it's complicated",
+          "after": "the girl protagonist dances with her boyfriends. It's complicated."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202479",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "I my presentation remembered this detail",
+          "reason": "The relationship between the narrator and the presentation is unclear.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied “I/my,” preserving the alternative reading with a slash.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "I my presentation remembered this detail",
+          "after": "I/my presentation remembered this detail"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203087",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "pointless sites com",
+          "reason": "The website address has lost punctuation and cannot be confidently reconstructed.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied the URL https://www.pointlesssites.com; the destination is author-provided, not independently reconstructed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "pointless sites com",
+          "after": "https://www.pointlesssites.com"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204887",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "those words turn into the messages top",
+          "reason": "The wording is unclear and could involve a lost word boundary.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied “Message on top.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "those words turn into the messages top",
+          "after": "those words turn into the message on top"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_204981",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "suitcases leading through a sifting black mats",
+          "reason": "The description is damaged; the intended noun and action are unclear.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied “shifting black mat.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "suitcases leading through a sifting black mats",
+          "after": "suitcases leading through a shifting black mat"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207526",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "the very first time I get.",
+          "reason": "The final phrase is incomplete; it may refer to an opportunity but the exact missing words are uncertain.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author supplied “the first time I get the chance to.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "the very first time I get.",
+          "after": "the first time I get the chance to."
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209257",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "some sn which makes fun of",
+          "reason": "The apparent show abbreviation “sn” is uncertain; the source does not establish its expansion.",
+          "confidence": 0.45
+        }
+      ],
+      "resolution": "Author identified “sn” as Saturday Night Live.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-current-low-confidence-10-author-answers",
+      "fill_spans": [
+        {
+          "before": "some sn",
+          "after": "Saturday Night Live"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_209700",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "as a stepping for going up",
+          "reason": "“Stepping” may mean a step, a foothold, or a stepping stone; the missing noun or intended form cannot be recovered confidently.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author supplied “I use them as a step to go up.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "as a stepping for going up",
+          "after": "as a step to go up"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205193",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "I slip past lightings and guards",
+          "reason": "It is unclear whether “lightings” refers to lights, lighting installations, or is a damaged word; do not silently select a different obstacle.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author supplied “I slip past the light and guards.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "I slip past lightings and guards",
+          "after": "I slip past the light and guards"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_205069",
+      "field": "content",
+      "was": "pending",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Each resembled in a box",
+          "reason": "The intended verb is unclear; perhaps the items appeared or were represented in boxes.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author supplied “each shown inside a box”; “is” is added to make the sentence grammatical.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "Each resembled in a box",
+          "after": "Each is shown inside a box"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203474",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Various things happen, although I cannot remember the entire scenery, concludes with my voice",
+          "reason": "The subject of the concluding clause is unclear or missing.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author clarified that the scenery concludes with the narrator’s voice.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "Various things happen, although I cannot remember the entire scenery, concludes with my voice",
+          "after": "Various things happen, although I cannot remember the entire scenery, which concludes with my voice"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_203436",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "I begin to doubt the partner whoever chose",
+          "reason": "It is unclear who chose the partner and how the clause was intended.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author supplied “I doubted whoever the partner would choose.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "I begin to doubt the partner whoever chose",
+          "after": "I doubted whoever the partner would choose"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_202554",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "named Cory Corey",
+          "reason": "The source contains two possible spellings of the name.",
+          "confidence": 0.5
+        }
+      ],
+      "resolution": "Author supplied the alternatives “Cory/Corey”; neither spelling is selected.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "named Cory Corey",
+          "after": "named Cory/Corey"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212525",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "thinking her daughter disappear",
+          "reason": "The relationship or pronoun referent is unclear; the surrounding text refers to the king and his daughter.",
+          "confidence": 0.55
+        }
+      ],
+      "resolution": "Author supplied “thinking her daughter had disappeared.”",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "thinking her daughter disappear",
+          "after": "thinking her daughter had disappeared"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_207031",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "traps that would allow me to alert this man's locations or actions",
+          "reason": "The intended recipient or meaning of “alert” is unclear.",
+          "confidence": 0.55
+        }
+      ],
+      "resolution": "Author clarified that the traps would alert the dreamer; “to” is used to connect the alert to the locations or actions.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": [
+        {
+          "before": "traps that would allow me to alert this man's locations or actions",
+          "after": "traps that would alert me to this man's locations or actions"
+        }
+      ]
+    },
+    {
+      "record_id": "dream_id_212525",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [],
+      "resolution": "Author tentatively suggested “the previous person mentioned” but said “I think”; no referent was chosen, so the question remains open.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-queue",
+      "fill_spans": []
+    },
+    {
+      "record_id": "dream_id_212525",
+      "field": "content",
+      "was": "review_partial",
+      "reason_for_queue": null,
+      "unresolved": [
+        {
+          "span": "Her daughter also gave off the illusion",
+          "reason": "Author tentatively thinks this refers to the previously mentioned person/daughter, but is unsure who “Her daughter” refers to; keep the question open.",
+          "confidence": 0.4
+        }
+      ],
+      "resolution": "Author definitively clarified the referent as “aforementioned daughter”; the question is closed.",
+      "resolved_at": "2026-12-08",
+      "batch": "author-review-final-referent",
+      "fill_spans": [
+        {
+          "before": "Her daughter also gave off the illusion",
+          "after": "The aforementioned daughter also gave off the illusion"
         }
       ]
     }

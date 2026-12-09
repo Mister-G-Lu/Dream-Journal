@@ -78,11 +78,14 @@ class RemainingTextReviewTests(unittest.TestCase):
         proposals = edition.load_json(edition.PROPOSALS)
         ids = {e['record_id'] for e in self.selected}
         queued = [e for e in proposals['entries'] if e['record_id'] in ids]
-        self.assertEqual(len(queued), 17)
-        self.assertEqual(sum(len(e['unresolved']) for e in queued), 17)
-        changed = next(e for e in queued if e['record_id'] == 'dream_id_203436')
-        self.assertEqual(changed['text'], self.items[('dream_id_203436', 'content')]['text'])
-        self.assertTrue(changed['unresolved'])
+        self.assertEqual(len(queued), 0)
+        self.assertEqual(sum(len(e['unresolved']) for e in queued), 0)
+        self.assertNotIn('dream_id_203260', {e['record_id'] for e in queued})
+        self.assertFalse(any(e['record_id'] == 'dream_id_203436' for e in queued))
+        resolved = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                        if e['record_id'] == 'dream_id_203436'
+                        and e.get('batch') == 'author-review-final-queue')
+        self.assertIn('I doubted whoever the partner would choose', resolved['resolution'])
         self.assertIn('Dream date is incorrect.', self.by_id['dream_id_197656']['additional_author_text'])
         self.assertIn('the date may not be correct', self.by_id['dream_id_197621']['additional_author_text'])
 

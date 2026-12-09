@@ -203,11 +203,16 @@ class DatasetReviewTests(unittest.TestCase):
         for key in (('dream_id_203060', 'content'), ('dream_id_203261', 'content'),
                     ('dream_id_209292', 'content'), ('dream_id_207431', 'additional_author_text')):
             self.assertNotIn(key, open_keys)
-        # An ability gap can be answered while the damaged tribe/war clause
-        # stays queued. Partial publication must never retire that question.
-        partial = next(e for e in proposals['entries'] if e['record_id'] == 'dream_id_203633')
-        self.assertIn('with the help of The Suspense ability', partial['text'])
-        self.assertTrue(partial['unresolved'])
+        # The author later answered the damaged tribe/war clause; keep their
+        # supplied interpretation attributed and retire only that question.
+        self.assertFalse(any(e['record_id'] == 'dream_id_203633' for e in proposals['entries']))
+        author_reading = texts[('dream_id_203633', 'content')]
+        self.assertIn('warring with someone because', author_reading)
+        self.assertIn('with the help of The Suspense ability', author_reading)
+        resolution = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                          if e['record_id'] == 'dream_id_203633'
+                          and e.get('batch') == 'author-review-current-low-confidence-10-followup')
+        self.assertIn('Author supplied', resolution['resolution'])
         for proposal in proposals['entries']:
             self.assertFalse(proposal.get('edits'), 'Accepted changes are not pending proposals.')
             for question in proposal['unresolved']:
@@ -229,10 +234,15 @@ class DatasetReviewTests(unittest.TestCase):
         self.assertIn('my history class in real life, grade <unknown>', grade['text'])
         self.assertIn('my history class in real life, th grade', archive['dream_id_203260']['content'])
         self.assertEqual(edition.verify_item(grade, archive), [])
+        self.assertIn('Teachers begin at <unknown> rank', grade['text'])
+        self.assertIn('up <unknown> rank each week, up to <unknown> rank, for <unknown> ranks in total', grade['text'])
         queue = edition.load_json(edition.PROPOSALS)
-        remaining = next(e for e in queue['entries'] if e['record_id'] == 'dream_id_203260')
-        self.assertEqual(remaining['text'], grade['text'])
-        self.assertTrue(any('Teachers begin at' in u['span'] for u in remaining['unresolved']))
+        self.assertFalse(any(e['record_id'] == 'dream_id_203260' for e in queue['entries']))
+        resolution = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                          if e['record_id'] == 'dream_id_203260'
+                          and e.get('batch') == 'author-review-unknown-values-and-readings')
+        self.assertEqual(len(resolution['unresolved']), 1)
+        self.assertIn('closed as resolved', resolution['resolution'])
         # The L3 recasts were proposed, not approved, including the conflicting name.
         name = readable[('dream_id_201891', 'content')]['text']
         self.assertIn('First name D, last name J.', name)
@@ -240,6 +250,174 @@ class DatasetReviewTests(unittest.TestCase):
         chance = readable[('dream_id_204135', 'content')]['text']
         self.assertIn('with the sole exception of chance <unknown number>', chance)
         self.assertNotIn('with the sole exception of one particular chance', chance)
+
+    def test_author_followup_marks_missing_numbers_and_records_supplied_readings(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        readable = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = [
+            ('dream_id_203260', 'content', 'Teachers begin at <unknown> rank and you get promoted up <unknown> rank each week, up to <unknown> rank, for <unknown> ranks in total'),
+            ('dream_id_213362', 'content', 'starting from (<unknown>, <unknown>) as I venture'),
+            ('dream_id_211807', 'content', 'looking like <unknown>-point font'),
+            ('dream_id_211807', 'content', 'the first is for <unknown> months then onwards'),
+            ('dream_id_211306', 'content', 'guessing random numbers such as <unknown>, probably meant to say <unknown>'),
+            ('dream_id_210212', 'content', 'as my watch reads <unknown>'),
+            ('dream_id_209699', 'content', 'as I have thousands of light, the energy in the game'),
+            ('dream_id_210955', 'content', 'a Marco fucking star girl'),
+        ]
+        for rid, field, phrase in expected:
+            with self.subTest(rid=rid, phrase=phrase):
+                item = readable[(rid, field)]
+                self.assertIn(phrase, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+        pending = {(e['record_id'], e['field']) for e in edition.load_json(edition.PROPOSALS)['entries']}
+        resolved_ids = {'dream_id_203260', 'dream_id_213362', 'dream_id_211807',
+                        'dream_id_211306', 'dream_id_210212', 'dream_id_209699', 'dream_id_210955'}
+        self.assertTrue(all((rid, 'content') not in pending for rid in resolved_ids))
+        resolutions = edition.load_json(edition.RESOLUTIONS)
+        batch = [e for e in resolutions['items']
+                 if e.get('batch') == 'author-review-unknown-values-and-readings']
+        self.assertEqual(len(batch), 7)
+        self.assertEqual(sum(len(e['unresolved']) for e in batch), 8)
+        self.assertEqual(len(edition.load_json(edition.PROPOSALS)['entries']), 0)
+        self.assertEqual(sum(len(e['unresolved']) for e in edition.load_json(edition.PROPOSALS)['entries']), 0)
+        self.assertIn('such asaorai', archive['dream_id_211306']['content'])
+        self.assertIn('a marco f king star girl', archive['dream_id_210955']['content'])
+
+    def test_author_current_low_confidence_followup_is_attributed_and_unknowns_are_marked(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = [
+            ('dream_id_197625', 'additional_author_text', 'the promise of something amazing'),
+            ('dream_id_197627', 'additional_author_text', '<unknown> is the usual time I get home'),
+            ('dream_id_197727', 'content', "I'm <something> name and she's <something> name"),
+            ('dream_id_202551', 'content', 'went to sleep at <unknown>'),
+            ('dream_id_203633', 'content', 'warring with someone because'),
+            ('dream_id_203698', 'additional_author_text', 'my actual birthday is <censored>'),
+            ('dream_id_203904', 'content', 'the font looks like <unknown>'),
+            ('dream_id_204036', 'content', 'my watch already said <unknown>'),
+            ('dream_id_204036', 'content', 'back around <unknown>'),
+            ('dream_id_204036', 'content', 'I wake up at <unknown>'),
+            ('dream_id_197690', 'content', 'alarm showing <unknown> and beeping'),
+            ('dream_id_208764', 'content', 'my <unknown>-step goal'),
+            ('dream_id_205479', 'content', '<unknown> steps are necessary'),
+        ]
+        for rid, field, phrase in expected:
+            with self.subTest(record_id=rid, phrase=phrase):
+                item = items[(rid, field)]
+                self.assertIn(phrase, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+                self.assertTrue(archive[rid][field], 'the immutable archive source remains present')
+        open_keys = {(e['record_id'], e['field']) for e in edition.load_json(edition.PROPOSALS)['entries']}
+        self.assertTrue(all((rid, field) not in open_keys for rid, field, _ in expected))
+        batch = [e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                 if e.get('batch') == 'author-review-current-low-confidence-10-followup']
+        self.assertEqual(len(batch), 11)
+        self.assertEqual(sum(len(e['unresolved']) for e in batch), 13)
+        for row in batch:
+            self.assertTrue(row['resolution'])
+            self.assertTrue(all(span.get('after') for span in row['fill_spans']))
+
+    def test_author_current_low_confidence_followup_preserves_supplied_readings(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = [
+            ('dream_id_204443', 'content', 'in lower case glass, as well as an extra screen welcoming me with nonsense English “LSVCM”'),
+            ('dream_id_204479', 'content', 'first name “Sigglename”'),
+            ('dream_id_204859', 'additional_author_text', 'Link for The Suspense.'),
+            ('dream_id_206797', 'additional_author_text', 'found to be false.'),
+            ('dream_id_203977', 'content', 'Even the man named Needs seemed'),
+            ('dream_id_204185', 'content', 'noting it with a “re”'),
+            ('dream_id_204504', 'content', 'then went across a barbed wire'),
+            ('dream_id_208655', 'content', "good time, soul sister, she was mine, I'm yours, you're going to go far kid, complicated"),
+        ]
+        for rid, field, phrase in expected:
+            with self.subTest(record_id=rid):
+                item = items[(rid, field)]
+                self.assertIn(phrase, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+        self.assertNotIn('https', items[('dream_id_204859', 'additional_author_text')]['text'])
+        proposals = edition.load_json(edition.PROPOSALS)['entries']
+        self.assertFalse(any(e['record_id'] == 'dream_id_202848' for e in proposals))
+        self.assertTrue(any('model model' in e['text'] for e in [items[('dream_id_202848', 'content')]]))
+        self.assertFalse(any(e['record_id'] == 'dream_id_211601' for e in proposals))
+        abby_text = items[('dream_id_211601', 'content')]['text']
+        self.assertIn('found a room better than her current one', abby_text)
+        self.assertIn("my brother's room is not a closet exactly, but it is pretty small.", abby_text)
+        resolutions = edition.load_json(edition.RESOLUTIONS)['items']
+        first_batch = [e for e in resolutions if e.get('batch') == 'author-review-next-low-confidence-10']
+        self.assertEqual(len(first_batch), 9)
+        self.assertEqual(sum(len(e['unresolved']) for e in first_batch), 9)
+        followup = next(e for e in resolutions if e['record_id'] == 'dream_id_211601'
+                        and e.get('batch') == 'author-review-current-low-confidence-10-author-answers')
+        self.assertTrue(followup['unresolved'])
+        self.assertIn('exactly, but it is pretty small', followup['resolution'])
+        ignored = next(e for e in first_batch if e['record_id'] == 'dream_id_202848')
+        self.assertIn('accepted', ignored['resolution'])
+
+    def test_author_next_low_confidence_answers_are_recorded_and_verified(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = [
+            ('dream_id_211601', 'content', 'found a room better than her current one'),
+            ('dream_id_211601', 'content', "my brother's room is not a closet exactly, but it is pretty small."),
+            ('dream_id_197678', 'additional_author_text', 'better than perfect vision. But it’s arguably just normal vision. So my vision could be sharper.'),
+            ('dream_id_197689', 'additional_author_text', 'I could intentionally change how I sang'),
+            ('dream_id_198889', 'content', "dances with her boyfriends. It's complicated."),
+            ('dream_id_202479', 'content', 'I/my presentation remembered this detail'),
+            ('dream_id_203087', 'content', 'https://www.pointlesssites.com'),
+            ('dream_id_204887', 'content', 'turn into the message on top:'),
+            ('dream_id_204981', 'content', 'suitcases leading through a shifting black mat'),
+            ('dream_id_207526', 'content', 'the first time I get the chance to.'),
+            ('dream_id_209257', 'content', 'I watch Saturday Night Live which makes fun of'),
+        ]
+        for rid, field, phrase in expected:
+            with self.subTest(record_id=rid, phrase=phrase):
+                item = items[(rid, field)]
+                self.assertIn(phrase, item['text'])
+                self.assertEqual(edition.verify_item(item, archive), [])
+        open_ids = {e['record_id'] for e in edition.load_json(edition.PROPOSALS)['entries']}
+        for rid in {'dream_id_211601', 'dream_id_197678', 'dream_id_197689', 'dream_id_198889',
+                    'dream_id_202479', 'dream_id_203087', 'dream_id_204887', 'dream_id_204981',
+                    'dream_id_207526', 'dream_id_209257'}:
+            self.assertNotIn(rid, open_ids)
+        batch = [e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                 if e.get('batch') == 'author-review-current-low-confidence-10-author-answers']
+        self.assertEqual(len(batch), 10)
+        self.assertEqual(sum(len(e['unresolved']) for e in batch), 10)
+
+    def test_author_closes_final_pronoun_question_after_clarifying_referent(self):
+        archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
+                   if e.get('record_id')}
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        expected = [
+            ('dream_id_209700', 'content', 'as a step to go up'),
+            ('dream_id_205193', 'content', 'I slip past the light and guards'),
+            ('dream_id_205069', 'content', 'Each is shown inside a box'),
+            ('dream_id_203474', 'content', 'the entire scenery, which concludes with my voice'),
+            ('dream_id_203436', 'content', 'I doubted whoever the partner would choose'),
+            ('dream_id_202554', 'content', 'named Cory/Corey'),
+            ('dream_id_212525', 'content', 'thinking her daughter had disappeared'),
+            ('dream_id_207031', 'content', "would alert me to this man's locations or actions"),
+        ]
+        for rid, field, phrase in expected:
+            with self.subTest(record_id=rid):
+                self.assertIn(phrase, items[(rid, field)]['text'])
+                self.assertEqual(edition.verify_item(items[(rid, field)], archive), [])
+        self.assertEqual(edition.load_json(edition.PROPOSALS)['entries'], [])
+        self.assertIn('The aforementioned daughter also gave off the illusion',
+                      items[('dream_id_212525', 'content')]['text'])
+        resolutions = edition.load_json(edition.RESOLUTIONS)['items']
+        batch = [e for e in resolutions if e.get('batch') == 'author-review-final-queue']
+        self.assertEqual(len(batch), 9)
+        self.assertEqual(sum(len(e['unresolved']) for e in batch), 8)
+        closure = next(e for e in resolutions if e.get('batch') == 'author-review-final-referent')
+        self.assertEqual(closure['record_id'], 'dream_id_212525')
+        self.assertIn('aforementioned daughter', closure['resolution'])
+        self.assertEqual(closure['unresolved'][0]['span'], 'Her daughter also gave off the illusion')
 
     def test_five_star_l2_repairs_are_recorded_and_verified(self):
         archive = {e['record_id']: e for e in edition.load_json(edition.ARCHIVE)['entries']
@@ -300,7 +478,7 @@ class DatasetReviewTests(unittest.TestCase):
         unresolved = {e['record_id']: e for e in edition.load_json(edition.PROPOSALS)['entries']}
         self.assertNotIn('dream_id_209086', unresolved)
         self.assertNotIn('dream_id_201179', unresolved)
-        self.assertIn('dream_id_203633', unresolved)  # unrelated open question remains
+        self.assertNotIn('dream_id_203633', unresolved)  # author later answered this question
         self.assertIn('with the sheet music measures shown', items[('dream_id_203873', 'content')]['text'])
         self.assertIn('all beginning with "I love the way." and as the dream almost ends',
                       items[('dream_id_204326', 'content')]['text'])
@@ -374,7 +552,10 @@ class DatasetReviewTests(unittest.TestCase):
         unresolved = edition.load_json(edition.PROPOSALS)['entries']
         for rid in ('dream_id_209200', 'dream_id_203872', 'dream_id_204520', 'dream_id_200690'):
             self.assertFalse(any(row['record_id'] == rid for row in unresolved))
-        self.assertTrue(any(row['record_id'] == 'dream_id_203633' for row in unresolved))
+        self.assertFalse(any(row['record_id'] == 'dream_id_203633' for row in unresolved))
+        self.assertIn('warring with someone because',
+                      next(e['text'] for e in edition.load_readable()['entries']
+                           if e['record_id'] == 'dream_id_203633' and e['field'] == 'content'))
         log = edition.load_json(edition.RESOLUTIONS)['items']
         for rid, count in [('dream_id_209200', 2), ('dream_id_203872', 1),
                            ('dream_id_204520', 1), ('dream_id_200690', 1)]:

@@ -650,10 +650,13 @@ class BuildTest(unittest.TestCase):
                     'dream_id_205520', 'dream_id_205117', 'dream_id_204859', 'dream_id_204021'):
             self.assertIn('The Suspense', by_key[(rid, 'content')])
         proposals = json.loads((site.ROOT / 'data' / '9spaceking-dreams-readable-proposals.json').read_text(encoding='utf-8'))
-        partial = next(e for e in proposals['entries'] if e['record_id'] == 'dream_id_204036')
-        self.assertIn('using The Suspense', partial['text'])
-        self.assertEqual(len(partial['unresolved']), 3)
+        self.assertFalse(any(e['record_id'] == 'dream_id_204036' for e in proposals['entries']))
         self.assertIn('using The Suspense', by_key[('dream_id_204036', 'content')])
+        self.assertIn('my watch already said <unknown>', by_key[('dream_id_204036', 'content')])
+        resolution = next(e for e in readable_edition.load_json(readable_edition.RESOLUTIONS)['items']
+                          if e['record_id'] == 'dream_id_204036'
+                          and e.get('batch') == 'author-review-current-low-confidence-10-followup')
+        self.assertEqual(len(resolution['unresolved']), 3)
 
     def test_readable_prose_does_not_disturb_ratings_tags_or_lore(self):
         """The front end's metadata must not depend on where prose comes from.

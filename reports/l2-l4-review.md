@@ -6,24 +6,31 @@ It retains the batch discussions, author decisions, open questions, source
 limitations and coverage caveats. Applied L2 edit tables and per-record
 inventories are in the original documents. For these complete originals,
 download the [lossless review history](archive/l2-l4-review-history.zip); its
-seven Markdown files are unchanged snapshots from before consolidation. Extract
-it to browse the original files; links to other repository files retain their
-original relative paths. Dream content and the
-reader-facing site have not been changed by this consolidation.
+Markdown files are unchanged snapshots from before consolidation. Extract it to
+browse the original files; links to other repository files retain their original
+relative paths. Dream content and the reader-facing site have not been changed
+by this consolidation.
 
 **Editorial rules:** L2 grammar fixes at confidence ≥0.80 may be published; L3
 recasts require human review; L4 factual restorations require human review and
 cited evidence. Missing values are not inferred, and `<unknown>` markers do not
 claim a recovered fact. The [L0/L1 queue](readable-edition-review.md) remains
-separate. The 884 text-bearing records have coverage across these passes, but
-source originals were not all recovered and spreadsheet reconstructions were not
-verified line by line against originals. The 153 records without prose could not
-receive a text review. Undated records are in display order, not proven chronology.
+separate. Its active question queue is now closed (**0 fields / 0 questions**);
+see the current [readable-edition review](readable-edition-review.md) and the
+[resolutions log](../data/9spaceking-dreams-readable-resolutions.json). The 884
+text-bearing records have coverage across these passes. The follow-up also reads
+all 52 local spreadsheet-draft reconstructions line by line;
+no nonempty prose fields remain outside the review passes in the current archive.
+This coverage does not mean source originals were all recovered or the spreadsheet
+drafts were verified against originals. The 153 records without prose still need
+source recovery before a text review is possible. Undated records are in display order, not proven chronology.
 
 ## Batches
 
 - [Initial proposals and decisions](#initial-proposals) (`five-star-higher-level-review.md` in the history ZIP)
 - [All five-star records](#five-star-review) (`five-star-l2-l4-review.md` in the history ZIP)
+- [52 spreadsheet-draft reconstructions](#draft-reconstructions-follow-up) (`draft-reconstructions-l2-l4-review.md` in the history ZIP)
+- [Author follow-up: unknown values and readings](#author-unknown-values) (`author-follow-up-unknown-values-l2-l4.md` in the history ZIP)
 - [Newest 100 records](#newest-100) (`recent-100-l2-l4-review.md` in the history ZIP)
 - [100 additional text-bearing records](#next-100-text) (`next-100-text-l2-l4-review.md` in the history ZIP)
 - [156 undated text-bearing records](#undated-156) (`undated-156-l2-l4-review.md` in the history ZIP)
@@ -190,6 +197,73 @@ There are no five-star L0/L1 clarification rows left in the active queue. Other 
 The two user-supplied excerpts remain partial, and AQUARIUS stays locked verbatim. The 52 spreadsheet reconstructions are still labeled drafts, and the 11 metadata-only records still have no prose. No `<unknown>` body was inserted into an absent dream or a locked excerpt, no draft was relabeled as an original, and unknown formatting was not reconstructed. These source limitations remain factual even though the author has dismissed the questions; preserve status and provenance if an original is later supplied.
 
 *Complete original: `five-star-l2-l4-review.md` in the [history ZIP](archive/l2-l4-review-history.zip).*
+
+---
+
+<a id="draft-reconstructions-follow-up"></a>
+## 52 spreadsheet-draft reconstructions
+
+
+**2026-12-08 · all 52 draft text fields reviewed · indexed archive unchanged**
+
+This follow-up completes a deeper prose-level review of the 52 records previously marked **Draft summary triaged** in the [five-star review](l2-l4-review.md#five-star-review). Each complete reconstruction was read line by line in context, including its lead summary, rendered event outline, notes, comments, rating trend and one-line plot summary where present. The 52 fields contain 45,232 characters in total. The scope is the text of the **draft reconstructions**, not missing original dream prose.
+
+The records are selected by `content_status == spreadsheet_events_draft`; the inventory at the end names every selected record. They are all 5/5 spreadsheet records. This pass reviewed the actual local reconstructed text more closely than the earlier cross-check of lead summaries against local tracker fields. It still does **not** verify every detail against a live spreadsheet, establish that a reconstruction is complete, or recover an original dream.
+
+### L2: reviewed, no repairs applied
+
+No high-confidence L2 grammar repair was justified. The lead summaries were read against the recorded event sequence and associated notes; no clear grammar defect in the editorially written summaries warranted a change. Some lead blurbs use intentional compressed, fragment-style synopsis phrasing; none was expanded because that would alter the summary style rather than fix an unambiguous error. The immutable indexed archive and derived readable edition are unchanged by this pass.
+
+An offline spell/grammar lint was used as a candidate finder, not as an authority. Its flagged spelling and style suggestions were reviewed in context. They involved spelling variants (`grey` / `flavoured`), proper names and coined labels (`Virsieras`, `Korosensei`, `Coolio`), abbreviations and tracker shorthand (`V.`, `x2`, `x5`, `n/a`, `PTV`), quoted notes, and optional comma preferences. None established an unambiguous L2 correction to the reconstruction. Quoted spreadsheet wording and labels are retained rather than silently rewritten as if they were the lost dream text.
+
+### L3: no recasts proposed
+
+No L3 recast was applied or queued. The reconstructions deliberately summarize spreadsheet beats rather than narrate an original dream; changing their interpretation based on plausibility would overstate the evidence. Where a note is fragmentary or a label is unexplained, it remains as transcribed instead of being expanded.
+
+### L4: source limits
+
+No factual restoration was made. The available evidence remains the locally retained spreadsheet-derived fields and the reconstruction that represents them. The five-star rating and recorded calendar placement are dataset metadata, not independent confirmation of a dream's original wording. If the original prose or spreadsheet source is later recovered, preserve the current draft and its provenance until a field-by-field comparison can be made.
+
+*Complete original: `draft-reconstructions-l2-l4-review.md` in the [history ZIP](archive/l2-l4-review-history.zip).*
+
+---
+
+<a id="author-unknown-values"></a>
+## Author follow-up: unknown values and readings
+
+
+**2026-12-08 · 8 questions across 7 fields resolved at the author's direction · source archive unchanged**
+
+After reviewing the lowest-confidence items, the author directed that omitted numerical values be marked `<unknown>` rather than guessed, and that those questions be closed as resolved. This includes number gaps even where the original wording was severely damaged. The author also supplied readings for two corrupted passages. The readable edition records these decisions; the immutable indexed archive retains the original text. The placeholders are gaps, not restored facts, and the two readings are author interpretations rather than independent source recovery.
+
+### L4: omitted numbers marked unknown
+
+Eleven `<unknown>` markers were added for the numeric omissions in these five fields. The earlier grade marker in `dream_id_203260.content` was already present and is not included in this count.
+
+| Record / field | Omission | Applied readable marker(s) |
+| --- | --- | --- |
+| `dream_id_203260.content` — Mr. Koch's Class | The missing rank at the start, rank increase per week, upper rank, and total number of ranks. | `Teachers begin at <unknown> rank and you get promoted up <unknown> rank each week, up to <unknown> rank, for <unknown> ranks in total.` |
+| `dream_id_213362.content` — Town of Magic | The starting coordinate pair. | `starting from (<unknown>, <unknown>) as I venture` |
+| `dream_id_211807.content` — Strange Song Titles | Font point size and the first stage's duration in months. | `looking like <unknown>-point font`; `the first is for <unknown> months then onwards` |
+| `dream_id_211306.content` — Soar, Unstable | Corrupted numeric example and the intended value in the size progression. | `guessing random numbers such as <unknown>, probably meant to say <unknown> based upon this progression` |
+| `dream_id_210212.content` — Unhurried | The watch's reading. | `as my watch reads <unknown>` |
+
+No numerical value has been inferred. The existing prose around these gaps was retained except where the marker had to occupy the missing-value slot.
+
+### Author-supplied readings
+
+These changes follow the author's interpretations. The author's tentative wording is preserved in this record of the decision; neither is presented as an independently recovered original.
+
+| Record / field | Previous phrase | Applied reading | Status |
+| --- | --- | --- | --- |
+| `dream_id_209699.content` — Energy Game | `as I have thousands of light the energy in the game` | `as I have thousands of light, the energy in the game` | Author said this “could be” the intended wording; remains a tentative interpretation. |
+| `dream_id_210955.content` — Star Girl | `a marco f king star girl` | `a Marco fucking star girl` | Author thinks this is the intended parody phrase. |
+
+### Queue and provenance
+
+Eight unresolved questions across these seven fields were removed from the active proposal queue and recorded individually in `data/9spaceking-dreams-readable-resolutions.json`. At that historical checkpoint, the queue contained **46 fields / 51 questions**; later author follow-ups have closed it to **0 fields / 0 questions**. The readable edition verifier covers all 1,071 nonempty prose fields; no source text, dates, ratings, or other metadata were changed by this follow-up.
+
+*Complete original: `author-follow-up-unknown-values-l2-l4.md` in the [history ZIP](archive/l2-l4-review-history.zip).*
 
 ---
 

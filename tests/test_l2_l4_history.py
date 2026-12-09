@@ -29,6 +29,8 @@ class ConsolidatedReviewTests(unittest.TestCase):
     def test_consolidation_and_compatibility_links(self):
         consolidated = review.OUTPUT.read_text(encoding='utf-8')
         self.assertEqual(consolidated, review.build_review())
+        self.assertIn('no nonempty prose fields remain outside the review passes', consolidated)
+        self.assertIn('The 153 records without prose still need', consolidated)
         with ZipFile(review.ARCHIVE) as history:
             for name, anchor, _ in review.BATCHES:
                 original = history.read(name).decode('utf-8')

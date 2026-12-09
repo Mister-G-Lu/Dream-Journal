@@ -85,11 +85,32 @@ class NextTextReviewTests(unittest.TestCase):
                 self.assertIn((rid, 'content'), truncated)
                 self.assertNotIn((rid, 'content'), self.items)
         pending = {(e['record_id'], e['field']) for e in proposals['entries']}
-        for rid, field in [('211306', 'content'), ('209700', 'content'), ('209699', 'content'),
-                           ('197627', 'additional_author_text'), ('197625', 'additional_author_text'),
-                           ('213362', 'content')]:
-            self.assertIn(('dream_id_' + rid, field), pending)
+        self.assertNotIn(('dream_id_209700', 'content'), pending)
+        stepping = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                        if e['record_id'] == 'dream_id_209700'
+                        and e.get('batch') == 'author-review-final-queue')
+        self.assertIn('a step to go up', stepping['resolution'])
+        for rid in ('197627', '197625'):
+            self.assertNotIn(('dream_id_' + rid, 'additional_author_text'), pending)
+            resolution = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                              if e['record_id'] == 'dream_id_' + rid
+                              and e.get('batch') == 'author-review-current-low-confidence-10-followup')
+            self.assertIn('<unknown>' if rid == '197627' else 'something amazing',
+                          resolution['resolution'])
+        for rid in ('211306', '209699', '213362'):
+            self.assertNotIn(('dream_id_' + rid, 'content'), pending)
         self.assertIn('I just put a random date that looked right', self.by_id['dream_id_197625']['additional_author_text'])
+
+        items = {(e['record_id'], e['field']): e for e in edition.load_readable()['entries']}
+        self.assertIn('starting from (<unknown>, <unknown>) as I venture', items[('dream_id_213362', 'content')]['text'])
+        self.assertIn('guessing random numbers such as <unknown>, probably meant to say <unknown>',
+                      items[('dream_id_211306', 'content')]['text'])
+        self.assertIn('thousands of light, the energy in the game', items[('dream_id_209699', 'content')]['text'])
+        self.assertIn('a Marco fucking star girl', items[('dream_id_210955', 'content')]['text'])
+        for rid in ('211306', '209699', '213362', '210955'):
+            self.assertTrue(any(e['record_id'] == 'dream_id_' + rid
+                                and e.get('batch') == 'author-review-unknown-values-and-readings'
+                                for e in edition.load_json(edition.RESOLUTIONS)['items']))
 
 
 if __name__ == '__main__':

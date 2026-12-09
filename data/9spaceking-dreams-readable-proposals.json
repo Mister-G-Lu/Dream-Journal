@@ -193,7 +193,7 @@
   "resolved_queue_count": 221,
   "review_checkpoint": {
     "reviewed_on": "2026-12-09",
-    "prose_sha256": "83e89ad2527422e0fc85669af3112640bef2a0036d01564d1f9d39aac5880ad6",
+    "prose_sha256": "a6ebaeb8ea46a55c864ff58bceb40fdd640877f47fef6b583537ec268ac708e6",
     "proposals_sha256": "be433ce9d023309331a3c1e4858dc17d70f561001bb473afe945498299ae1391",
     "archive_entries": 1037,
     "records_with_prose": 884,

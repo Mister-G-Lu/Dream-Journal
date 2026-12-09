@@ -64,12 +64,20 @@ class UndatedReviewTests(unittest.TestCase):
         proposals = edition.load_json(edition.PROPOSALS)
         selected_ids = {e['record_id'] for e in self.selected}
         queued = [e for e in proposals['entries'] if e['record_id'] in selected_ids]
-        self.assertEqual(len(queued), 12)
-        self.assertEqual(sum(len(e['unresolved']) for e in queued), 14)
-        for rid in ('dream_id_212525', 'dream_id_209472'):
-            entry = next(e for e in queued if e['record_id'] == rid)
-            self.assertEqual(entry['text'], self.items[(rid, 'content')]['text'])
-            self.assertTrue(entry['unresolved'])
+        self.assertEqual(len(queued), 0)
+        self.assertEqual(sum(len(e['unresolved']) for e in queued), 0)
+        self.assertFalse(any(e['record_id'] == 'dream_id_212525' for e in proposals['entries']))
+        self.assertIn('The aforementioned daughter also gave off the illusion',
+                      self.items[('dream_id_212525', 'content')]['text'])
+        final_resolution = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                                if e['record_id'] == 'dream_id_212525'
+                                and e.get('batch') == 'author-review-final-referent')
+        self.assertIn('aforementioned daughter', final_resolution['resolution'])
+        self.assertFalse(any(e['record_id'] == 'dream_id_209472' for e in proposals['entries']))
+        resolution = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                          if e['record_id'] == 'dream_id_209472'
+                          and e.get('batch') == 'author-review-current-low-confidence-10')
+        self.assertIn('work all of the time', resolution['resolution'])
         self.assertIn('Date is incorrect', self.by_id['dream_id_208052']['additional_author_text'])
         self.assertIn('real memory, a false memory or a dream',
                       self.by_id['dream_id_208049']['additional_author_text'])

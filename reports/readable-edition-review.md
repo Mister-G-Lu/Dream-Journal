@@ -2,11 +2,15 @@
 
 **L0/L1 complete, confirmed by the maintainer on 2026-12-08. Original archive preserved byte-for-byte.**
 
-Remaining source gaps are a documented, nonblocking clarification/recovery backlog, not unfinished L0/L1 screening.
+**Current status (2026-12-08): the active clarification queue is closed — 0 fields / 0 questions.** The final author clarification identifies `Her daughter` in `dream_id_212525` as the “aforementioned daughter.” All author readings and the history of tentative interpretations are recorded in the [resolutions log](../data/9spaceking-dreams-readable-resolutions.json). This does not recover missing source originals or complete the 16 explicitly partial excerpts.
 
-## Result
+Remaining source gaps are a documented, nonblocking recovery backlog, not unfinished L0/L1 screening.
 
-The review covers all **1,071 nonempty prose fields** (dream bodies and author comments) across **884 entries with text** in the 1,037-entry archive. The other **153 entries have no prose**; no text has been invented for them.
+**Earlier author follow-up checkpoint (2026-12-08):** At that point, omitted numbers in the low-confidence items for starting coordinates, font size/duration, corrupted bra-size values, watch time, and classroom rank system had been marked `<unknown>`. Suggested readings for **Energy Game** and **Star Girl** were also applied with tentative, author-supplied status documented. The queue at that historical checkpoint contained **46 fields / 51 questions**; later author follow-ups have since closed it.
+
+## Original full-pass checkpoint result
+
+The initial checkpoint covers all **1,071 nonempty prose fields** (dream bodies and author comments) across **884 entries with text** in the 1,037-entry archive. The other **153 entries have no prose**; no text has been invented for them.
 
 | Outcome | Fields |
 | --- | ---: |
@@ -22,12 +26,12 @@ These outcomes total 1,071 fields. A safe repair can be published while a differ
 - **80%+ L0/L1 proposals:** all qualifying proposed repairs at or above the threshold from that review are implemented. Sixteen accepted edit records were already published but still attached to partial proposals; those pending stubs are now removed. Confidence applies to the individual proposed repair, not to already-correct prose elsewhere in its field.
 - **Missing abilities:** restored **The Suspense in 23 places**, including additional omissions found by the full scan. Existing named powers (`r p`, table turn, etc.) are retained. The missing name and the later missing object in `203261`, the missing quoted name in `209292`, and the omitted reference in the `207431` author comment are closed.
 - **Author correction:** `203060` now ends with **“and I fall asleep.”** Its proposal is removed.
-- **Partial questions stay open:** `203633` now has “with the help of The Suspense ability”; its unrelated damaged war/tribe clause is still proposed. The times in `204036` and the ratings in `207526` are likewise not guessed or discarded because their ability gaps were answered.
+- **Partial questions at the initial checkpoint:** `203633` then had “with the help of The Suspense ability” while its damaged war/tribe clause remained proposed; the times in `204036` and ratings in `207526` were also left open at that point. Later author follow-ups addressed these and the other queue questions; the current queue is empty.
 - **Author-confirmed music:** `203279` (School of Two Trees) now ends **“Thus it begins with octaves below C, and then moves to B and finally C.”** The author identified the notes as C → B → C; its corrupted-notation question is closed. No octave numbers, rhythm or tempo were inferred.
 - **Full pass and follow-up:** 177 readable fields changed: **52 newly repaired fields and 125 refinements**. Repairs include spelling/grammar, glued seams, punctuation, quotation boundaries, explicit unknown-number markers in clear numeric gaps, and the long previously unpunctuated runs in **Serendipity**. No deleted numeric value was reconstructed as a fact.
-- **Queue reconciliation:** the original review closed eight fields and added fourteen, leaving 60 fields and 68 questions. The author subsequently accepted the existing wording for `dream_id_209086` and `dream_id_201179`, retiring those two fields and three questions without inventing missing content. The author later requested `<unknown>` stubs for the remaining four five-star queue fields, retiring those four fields and five questions without recovering the underlying facts. The author then directed removal of isolated trailing `p.`/`P.` markers, closing the `dream_id_204599` question and replacing the earlier `dream_id_200690` placeholder. The remaining 53 fields and 59 questions are all below 80% and do not block completion of the L0/L1 pass.
+- **Queue reconciliation:** the original review closed eight fields and added fourteen, leaving 60 fields and 68 questions. Subsequent author responses accepted wording, supplied readings, marked unknown values, and preserved uncertainty where requested. At the historical 46-field / 51-question checkpoint, the active queue still contained only nonblocking clarification questions. Further follow-ups resolved the final items, including the last `dream_id_212525.content` referent, “aforementioned daughter.” The active queue is now **0 fields / 0 questions**; see the resolutions log for the full decision history.
 
-The compact readable edition now contains **647 repaired fields** and **538 declared repair spans**. The [accepted-resolutions log](../data/9spaceking-dreams-readable-resolutions.json) contains 164 historical resolution records; it is not an open work queue.
+The compact readable edition now contains **662 repaired fields** and **600 declared repair spans**. The [accepted-resolutions log](../data/9spaceking-dreams-readable-resolutions.json) contains **221 resolution records**; it records decisions and is not an open work queue.
 
 ## Review and verification
 
@@ -48,7 +52,7 @@ python3 scripts/build_static_site.py --check
 python3 -m unittest discover -s tests
 ```
 
-**Validation completed:** all **83 Python tests** passed, both `static_site_smoke.mjs` and `static_site_lore_smoke.mjs` passed, the readable-edition verifier passed, and the rebuilt `docs/` passed its freshness check.
+**Current validation:** all **135 Python tests** pass; the readable-edition verifier, sync-manifest check, and rebuilt `docs/` freshness check pass. The earlier standalone review run recorded 83 Python tests at its checkpoint.
 
 `--report --lexical` intentionally includes false-positive review candidates (for example musical note repetitions and the reversed passage); it is not an automatic rewrite list. Only run `--complete-review` after reviewing future candidates and applying or noting them.
 
@@ -58,11 +62,11 @@ Archive SHA-256: `f6216fb0b04dddf76b785332e7ff7af003ec35c9525500611cc2a41817ab26
 
 L0/L1 screening is complete. The recommended next phase is a **read-only metadata/completeness inventory**: prioritize the 763 records without titles, 736 without dates, and 41 with month-only dates, and distinguish recoverable source evidence from facts only the author can supply. Follow with original-text recovery (52 spreadsheet drafts, 153 records without prose, and 16 partial prose fields), author review of the seven inferred ratings, and release/browser checks before publishing. See [the prioritized next steps](../README.md#next-steps-after-l0l1).
 
-The 59 L0/L1 questions below remain available for opportunistic clarification; they are not a reason to repeat the full proofreading pass. A subsequent [five-star L2–L4 review](l2-l4-review.md#five-star-review) records additional findings separately.
+The table below preserves the **initial 59-question checkpoint** for historical reference; those entries are not active proposals. The live machine-readable queue is empty. Later decisions are in the [resolutions log](../data/9spaceking-dreams-readable-resolutions.json). A subsequent [five-star L2–L4 review](l2-l4-review.md#five-star-review) records separate source-gap findings.
 
-## Remaining questions
+## Initial question snapshot (historical; no longer active)
 
-The machine-readable source of truth is [readable-proposals.json](../data/9spaceking-dreams-readable-proposals.json). The spans below remain as written in the archive or safely partly repaired edition; no replacement is being asserted.
+The machine-readable source of truth for current open questions is [readable-proposals.json](../data/9spaceking-dreams-readable-proposals.json), which currently contains **0 fields / 0 questions**. The table below is retained only to document the original checkpoint; its spans and reasons must not be treated as pending.
 
 | Record | Field | Unresolved span | Confidence / reason |
 | --- | --- | --- | --- |

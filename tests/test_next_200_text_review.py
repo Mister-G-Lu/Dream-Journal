@@ -63,12 +63,14 @@ class Next200TextReviewTests(unittest.TestCase):
         proposals = edition.load_json(edition.PROPOSALS)
         ids = {e['record_id'] for e in self.selected}
         queued = [e for e in proposals['entries'] if e['record_id'] in ids]
-        self.assertEqual(len(queued), 18)
-        self.assertEqual(sum(len(e['unresolved']) for e in queued), 22)
-        for rid in ('dream_id_207526', 'dream_id_204981'):
-            entry = next(e for e in queued if e['record_id'] == rid)
-            self.assertEqual(entry['text'], self.items[(rid, 'content')]['text'])
-            self.assertTrue(entry['unresolved'])
+        self.assertEqual(len(queued), 0)
+        self.assertEqual(sum(len(e['unresolved']) for e in queued), 0)
+        self.assertTrue(all(not any(e['record_id'] == rid for e in proposals['entries'])
+                            for rid in ('dream_id_207526', 'dream_id_204981')))
+        resolved = next(e for e in edition.load_json(edition.RESOLUTIONS)['items']
+                        if e['record_id'] == 'dream_id_204981'
+                        and e.get('batch') == 'author-review-current-low-confidence-10-author-answers')
+        self.assertIn('shifting black mat', resolved['resolution'])
         for rid in ('dream_id_207952', 'dream_id_207950'):
             self.assertIn('This date is not correct.', self.by_id[rid]['additional_author_text'])
 

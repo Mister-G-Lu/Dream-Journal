@@ -18,6 +18,8 @@ OUTPUT = ROOT / 'reports' / 'l2-l4-review.md'
 BATCHES = (
     ('five-star-higher-level-review.md', 'initial-proposals', 'Initial proposals and decisions'),
     ('five-star-l2-l4-review.md', 'five-star-review', 'All five-star records'),
+    ('draft-reconstructions-l2-l4-review.md', 'draft-reconstructions-follow-up', '52 spreadsheet-draft reconstructions'),
+    ('author-follow-up-unknown-values-l2-l4.md', 'author-unknown-values', 'Author follow-up: unknown values and readings'),
     ('recent-100-l2-l4-review.md', 'newest-100', 'Newest 100 records'),
     ('next-100-text-l2-l4-review.md', 'next-100-text', '100 additional text-bearing records'),
     ('undated-156-l2-l4-review.md', 'undated-156', '156 undated text-bearing records'),
@@ -35,19 +37,24 @@ It retains the batch discussions, author decisions, open questions, source
 limitations and coverage caveats. Applied L2 edit tables and per-record
 inventories are in the original documents. For these complete originals,
 download the [lossless review history](archive/l2-l4-review-history.zip); its
-seven Markdown files are unchanged snapshots from before consolidation. Extract
-it to browse the original files; links to other repository files retain their
-original relative paths. Dream content and the
-reader-facing site have not been changed by this consolidation.
+Markdown files are unchanged snapshots from before consolidation. Extract it to
+browse the original files; links to other repository files retain their original
+relative paths. Dream content and the reader-facing site have not been changed
+by this consolidation.
 
 **Editorial rules:** L2 grammar fixes at confidence ≥0.80 may be published; L3
 recasts require human review; L4 factual restorations require human review and
 cited evidence. Missing values are not inferred, and `<unknown>` markers do not
 claim a recovered fact. The [L0/L1 queue](readable-edition-review.md) remains
-separate. The 884 text-bearing records have coverage across these passes, but
-source originals were not all recovered and spreadsheet reconstructions were not
-verified line by line against originals. The 153 records without prose could not
-receive a text review. Undated records are in display order, not proven chronology.
+separate. Its active question queue is now closed (**0 fields / 0 questions**);
+see the current [readable-edition review](readable-edition-review.md) and the
+[resolutions log](../data/9spaceking-dreams-readable-resolutions.json). The 884
+text-bearing records have coverage across these passes. The follow-up also reads
+all 52 local spreadsheet-draft reconstructions line by line;
+no nonempty prose fields remain outside the review passes in the current archive.
+This coverage does not mean source originals were all recovered or the spreadsheet
+drafts were verified against originals. The 153 records without prose still need
+source recovery before a text review is possible. Undated records are in display order, not proven chronology.
 
 ## Batches
 
@@ -81,6 +88,12 @@ receive a text review. Undated records are in display order, not proven chronolo
             text = text.replace('The inventory below accounts', 'The archived per-record inventory accounts')
             if name == 'five-star-l2-l4-review.md':
                 text = text.replace('### L4: archived decisions', '<a id="l4-archived-decisions"></a>\n### L4: archived decisions')
+            if name == 'author-follow-up-unknown-values-l2-l4.md':
+                text = text.replace(
+                    'The queue now contains **46 fields / 51 questions**.',
+                    'At that historical checkpoint, the queue contained **46 fields / 51 questions**; '
+                    'later author follow-ups have closed it to **0 fields / 0 questions**.'
+                )
             intro += f'<a id="{anchor}"></a>\n## {label}\n\n{text}\n\n'
             intro += f'*Complete original: `{name}` in the [history ZIP](archive/l2-l4-review-history.zip).*\n\n---\n\n'
     return intro.rstrip() + '\n'

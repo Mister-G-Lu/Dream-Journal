@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,8 +55,8 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>The Two Great Adventures!</h1>
-<p class="entry-meta"><span>2014-11-11</span> <span class="dot" aria-hidden="true">·</span> <span>#198942</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>The Two Great Adventures!</h1></div>
+<p class="entry-meta"><span>2014-11-11</span> <span class="dot" aria-hidden="true">·</span> <span>#198942</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star" title="★ 5/5 — Labelled 5/5 in the author&#x27;s own spreadsheet tracker.">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored" title="5/5 — Dream Journal score scraped from the public entry page; separate from the author&#x27;s 5/5 spreadsheet tracker.">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>I become slightly lucid and decide to go on a great adventure quest, where I go off in a flash, slaying monsters, gaining treasure, and saving people incredibly quickly and efficiently while still attempting to create drama and suspense. After all of that, I see this old man who congratulates me on my completion of the quest, and I conclude with a lesson I learned. I cannot remember the lesson, regardless of the fact that I told myself that I had to remember the lesson, thinking that it could help me in real life. I think it had something to do with trust or persistency. I then quickly try to memorize the events of the action filled dream, noting in my head about the monsters slayed, the gold treasures earned, the difficult tasks, the wizard who was presumably the old man, and of course the lesson.</p>
 <p>Afterwards I think of wanting to go to another adventure, then trying to dismiss it because of fear that I couldn't remember the dream. I then rebuke it with the fact that the new story could be relatively simple and quick, so I go into a different story, where a girl and I are walking, chatting in a coffee shop, later in a rose garden, even in a dark room; we seemed to comfort each other. After this dream is finished, I think that this is sweet and romantic, perhaps even deeper than the action adventure story.</p>
@@ -56,12 +64,12 @@
 </div>
 
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/198942/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_198942">Open in the interactive archive →</a></p>
 </main>
 </body>

@@ -6,9 +6,9 @@
 <title>9spaceking's Dream Journal – Search</title>
 <meta name="description" content="Search 9spaceking's public Dream Journal backup: dream text, five-star entries, Time.Graphics timeline, story arcs, lore codex, and clear notes on what is incomplete or normalized.">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="style.css?v=ae192375">
-<script src="data/259106bbcaee/entries.js" defer></script>
-<script src="app.js?v=ae192375" defer></script>
+<link rel="stylesheet" href="style.css?v=ec2c23de">
+<script src="data/5f3bd6ef13b5/entries.js" defer></script>
+<script src="app.js?v=ec2c23de" defer></script>
 <link rel="canonical" href="https://mister-g-lu.github.io/Dream-Journal/">
 <meta name="theme-color" content="#181626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)">
@@ -72,10 +72,14 @@
   <form id="search" role="search">
     <label for="query">Search dreams</label>
     <div class="searchbox">
-      <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search" maxlength="200" aria-describedby="search-hint sort-hint">
+      <input id="query" type="search" placeholder="Try: lucid, Abby, Jimmy Neutron, 5/5, 2020" autocomplete="off" enterkeyhint="search" maxlength="200" aria-describedby="search-hint">
       <button type="submit">Search</button>
     </div>
-    <p id="search-hint" class="hint">All words must match (case-insensitive). Quote a phrase to keep it together. Search covers titles, dates, dream text, author comments, tags, timeline notes, and the 5/5 tracker.</p>
+    <p id="search-hint" class="hint">All words must match; quote a phrase to keep it together.</p>
+    <details class="hint-details">
+      <summary>Search tips</summary>
+      <p class="hint">Case-insensitive. Search covers titles, dates, dream text, author comments, tags, timeline notes and the 5/5 tracker.</p>
+    </details>
     <div class="filters" id="filters">
       <fieldset class="chips">
         <legend>Quick filters</legend>
@@ -137,7 +141,10 @@
       <p class="hint">These are separate evidence sources. A word mention or tracker flag is not by itself proof that the dream was lucid.</p>
     </details>
     <div id="active-scope" class="active-scope" hidden></div>
-    <p id="sort-hint" class="hint">Default order is by dream date, newest first; lower dream IDs count as earlier and sort below higher IDs. Year markers and the year buttons let you jump between years. Text searches are sorted by relevance. Your chosen sort applies when the search is empty. The word-count sorts use each card’s length, and entries with no recovered dream text always come last.</p>
+    <details class="hint-details" id="sort-hint">
+      <summary>Sorting tips</summary>
+      <p class="hint">Default order is by dream date, newest first; lower dream IDs count as earlier and sort below higher IDs. Year markers and the year buttons let you jump between years. Text searches are sorted by relevance; your chosen sort applies when the search is empty. Word-count sorts use each card’s length, and entries with no recovered dream text always come last.</p>
+    </details>
     <button id="clear" class="secondary-button" type="button" hidden>Clear search and filters</button>
   </form>
 

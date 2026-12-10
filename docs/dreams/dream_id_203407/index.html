@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,21 +55,21 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>Complicated</h1>
-<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#203407</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored">4/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>Complicated</h1><span class="badge badge-title" title="AI named — The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.">AI named</span></div>
+<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#203407</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored" title="4/5 — Dream Journal score scraped from the public entry page; separate from the author&#x27;s 5/5 spreadsheet tracker.">4/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>In the beginning I roll a die, something happens. In the bathing of the sunlight two giant blocks sit upon which two pieces of paper lie. I narrate that these blocks are very important.</p>
 <p>The scene transitions to Mrs. Friedman, my English teacher, teaching us something. It is during a dystopian society where junk is all over the place. The papers are revealed to be portals which have seemingly infinite storage. The other people wonder what to do, so I ask them to put the trash into the portals, represented by two pieces of paper connected to two infinite storage locations, which the top is seen nearby. However, some are put off by this job and just leave. As I put the trash in I notice that the trash going into one portal exits out of the other. Still we manage to complete our job with the local trash quickly. However, the trash is unbalanced and one side has a great amount crushing down on the small amount. We cannot put more into the other portal because it cannot pop upon the other side. Flipping the paper over does not work either, since it is counterproductive and pushes out the trash at a very ineffective rate. Suddenly an idea strikes: balancing the trash. "Why didn't I think of that!" I exclaimed. Then I ask the people to put more trash upon the big trash pile, allowing huge amounts to flow through. When one trash pile got too much I quickly balanced it by piling up trash in the other pile. Soon enough the job was done. At the end I write a note saying "hi" and then drawing a dice. Worrying that I wouldn't remember this I tried again, writing "HI" in capital letters and a bigger dice. I stressed, "I will remember this dream," putting the most important images in my head, while Jamie, or at least a resemblance, suddenly appeared asking what dream. I merely replied, "It doesn't matter, let's go." So we went on to do something else with her gladly but also strangely. I note while recalling this, replying in Avril Lavigne's voice from the music video Complicated. Okay.</p>
 </div>
 
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
-<p><strong>Title:</strong> chosen by the archive reviewer at the owner's request because the source captured no title. Not a recovered source title.</p>
+<p><strong>Title:</strong> The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/203407/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_203407">Open in the interactive archive →</a></p>
 </main>
 </body>

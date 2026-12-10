@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,8 +55,8 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>Teach, Fight, Learn</h1>
-<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#207131</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>Teach, Fight, Learn</h1><span class="badge badge-title" title="AI named — The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.">AI named</span></div>
+<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#207131</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>I teach this person how to greet, how to fight, and how to learn. However, later I get bogged down by this antagonist, who traps me in this industry and tries to brain wash me into becoming one of his workers. With few choices I act as if I had gone insane and fallen under the antagonist's command, and as the antagonist thinks he has won, laughing in glee, I attack the factory minions just at his weakest point.</p>
 <p>He is astonished as I escape the area and go onto this van. I sit next to the person I had taught, who is revealed to be my friend Zorra. We sit very close, my left knee touching her right knee, and her right hand slightly touching on top of my left leg. The van begins to drive.</p>
@@ -57,13 +65,13 @@
 <div class="body"><p>It is entirely possible that this van is the same van from witch dream, and it is also entirely possible that the antagonist is the witch herself, since there is no confirmation of the chronological dream theory and the antagonist's face is never seen in this dream. In fact one logical explanation is that the teaching had happened before the witch mesmerized me and put me into that factory; then I escaped unto that van, and she somehow chased up to me entering the van and begun fighting me.</p>
 </div>
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
-<p><strong>Title:</strong> chosen by the archive reviewer at the owner's request because the source captured no title. Not a recovered source title.</p>
+<p><strong>Title:</strong> The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/207131/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_207131">Open in the interactive archive →</a></p>
 </main>
 </body>

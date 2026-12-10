@@ -323,7 +323,6 @@ def build_payload(
             'profile_url',
             'retrieved_at',
             'scope',
-            'limitations',
         )
         if key in dataset
     }
@@ -395,16 +394,24 @@ PAGE_CSS = """
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -429,34 +436,50 @@ def _para(text: str) -> str:
     return ''.join(f'<p>{p}</p>\n' for p in parts if p)
 
 
+# One short label (five words at most) plus the full explanation as hover text.
 STATUS_LABELS = {
-    'machulsky61_full_text_normalized': ('Complete-length text, normalized', 'missing',
+    'machulsky61_full_text_normalized': ('Complete text', 'missing',
         'Complete length as captured, but upstream preprocessing lowercased the text, '
         'stripped punctuation and removed digits.'),
     'metadata_only': ('Metadata only', 'missing',
         'The archive preserved this entry\'s listing but no dream text.'),
-    'spreadsheet_events_draft': ('Spreadsheet reconstruction', 'missing',
+    'spreadsheet_events_draft': ('Spreadsheet draft', 'missing',
         'A draft rebuilt from the author\'s 5/5 tracker outline, not the original dream text.'),
     'archive_profile_excerpt_truncated': ('Truncated excerpt', 'missing',
         'An archive excerpt that stops mid-entry; the tail was not recovered.'),
     'archive_profile_excerpt_as_shown': ('Archive excerpt', 'missing',
         'An excerpt as an archive capture showed it.'),
-    'user_supplied_metadata_only': ('Metadata only (owner-supplied)', 'missing',
+    'user_supplied_metadata_only': ('Owner-supplied metadata', 'missing',
         'The journal owner supplied the title, link and rating; no dream text was recovered.'),
     'indexed_full_text': ('Indexed full text', 'missing',
         'Text preserved from a search-engine snippet of the public page.'),
     'journal_full_text': ('Full text', 'missing', 'Full dream text preserved in this backup.'),
     'title_only': ('Title only', 'missing',
         'Only the title survived; no dream text was recovered.'),
-    'user_supplied_excerpt': ('Owner-supplied excerpt', 'missing',
+    'user_supplied_excerpt': ('Recovered excerpt', 'missing',
         'An excerpt supplied by the journal owner and kept verbatim.'),
     'user_supplied_restored_text': ('Owner-supplied text', 'missing',
         'Text supplied by the journal owner; the source page was not independently retrieved.'),
     'excerpt': ('Excerpt', 'missing',
         'Only an excerpt of this dream survived in this backup.'),
-    'indexed_full_text_with_additional_comment': ('Indexed full text + comment', 'missing',
+    'indexed_full_text_with_additional_comment': ('Indexed text + comment', 'missing',
         'Full text and the author\'s comment as preserved from a search-engine snippet.'),
 }
+
+TITLE_METHOD_LABELS = {
+    'agent_chosen_title_at_user_request': 'AI named',
+    'renamed_at_user_request': 'Renamed',
+    'user_supplied_link': 'Owner title',
+    'user_confirmed_match_from_supplied_url': 'Owner title',
+}
+
+
+def _badge(label: str, tone: str, note: str = '', extra: str = '') -> str:
+    """A short meta chip; the full note is the hover text and is repeated in the
+    collapsed provenance block, so nothing depends on a mouse."""
+    detail = f'{label} — {note}' if note else label
+    return (f'<span class="badge badge-{tone}{extra}" title="{html.escape(detail)}">'
+            f'{html.escape(label)}</span>')
 
 PROVENANCE_LINE = (
     'Part of a public, partial backup of 9spaceking\'s dream journal. Some entries are '
@@ -474,18 +497,37 @@ def render_entry_page(entry: dict, site_url: str = SITE_URL) -> str:
         status, (status.replace('_', ' ') or 'Status unknown', 'missing', ''))
 
     meta_bits = []
+    # Meta is a single line of short chips; the explanations are hover text and
+    # the collapsed provenance block, never paragraphs above the dream.
     date_text = entry.get('date') or entry.get('date_text')
     meta_bits.append(f'<span>{html.escape(str(date_text))}</span>' if date_text else '<span>Undated</span>')
     meta_bits.append(f'<span>{html.escape(rid.replace("dream_id_", "#"))}</span>' if rid.startswith('dream_id_') else '')
     if entry.get('rating') == '5/5':
-        meta_bits.append('<span class="badge badge-star">★ 5/5</span>')
+        meta_bits.append(_badge('★ 5/5', 'star', 'Labelled 5/5 in the author\'s own spreadsheet tracker.'))
     score = (entry.get('dreamjournal_metadata') or {}).get('rating')
     if score is not None:
-        meta_bits.append(f'<span class="badge badge-scored">{html.escape(str(score))}/5</span>')
+        meta_bits.append(_badge(f'{score}/5', 'scored',
+                                'Dream Journal score scraped from the public entry page; separate '
+                                'from the author\'s 5/5 spreadsheet tracker.'))
     inf = entry.get('inferred_rating')
     if inf and score is None:
-        meta_bits.append(f'<span class="badge badge-inferred">Inferred {html.escape(str(inf.get("value")))}/5</span>')
-    meta_bits.append(f'<span class="badge badge-{tone}">{html.escape(label)}</span>')
+        meta_bits.append(_badge(f'Inferred {inf.get("value")}/5', 'inferred',
+                                'The review agent\'s guess, not a Dream Journal score.'))
+    meta_bits.append(_badge(label, tone, status_note))
+
+    tp = entry.get('title_provenance') or {}
+    title_label = TITLE_METHOD_LABELS.get(tp.get('method'))
+    title_detail = ''
+    if title_label:
+        bits = []
+        if tp.get('previous_title'):
+            bits.append(f'Earlier title: “{tp["previous_title"]}”.')
+        if tp.get('note'):
+            bits.append(tp['note'])
+        title_detail = ' '.join(bits) or title_label
+        title_chip = _badge(title_label, 'title', title_detail)
+    else:
+        title_chip = ''
 
     body = _para(entry.get('content') or '')
     if not body:
@@ -496,9 +538,8 @@ def render_entry_page(entry: dict, site_url: str = SITE_URL) -> str:
     provenance = [f'<p>{html.escape(PROVENANCE_LINE)}</p>']
     if status_note:
         provenance.append(f'<p><strong>What this entry is:</strong> {html.escape(status_note)}</p>')
-    if entry.get('title_provenance', {}).get('method') == 'agent_chosen_title_at_user_request':
-        provenance.append('<p><strong>Title:</strong> chosen by the archive reviewer at the owner\'s '
-                          'request because the source captured no title. Not a recovered source title.</p>')
+    if title_label and title_detail:
+        provenance.append(f'<p><strong>Title:</strong> {html.escape(title_detail)}</p>')
     source_url = entry.get('source_url')
     if source_url and source_url.startswith('http'):
         provenance.append(f'<p><strong>Source:</strong> <a href="{html.escape(source_url)}" '
@@ -531,16 +572,16 @@ def render_entry_page(entry: dict, site_url: str = SITE_URL) -> str:
 <p class="site-line"><a href="../../index.html">← {html.escape(SITE_NAME)}</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>{html.escape(title)}</h1>
+<div class="title-line"><h1>{html.escape(title)}</h1>{title_chip}</div>
 <p class="entry-meta">{' <span class="dot" aria-hidden="true">·</span> '.join(b for b in meta_bits if b)}</p>
 <div class="body">
 {body}</div>
 {f'<h2>Author comments</h2>{chr(10)}<div class="body">{comments}</div>' if comments else ''}
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 {chr(10).join(provenance)}
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream={quote(rid)}">Open in the interactive archive →</a></p>
 </main>
 </body>

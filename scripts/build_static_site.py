@@ -640,12 +640,16 @@ document.getElementById('nf-search').addEventListener('submit', function (event)
 
 
 def render_sitemap(entries: list[dict], site_url: str = SITE_URL, lastmod: str | None = None) -> str:
-    """Every real URL the site serves. Hash-routed viewer states are not pages."""
-    lastmod = lastmod or _date.today().isoformat()
-    urls = [f'<url><loc>{site_url}/</loc><lastmod>{lastmod}</lastmod><priority>1.0</priority></url>',
-            f'<url><loc>{site_url}/dreams/</loc><lastmod>{lastmod}</lastmod><priority>0.9</priority></url>']
-    urls += [f'<url><loc>{site_url}/dreams/{quote(e["record_id"])}/</loc>'
-             f'<lastmod>{lastmod}</lastmod></url>' for e in entries]
+    """Every real URL the site serves. Hash-routed viewer states are not pages.
+
+    ``lastmod`` is deliberately omitted unless the caller supplies a real date:
+    stamping every URL with the build date would claim all 1,039 pages changed
+    on every build, which is both false and noisy in review diffs.
+    """
+    stamp = f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
+    urls = [f'<url><loc>{site_url}/</loc>{stamp}<priority>1.0</priority></url>',
+            f'<url><loc>{site_url}/dreams/</loc>{stamp}<priority>0.9</priority></url>']
+    urls += [f'<url><loc>{site_url}/dreams/{quote(e["record_id"])}/</loc>{stamp}</url>' for e in entries]
     body = '\n'.join(urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -659,6 +663,23 @@ def render_robots(site_url: str = SITE_URL) -> str:
             f'\nSitemap: {site_url}/sitemap.xml\n')
 
 
+def _write_if_changed(path: Path, text: str) -> bool:
+    """Write only when the bytes differ.
+
+    A rebuild after editing one dream should touch that dream's page, the
+    browse index and the sitemap -- not all 1,037 pages.  Skipping identical
+    writes keeps diffs reviewable and makes incremental rebuilds cheap.
+    """
+    if path.exists():
+        try:
+            if path.read_text(encoding='utf-8') == text:
+                return False
+        except UnicodeDecodeError:
+            pass
+    path.write_text(text, encoding='utf-8')
+    return True
+
+
 def write_pages(output: Path, payload: dict, site_url: str = SITE_URL) -> dict:
     """Write every per-dream page, the browse index, sitemap, robots and 404."""
     entries = payload['entries']
@@ -669,23 +690,29 @@ def write_pages(output: Path, payload: dict, site_url: str = SITE_URL) -> dict:
         if isinstance(entry.get('content_status_id'), int) and statuses:
             entry['content_status'] = statuses[entry['content_status_id']]
     dreams_dir = output / 'dreams'
-    if dreams_dir.exists():
-        shutil.rmtree(dreams_dir)  # rebuilt wholesale, so removed entries vanish
+    dreams_dir.mkdir(parents=True, exist_ok=True)
+    written = 0
     for entry in entries:
         page_dir = dreams_dir / entry['record_id']
-        page_dir.mkdir(parents=True)
-        (page_dir / 'index.html').write_text(render_entry_page(entry, site_url), encoding='utf-8')
+        page_dir.mkdir(exist_ok=True)  # keep unchanged pages, so rebuilds stay quiet
+        written += _write_if_changed(page_dir / 'index.html', render_entry_page(entry, site_url))
+    # A dream that left the archive must not keep a live page. Prune only after
+    # writing, and only directories, so a stale URL 404s instead of lingering.
+    keep = {entry['record_id'] for entry in entries}
+    for stale in dreams_dir.iterdir():
+        if stale.is_dir() and stale.name not in keep:
+            shutil.rmtree(stale)
     dreams_dir.mkdir(parents=True, exist_ok=True)
-    (dreams_dir / 'index.html').write_text(render_dreams_index(entries, site_url), encoding='utf-8')
-    (output / 'sitemap.xml').write_text(render_sitemap(entries, site_url), encoding='utf-8')
-    (output / 'robots.txt').write_text(render_robots(site_url), encoding='utf-8')
-    (output / '404.html').write_text(render_404(site_url), encoding='utf-8')
+    written += _write_if_changed(dreams_dir / 'index.html', render_dreams_index(entries, site_url))
+    written += _write_if_changed(output / 'sitemap.xml', render_sitemap(entries, site_url))
+    written += _write_if_changed(output / 'robots.txt', render_robots(site_url))
+    written += _write_if_changed(output / '404.html', render_404(site_url))
     assets_dst = output / 'assets'
     if assets_dst.exists():
         shutil.rmtree(assets_dst)
     if ASSETS.is_dir():
         shutil.copytree(ASSETS, assets_dst)
-    return {'pages': len(entries), 'sitemap_urls': len(entries) + 2}
+    return {'pages': len(entries), 'sitemap_urls': len(entries) + 2, 'pages_written': written}
 
 
 def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Path = TEMPLATE,
@@ -700,15 +727,18 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
         page,
     )
     data_dir = output / 'data'
-    if data_dir.exists():
-        shutil.rmtree(data_dir)  # drop previous digests so the folder never accumulates
-    (data_dir / info['digest']).mkdir(parents=True)
     output.mkdir(parents=True, exist_ok=True)
-    (data_dir / info['digest'] / 'entries.js').write_text(script, encoding='utf-8')
+    (data_dir / info['digest']).mkdir(parents=True, exist_ok=True)
+    _write_if_changed(data_dir / info['digest'] / 'entries.js', script)
+    # Drop superseded digests only after the current one is in place, so an
+    # unchanged rebuild leaves the existing payload (and its mtime) alone.
+    for stale in data_dir.iterdir():
+        if stale.is_dir() and stale.name != info['digest']:
+            shutil.rmtree(stale)
     # The template is shared with the future dynamic server, so its asset links are
     # page-relative and work for both site roots.
     for asset in ('app.js', 'style.css'):
-        (output / asset).write_text((template.parent / asset).read_text(encoding='utf-8'), encoding='utf-8')
+        _write_if_changed(output / asset, (template.parent / asset).read_text(encoding='utf-8'))
     vendor_src = template.parent / 'vendor'
     vendor_dst = output / 'vendor'
     if vendor_dst.exists():
@@ -722,8 +752,8 @@ def build(output: Path = STATIC_DIR, dataset_path: Path = DATASET, template: Pat
     # site or a changed title cannot drift between the home page and the
     # per-entry pages.
     page = _inject_home_head(page, site_url)
-    (output / 'index.html').write_text(page, encoding='utf-8')
-    (output / '.nojekyll').write_text('', encoding='utf-8')  # for GitHub Pages
+    _write_if_changed(output / 'index.html', page)
+    _write_if_changed(output / '.nojekyll', '')  # for GitHub Pages
     info.update(write_pages(output, _payload_object(script), site_url))
     return info
 
@@ -798,7 +828,7 @@ def main(argv: list[str] | None = None) -> int:
     stats = info['stats']
     # Mark every build directory so leftovers cannot appear in --check output.
     for target in [args.output, *args.also]:
-        (target / '.nojekyll').write_text('', encoding='utf-8')
+        _write_if_changed(target / '.nojekyll', '')
     outputs = ', '.join(str(path) for path in [args.output, *args.also])
     print(
         f'Wrote {outputs} (data/{info["digest"]}/entries.js, '

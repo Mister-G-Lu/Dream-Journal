@@ -555,6 +555,39 @@ class BuildTest(unittest.TestCase):
             self.assertFalse(site.is_stale(out, site_url='https://example.test/journal'))
             self.assertTrue(site.is_stale(out))  # default URL no longer matches
 
+
+    def test_rebuild_only_writes_pages_that_changed(self):
+        """A rebuild must not dirty unchanged pages, or every commit is 1,000 files."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            first = site.build(out)
+            self.assertEqual(first['pages_written'], 1041)  # 1,037 pages + browse index + sitemap + robots + 404
+            # Capture mtimes, rebuild, and prove nothing was rewritten.
+            stamp = {p: p.stat().st_mtime_ns for p in out.rglob('*') if p.is_file()}
+            again = site.build(out)
+            self.assertEqual(again['pages_written'], 0)
+            self.assertEqual({p: p.stat().st_mtime_ns for p in out.rglob('*') if p.is_file()}, stamp)
+            # Changing one dream rewrites that page, not the other 1,036.
+            dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+            target = next(e for e in dataset['entries'] if e.get('record_id') == 'dream_id_215117')
+            # Edit a field the page renders directly. `content` is replaced by the
+            # readable-edition overlay, so changing it would not alter the page.
+            target['title'] = target['title'] + ' (revisited)'
+            edited = Path(tmp) / 'dataset.json'
+            edited.write_text(json.dumps(dataset), encoding='utf-8')
+            changed = site.build(out, dataset_path=edited)
+            # A title edit touches exactly two files: that dream's page and the
+            # browse index, which lists titles. Not the other 1,036 pages.
+            self.assertEqual(changed['pages_written'], 2)
+            self.assertIn('(revisited)', (out / 'dreams' / 'dream_id_215117' / 'index.html').read_text())
+
+    def test_sitemap_has_no_invented_lastmod(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            sitemap = (out / 'sitemap.xml').read_text()
+            self.assertNotIn('<lastmod>', sitemap)  # no build-date stamp pretending every page changed
+
     def test_rebuild_drops_old_digests(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'site'

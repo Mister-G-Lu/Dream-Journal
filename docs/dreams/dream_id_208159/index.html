@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,8 +55,8 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>I Don&#x27;t Understand</h1>
-<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#208159</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>I Don&#x27;t Understand</h1><span class="badge badge-title" title="AI named — The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.">AI named</span></div>
+<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#208159</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>There is a building where I enter on the first floor. A man who looks like he's in the cartoon style of Summer Wars, the Oz gaming system style, not the rest of the movie, welcomes me, but warns me of the possible foreboding dangers. As he says goodbye I go up the stairs and floors one by one. Each floor is owned by one person, most of them are empty for stranger reasons. On one floor is a piano playing itself, along with a xylophone and other music coming out from the left side, which I don't see. All throughout the dream the scene would fade and I would almost wake up, but then I'd become lucid and immediately begin spinning around while rubbing my hands; however, I couldn't retain my lucidity this way, since I keep forgetting to say this is a dream.</p>
 <p>Even so, one time while I was spinning Levan Polka began to play, which I found quite amusing. As I go up higher and higher the rooms grow more and more eerie; instead of the lighted room with the piano there are darker rooms, and the people seem to have more worries. In fact some scream, indicating a murder, which I began to investigate, asking the people on the higher floors, since they seemed most likely to commit murder. On the final floor there is a sliding door decorated Japanese style with bamboos and such. I wonder if someone is in there, and I go inside, but it's too dark.</p>
@@ -57,13 +65,13 @@
 </div>
 
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
-<p><strong>Title:</strong> chosen by the archive reviewer at the owner's request because the source captured no title. Not a recovered source title.</p>
+<p><strong>Title:</strong> The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/208159/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_208159">Open in the interactive archive →</a></p>
 </main>
 </body>

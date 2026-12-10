@@ -35,6 +35,14 @@ python3 -m http.server -d docs 8000           # optional local server
 
 The viewer offers search, filters, sorting, a timeline, story arcs, the lore codex, insights, JSON/CSV/Markdown export, and shareable hash links. Feature details live in `web/app.js`.
 
+### Metadata display
+
+The page reads as prose first. Bookkeeping is a short chip (five words at most) whose full
+explanation appears on hover and again in the collapsed **Backup notes** block, or a closed
+`<details>` such as "Dream Journal metadata", "Five-star tracker" or "Related dreams". The
+word count is the number alone: `Word count: 141`. Archive-level caveats are documented in
+[Known gaps and caveats](#known-gaps-and-caveats) here instead of being rendered on the site.
+
 ### Two ways to read a dream
 
 | Address | What it is |
@@ -68,6 +76,26 @@ Each page is rendered from the same payload the viewer loads, so it shows readab
 - **Demonstration** and **E N I G M A** have user-supplied excerpts/restorations. Neither source page was independently retrieved.
 - Seven entries carry an author-confirmed score from conversation, stored in `dreamjournal_metadata.rating` with `rating_provenance`. Six of those are the owner's 4/5 metadata-only stubs (no dream text); the seventh (`dream_id_201077`) is a 3/5 correction of an earlier inference. The `rating` field itself is reserved for the spreadsheet tracker label, so it stays `null` on all seven.
 - The 52 spreadsheet drafts are **reconstructions**, not recovered originals. They are labelled as such.
+
+## Known gaps and caveats
+
+These are the archive-level caveats. They live here (and in the `limitations` field of `data/9spaceking-dreams-indexed.json`); they are deliberately **not** shown on the website, which keeps each page to the dream text plus a short, collapsible notes line.
+
+1. Direct page fetches of dreamjournal.net failed in this environment, so page content below was transcribed from indexed result snippets.
+2. Some records are full-text as represented in the snippet; others are title-only or excerpts. Each record has a content_status field.
+3. Search snippets may omit, truncate, normalize, or stale-cache text and dates. A null date means no reliable full date was exposed.
+4. The site homepage and profile archive snippets gave inconsistent dates or archive counters in places; conflicting observations are retained rather than silently reconciled.
+5. This file includes publicly indexed material and user-supplied recovered excerpts documented per entry. No login, private endpoint, or access-control bypass was used.
+6. The Internet Archive preserved public profile/list pages, but tested individual dream-page URLs were not captured; archive excerpts therefore remain incomplete.
+7. An archived 2022 full-dream-list snapshot is available in 28 text chunks. This backup transcribes chunks 0 and 1 (146 metadata rows); the remaining 26 chunks are not transcribed.
+8. An archived May 2023 profile snapshot displayed pagination up to page 201. This suggests a much larger journal than the search engine index exposes, but does not establish an exact entry count.
+9. Records sourced from machulsky61/Dream-Journal (content_status='machulsky61_full_text_normalized') were preprocessed by the upstream NLP pipeline: all text is lowercased, all punctuation was stripped (occasionally joining words across inline HTML tags, e.g. 'thenew laneincredibly', or leaving HTML entity fragments like 'quot'), and all digits were deleted (years, numbers, scores).
+10. The machulsky61 scrape captured neither dream titles nor dream dates; the 760 appended records therefore have null title/date. dream_id order does not reliably indicate date on dreamjournal.net.
+11. Upstream's HTML parser split 29 of the 801 rows mid-sentence on the bare words 'themes', 'characters', or 'activities'. Those fragments were rejoined with the literal split word (recorded in machulsky61_source.rejoined_columns). In dream_id 205388, additional_author_text was also cut at a second 'characters' whose remainder is absent upstream. Misrouted 'activities ... add l' tag soup was separated back into activities.
+12. In upstream metadata, -1 sentinels were normalized to null. Upstream 'cohesion' is 1 on 724 of 801 rows (likely an upstream scraping artifact) and should be treated cautiously.
+13. Entries with content_status='spreadsheet_events_draft' are NOT the author's original dream text. They are draft reconstructions of the spreadsheet's five-star dreams that have no counterpart in this dataset (54 were added; Demonstration and E N I G M A have since gained user-supplied text and are no longer drafts). Their `content` synthesises only the spreadsheet's Events outline, colors/feels/labels notes, Overall, Theory one-line summaries and rating-trend chart, and cell comments, so treat them as rough summaries (event categories such as 'Fight', 'Music', 'Kiss') rather than quotes or full narratives.
+14. Dataset version 4 adds verified titles, exact non-conflicting dates, and lore/timeline provenance from 9skdream.jimdofree.com and the embedded Time.Graphics timeline (#135467, updated 2021-06-02). Guessed or explicitly wrong early timeline dates are preserved in timeline_source / data/dream-timeline.json without overwriting entry.date; cross-source date conflicts (such as dream_id_217674: 2018 vs. indexed 2025-05-27, and dream_id_228521: 2021-02-18 vs. timeline 2021-02-28) are left untouched and documented in data/jimdo-lore.json.
+15. Six entries (dream_id_217226, dream_id_218596, dream_id_219423, dream_id_220504, dream_id_222690, and dream_id_224116) are user-supplied title/link/4-of-5 metadata stubs added 2026-12-08. Their content is null and their dates are unknown; no dream text was recovered or reconstructed.
 
 ## Readable edition: how edits work
 

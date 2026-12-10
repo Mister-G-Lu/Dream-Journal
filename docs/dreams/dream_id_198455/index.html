@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,8 +55,8 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>Sister Ship</h1>
-<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#198455</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored">4/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>Sister Ship</h1><span class="badge badge-title" title="AI named — The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.">AI named</span></div>
+<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#198455</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored" title="4/5 — Dream Journal score scraped from the public entry page; separate from the author&#x27;s 5/5 spreadsheet tracker.">4/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>My sister and I are in a giant spaceship, we sit down and enjoy the view although dark outside with a touch of mystery of the mysterious forest. I am a little aware that this is a dream and display my power by flicking on a light switch which does not open any light source but instead which moves the giant spaceship forward. It moves faster and faster along with a humming sound that grows louder and louder and I am forced to flick off the light switch which leads to my falling out of the spaceship with Angelina. We slide on the floor with my fear of getting my skin burned but nothing happening and we enter a ninja temple.</p>
 <p>The woman in the front looks bored as I inquire for entry and she flicks a light switch as about to small doors open allowing my sister to slide through like it was a water slide. Excited and surprised I give the woman a backpack I was carrying earlier but did not notice and I slide down. Suddenly I get the feeling that I had to go to the restroom, I thus immediately use my lucid powers to vastly change the scene and quickly cook up some food for us to eat and enjoy the taste for a while, smiling while quickly chomping down my products before finally really waking up.</p>
@@ -57,13 +65,13 @@
 <div class="body"><p>It is interesting how I fear getting hurt even while partially lucid, also I note that this is pretty much the only lucid dream so far in which I am also joyous, because usually I am neutral coldly arrogant when experimenting with my powers or just merely relieved because I had turned the tables.</p>
 </div>
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
-<p><strong>Title:</strong> chosen by the archive reviewer at the owner's request because the source captured no title. Not a recovered source title.</p>
+<p><strong>Title:</strong> The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/198455/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_198455">Open in the interactive archive →</a></p>
 </main>
 </body>

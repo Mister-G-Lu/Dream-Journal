@@ -474,7 +474,8 @@ class BuildTest(unittest.TestCase):
             self.assertIn('<meta property="og:title" content="Doki Doki Jimmy Neutron Club">', page)
             self.assertIn('<meta property="og:image"', page)
             self.assertIn('name="twitter:card"', page)
-            self.assertIn('Where this text comes from', page)
+            # Provenance is present but collapsed behind a short summary.
+            self.assertIn('<summary>Source &amp; notes</summary>', page)
             self.assertIn('href="../../index.html#dream=dream_id_215117"', page)
             self.assertIn('Jimmy Neutron', page)
 
@@ -498,7 +499,7 @@ class BuildTest(unittest.TestCase):
             site.build(out)
             page = (out / 'dreams' / 'dream_id_224116' / 'index.html').read_text()
             self.assertIn('No dream text was recovered', page)
-            self.assertIn('Metadata only (owner-supplied)', page)
+            self.assertIn('Owner-supplied metadata', page)
             self.assertIn('4/5', page)
 
     def test_format_break_entries_keep_their_lines(self):

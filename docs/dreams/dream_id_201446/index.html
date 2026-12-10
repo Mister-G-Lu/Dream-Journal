@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,21 +55,21 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>Sleek, Black, Aerodynamic</h1>
-<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#201446</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>Sleek, Black, Aerodynamic</h1><span class="badge badge-title" title="AI named — The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.">AI named</span></div>
+<p class="entry-meta"><span>Undated</span> <span class="dot" aria-hidden="true">·</span> <span>#201446</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star" title="★ 5/5 — Labelled 5/5 in the author&#x27;s own spreadsheet tracker.">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored" title="5/5 — Dream Journal score scraped from the public entry page; separate from the author&#x27;s 5/5 spreadsheet tracker.">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>There was a flashback to a futuristic, aerodynamic, sleek black spaceship looking like metal floating in space. I narrate: when they first developed space ships, they were peaceful; they developed faster speeds and better weapons, but people were still very careful at first.</p>
 <p>The scene transitions to a rugged spaceship with a gigantic rubber looking tube sending out cannons of fire into the abyss, one at a time, but then soon enough multiple cannons were used. "People grew greedy and reckless," I said, as the rugged spaceship developed worse and worse weapons that damaged further and stole more treasure, eventually leading to the futuristic spaceship. I enter the spaceship hallway that looks like a museum. I speak to the owner of the spaceship, who seemed to have held a man captive. I danced with the man, and we watched the space scenery on the incredibly wide window, and I developed enough sympathy to decide to try to free the man. In order to free the man, the captain owner asked for many resources and weapons to even further improve his space ship and ultimately become the happiest man in the universe, and I obtained the many treasures through flying and getting them to him. He was filled with pleasure and joy, yet he still sensed that there were happier people in the universe. I was confused as well; who could possibly be happier? Then I saw the man he was holding captive. He had white hair, wore this dark dark bottom of the ocean blue, and had light blue eyes; he looked like Decim from Death Parade. He smiled, touched by my great efforts in obtaining such treasures just to save him. Suddenly it hit me: he was the happiest man in the universe, and the captain was at best second happiest. Realizing this, I announced to the captain: "Even if you have all the treasure and money in the world, you still can't be the happiest person in the world if you don't have a good friend to help you." Chills filled me to the bone at this, and I enjoyed the sensation before the dream ended.</p>
 </div>
 
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
-<p><strong>Title:</strong> chosen by the archive reviewer at the owner's request because the source captured no title. Not a recovered source title.</p>
+<p><strong>Title:</strong> The journal owner asked the reviewing agent to name every untitled dream, preferring cool and stylish titles, in conversation on 2026-12-08. This is an agent-chosen title based on the dream text, not a recovered Dream Journal title; the source record had no title.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/201446/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_201446">Open in the interactive archive →</a></p>
 </main>
 </body>

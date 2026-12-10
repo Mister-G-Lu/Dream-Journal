@@ -22,16 +22,24 @@
 .dream-page .site-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
   margin: .2rem 0 1.4rem; font-size: .86rem; }
 .dream-page .site-line a { font-weight: 650; }
+.dream-page .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .dream-page h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.2; }
+.dream-page .title-line h1 { margin: 0; }
 .dream-page .entry-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center;
-  margin: 0 0 1rem; color: var(--secondary-text); font-size: .86rem; }
+  margin: .4rem 0 1rem; color: var(--secondary-text); font-size: .86rem; }
 .dream-page .entry-meta .dot { opacity: .5; }
-.dream-page .badge { display: inline-block; }
+.dream-page .badge { display: inline-block; cursor: help; }
+.dream-page .badge-title { color: var(--secondary-text); background: var(--surface-subtle);
+  border-color: var(--border-line); }
+.dream-page .badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
 .dream-page .body p { margin: 0 0 .95rem; }
 .dream-page .body { white-space: normal; }
-.dream-page .provenance { margin: 1.6rem 0 0; padding: .9rem 1rem; border: 1px solid var(--border-line);
+/* Provenance is one collapsed line by default: the dream is the page. */
+.dream-page .provenance { margin: 1.6rem 0 0; padding: .35rem 1rem .8rem; border: 1px solid var(--border-line);
   border-radius: 10px; background: var(--card-background); font-size: .86rem; }
-.dream-page .provenance h2 { margin: 0 0 .45rem; font-size: .92rem; }
+.dream-page .provenance > summary { min-height: 44px;
+  font-size: .9rem; font-weight: 700; color: var(--secondary-text); cursor: pointer; }
+.dream-page .provenance[open] > summary { color: var(--body-text); }
 .dream-page .provenance p { margin: .3rem 0; }
 .dream-page .cta { margin: 1.6rem 0 .4rem; }
 .dream-page .cta a { display: inline-block; padding: .6rem .9rem; border-radius: 10px;
@@ -47,8 +55,8 @@
 <p class="site-line"><a href="../../index.html">← 9spaceking&#x27;s Dream Journal</a>
 <a href="../index.html">All dreams</a></p>
 <article>
-<h1>SERENDIPITY</h1>
-<p class="entry-meta"><span>2015-07-16</span> <span class="dot" aria-hidden="true">·</span> <span>#200771</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing">Complete-length text, normalized</span></p>
+<div class="title-line"><h1>SERENDIPITY</h1></div>
+<p class="entry-meta"><span>2015-07-16</span> <span class="dot" aria-hidden="true">·</span> <span>#200771</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-star" title="★ 5/5 — Labelled 5/5 in the author&#x27;s own spreadsheet tracker.">★ 5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-scored" title="5/5 — Dream Journal score scraped from the public entry page; separate from the author&#x27;s 5/5 spreadsheet tracker.">5/5</span> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-missing" title="Complete text — Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.">Complete text</span></p>
 <div class="body">
 <p>Note: I have no clue if these dreams were meant to be related, or were in fact multiples of dream, or merely one dream, or if my subconscious is terrible at transitioning, or I forgot the transitions, or I just happened to remember the information of a previous dream scenery. TLDR Version: cool future train station; choose friend over crush; master control over weather; the mysterious yet welcoming open air; the gigantic glass tubes coming in from the right with transportation devices within them leading into two elevators. A robotic but hyper modern voice spoke: “The next train arrives in...” as a pixelated font showed green words, “The next train arrives in...” trailing from right to left in a black monitor above the elevators. It seems that there are also escalators and stairs nearby.</p>
 <p>I take them downwards, finding my good friend Jamie Clark there in her usual tomboy outfit with shorts, sneakers, and a short-sleeve T-shirt, but holding a skateboard upright in one of her hands. I think it was her right hand. She greeted me and I was surprised to find her there. “Wow, what are you doing here?” I nicely asked. She explained that she was traveling, shopping, or something of the sort. She then began to walk away, assuming that I was going to follow, when I saw Ellen, a crush of mine, also walking down another flight of stairs to my right. It was clear that Ellen was going a different direction from Jamie. She seemed to be wearing something red as a top, although the bottom was ambiguous; it could have been a red dress. For an instant there was a problem, but I still decided to follow Jamie. I then decided to use a beckoning motion for Ellen to also come, so that both would come to a center meeting place despite their being far away. Whether by my telepathic communication, telepathic hypnotism, or suggestion powers, they both made it. I then asked whether they knew each other or not, which they shook their heads while kind of awkwardly looking at each other. I then introduce them to each other.</p>
@@ -60,12 +68,12 @@
 <div class="body"><p>What an amazing dream. I seriously had no idea how in the world it was managed: the hypermodern train station, the meeting, and the power of beckoning; saving the penguin; seeing the sun and the moon at the same time; the dramatic music ending. Seriously the best dream ever. Also, "penguin seen in dreams" signifies that your problems in life are not as big as you have made them out to be, website says. This makes sense due to the Ellen Jamie problem presented here in this dream.</p>
 </div>
 </article>
-<section class="provenance" aria-label="Provenance">
-<h2>Where this text comes from</h2>
+<details class="provenance" aria-label="Provenance">
+<summary>Source &amp; notes</summary>
 <p>Part of a public, partial backup of 9spaceking&#x27;s dream journal. Some entries are incomplete or normalized; nothing missing has been invented. Dream text belongs to its author.</p>
 <p><strong>What this entry is:</strong> Complete length as captured, but upstream preprocessing lowercased the text, stripped punctuation and removed digits.</p>
 <p><strong>Source:</strong> <a href="http://www.dreamjournal.net/journal/dream/dream_id/200771/username/9spaceking" rel="noopener noreferrer">public Dream Journal page</a></p>
-</section>
+</details>
 <p class="cta"><a href="../../index.html#dream=dream_id_200771">Open in the interactive archive →</a></p>
 </main>
 </body>

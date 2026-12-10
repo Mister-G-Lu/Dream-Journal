@@ -13,7 +13,7 @@
       note: 'Added directly to this journal, not recovered from an archive.',
     },
     machulsky61_full_text_normalized: {
-      label: 'Full text (normalized)',
+      label: 'Complete text',
       tone: 'normalized',
       note: 'Complete-length text from the machulsky61 scrape. Upstream preprocessing lowercased it, stripped punctuation and apostrophes, and removed digits, so years, quantities and scores can be missing.',
     },
@@ -23,17 +23,17 @@
       note: 'Only this dream’s title, date and listing data survive in the backup. The dream text was not recovered.',
     },
     user_supplied_metadata_only: {
-      label: 'User-supplied metadata only',
+      label: 'Owner-supplied metadata',
       tone: 'missing',
       note: 'The user supplied this title, Dream Journal link, and 4/5 rating. No dream text or date was recovered.',
     },
     spreadsheet_events_draft: {
-      label: 'Draft · spreadsheet only',
+      label: 'Spreadsheet draft',
       tone: 'draft',
       note: 'Not the author’s prose. This entry is a reconstruction built only from the “Five star dream’s” spreadsheet: event beats, colour/feel notes and comments.',
     },
     archive_profile_excerpt_truncated: {
-      label: 'Archive excerpt · cut off',
+      label: 'Truncated excerpt',
       tone: 'partial',
       note: 'Text recovered from an Internet Archive capture of a profile or list page, where it was cut off mid-sentence.',
     },
@@ -48,7 +48,7 @@
       note: 'Transcribed from a search-engine result snippet that showed the full body.',
     },
     indexed_full_text_with_additional_comment: {
-      label: 'Indexed full text + comment',
+      label: 'Indexed text + comment',
       tone: 'good',
       note: 'Transcribed from a search-engine result snippet that showed the body plus the author’s comment.',
     },
@@ -58,7 +58,7 @@
       note: 'Only the title survives in the backup.',
     },
     user_supplied_restored_text: {
-      label: 'User-restored text',
+      label: 'Owner-supplied text',
       tone: 'good',
       note: 'Restored text supplied by the user, preserved verbatim. The original dream page was not independently retrieved.',
     },
@@ -166,12 +166,6 @@
 
   function wordCountText(words) {
     return `${fmt.format(words)} ${words === 1 ? 'word' : 'words'}`;
-  }
-
-  function wordCountBits(words, comments) {
-    const bits = [`${wordCountText(words)} in the dream text`];
-    if (comments) bits.push(`${wordCountText(comments)} in author comments`);
-    return bits;
   }
 
   const entryById = new Map(entries.map((e) => [e.record_id, e]));
@@ -498,24 +492,34 @@
     return STATUS[e.content_status] || { label: e.content_status || 'Unknown status', tone: 'missing', note: '' };
   }
 
+  /* Metadata on this site is a glance, not a paragraph: one short chip with
+   * the full explanation on hover (and repeated in the collapsed Backup notes,
+   * so a keyboard or screen-reader user never depends on a tooltip). */
+  function metaChip(label, note, className = '') {
+    const detail = note ? `${label} — ${note}` : label;
+    // No tabindex: a results page would otherwise add dozens of tab stops. Every
+    // chip's note is also spelled out in the entry's collapsed Backup notes.
+    return el('span', { class: `badge ${className}`.trim(), text: label, title: detail });
+  }
+
   function statusBadge(e) {
     const info = statusInfo(e);
-    return el('span', { class: `badge badge-${info.tone}`, text: info.label, title: info.note });
+    return metaChip(info.label, info.note, `badge-${info.tone}`);
   }
 
   function ratingBadge(e) {
-    if (e.rating === '5/5') return el('span', { class: 'badge badge-star', text: '★ 5/5', title: 'Labelled 5/5 in the author’s own spreadsheet tracker' });
+    if (e.rating === '5/5') return metaChip('★ 5/5', 'Labelled 5/5 in the author’s own spreadsheet tracker.', 'badge-star');
     // Scraped scores stay in the metadata panel and score filters; only a score
     // the author confirmed directly gets a badge, so it can replace a retired
     // inference without changing how the rest of the archive reads.
     const prov = e.rating_provenance;
     const score = e.dreamjournal_metadata?.rating;
     if (!prov || score == null) return null;
-    return el('span', {
-      class: 'badge badge-scored',
-      text: `${score}/5`,
-      title: `${prov.method === 'author_confirmed_in_conversation' ? 'Score confirmed by the author in conversation' : 'Score confirmed by the author'}, recorded in dreamjournal_metadata.rating. Separate from the 5/5 spreadsheet tracker.`,
-    });
+    return metaChip(
+      `${score}/5`,
+      `${prov.method === 'author_confirmed_in_conversation' ? 'Score confirmed by the author in conversation' : 'Score confirmed by the author'}, recorded in dreamjournal_metadata.rating. Separate from the 5/5 spreadsheet tracker.`,
+      'badge-scored',
+    );
   }
 
   function inferredRatingBadge(e) {
@@ -524,16 +528,23 @@
     const inf = e.inferred_rating;
     if (!inf || e.dreamjournal_metadata?.rating != null) return null;
     const confidence = inf.confidence ? ` (${inf.confidence} confidence)` : '';
-    return el('span', {
-      class: 'badge badge-inferred',
-      text: `Inferred ${inf.value}/5`,
-      title: `The review agent's guess, NOT a Dream Journal score${confidence}. ${inf.basis || ''}`.trim(),
-    });
+    return metaChip(
+      `Inferred ${inf.value}/5`,
+      `The review agent's guess, NOT a Dream Journal score${confidence}. ${inf.basis || ''}`.trim(),
+      'badge-inferred',
+    );
   }
 
-  function lucidMentionBadge(e) {
+  /* One lucid marker, never two. The tracker/metadata evidence outranks the
+   * keyword marker, so an entry that is both shows just "Lucid"; the hover
+   * text still mentions the literal word. */
+  function lucidBadge(e) {
+    if (isLucid(e)) {
+      const mention = e.lucid_keyword_mentioned ? ' The word “lucid” also appears in the text.' : '';
+      return metaChip('Lucid', `Marked lucid in the author’s 5/5 tracker or Dream Journal metadata (lucidity score).${mention}`, 'badge-lucid');
+    }
     return e.lucid_keyword_mentioned
-      ? el('span', { class: 'badge badge-lucid', text: 'Lucid mentioned', title: 'The exact word “lucid” appears in the title, text, or author comment. This keyword marker does not verify that the dream itself was lucid; spreadsheet drafts are reconstructions, not original prose.' })
+      ? metaChip('Lucid mentioned', 'The exact word “lucid” appears in the title, text, or author comment. This keyword marker does not verify that the dream itself was lucid; spreadsheet drafts are reconstructions, not original prose.', 'badge-lucid')
       : null;
   }
 
@@ -543,7 +554,7 @@
     return el('span', {
       class: 'badge badge-words',
       text: wordCountText(words),
-      title: `Dream text length, counted live from the text this page displays: ${wordCountText(words)}. Each run of letters or digits is one word, and internal apostrophes or hyphens stay inside the word. Author comments are counted separately on the entry page.`,
+      title: 'Dream text length, counted live from the text shown. Author comments are counted separately on the entry page.',
     });
   }
 
@@ -560,16 +571,37 @@
     return (!e.title && trackerTitle(e)) ? 'Title from the author’s 5/5 tracker' : null;
   }
 
-  /* Titles can be user-supplied or renamed, so the detail page says where the
-   * displayed name came from instead of passing it off as a recovered title. */
+  const TITLE_METHOD_LABELS = {
+    agent_chosen_title_at_user_request: 'AI named',
+    renamed_at_user_request: 'Renamed',
+    user_supplied_link: 'Owner title',
+    user_confirmed_match_from_supplied_url: 'Owner title',
+  };
+
+  /* Titles can be user-supplied, renamed or chosen by the reviewing agent, so
+   * the detail line says where the name came from in at most two words. The
+   * full explanation lives in the hover text and in Backup notes. */
+  function titleChip(e) {
+    const tp = e.title_provenance || {};
+    const label = TITLE_METHOD_LABELS[tp.method] || (titleSource(e) ? 'Tracker title' : null);
+    if (!label) return null;
+    const bits = [];
+    if (tp.previous_title) bits.push(`Earlier title: “${tp.previous_title}”.`);
+    if (tp.note) bits.push(tp.note);
+    if (!bits.length) bits.push(titleSource(e) || label);
+    return metaChip(label, bits.join(' '), 'badge-title');
+  }
+
+  /* Same facts as titleChip, spelled out once for the collapsed notes block. */
   function titleProvenanceNote(entry) {
     const tp = entry.title_provenance;
     if (!tp) return null;
     const bits = [];
     if (tp.previous_title) bits.push(`Earlier title: “${tp.previous_title}”.`);
     if (tp.note) bits.push(tp.note);
-    if (!bits.length) return null;
-    return el('p', { class: 'fineprint title-note' }, el('strong', { text: 'Title note: ' }), bits.join(' '));
+    if (!bits.length) bits.push(titleSource(entry) || '');
+    if (!bits.join('').trim()) return null;
+    return el('p', { class: 'fineprint title-note' }, el('strong', { text: 'Title: ' }), bits.join(' '));
   }
 
   function excerptAround(e, terms) {
@@ -859,21 +891,16 @@
       words.totalWords ? `${fmt.format(words.totalWords)} words of dreams` : null,
       counts.five_star ? `${fmt.format(counts.five_star)} five-star` : null,
       counts.drafts ? `${fmt.format(counts.drafts)} spreadsheet drafts` : null,
-      meta.dataset_version ? `dataset v${meta.dataset_version}` : null,
     ].filter(Boolean);
     $('#stats').replaceChildren(...items.map((text) => el('li', { text })));
 
+    // The editorial caveats stay in the repository (README, plus the dataset's
+    // `limitations` field) where a maintainer reads them. The page itself keeps
+    // only the one-line provenance the footer needs.
     const bits = [];
     if (meta.retrieved_at) bits.push(`compiled ${meta.retrieved_at}`);
     if (meta.account_username) bits.push(`journal of ${meta.account_username}`);
-    if (meta.limitations && meta.limitations.length) {
-      const details = el('details', { class: 'limits' },
-        el('summary', { text: `Known gaps and caveats (${meta.limitations.length})` }),
-        el('ul', null, meta.limitations.map((text) => el('li', { text }))));
-      $('#provenance').replaceChildren(document.createTextNode(bits.join(' · ')), details);
-    } else {
-      $('#provenance').textContent = bits.join(' · ');
-    }
+    $('#provenance').textContent = bits.join(' · ');
     renderCharts();
   }
 
@@ -888,21 +915,20 @@
       openDream(e.record_id);
     });
 
+    // Cards carry the date, the length and the one or two markers that change
+    // how the entry reads. The dream ID stays in the detail view and the URL.
     const metaLine = el('p', { class: 'card-meta' },
       el('span', { text: shortDate(e) }),
-      el('span', { class: 'dot', 'aria-hidden': 'true' }),
-      e.record_id ? el('span', { text: e.record_id.replace(/^dream_id_/, '#') }) : null,
       wordCountBadge(e),
       ratingBadge(e),
       inferredRatingBadge(e),
-      lucidMentionBadge(e),
+      lucidBadge(e),
       statusBadge(e));
 
     const lorePills = [];
     const lt = e.lore_tags || {};
     if (lt.top_ten_rank != null) lorePills.push(el('span', { class: 'pill pill-milestone', text: `Top #${lt.top_ten_rank}` }));
     if (lt.milestone != null) lorePills.push(el('span', { class: 'pill pill-milestone', text: milestoneOrdinal(lt.milestone) }));
-    if (isLucid(e)) lorePills.push(el('span', { class: 'pill pill-lucid', text: 'Lucid' }));
     if (lt.format_break) lorePills.push(el('span', { class: 'pill pill-format', text: 'Format break' }));
     if (Array.isArray(lt.arcs) && lt.arcs.length) {
       const firstArc = arcBySlug.get(lt.arcs[0]);
@@ -1310,14 +1336,12 @@
     const lt = entry.lore_tags || {};
     const jm = entry.jimdo_source || null;
     const tl = entry.timeline_source || null;
-    const lucid = isLucid(entry);
-    const hasStrip = lucid || jm || tl || lt.eras || lt.arcs || lt.milestone != null || lt.top_ten_rank != null || lt.format_break;
+    const hasStrip = jm || tl || lt.eras || lt.arcs || lt.milestone != null || lt.top_ten_rank != null || lt.format_break;
     if (!hasStrip) return null;
 
     const pills = [];
     if (lt.top_ten_rank != null) pills.push(el('span', { class: 'pill pill-milestone', text: `#${lt.top_ten_rank} Personal Favorite` }));
     if (lt.milestone != null) pills.push(el('span', { class: 'pill pill-milestone', text: (jm && jm.milestone_label) || milestoneOrdinal(lt.milestone) }));
-    if (lucid) pills.push(el('span', { class: 'pill pill-lucid', text: 'Lucid' }));
     if (lt.format_break) pills.push(el('span', { class: 'pill pill-format', text: (jm && jm.format_break) || 'Format break' }));
     if (tl && tl.tone) pills.push(tonePill(tl.tone));
     if (tl && tl.date_precision && tl.date_precision !== 'exact') {
@@ -1372,9 +1396,9 @@
     }
 
     return el('section', { class: 'lore-strip', 'aria-label': 'Timeline and lore context' },
-      el('p', { class: 'lore-strip-heading', text: 'Timeline & lore context' }),
       pills.length ? el('div', { class: 'lore-pills' }, pills) : null,
-      notes,
+      notes.length ? el('details', { class: 'meta-details lore-notes' },
+        el('summary', { class: 'meta-summary', text: 'Context notes' }), notes) : null,
       links.length ? el('div', { class: 'lore-strip-links' }, links) : null);
   }
 
@@ -1388,8 +1412,9 @@
       msgs.push(entry.timeline_source.date_discrepancy_note);
     }
     if (!msgs.length) return null;
-    return el('aside', { class: 'discrepancy-box', 'aria-label': 'Date discrepancy note' },
-      el('strong', { text: 'Cross-source date note (original dataset date preserved)' }),
+    return el('details', { class: 'discrepancy-box', 'aria-label': 'Date discrepancy note' },
+      el('summary', { class: 'meta-summary', text: 'Date note' }),
+      el('p', { class: 'fineprint', text: 'The original dataset date is preserved; sources disagree.' }),
       msgs.map((m) => el('div', { text: m })));
   }
 
@@ -1422,6 +1447,15 @@
 
   function section(title, ...children) {
     return el('section', { class: 'dream-section' }, el('h3', { text: title }), ...children);
+  }
+
+  /* Secondary metadata is hidden by default: one short summary line, the full
+   * record on demand. Names are capped at five words so the page reads as the
+   * dream first and the bookkeeping second. */
+  function metaSection(name, ...children) {
+    return el('details', { class: 'dream-section meta-details' },
+      el('summary', { class: 'meta-summary', text: name }),
+      ...children);
   }
 
   // CSS named colours the five-star tracker actually uses (plus the transparent
@@ -1462,12 +1496,12 @@
 
   function fieldList(rows, { chips = [] } = {}) {
     const dl = el('dl', { class: 'fields' });
-    for (const [label, value] of rows) {
+    for (const [label, value, hint] of rows) {
       if (value === null || value === undefined || value === '' || (Array.isArray(value) && !value.length)) continue;
       let content;
       if (chips.includes(label) && Array.isArray(value)) content = colorChips(value);
       else content = document.createTextNode(Array.isArray(value) ? value.join(', ') : String(value));
-      dl.append(el('dt', { text: label }), el('dd', null, content));
+      dl.append(el('dt', { text: label }), el('dd', hint ? { title: hint } : null, content));
     }
     return dl;
   }
@@ -1500,8 +1534,8 @@
       ['Why there is no original text', fs.why_no_dataset_match],
       ['Match evidence', fs.match_evidence],
     ];
-    return el('section', { class: 'dream-section starred' },
-      el('h3', null, el('span', { class: 'star', text: '★' }), document.createTextNode(' Five-star tracker')),
+    return el('details', { class: 'dream-section starred meta-details' },
+      el('summary', { class: 'meta-summary' }, el('span', { class: 'star', text: '★' }), document.createTextNode(' Five-star tracker')),
       fieldList(rows, { chips: ['Colours'] }));
   }
 
@@ -1516,8 +1550,8 @@
       ['Previous basis', retired ? retired.basis : null],
       ['Note', prov.note],
     ];
-    return el('section', { class: 'dream-section inferred' },
-      el('h3', { text: 'Rating provenance' }),
+    return el('details', { class: 'dream-section inferred meta-details' },
+      el('summary', { class: 'meta-summary', text: 'Rating history' }),
       el('p', { class: 'inferred-note', text: 'This score replaces an earlier agent-inferred rating. The retired guess is kept for audit; it is not a Dream Journal score and no longer marks the entry as unreviewed.' }),
       fieldList(rows.filter(([, v]) => v !== null && v !== undefined && v !== '')));
   }
@@ -1533,8 +1567,8 @@
       ['Why', inf.basis],
       ['Re-check with', inf.evidence],
     ];
-    return el('section', { class: 'dream-section inferred' },
-      el('h3', { text: 'Agent-inferred rating' }),
+    return el('details', { class: 'dream-section inferred meta-details' },
+      el('summary', { class: 'meta-summary', text: 'Inferred rating' }),
       el('p', { class: 'inferred-note', text: 'This is the review agent\u2019s guess, not a Dream Journal score. It is deliberately kept out of the Dream Journal metadata block so the two can never be confused.' }),
       fieldList(rows.filter(([, v]) => v !== null && v !== undefined && v !== '')));
   }
@@ -1551,12 +1585,12 @@
       ['Settings', m.settings],
       ['Emotions', m.emotions],
       ['Activities', m.activities],
-      ['Cohesion', m.cohesion == null ? null : `${m.cohesion} (upstream artifact; often 1)`],
+      ['Cohesion', m.cohesion == null ? null : String(m.cohesion),
+        'Upstream value: 1 on most scraped rows, so treat it as unreliable.'],
     ];
     const hasAnything = rows.some(([, v]) => v !== null && v !== undefined && v !== '');
     if (!hasAnything) return null;
-    return el('section', { class: 'dream-section' },
-      el('h3', { text: 'Dream Journal metadata' }),
+    return metaSection('Dream Journal metadata',
       fieldList(rows.filter(([, v]) => v !== null && v !== undefined && v !== '')));
   }
 
@@ -1596,8 +1630,7 @@
     }
     candidates.sort((a, b) => b.score - a.score || a.e._order - b.e._order);
     if (!candidates.length) return null;
-    return el('section', { class: 'dream-section related' },
-      el('h3', { text: 'Related dreams' }),
+    return metaSection('Related dreams',
       el('p', { class: 'hint', text: 'Suggestions use uncommon shared metadata and tracker tags; they are a navigation aid, not semantic matches.' }),
       el('ul', { class: 'related-list' }, candidates.slice(0, 5).map(({ e, shared }) => {
         const params = stateToParams();
@@ -1632,49 +1665,10 @@
 
     const info = statusInfo(entry);
     const heading = el('h2', { text: recordLabel(entry), tabindex: '-1' });
-    article.replaceChildren(heading);
-
-    const metaLine = el('p', { class: 'detail-meta' },
-      el('span', { text: shortDate(entry) }),
-      el('span', { class: 'dot', 'aria-hidden': 'true' }),
-      el('span', { text: entry.record_id ? entry.record_id.replace(/^dream_id_/, '#') : 'No dream ID' }),
-      wordCountBadge(entry),
-      ratingBadge(entry),
-      inferredRatingBadge(entry),
-      lucidMentionBadge(entry),
-      statusBadge(entry));
-    article.append(metaLine);
-
-    if (titleSource(entry)) {
-      article.append(el('p', { class: 'fineprint', text: titleSource(entry) + '.' }));
-    }
-
-    const titleNote = titleProvenanceNote(entry);
-    if (titleNote) article.append(titleNote);
-
-    if (entry.date_text && entry.date && !entry.date_text.startsWith(entry.date)) {
-      article.append(el('p', { class: 'fineprint', text: entry.date_text }));
-    }
-
-    if (entry.also_known_as) {
-      article.append(el('p', { class: 'fineprint', text: `Also known as: ${entry.also_known_as}` }));
-    }
-
-    const loreStrip = detailLoreStrip(entry);
-    if (loreStrip) article.append(loreStrip);
-
-    const discBox = detailDiscrepancies(entry);
-    if (discBox) article.append(discBox);
-
-    if (entry.record_id === 'dream_id_228521') {
-      article.append(aquariusMotifBox());
-    }
-
-    if (info.note) {
-      const tone = entry.content_status === 'spreadsheet_events_draft' ? 'notice-draft'
-        : (entry.content_status === 'metadata_only' || entry.content_status === 'title_only' || entry.content_status === 'user_supplied_metadata_only') ? 'notice-missing' : 'notice';
-      article.append(el('p', { class: `notice ${tone}` }, el('strong', { text: 'What this entry is: ' }), info.note));
-    }
+    const titleMarker = titleChip(entry);
+    article.replaceChildren(titleMarker
+      ? el('div', { class: 'dream-heading' }, heading, titleMarker)
+      : heading);
 
     // A readable field is either a compact code (a changed field with nothing
     // outstanding) or the full record that carries review details.
@@ -1686,12 +1680,53 @@
     });
     const changedReadableFields = readableFields.filter(([, details]) => details.changed);
     const pendingReadableFields = readableFields.filter(([, details]) => details.review_required || ['draft', 'unresolved', 'needs_punctuation_review'].includes(details.status));
+
+    // The whole meta surface is one line: date, ID and a short chip per fact.
+    // Longer explanations live in each chip's hover text and in Backup notes.
+    article.append(el('p', { class: 'detail-meta' },
+      el('span', { text: shortDate(entry) }),
+      el('span', { class: 'dot', 'aria-hidden': 'true' }),
+      el('span', { text: entry.record_id ? entry.record_id.replace(/^dream_id_/, '#') : 'No dream ID' }),
+      statusBadge(entry),
+      // Says the prose on screen is the readable edition, not the raw capture.
+      changedReadableFields.length
+        ? metaChip('Readable', 'Readable edition: the archive text with casing and punctuation restored.', 'badge-title')
+        : null,
+      ratingBadge(entry),
+      inferredRatingBadge(entry),
+      lucidBadge(entry)));
+
+    // Lore, date notes and the audio motif come after the dream text itself.
+    const loreStrip = detailLoreStrip(entry);
+    const discBox = detailDiscrepancies(entry);
+
+    // Everything needed to audit the entry, collected in one collapsed block
+    // instead of a stack of paragraphs above the dream text.
+    const notes = [];
+    if (info.note) {
+      const tone = entry.content_status === 'spreadsheet_events_draft' ? 'notice-draft'
+        : (entry.content_status === 'metadata_only' || entry.content_status === 'title_only' || entry.content_status === 'user_supplied_metadata_only') ? 'notice-missing' : 'notice';
+      notes.push(el('p', { class: tone === 'notice' ? 'notice' : `notice ${tone}` },
+        el('strong', { text: 'What this entry is: ' }), info.note));
+    }
+    const titleNote = titleProvenanceNote(entry);
+    if (titleNote) notes.push(titleNote);
+    if (!entry.title_provenance && titleSource(entry)) {
+      notes.push(el('p', { class: 'fineprint', text: titleSource(entry) + '.' }));
+    }
+    if (entry.also_known_as) {
+      notes.push(el('p', { class: 'fineprint', text: `Also known as: ${entry.also_known_as}` }));
+    }
+    if (entry.date_text && entry.date && !entry.date_text.startsWith(entry.date)) {
+      notes.push(el('p', { class: 'fineprint', text: entry.date_text }));
+    }
+
     if (pendingReadableFields.length) {
       const states = [...new Set(pendingReadableFields.map(([, details]) => details.status))];
       const note = states.includes('draft') || states.includes('needs_punctuation_review')
         ? 'This readable candidate is a draft and still needs maintainer review.'
         : 'An uncertain span is retained from the archive text; no guess was applied.';
-      article.append(el('p', { class: 'notice notice-draft readable-review-note' }, el('strong', { text: 'Readable-edition review: ' }), note));
+      notes.push(el('p', { class: 'notice notice-draft readable-review-note' }, el('strong', { text: 'Readable-edition review: ' }), note));
     }
 
     let showArchiveText = false;
@@ -1703,35 +1738,48 @@
       : null;
     // The count follows the text actually on screen, so switching between the
     // readable edition and the archive wording updates it instead of drifting.
-    const wordValue = el('span', { class: 'word-count-value' });
+    // Only the number is shown; how it was counted is the hover text.
+    const wordLine = el('p', { class: 'word-count-line' });
     const refreshWordCount = () => {
-      wordValue.textContent = wordCountBits(
-        countWords(contentBody.textContent),
-        countWords(additionalBody ? additionalBody.textContent : ''),
-      ).join(' · ');
+      const shownWords = countWords(entry.content ? contentBody.textContent : '');
+      const shownComments = countWords(entry.additional_author_text && additionalBody ? additionalBody.textContent : '');
+      wordLine.replaceChildren(
+        el('strong', null, 'Word count: '),
+        document.createTextNode(fmt.format(shownWords)));
+      wordLine.title = shownComments
+        ? `Dream text: ${wordCountText(shownWords)}. Author comments: ${wordCountText(shownComments)}. Counted live from the text shown.`
+        : 'Counted live from the text shown. Sort results by length from the Search view.';
     };
-    const wordLine = el('p', { class: 'word-count-line' },
-      el('strong', null, 'Word count: '),
-      wordValue,
-      el('span', { class: 'fineprint', text: ' Counted live from the text shown, ignoring standalone punctuation; a hyphenated word or contraction counts once. Sort results by length from the Search view.' }));
     refreshWordCount();
-    if (changedReadableFields.length) {
+    // "Show archive text" only appears when this entry actually carries the raw
+    // capture for a field it can swap back in. Carrying the archive wording for
+    // all 622 repaired entries would add ~0.5 MB to the page payload, so the
+    // button is hidden rather than shown dead (it used to flip its label while
+    // leaving the text unchanged).
+    const archiveContent = entry.archive_content;
+    const archiveComments = entry.archive_additional_author_text;
+    const hasArchiveVariant = archiveContent != null || archiveComments != null;
+    if (changedReadableFields.length && hasArchiveVariant) {
       const toggle = el('button', {
         type: 'button',
         class: 'edition-toggle',
         text: 'Show archive text',
         'aria-pressed': 'false',
+        title: 'Compare the readable edition with the raw archive wording this entry carries.',
       });
       toggle.addEventListener('click', () => {
         showArchiveText = !showArchiveText;
         toggle.textContent = showArchiveText ? 'Show readable edition' : 'Show archive text';
         toggle.setAttribute('aria-pressed', String(showArchiveText));
-        if (entry.content) contentBody.textContent = showArchiveText ? (entry.archive_content ?? entry.content) : entry.content;
-        if (additionalBody) additionalBody.textContent = showArchiveText ? (entry.archive_additional_author_text ?? entry.additional_author_text) : entry.additional_author_text;
+        if (entry.content && archiveContent != null) {
+          contentBody.textContent = showArchiveText ? archiveContent : entry.content;
+        }
+        if (additionalBody && archiveComments != null) {
+          additionalBody.textContent = showArchiveText ? archiveComments : entry.additional_author_text;
+        }
         refreshWordCount();
       });
-      article.append(el('div', { class: 'edition-toolbar' },
-        el('span', { class: 'fineprint', text: 'Readable edition shown' }), toggle));
+      article.append(el('div', { class: 'edition-toolbar' }, toggle));
     }
     article.append(contentBody);
 
@@ -1739,7 +1787,15 @@
       article.append(section(entry.content_status === 'journal_full_text' ? 'Author comments' : 'Additional author text', additionalBody));
     }
 
-    if (dreamWords(entry) || commentWords(entry)) article.append(wordLine);
+    // A comments-only entry has no dream word count to report; the comment body
+    // is already on the page, so the line is simply omitted.
+    if (dreamWords(entry)) article.append(wordLine);
+
+    if (loreStrip) article.append(loreStrip);
+    if (discBox) article.append(discBox);
+    if (entry.record_id === 'dream_id_228521') {
+      article.append(aquariusMotifBox());
+    }
 
     const starred = fiveStarPanel(entry.five_star_spreadsheet);
     if (starred) article.append(starred);
@@ -1756,34 +1812,34 @@
     if (related) article.append(related);
 
     if (entry.notes) {
-      article.append(section('Backup notes', el('p', { class: 'fineprint', text: entry.notes })));
+      notes.push(el('p', { class: 'fineprint', text: entry.notes }));
     }
-
-    if (entry.original_excerpt) {
-      article.append(el('details', { class: 'dream-section' },
-        el('summary', { text: `Original pre-replacement text (${entry.original_content_status || 'earlier capture'})` }),
-        el('div', { class: 'body' }, entry.original_excerpt),
-        entry.original_excerpt_truncated ? el('p', { class: 'fineprint', text: 'This earlier capture was itself truncated.' }) : null));
-    }
-
     const provenanceBits = [];
     if (entry.source_type) provenanceBits.push(entry.source_type);
     if (entry.views != null) provenanceBits.push(`${fmt.format(entry.views)} views`);
     if (provenanceBits.length) {
-      article.append(el('p', { class: 'fineprint', text: provenanceBits.join(' · ') }));
+      notes.push(el('p', { class: 'fineprint', text: provenanceBits.join(' · ') }));
     }
+    if (notes.length) article.append(metaSection('Backup notes', notes));
+
+    if (entry.original_excerpt) {
+      article.append(el('details', { class: 'dream-section meta-details' },
+        el('summary', { class: 'meta-summary', text: 'Earlier capture' }),
+        el('p', { class: 'fineprint', text: `Original pre-replacement text (${entry.original_content_status || 'earlier capture'}).` }),
+        el('div', { class: 'body' }, entry.original_excerpt),
+        entry.original_excerpt_truncated ? el('p', { class: 'fineprint', text: 'This earlier capture was itself truncated.' }) : null));
+    }
+
     if (entry.source_url && /^https?:\/\//i.test(entry.source_url)) {
-      article.append(el('p', null, el('a', { href: entry.source_url, rel: 'noopener noreferrer', text: 'Original source ↗' })));
+      article.append(el('p', { class: 'fineprint' }, el('a', { href: entry.source_url, rel: 'noopener noreferrer', text: 'Original source ↗' })));
     }
 
     const arcNav = detailArcNav(entry);
     if (arcNav) article.append(arcNav);
 
-    // A stable, shareable link to this entry (the hash state is the app's URL API).
+    // The hash state is the app's URL API; the Permalink action is the visible
+    // share affordance, so no long URL is printed in the page body.
     alignHash();
-    const share = el('p', { class: 'share' }, el('span', { class: 'fineprint', text: 'Link to this entry: ' }),
-      el('a', { href: location.href, class: 'share-link', text: location.href }));
-    article.append(share);
 
     article.append(el('p', { class: 'detail-actions' },
       el('button', { type: 'button', class: 'primary', text: lastPanelHash ? '← Back' : '← Back to results', onclick: goBack }),

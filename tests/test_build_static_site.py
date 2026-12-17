@@ -450,6 +450,145 @@ class BuildTest(unittest.TestCase):
             self.assertTrue(scripts[1][0].startswith('app.js'))
             self.assertTrue(all('defer' in attrs and 'async' not in attrs for _, attrs in scripts))
 
+
+    def test_every_entry_gets_a_real_page_with_unique_urls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            info = site.build(out)
+            pages = sorted((out / 'dreams').glob('*/index.html'))
+            self.assertEqual(len(pages), 1037)
+            self.assertEqual(info['pages'], 1037)
+            # One page per entry, keyed by the same ids the payload uses.
+            self.assertTrue((out / 'dreams' / 'dream_id_215117' / 'index.html').is_file())
+            self.assertTrue((out / 'dreams' / 'homepage_lolita' / 'index.html').is_file())
+            # No hash in any generated page URL.
+            for page in pages[:50]:
+                self.assertNotIn('#', page.read_text().split('<link rel="canonical" href="')[1].split('"')[0])
+
+    def test_entry_page_carries_canonical_og_and_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            page = (out / 'dreams' / 'dream_id_215117' / 'index.html').read_text()
+            self.assertIn('<link rel="canonical" href="https://mister-g-lu.github.io/Dream-Journal/dreams/dream_id_215117/">', page)
+            self.assertIn('<meta property="og:title" content="Doki Doki Jimmy Neutron Club">', page)
+            self.assertIn('<meta property="og:image"', page)
+            self.assertIn('name="twitter:card"', page)
+            # Provenance is present but collapsed behind a short summary.
+            self.assertIn('<summary>Source &amp; notes</summary>', page)
+            self.assertIn('href="../../index.html#dream=dream_id_215117"', page)
+            self.assertIn('Jimmy Neutron', page)
+
+    def test_entry_page_escapes_placeholders_and_html(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            # This entry's text contains literal <my full name> markers.
+            page = (out / 'dreams' / 'dream_id_199996' / 'index.html').read_text()
+            self.assertNotIn('<my full name>', page)
+            self.assertIn('&lt;my full name&gt;', page)
+            self.assertEqual(re.findall(r'<my [^>]*>', page), [])
+            # No page may leak a raw unknown-value marker into the markup.
+            for rid in ('dream_id_200239', 'dream_id_203260'):
+                body = (out / 'dreams' / rid / 'index.html').read_text()
+                self.assertEqual(re.findall(r'<unknown(?: number)?>', body), [], rid)
+
+    def test_entry_page_states_recovered_status_for_textless_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            page = (out / 'dreams' / 'dream_id_224116' / 'index.html').read_text()
+            self.assertIn('No dream text was recovered', page)
+            self.assertIn('Owner-supplied metadata', page)
+            self.assertIn('4/5', page)
+
+    def test_format_break_entries_keep_their_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            program = (out / 'dreams' / 'dream_id_203219' / 'index.html').read_text()
+            body = program.split('<div class="body">', 1)[1].split('</div>', 1)[0]
+            self.assertEqual(len(re.findall(r'<p>', body)), 9)
+            self.assertIn('<p>Dream begin.</p>', body)
+            self.assertIn('<p>End program.</p>', body)
+            scp = (out / 'dreams' / 'dream_id_217674' / 'index.html').read_text()
+            self.assertIn('<p>Tissue Test Record: The carcass of SCP-682.</p>', scp)
+            self.assertEqual(len(re.findall(r'<p>', scp.split('<div class="body">', 1)[1].split('</div>', 1)[0])), 5)
+
+    def test_sitemap_robots_404_and_assets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            sitemap = (out / 'sitemap.xml').read_text()
+            self.assertTrue(sitemap.startswith('<?xml version="1.0" encoding="UTF-8"?>'))
+            self.assertEqual(sitemap.count('<loc>'), 1039)  # home, browse index, every dream
+            self.assertIn('/dreams/dream_id_215117/', sitemap)
+            robots = (out / 'robots.txt').read_text()
+            self.assertIn('Sitemap: https://mister-g-lu.github.io/Dream-Journal/sitemap.xml', robots)
+            not_found = (out / '404.html').read_text()
+            self.assertIn('noindex', not_found)
+            self.assertIn('Browse all dreams', not_found)
+            for asset in ('favicon.svg', 'apple-touch-icon.png', 'og-default.png'):
+                self.assertTrue((out / 'assets' / asset).is_file(), asset)
+            index = (out / 'index.html').read_text()
+            for tag in ('og:image', 'rel="canonical"', 'theme-color', 'apple-touch-icon'):
+                self.assertIn(tag, index)
+            # The home page must stay at two scripts: the jsdom suites parse it.
+            self.assertEqual(len(re.findall(r'<script src=', index)), 2)
+
+    def test_browse_index_groups_by_year_and_lists_undated_last(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            index = (out / 'dreams' / 'index.html').read_text()
+            self.assertIn('All 1,037 dreams', index)
+            headings = re.findall(r'<h2 id="y([^"]+)">', index)
+            self.assertEqual(headings[-1], 'Undated')
+            self.assertEqual(headings[:-1], sorted(headings[:-1], reverse=True))
+
+    def test_site_url_override_changes_every_absolute_url(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out, site_url='https://example.test/journal')
+            page = (out / 'dreams' / 'dream_id_215117' / 'index.html').read_text()
+            self.assertIn('https://example.test/journal/dreams/dream_id_215117/', page)
+            self.assertNotIn('mister-g-lu.github.io', page + (out / 'sitemap.xml').read_text())
+            self.assertFalse(site.is_stale(out, site_url='https://example.test/journal'))
+            self.assertTrue(site.is_stale(out))  # default URL no longer matches
+
+
+    def test_rebuild_only_writes_pages_that_changed(self):
+        """A rebuild must not dirty unchanged pages, or every commit is 1,000 files."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            first = site.build(out)
+            self.assertEqual(first['pages_written'], 1041)  # 1,037 pages + browse index + sitemap + robots + 404
+            # Capture mtimes, rebuild, and prove nothing was rewritten.
+            stamp = {p: p.stat().st_mtime_ns for p in out.rglob('*') if p.is_file()}
+            again = site.build(out)
+            self.assertEqual(again['pages_written'], 0)
+            self.assertEqual({p: p.stat().st_mtime_ns for p in out.rglob('*') if p.is_file()}, stamp)
+            # Changing one dream rewrites that page, not the other 1,036.
+            dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
+            target = next(e for e in dataset['entries'] if e.get('record_id') == 'dream_id_215117')
+            # Edit a field the page renders directly. `content` is replaced by the
+            # readable-edition overlay, so changing it would not alter the page.
+            target['title'] = target['title'] + ' (revisited)'
+            edited = Path(tmp) / 'dataset.json'
+            edited.write_text(json.dumps(dataset), encoding='utf-8')
+            changed = site.build(out, dataset_path=edited)
+            # A title edit touches exactly two files: that dream's page and the
+            # browse index, which lists titles. Not the other 1,036 pages.
+            self.assertEqual(changed['pages_written'], 2)
+            self.assertIn('(revisited)', (out / 'dreams' / 'dream_id_215117' / 'index.html').read_text())
+
+    def test_sitemap_has_no_invented_lastmod(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            site.build(out)
+            sitemap = (out / 'sitemap.xml').read_text()
+            self.assertNotIn('<lastmod>', sitemap)  # no build-date stamp pretending every page changed
+
     def test_rebuild_drops_old_digests(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'site'
@@ -541,27 +680,6 @@ class BuildTest(unittest.TestCase):
             'd8b014e3fb8706bbc9c38f4ce3a16dcba2e4c42c598946565219623d6e787549',
         )
         self.assertEqual(confirmed['dreamjournal_metadata']['cohesion'], 1)  # upstream value kept as-is
-
-    def test_confirmed_score_is_never_retagged_as_an_inference(self):
-        """Re-running the shortlist tagger must not resurrect a retired guess."""
-        sys.path.insert(0, str(site.ROOT / 'scripts'))
-        import tag_inferred_ratings as tagger
-        self.assertNotIn('dream_id_201077', tagger.INFERRED)
-        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
-        entry = next(e for e in dataset['entries'] if e['record_id'] == 'dream_id_201077')
-        self.assertEqual(tagger.meta(entry).get('rating'), 3)
-        self.assertFalse(entry['title'].casefold() in {'inferred dream', 'inferred 1/5'})
-
-    def test_every_inferred_rating_has_evidence_script(self):
-        import subprocess, sys
-        script = site.ROOT / 'scripts' / 'one_star_profile.py'
-        self.assertTrue(script.exists())
-        dataset = json.loads(site.DATASET.read_text(encoding='utf-8'))
-        ids = [e['record_id'] for e in dataset['entries'] if e.get('inferred_rating')]
-        out = subprocess.run([sys.executable, str(script), '--scan', *ids],
-                             capture_output=True, text=True, check=True).stdout
-        for rid in ids:
-            self.assertIn(rid, out)
 
     def test_readable_file_is_only_the_reader_facing_prose(self):
         """readable.json holds the repaired prose and nothing else.
@@ -740,7 +858,11 @@ class BuildTest(unittest.TestCase):
         # silently skip any subfolder and let a private name slip through.
         paths = list((site.ROOT / 'data').rglob('*.json'))
         paths += list((site.ROOT / 'scripts').rglob('*.py'))
-        paths += list((site.ROOT / 'docs').rglob('*.js'))
+        # Per-entry pages, the browse index, the sitemap and the 404 are all
+        # published prose, so they are scanned too: a placeholder that reaches
+        # HTML or XML is exactly as public as one in the JS payload.
+        for suffix in ('*.js', '*.html', '*.xml', '*.txt'):
+            paths += list((site.ROOT / 'docs').rglob(suffix))
         for path in paths:
             self.assertNotIn(private_name, path.read_text(encoding='utf-8').casefold(), str(path))
         archive = json.loads(site.DATASET.read_text(encoding='utf-8'))

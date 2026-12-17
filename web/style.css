@@ -351,6 +351,11 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
 .badge-missing { color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .badge-draft { color: var(--draft-plum); background: var(--draft-pinkwash); }
 .badge-lucid { color: var(--lucid-mention-ink); background: var(--lucid-mention-wash); border-color: currentColor; }
+/* Provenance chips ("AI named", "Complete text", ...): one or two words in the
+   page, the full explanation in the hover/focus text. */
+.badge-title { color: var(--secondary-text); background: var(--surface-subtle); border-color: var(--border-line); }
+.badge-title::after { content: "ⓘ"; margin-left: .3em; font-weight: 400; opacity: .75; }
+.badge:focus-visible { outline: 2px solid var(--link-and-button-purple); outline-offset: 2px; }
 /* Live word count: neutral, so it never reads as a rating or status badge. */
 .badge-words {
   color: var(--body-text);
@@ -385,7 +390,7 @@ a.dream-link:hover { color: var(--link-and-button-purple); text-decoration: unde
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.word-count-line .fineprint { color: var(--secondary-text); }
+.word-count-line strong { font-weight: 700; }
 
 mark { background: var(--search-highlight-yellow); color: inherit; border-radius: 3px; padding: 0 .1em; }
 
@@ -456,6 +461,49 @@ button.link-button {
 .dream-section.starred h3 { color: var(--five-star-gold); }
 .star { font-size: 1.05em; }
 
+/* Secondary metadata ("Dream Journal metadata", "Backup notes", ...) is a
+   native disclosure: one short line closed, the full record on demand. */
+.meta-details { margin: 1.05rem 0 0; padding: 0; }
+.meta-details > summary {
+  min-height: 44px;
+  padding: .35rem 0;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--secondary-text);
+  cursor: pointer;
+}
+.meta-details > summary:hover,
+.meta-details[open] > summary { color: var(--body-text); }
+.meta-details > summary:focus-visible { outline: 2px solid var(--link-and-button-purple); outline-offset: 2px; }
+.meta-details > summary::marker { font-size: .85em; }
+.meta-details > *:not(summary) { margin-top: .55rem; }
+.meta-details.starred {
+  background: var(--five-star-cream);
+  border: 1px solid var(--five-star-gold);
+  border-radius: 10px;
+  padding: .25rem 1rem .8rem;
+  margin-top: 1.3rem;
+}
+.meta-details.starred > summary { color: var(--five-star-gold); }
+.meta-details.inferred { border-left: 3px dashed var(--inferred-ink); padding-left: .8rem; }
+.lore-notes.meta-details { border-top: 1px dashed var(--border-line); margin-top: .6rem; }
+.lore-notes.meta-details > summary { font-size: .8rem; font-weight: 600; padding: .2rem 0; }
+
+/* Heading row: the title plus its one-word provenance chip. */
+.dream-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.dream-heading h2 { margin: 0; }
+
+/* Collapsed help text under the search box. */
+.hint-details { margin: .1rem 0 .7rem; }
+.hint-details > summary {
+  min-height: 32px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--secondary-text);
+  cursor: pointer;
+}
+.hint-details > summary:hover { color: var(--body-text); }
+
 .notice {
   border-left: 4px solid var(--normalized-blue);
   background: var(--normalized-aliceblue);
@@ -467,11 +515,10 @@ button.link-button {
 .notice-missing { border-color: var(--missing-text-sienna); background: var(--missing-papayawhip); }
 .notice-draft { border-color: var(--draft-plum); background: var(--draft-pinkwash); }
 .readable-review-note { margin: .65rem 0; }
-.edition-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .75rem 0 .35rem; padding: .55rem .7rem; border: 1px solid var(--border-line); border-radius: .6rem; background: var(--card-background); }
-.edition-toggle { border: 1px solid var(--link-and-button-purple); border-radius: 999px; padding: .4rem .8rem; background: transparent; color: var(--link-and-button-purple); font: inherit; font-size: .9rem; cursor: pointer; }
+.edition-toolbar { display: flex; align-items: center; gap: .6rem; margin: .45rem 0 .15rem; }
+.edition-toggle { border: 1px solid var(--link-and-button-purple); border-radius: 999px; padding: .4rem .8rem; min-height: 40px; background: transparent; color: var(--link-and-button-purple); font: inherit; font-size: .9rem; cursor: pointer; }
 .edition-toggle:hover { background: var(--purple-wash); }
 .edition-toggle:focus-visible { outline: 3px solid var(--link-and-button-purple); outline-offset: 2px; }
-@media (max-width: 520px) { .edition-toolbar { align-items: flex-start; flex-direction: column; } }
 
 /* Colour swatches shown in the five-star tracker ("Blue", "Gold", ...). */
 .swatches { display: inline-flex; flex-wrap: wrap; gap: .3rem; vertical-align: middle; }
@@ -504,11 +551,7 @@ button.link-button {
 
 .fineprint { color: var(--tertiary-text); font-size: .8rem; margin: .3rem 0 .7rem; }
 
-.limits { margin-top: .6rem; }
 summary { min-height: 44px; cursor: pointer; }
-.limits summary { cursor: pointer; color: var(--secondary-text); font-size: .84rem; font-weight: 600; }
-.limits ul { padding-left: 1.15rem; margin: .5rem 0 0; }
-.limits li { margin-bottom: .3rem; }
 
 .share { margin: .9rem 0 0; }
 .share-link { font-size: .8rem; overflow-wrap: anywhere; }
@@ -655,14 +698,6 @@ main.wide-panel.timeline-panel { max-width: 1240px; }
   border: 1px solid var(--border-line);
   font-size: .9rem;
 }
-.lore-strip-heading {
-  margin: 0 0 .45rem;
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--secondary-text);
-}
 .lore-strip p { margin: .35rem 0 0; }
 .lore-strip-links {
   display: flex;
@@ -688,13 +723,14 @@ main.wide-panel.timeline-panel { max-width: 1240px; }
 
 .discrepancy-box {
   margin: .85rem 0;
-  padding: .75rem .95rem;
+  padding: .35rem .95rem .6rem;
   border-radius: 10px;
   background: var(--missing-papayawhip);
   color: var(--missing-text-sienna);
   font-size: .88rem;
 }
-.discrepancy-box strong { display: block; margin-bottom: .15rem; }
+.discrepancy-box > summary { min-height: 44px; font-weight: 800; }
+.discrepancy-box p { margin: .1rem 0 .35rem; }
 
 .motif-box {
   display: flex;

@@ -62,7 +62,10 @@ assert(!$('#detail').hidden && $('#listing').hidden, 'detail view shown');
 assert(/Jimmy Neutron/.test($('#dream').textContent), 'detail includes dream text');
 assert($('#dream').querySelector('.badge-normalized, .badge-good'), 'detail shows a content-status badge');
 assert(/Word count: \d/.test($('#dream .word-count-line')?.textContent || ''), 'detail states the dream’s word count');
-assert(/^\d[\d,]* words?$/.test($('#dream .detail-meta .badge-words')?.textContent || ''), 'detail meta shows the word-count badge');
+assert(/^Word count: \d[\d,]*$/.test(($('#dream .word-count-line')?.textContent || '').trim()),
+  'detail word count is the number alone, with no explanation: ' + $('#dream .word-count-line')?.textContent);
+assert(!$('#dream .detail-meta .badge-words'), 'the detail meta line does not repeat the word count');
+assert($('#dream .backup-notes, #dream details') !== null, 'secondary metadata is collapsed by default');
 assert(window.location.hash.includes('dream=dream_id_'), 'hash tracks open dream');
 
 // back
@@ -193,8 +196,11 @@ assert(undatedJump, 'year jump offers the undated group');
 undatedJump.click();
 await new Promise((r) => setTimeout(r, 50));
 assert($('#year-undated'), 'year jump lands on the page with the undated marker');
-const firstUndatedMeta = $('#year-undated').nextElementSibling.querySelector('.card-meta');
-assert(firstUndatedMeta.textContent.includes('#218712'), 'undated group leads with the highest dream ID: ' + firstUndatedMeta.textContent);
+// Cards no longer print the dream ID (it lives in the URL and the detail view),
+// so the order is read from each card's own record link.
+const firstUndatedCard = $('#year-undated').nextElementSibling.querySelector('.dream-link');
+assert(firstUndatedCard.dataset.recordId === 'dream_id_218712',
+  'undated group leads with the highest dream ID: ' + firstUndatedCard.dataset.recordId);
 
 // deep link
 window.location.hash = '#dream=dream_id_215117';
@@ -218,11 +224,56 @@ assert($('#results .dream-link')?.textContent === 'Haunting x Moonlight', 'the o
 // XSS: no innerHTML path, content rendered as text
 assert(!$('#dream').querySelector('script'), 'no script injected');
 
+// The readable edition is labelled, and the archive toggle only appears when
+// the payload actually carries raw wording for this entry.
+window.location.hash = '#dream=dream_id_202834';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert(/Readable/.test($('#dream .detail-meta').textContent), 'repaired text is marked with a one-word chip');
+assert(!$('#dream .edition-toggle'), 'no dead "Show archive text" button when only the readable text is carried');
+
+window.location.hash = '#dream=dream_id_197645';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+const editionToggle = $('#dream .edition-toggle');
+assert(editionToggle, 'the archive toggle appears when the entry carries archive text');
+const readableBody = $('#dream > .body').textContent;
+assert(!readableBody.includes('out by flying'), 'readable edition shown first');
+editionToggle.click();
+await new Promise((r) => setTimeout(r, 20));
+assert($('#dream > .body').textContent.includes('out by flying'), 'toggle swaps in the archive wording');
+assert(editionToggle.textContent === 'Show readable edition', 'toggle offers the way back');
+editionToggle.click();
+await new Promise((r) => setTimeout(r, 20));
+assert($('#dream > .body').textContent === readableBody, 'toggle restores the readable text');
+
+// Lucidity appears once: the stronger tracker/metadata chip replaces the
+// keyword badge, and the lore strip no longer repeats it as a second pill.
+window.location.hash = '#dream=dream_id_211436';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#dream .detail-meta .badge-lucid')?.textContent === 'Lucid', 'tracker-lucid entry shows one Lucid chip');
+assert(!$('#dream .pill-lucid'), 'the lore strip does not repeat the lucid marker');
+assert(!/Lucid mentioned/.test($('#dream .detail-meta').textContent), 'the keyword badge is not shown as well');
+window.location.hash = '#q=Iulia';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+const lucidCard = [...window.document.querySelectorAll('#results .card')]
+  .find((card) => /A Hug, With Regret/.test(card.textContent));
+assert(lucidCard, 'search finds the lucid entry card');
+assert(lucidCard.querySelectorAll('.badge-lucid').length === 1, 'cards show exactly one lucid marker');
+assert(!lucidCard.querySelector('.pill-lucid'), 'cards do not repeat lucidity as a pill');
+window.location.hash = '#dream=dream_id_218712';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 50));
+assert($('#dream .detail-meta .badge-lucid')?.textContent === 'Lucid mentioned',
+  'a keyword-only entry still says Lucid mentioned');
+
 // drafts detail
 window.location.hash = '#dream=spreadsheet_5star_2017_action_romance';
 window.dispatchEvent(new window.Event('hashchange'));
 await new Promise((r) => setTimeout(r, 50));
-assert(/Draft/.test($('#dream').textContent), 'draft entry shows draft notice');
+assert(/draft/i.test($('#dream').textContent), 'draft entry shows draft notice');
 assert(/Five-star tracker/.test($('#dream').textContent), 'draft entry shows the five-star panel');
 
 // Recovered prose is searchable and never presented as a full-text recovery.
@@ -278,5 +329,61 @@ assert($('#comments-word-count').textContent === '2 words', 'Add Entry counts au
 addEntryForm.reset();
 await new Promise((r) => setTimeout(r, 20));
 assert($('#content-word-count').textContent === '0 words', 'Add Entry counters reset with the form');
+
+// --- Per-entry static pages, browse index, sitemap, 404 -------------------
+const readPage = (rel) => readFileSync(`${root}docs/${rel}`, 'utf8');
+
+const entryHtml = readPage('dreams/dream_id_215117/index.html');
+const entryDom = new JSDOM(entryHtml, { url: 'https://mister-g-lu.github.io/Dream-Journal/dreams/dream_id_215117/' });
+const entryDoc = entryDom.window.document;
+assert(entryDoc.querySelector('h1').textContent === 'Doki Doki Jimmy Neutron Club', 'entry page has the dream title as h1');
+assert(entryDoc.querySelectorAll('.body p').length >= 2, 'entry page splits the dream into paragraphs');
+assert(entryDoc.querySelector('link[rel="canonical"]').getAttribute('href').endsWith('/dreams/dream_id_215117/'),
+  'entry page canonical is the page URL');
+assert(entryDoc.querySelector('meta[property="og:image"]').getAttribute('content').endsWith('/assets/og-default.png'),
+  'entry page has an OG image');
+assert(entryDoc.querySelector('.provenance'), 'entry page states its provenance');
+assert([...entryDoc.querySelectorAll('a')].some((a) => a.getAttribute('href') === '../../index.html#dream=dream_id_215117'),
+  'entry page links back into the interactive viewer');
+
+// A format-break entry keeps its line structure as separate paragraphs.
+const programDoc = new JSDOM(readPage('dreams/dream_id_203219/index.html')).window.document;
+const programLines = [...programDoc.querySelectorAll('.body p')].map((p) => p.textContent);
+assert(programLines.length === 9, 'pseudo-code entry renders 9 separate lines: ' + programLines.length);
+assert(programLines.includes('Dream begin.') && programLines.includes('End program.'),
+  'pseudo-code entry keeps its begin/end lines');
+
+// A textless record says so instead of inventing text.
+const stubDoc = new JSDOM(readPage('dreams/dream_id_224116/index.html')).window.document;
+assert(/No dream text was recovered/.test(stubDoc.querySelector('.body').textContent),
+  'textless entry states that no text was recovered');
+assert(/Owner-supplied metadata/.test(stubDoc.querySelector('.entry-meta').textContent),
+  'textless entry carries its content status');
+const stubStatus = stubDoc.querySelector('.entry-meta .badge-missing');
+assert(/no dream text was recovered/i.test(stubStatus.getAttribute('title') || ''),
+  'the status chip keeps the full explanation on hover');
+
+// The browse index lists every dream and links to the pages.
+const browseDoc = new JSDOM(readPage('dreams/index.html')).window.document;
+const browseLinks = browseDoc.querySelectorAll('.dream-years a');
+assert(browseLinks.length === 1037, 'browse index lists every dream: ' + browseLinks.length);
+assert([...browseLinks].every((a) => a.getAttribute('href').endsWith('/index.html')), 'browse links open the static pages');
+
+// Discovery surfaces exist and agree with the page count.
+const sitemap = readPage('sitemap.xml');
+assert((sitemap.match(/<loc>/g) || []).length === 1039, 'sitemap lists home, browse index and every dream');
+assert(readPage('robots.txt').includes('Sitemap: https://mister-g-lu.github.io/Dream-Journal/sitemap.xml'),
+  'robots.txt points at the sitemap');
+const missing = new JSDOM(readPage('404.html')).window.document;
+assert(missing.querySelector('#nf-search'), '404 page offers a search box');
+assert(missing.querySelector('meta[name="robots"]').getAttribute('content') === 'noindex', '404 page is noindex');
+
+// The detail view offers a permalink to the dream's own static page.
+window.location.hash = '#dream=dream_id_215117';
+window.dispatchEvent(new window.Event('hashchange'));
+await new Promise((r) => setTimeout(r, 60));
+const permalink = [...window.document.querySelectorAll('#dream a')].find((a) => a.textContent === 'Permalink');
+assert(permalink && permalink.getAttribute('href') === 'dreams/dream_id_215117/index.html',
+  'detail view links to the dream page: ' + (permalink && permalink.getAttribute('href')));
 
 console.log('\nAll static-site smoke tests passed.');
